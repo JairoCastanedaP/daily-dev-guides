@@ -4,30 +4,50 @@
       "id": "java-architecture",
       "title": "Java Architecture",
       "description": "How to organize a Java backend: from the classic layered style to hexagonal, clean architecture and microservices.",
+      "es": {
+        "title": "Arquitectura Java",
+        "description": "Cómo organizar un backend en Java: desde el estilo clásico por capas hasta hexagonal, clean architecture y microservicios."
+      },
       "topics": [
         {
           "id": "layered",
           "title": "Layered Architecture",
           "summary": "The classic N-tier style: controller, service and repository layers with a top-down dependency rule.",
-          "status": "ready"
+          "status": "ready",
+          "es": {
+            "title": "Arquitectura por capas",
+            "summary": "El estilo clásico N-tier: capas controller, service y repository con dependencias de arriba hacia abajo."
+          }
         },
         {
           "id": "hexagonal",
           "title": "Hexagonal Architecture",
           "summary": "Ports and adapters: keep the domain at the center and plug the outside world around it.",
-          "status": "soon"
+          "status": "soon",
+          "es": {
+            "title": "Arquitectura hexagonal",
+            "summary": "Puertos y adaptadores: el dominio en el centro y el mundo exterior conectado a su alrededor."
+          }
         },
         {
           "id": "clean",
           "title": "Clean Architecture",
           "summary": "Entities, use cases and the dependency rule pointing inwards.",
-          "status": "soon"
+          "status": "soon",
+          "es": {
+            "title": "Clean Architecture",
+            "summary": "Entidades, casos de uso y la regla de dependencias apuntando hacia adentro."
+          }
         },
         {
           "id": "microservices",
           "title": "Microservices",
           "summary": "Small, independently deployable services organized around business capabilities.",
-          "status": "soon"
+          "status": "soon",
+          "es": {
+            "title": "Microservicios",
+            "summary": "Servicios pequeños, desplegables de forma independiente y organizados por capacidades de negocio."
+          }
         }
       ]
     }

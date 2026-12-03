@@ -490,3 +490,361 @@ a {
     transition: width 0.2s ease;
   }
 }
+
+/* ---------- Widgets (shared) ---------- */
+.small {
+  font-size: 0.88rem;
+}
+
+.widget {
+  margin: 28px 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.widget-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.widget-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---------- Flow diagram ---------- */
+.flow-svg {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+}
+
+.flow-node {
+  rect {
+    fill: var(--bg);
+    stroke: var(--border);
+    stroke-width: 1.5;
+    transition: fill 0.3s ease, stroke 0.3s ease;
+  }
+
+  &.visited rect {
+    stroke: var(--accent);
+  }
+
+  &.active rect {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 2.5;
+  }
+}
+
+.flow-label {
+  fill: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.flow-sub {
+  fill: var(--muted);
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.flow-edge {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.5;
+
+  &.active {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-dasharray: none;
+    opacity: 1;
+  }
+}
+
+.flow-arrowhead {
+  fill: var(--accent);
+}
+
+.flow-edge-label {
+  fill: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flow-packet {
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.25, 1);
+
+  &.instant {
+    transition: none;
+  }
+
+  circle {
+    fill: var(--warning);
+    stroke: var(--surface);
+    stroke-width: 3;
+    filter: drop-shadow(0 0 6px var(--warning));
+  }
+}
+
+.flow-caption {
+  min-height: 92px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--hover);
+
+  p {
+    margin: 2px 0 0;
+  }
+
+  pre {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    overflow-x: auto;
+    border-radius: 8px;
+    background: var(--code-bg);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+}
+
+.flow-step {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.flow-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+
+  .btn {
+    padding: 8px 14px;
+  }
+}
+
+.flow-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.flow-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+
+  &.done {
+    background: var(--accent-soft);
+    outline: 1px solid var(--accent);
+  }
+
+  &.active {
+    background: var(--accent);
+  }
+}
+
+/* ---------- Flashcards ---------- */
+.card-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.flip-card {
+  height: 140px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  perspective: 800px;
+
+  &.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  &:focus-visible .flip-inner {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+}
+
+.flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backface-visibility: hidden;
+  text-align: center;
+
+  &.front {
+    background: var(--bg);
+  }
+
+  &.back {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-word {
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.flip-hint {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.flip-meaning {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.flip-example {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- Illustrations ---------- */
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-packet,
+  .flip-inner {
+    transition: none;
+  }
+}
+
+/* ---------- Floating language button ---------- */
+.lang-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgb(0 0 0 / 0.3);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-soft);
+    outline-offset: 3px;
+  }
+}
+
+.lang-fab-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+:root[data-theme='dark'] .lang-fab {
+  color: #0f1218;
+
+  .lang-fab-code {
+    background: rgb(15 18 24 / 0.15);
+  }
+}
+
+.translation-note {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 560px) {
+  .lang-fab {
+    right: 14px;
+    bottom: 16px;
+    padding: 8px;
+
+    .lang-fab-text {
+      display: none;
+    }
+  }
+}

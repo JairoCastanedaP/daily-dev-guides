@@ -1,32 +1,30 @@
+@let t = i18n.t();
 <section class="page">
-  <p class="eyebrow">One topic a day</p>
+  <p class="eyebrow">{{ t.eyebrow }}</p>
   <h1>Daily Dev Guides</h1>
-  <p class="muted">
-    Short study guides on systems engineering, written in English. Read the guide, check the
-    examples, then take the 10-question quiz to test what you learned.
-  </p>
+  <p class="muted">{{ t.intro }}</p>
 
   @for (section of content.catalog().sections; track section.id) {
-    <h2>{{ section.title }}</h2>
-    <p class="muted">{{ section.description }}</p>
+    <h2>{{ content.text(section, 'title') }}</h2>
+    <p class="muted">{{ content.text(section, 'description') }}</p>
 
     <div class="card-grid">
       @for (topic of section.topics; track topic.id) {
         @if (topic.status === 'ready') {
           <a class="card link" [routerLink]="['/', section.id, topic.id]">
-            <h3>{{ topic.title }}</h3>
-            <p>{{ topic.summary }}</p>
+            <h3>{{ content.text(topic, 'title') }}</h3>
+            <p>{{ content.text(topic, 'summary') }}</p>
             @if (progress.get(section.id, topic.id); as p) {
-              <span class="badge success">Best score {{ p.best.score }}/{{ p.best.total }}</span>
+              <span class="badge success">{{ t.bestScore }} {{ p.best.score }}/{{ p.best.total }}</span>
             } @else {
-              <span class="badge">Not started</span>
+              <span class="badge">{{ t.notStarted }}</span>
             }
           </a>
         } @else {
           <div class="card disabled">
-            <h3>{{ topic.title }}</h3>
-            <p>{{ topic.summary }}</p>
-            <span class="badge">Coming soon</span>
+            <h3>{{ content.text(topic, 'title') }}</h3>
+            <p>{{ content.text(topic, 'summary') }}</p>
+            <span class="badge">{{ t.comingSoon }}</span>
           </div>
         }
       }

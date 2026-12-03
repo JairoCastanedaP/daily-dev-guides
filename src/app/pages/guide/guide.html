@@ -1,29 +1,44 @@
+@let t = i18n.t();
 <article class="page">
   @if (meta(); as m) {
-    <p class="eyebrow">{{ m.section.title }}</p>
+    <p class="eyebrow">{{ content.text(m.section, 'title') }}</p>
   }
 
   @switch (state().status) {
     @case ('loading') {
-      <p class="muted">Loading guide…</p>
+      <p class="muted">{{ t.loadingGuide }}</p>
     }
     @case ('error') {
-      <h1>Guide not found</h1>
-      <p class="muted">This topic does not have a guide yet.</p>
-      <a class="btn" routerLink="/">Back to all topics</a>
+      <h1>{{ t.guideNotFound }}</h1>
+      <p class="muted">{{ t.guideNotFoundText }}</p>
+      <a class="btn" routerLink="/">{{ t.backToTopics }}</a>
     }
     @case ('ready') {
       @if (state(); as s) {
         @if (s.status === 'ready') {
-          <div class="prose" [innerHTML]="s.html"></div>
+          @if (!s.translated) {
+            <p class="translation-note">{{ t.notTranslated }}</p>
+          }
+          @for (segment of s.segments; track $index) {
+            @if (segment.kind === 'html') {
+              <div class="prose" [innerHTML]="segment.html"></div>
+            } @else {
+              @switch (segment.type) {
+                @case ('flow') {
+                  <app-flow-diagram [src]="segment.src" />
+                }
+                @case ('flashcards') {
+                  <app-flashcards [src]="segment.src" />
+                }
+              }
+            }
+          }
         }
       }
 
       <div class="actions">
-        <a class="btn primary" [routerLink]="['/', section(), topic(), 'quiz']">
-          Take the quiz (10 questions) →
-        </a>
-        <a class="btn" routerLink="/">All topics</a>
+        <a class="btn primary" [routerLink]="['/', section(), topic(), 'quiz']">{{ t.takeQuiz }}</a>
+        <a class="btn" routerLink="/">{{ t.allTopics }}</a>
       </div>
     }
   }

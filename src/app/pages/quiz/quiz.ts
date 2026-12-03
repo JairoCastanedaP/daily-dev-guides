@@ -1,14 +1,18 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { catchError, combineLatest, map, of, switchMap, tap } from 'rxjs';
 import { ContentService } from '../../core/content.service';
+import { LanguageService } from '../../core/language.service';
 import { Quiz } from '../../core/models';
 import { ProgressService } from '../../core/progress.service';
 
-type QuizState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; quiz: Quiz };
+type QuizState =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; quiz: Quiz; translated: boolean };
 
 interface Grade {
   label: string;
@@ -25,24 +29,30 @@ export class QuizPage {
   readonly section = input.required<string>();
   readonly topic = input.required<string>();
 
-  private readonly content = inject(ContentService);
+  protected readonly content = inject(ContentService);
+  protected readonly i18n = inject(LanguageService);
   private readonly progress = inject(ProgressService);
   private readonly title = inject(Title);
 
   protected readonly letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-  /** Selected option index per question id. */
+  /** Selected option index per question id (kept when switching language). */
   protected readonly answers = signal<Record<number, number>>({});
   protected readonly submitted = signal(false);
 
   protected readonly meta = computed(() => this.content.findTopic(this.section(), this.topic()));
 
   protected readonly state = toSignal(
-    combineLatest([toObservable(this.section), toObservable(this.topic)]).pipe(
-      tap(() => this.reset()),
-      switchMap(([section, topic]) =>
-        this.content.getQuiz(section, topic).pipe(
-          map((quiz): QuizState => ({ status: 'ready', quiz })),
+    combineLatest([
+      // A new topic resets the quiz; a language change keeps the answers.
+      combineLatest([toObservable(this.section), toObservable(this.topic)]).pipe(
+        tap(() => this.reset()),
+      ),
+      toObservable(this.i18n.lang),
+    ]).pipe(
+      switchMap(([[section, topic], lang]) =>
+        this.content.getQuiz(section, topic, lang).pipe(
+          map(({ data, translated }): QuizState => ({ status: 'ready', quiz: data, translated })),
           catchError(() => of<QuizState>({ status: 'error' })),
         ),
       ),
@@ -53,6 +63,11 @@ export class QuizPage {
   protected readonly quiz = computed(() => {
     const s = this.state();
     return s.status === 'ready' ? s.quiz : null;
+  });
+
+  protected readonly translated = computed(() => {
+    const s = this.state();
+    return s.status !== 'ready' || s.translated;
   });
 
   protected readonly total = computed(() => this.quiz()?.questions.length ?? 0);
@@ -69,33 +84,20 @@ export class QuizPage {
   });
 
   protected readonly grade = computed<Grade>(() => {
+    const t = this.i18n.t();
     const ratio = this.total() ? this.score() / this.total() : 0;
-    if (ratio >= 0.9)
-      return { label: 'Excellent', message: 'You master this topic. Great job!', tone: 'success' };
-    if (ratio >= 0.7)
-      return {
-        label: 'Good',
-        message: 'Solid understanding. Review the explanations of the questions you missed.',
-        tone: 'success',
-      };
-    if (ratio >= 0.5)
-      return {
-        label: 'Fair',
-        message: 'You are getting there. Re-read the guide and try again tomorrow.',
-        tone: 'warning',
-      };
-    return {
-      label: 'Keep practicing',
-      message: 'Read the guide again slowly, focusing on the examples, and retake the quiz.',
-      tone: 'danger',
-    };
+    if (ratio >= 0.9) return { label: t.gradeExcellent, message: t.gradeExcellentMsg, tone: 'success' };
+    if (ratio >= 0.7) return { label: t.gradeGood, message: t.gradeGoodMsg, tone: 'success' };
+    if (ratio >= 0.5) return { label: t.gradeFair, message: t.gradeFairMsg, tone: 'warning' };
+    return { label: t.gradeLow, message: t.gradeLowMsg, tone: 'danger' };
   });
 
   protected readonly previous = computed(() => this.progress.get(this.section(), this.topic()));
 
   constructor() {
-    toObservable(this.meta).subscribe((m) => {
-      if (m) this.title.setTitle(`Quiz: ${m.topic.title} · Daily Dev Guides`);
+    effect(() => {
+      const m = this.meta();
+      if (m) this.title.setTitle(`Quiz: ${this.content.text(m.topic, 'title')} · Daily Dev Guides`);
     });
   }
 

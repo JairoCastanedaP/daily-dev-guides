@@ -1,19 +1,24 @@
+@let t = i18n.t();
 <section class="page">
   @if (meta(); as m) {
-    <p class="eyebrow">{{ m.section.title }} · Quiz</p>
-    <h1>{{ m.topic.title }}</h1>
+    <p class="eyebrow">{{ content.text(m.section, 'title') }} · {{ t.quiz }}</p>
+    <h1>{{ content.text(m.topic, 'title') }}</h1>
   }
 
   @switch (state().status) {
     @case ('loading') {
-      <p class="muted">Loading quiz…</p>
+      <p class="muted">{{ t.loadingQuiz }}</p>
     }
     @case ('error') {
-      <p class="muted">This topic does not have a quiz yet.</p>
-      <a class="btn" routerLink="/">Back to all topics</a>
+      <p class="muted">{{ t.noQuiz }}</p>
+      <a class="btn" routerLink="/">{{ t.backToTopics }}</a>
     }
     @case ('ready') {
       @if (quiz(); as q) {
+        @if (!translated()) {
+          <p class="translation-note">{{ t.notTranslated }}</p>
+        }
+
         @if (submitted()) {
           <div class="score-card">
             <div class="score">
@@ -21,17 +26,16 @@
             </div>
             <div>
               <span class="badge" [class]="grade().tone">{{ grade().label }}</span>
-              <h2>{{ (score() / total()) * 100 | number: '1.0-0' }}% correct</h2>
+              <h2>{{ (score() / total()) * 100 | number: '1.0-0' }}{{ t.correctPct }}</h2>
               <p class="muted">{{ grade().message }}</p>
             </div>
           </div>
-          <p class="muted">Review every answer and its justification below.</p>
+          <p class="muted">{{ t.reviewBelow }}</p>
         } @else {
           <p class="muted">
-            Choose one answer per question. You will get your score and an explanation for every
-            answer at the end.
+            {{ t.quizIntro }}
             @if (previous(); as p) {
-              Your best score so far: <strong>{{ p.best.score }}/{{ p.best.total }}</strong>.
+              {{ t.bestSoFar }} <strong>{{ p.best.score }}/{{ p.best.total }}</strong>.
             }
           </p>
           <div class="progress-bar" aria-hidden="true">
@@ -49,9 +53,9 @@
           >
             <legend>
               <span class="question-number">
-                Question {{ i + 1 }} of {{ total() }}
+                {{ t.question }} {{ i + 1 }} {{ t.of }} {{ total() }}
                 @if (submitted()) {
-                  · {{ isCorrect ? 'Correct' : 'Incorrect' }}
+                  · {{ isCorrect ? t.correct : t.incorrect }}
                 }
               </span>
               {{ question.question }}
@@ -87,9 +91,9 @@
             @if (submitted()) {
               <div class="explanation">
                 <strong>
-                  Correct answer: {{ letters[question.answer] }}
+                  {{ t.correctAnswer }} {{ letters[question.answer] }}
                   @if (!isCorrect) {
-                    · you chose {{ letters[chosen] }}
+                    · {{ t.youChose }} {{ letters[chosen] }}
                   }
                 </strong>
                 {{ question.explanation }}
@@ -100,13 +104,13 @@
 
         <div class="actions">
           @if (submitted()) {
-            <button class="btn primary" type="button" (click)="retry()">Try again</button>
-            <a class="btn" [routerLink]="['/', section(), topic()]">Back to the guide</a>
+            <button class="btn primary" type="button" (click)="retry()">{{ t.tryAgain }}</button>
+            <a class="btn" [routerLink]="['/', section(), topic()]">{{ t.backToGuide }}</a>
           } @else {
             <button class="btn primary" type="button" [disabled]="!allAnswered()" (click)="submit()">
-              Submit answers ({{ answeredCount() }}/{{ total() }})
+              {{ t.submit }} ({{ answeredCount() }}/{{ total() }})
             </button>
-            <a class="btn" [routerLink]="['/', section(), topic()]">Back to the guide</a>
+            <a class="btn" [routerLink]="['/', section(), topic()]">{{ t.backToGuide }}</a>
           }
         </div>
       }

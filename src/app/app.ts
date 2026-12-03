@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { ContentService } from './core/content.service';
+import { LanguageService } from './core/language.service';
 
 type Theme = 'light' | 'dark';
 
@@ -13,6 +14,7 @@ type Theme = 'light' | 'dark';
 })
 export class App {
   protected readonly content = inject(ContentService);
+  protected readonly i18n = inject(LanguageService);
   protected readonly menuOpen = signal(false);
   protected readonly theme = signal<Theme>(this.initialTheme());
 

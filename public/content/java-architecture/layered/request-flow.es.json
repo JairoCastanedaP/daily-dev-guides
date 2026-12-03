@@ -1,0 +1,66 @@
+{
+  "title": "Sigue una petición POST /api/orders a través de las capas",
+  "layout": "vertical",
+  "nodes": [
+    { "id": "client", "label": "Cliente", "sub": "Navegador · Postman · Frontend" },
+    { "id": "controller", "label": "OrderController", "sub": "Capa de presentación" },
+    { "id": "service", "label": "OrderService", "sub": "Capa de negocio" },
+    { "id": "repository", "label": "OrderRepository", "sub": "Capa de persistencia" },
+    { "id": "db", "label": "Base de datos", "sub": "MySQL · PostgreSQL" }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "controller",
+      "label": "POST /api/orders",
+      "text": "El cliente envía una petición HTTP con un cuerpo JSON. Spring la dirige al controller y la valida con @Valid.",
+      "code": "{ \"customerId\": 42, \"amount\": 150.00 }"
+    },
+    {
+      "from": "controller",
+      "to": "service",
+      "label": "createOrder(request)",
+      "text": "El controller NO aplica reglas de negocio. Solo delega el trabajo al service.",
+      "code": "OrderResponse created = orderService.createOrder(request);"
+    },
+    {
+      "from": "service",
+      "to": "repository",
+      "label": "save(order)",
+      "text": "El service valida las reglas de negocio (monto máximo), abre una transacción y le pide al repository que guarde la entidad.",
+      "code": "if (request.amount().compareTo(MAX_ORDER_AMOUNT) > 0) {\n    throw new BusinessException(\"Order amount exceeds the allowed limit\");\n}\nOrder saved = orderRepository.save(new Order(request.customerId(), request.amount()));"
+    },
+    {
+      "from": "repository",
+      "to": "db",
+      "label": "INSERT INTO orders",
+      "text": "Spring Data JPA (Hibernate) traduce save() a SQL. Solo esta capa conoce la base de datos."
+    },
+    {
+      "from": "db",
+      "to": "repository",
+      "label": "id = 1001",
+      "text": "La base de datos guarda la fila y devuelve el id generado. Ahora la respuesta viaja HACIA ARRIBA, capa por capa."
+    },
+    {
+      "from": "repository",
+      "to": "service",
+      "label": "Order entity",
+      "text": "El repository devuelve la entidad JPA guardada al service. La transacción se confirma cuando termina el método del service."
+    },
+    {
+      "from": "service",
+      "to": "controller",
+      "label": "OrderResponse",
+      "text": "El service convierte la entidad en un DTO, así la entidad JPA nunca sale de la capa de negocio.",
+      "code": "return OrderResponse.from(saved);"
+    },
+    {
+      "from": "controller",
+      "to": "client",
+      "label": "201 Created",
+      "text": "El controller envuelve el DTO en una respuesta HTTP con estado 201 Created. Fíjate en que cada llamada BAJÓ y cada resultado SUBIÓ: no se saltó ninguna capa.",
+      "code": "return ResponseEntity.status(HttpStatus.CREATED).body(created);"
+    }
+  ]
+}

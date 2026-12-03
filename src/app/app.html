@@ -2,7 +2,7 @@
   <button
     class="icon-btn menu-btn"
     type="button"
-    aria-label="Toggle navigation"
+    [attr.aria-label]="i18n.t().toggleNav"
     [attr.aria-expanded]="menuOpen()"
     (click)="menuOpen.set(!menuOpen())"
   >
@@ -13,7 +13,7 @@
     <span>Daily Dev Guides</span>
   </a>
   <span class="spacer"></span>
-  <button class="icon-btn" type="button" aria-label="Toggle theme" (click)="toggleTheme()">
+  <button class="icon-btn" type="button" [attr.aria-label]="i18n.t().toggleTheme" (click)="toggleTheme()">
     {{ theme() === 'dark' ? '☀' : '☾' }}
   </button>
 </header>
@@ -21,16 +21,18 @@
 <div class="layout">
   <nav class="sidebar" [class.open]="menuOpen()" aria-label="Topics">
     @for (section of content.catalog().sections; track section.id) {
-      <p class="nav-section">{{ section.title }}</p>
+      <p class="nav-section">{{ content.text(section, 'title') }}</p>
       <ul>
         @for (topic of section.topics; track topic.id) {
           <li>
             @if (topic.status === 'ready') {
               <a [routerLink]="['/', section.id, topic.id]" routerLinkActive="active">{{
-                topic.title
+                content.text(topic, 'title')
               }}</a>
             } @else {
-              <span class="nav-soon">{{ topic.title }} <small>soon</small></span>
+              <span class="nav-soon"
+                >{{ content.text(topic, 'title') }} <small>{{ i18n.t().soon }}</small></span
+              >
             }
           </li>
         }
@@ -46,3 +48,14 @@
     <router-outlet />
   </main>
 </div>
+
+<button
+  class="lang-fab"
+  type="button"
+  [attr.aria-label]="i18n.t().switchToLabel"
+  [title]="i18n.t().switchToLabel"
+  (click)="i18n.toggle()"
+>
+  <span class="lang-fab-code">{{ i18n.lang() === 'en' ? 'ES' : 'EN' }}</span>
+  <span class="lang-fab-text">{{ i18n.t().switchTo }}</span>
+</button>

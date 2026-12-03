@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "layer",
+      "back": "A horizontal level of the application with one responsibility",
+      "example": "The business layer contains the rules."
+    },
+    {
+      "front": "to delegate",
+      "back": "To pass a task to another component",
+      "example": "The controller delegates the work to the service."
+    },
+    {
+      "front": "boundary",
+      "back": "The limit or edge between two parts of a system",
+      "example": "The service defines the transaction boundary."
+    },
+    {
+      "front": "to leak",
+      "back": "When details of one part escape into another part where they should not be",
+      "example": "Returning entities leaks the database model."
+    },
+    {
+      "front": "coupling",
+      "back": "How much one component depends on another",
+      "example": "High coupling makes changes expensive."
+    },
+    {
+      "front": "code smell",
+      "back": "A sign in the code that something may be designed badly",
+      "example": "A 3,000-line service is a code smell."
+    },
+    {
+      "front": "pass-through",
+      "back": "Something that just forwards a call without adding value",
+      "example": "This method is a simple pass-through."
+    },
+    {
+      "front": "to skip",
+      "back": "To jump over something instead of going through it",
+      "example": "Don't skip the service layer."
+    }
+  ]
+}

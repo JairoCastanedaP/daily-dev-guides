@@ -1,13 +1,18 @@
 export type TopicStatus = 'ready' | 'soon';
 
-export interface Topic {
+/** Optional Spanish texts for catalog entries. */
+export interface Localized {
+  es?: { title?: string; summary?: string; description?: string };
+}
+
+export interface Topic extends Localized {
   id: string;
   title: string;
   summary: string;
   status: TopicStatus;
 }
 
-export interface Section {
+export interface Section extends Localized {
   id: string;
   title: string;
   description: string;
@@ -17,6 +22,53 @@ export interface Section {
 export interface Catalog {
   sections: Section[];
 }
+
+/* ---------- Guide segments and widgets ---------- */
+
+export type WidgetType = 'flow' | 'flashcards';
+
+export type GuideSegment =
+  | { kind: 'html'; html: string }
+  | { kind: 'widget'; type: WidgetType; src: string };
+
+/** A box in a flow diagram. x/y are optional coordinates in a 600-wide canvas. */
+export interface FlowNode {
+  id: string;
+  label: string;
+  sub?: string;
+  x?: number;
+  y?: number;
+}
+
+export interface FlowStep {
+  from: string;
+  to: string;
+  /** Short label drawn next to the arrow, e.g. a method call. */
+  label?: string;
+  /** Explanation shown under the diagram. */
+  text: string;
+  code?: string;
+}
+
+export interface FlowDiagram {
+  title: string;
+  layout?: 'vertical' | 'horizontal';
+  nodes: FlowNode[];
+  steps: FlowStep[];
+}
+
+export interface Flashcard {
+  front: string;
+  back: string;
+  example?: string;
+}
+
+export interface FlashcardDeck {
+  title: string;
+  cards: Flashcard[];
+}
+
+/* ---------- Quiz ---------- */
 
 export interface QuizQuestion {
   id: number;

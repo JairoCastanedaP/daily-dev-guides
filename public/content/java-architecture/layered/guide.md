@@ -15,26 +15,9 @@ A typical Java application has three or four layers:
 | **Persistence** (or Data Access) | Reads and writes data | `@Repository`, Spring Data JPA interfaces |
 | **Database** | Stores the data | MySQL, PostgreSQL, Oracle… |
 
-```plaintext
-   HTTP request
-        │
-        ▼
-┌──────────────────┐
-│   Presentation   │  OrderController
-└────────┬─────────┘
-         │ calls
-         ▼
-┌──────────────────┐
-│     Business     │  OrderService
-└────────┬─────────┘
-         │ calls
-         ▼
-┌──────────────────┐
-│   Persistence    │  OrderRepository
-└────────┬─────────┘
-         ▼
-     Database
-```
+![Layered architecture: presentation, business and persistence layers on top of the database](layers.svg)
+
+> **Picture it as a cake:** each layer rests on the one below it. You can't eat the top slice and jump straight to the bottom one.
 
 ## The dependency rule
 
@@ -50,6 +33,14 @@ There are two flavors:
 - **Open (relaxed) layers:** a layer can skip layers. This is faster to write but usually creates a mess over time.
 
 > **Rule of thumb:** keep your layers closed. A controller that calls a repository directly is a common code smell.
+
+## See it in action
+
+Press **Play** (or use **Next**) and watch a request travel down through the layers and the response come back up.
+
+```widget
+{ "type": "flow", "src": "request-flow.json" }
+```
 
 ## Example: a small order API
 
@@ -203,12 +194,6 @@ Consider another style when the business rules are complex, when you need to swa
 
 ## Vocabulary
 
-| Word / phrase | Meaning |
-| --- | --- |
-| *layer* | a horizontal level of the application with one responsibility |
-| *to delegate* | to pass a task to another component |
-| *boundary* | the limit or edge between two parts of a system |
-| *to leak* | when details of one part escape into another part where they should not be |
-| *coupling* | how much one component depends on another |
-| *code smell* | a sign in the code that something may be designed badly |
-| *pass-through* | something that just forwards a call without adding value |
+```widget
+{ "type": "flashcards", "src": "vocabulary.json" }
+```

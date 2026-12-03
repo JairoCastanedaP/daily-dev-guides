@@ -1,19 +1,23 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { catchError, combineLatest, map, of, switchMap } from 'rxjs';
 import { ContentService } from '../../core/content.service';
+import { LanguageService } from '../../core/language.service';
 import { MarkdownService } from '../../core/markdown.service';
+import { GuideSegment } from '../../core/models';
+import { FlashcardsWidget } from '../../widgets/flashcards/flashcards';
+import { FlowDiagramWidget } from '../../widgets/flow-diagram/flow-diagram';
 
 type GuideState =
   | { status: 'loading' }
   | { status: 'error' }
-  | { status: 'ready'; html: string };
+  | { status: 'ready'; segments: GuideSegment[]; translated: boolean };
 
 @Component({
   selector: 'app-guide',
-  imports: [RouterLink],
+  imports: [RouterLink, FlowDiagramWidget, FlashcardsWidget],
   templateUrl: './guide.html',
 })
 export class Guide {
@@ -21,17 +25,28 @@ export class Guide {
   readonly section = input.required<string>();
   readonly topic = input.required<string>();
 
-  private readonly content = inject(ContentService);
+  protected readonly content = inject(ContentService);
   private readonly markdown = inject(MarkdownService);
   private readonly title = inject(Title);
+  protected readonly i18n = inject(LanguageService);
 
   protected readonly meta = computed(() => this.content.findTopic(this.section(), this.topic()));
 
   protected readonly state = toSignal(
-    combineLatest([toObservable(this.section), toObservable(this.topic)]).pipe(
-      switchMap(([section, topic]) =>
-        this.content.getGuide(section, topic).pipe(
-          map((md): GuideState => ({ status: 'ready', html: this.markdown.toHtml(md) })),
+    combineLatest([
+      toObservable(this.section),
+      toObservable(this.topic),
+      toObservable(this.i18n.lang),
+    ]).pipe(
+      switchMap(([section, topic, lang]) =>
+        this.content.getGuide(section, topic, lang).pipe(
+          map(
+            ({ data, translated }): GuideState => ({
+              status: 'ready',
+              translated,
+              segments: this.markdown.toSegments(data, this.content.topicPath(section, topic)),
+            }),
+          ),
           catchError(() => of<GuideState>({ status: 'error' })),
         ),
       ),
@@ -40,8 +55,9 @@ export class Guide {
   );
 
   constructor() {
-    toObservable(this.meta).subscribe((m) => {
-      if (m) this.title.setTitle(`${m.topic.title} · Daily Dev Guides`);
+    effect(() => {
+      const m = this.meta();
+      if (m) this.title.setTitle(`${this.content.text(m.topic, 'title')} · Daily Dev Guides`);
     });
   }
 }

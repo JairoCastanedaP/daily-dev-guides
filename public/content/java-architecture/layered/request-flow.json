@@ -1,0 +1,66 @@
+{
+  "title": "Follow a POST /api/orders request through the layers",
+  "layout": "vertical",
+  "nodes": [
+    { "id": "client", "label": "Client", "sub": "Browser · Postman · Frontend" },
+    { "id": "controller", "label": "OrderController", "sub": "Presentation layer" },
+    { "id": "service", "label": "OrderService", "sub": "Business layer" },
+    { "id": "repository", "label": "OrderRepository", "sub": "Persistence layer" },
+    { "id": "db", "label": "Database", "sub": "MySQL · PostgreSQL" }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "controller",
+      "label": "POST /api/orders",
+      "text": "The client sends an HTTP request with a JSON body. Spring maps it to the controller and validates it with @Valid.",
+      "code": "{ \"customerId\": 42, \"amount\": 150.00 }"
+    },
+    {
+      "from": "controller",
+      "to": "service",
+      "label": "createOrder(request)",
+      "text": "The controller does NOT apply business rules. It just delegates the work to the service.",
+      "code": "OrderResponse created = orderService.createOrder(request);"
+    },
+    {
+      "from": "service",
+      "to": "repository",
+      "label": "save(order)",
+      "text": "The service checks the business rules (max amount), opens a transaction and asks the repository to save the entity.",
+      "code": "if (request.amount().compareTo(MAX_ORDER_AMOUNT) > 0) {\n    throw new BusinessException(\"Order amount exceeds the allowed limit\");\n}\nOrder saved = orderRepository.save(new Order(request.customerId(), request.amount()));"
+    },
+    {
+      "from": "repository",
+      "to": "db",
+      "label": "INSERT INTO orders",
+      "text": "Spring Data JPA (Hibernate) translates save() into SQL. Only this layer knows about the database."
+    },
+    {
+      "from": "db",
+      "to": "repository",
+      "label": "id = 1001",
+      "text": "The database stores the row and returns the generated id. Now the response travels back UP, layer by layer."
+    },
+    {
+      "from": "repository",
+      "to": "service",
+      "label": "Order entity",
+      "text": "The repository returns the saved JPA entity to the service. The transaction is committed when the service method ends."
+    },
+    {
+      "from": "service",
+      "to": "controller",
+      "label": "OrderResponse",
+      "text": "The service maps the entity to a DTO, so the JPA entity never leaves the business layer.",
+      "code": "return OrderResponse.from(saved);"
+    },
+    {
+      "from": "controller",
+      "to": "client",
+      "label": "201 Created",
+      "text": "The controller wraps the DTO in an HTTP response with status 201 Created. Notice that every call went DOWN and every result came back UP: no layer was skipped.",
+      "code": "return ResponseEntity.status(HttpStatus.CREATED).body(created);"
+    }
+  ]
+}

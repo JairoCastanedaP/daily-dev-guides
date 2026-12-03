@@ -1,0 +1,45 @@
+@let t = i18n.t();
+@if (deck(); as d) {
+  <section class="widget flashcards">
+    <div class="widget-title">
+      <span class="widget-tag">{{ t.flashcards }}</span>
+      {{ d.title }}
+    </div>
+    <p class="muted small">{{ t.flashcardsHint }}</p>
+
+    <div class="card-flip-grid">
+      @for (card of cards(); track card.front; let i = $index) {
+        <button
+          type="button"
+          class="flip-card"
+          [class.flipped]="flipped().has(i)"
+          [attr.aria-pressed]="flipped().has(i)"
+          (click)="toggle(i)"
+        >
+          <span class="flip-inner">
+            <span class="flip-face front">
+              <span class="flip-word" lang="en">{{ card.front }}</span>
+              <span class="flip-hint">{{ t.tapToFlip }}</span>
+            </span>
+            <span class="flip-face back">
+              <span class="flip-meaning">{{ card.back }}</span>
+              @if (card.example) {
+                <span class="flip-example">“{{ card.example }}”</span>
+              }
+            </span>
+          </span>
+        </button>
+      }
+    </div>
+
+    <div class="flow-controls">
+      <button class="btn" type="button" (click)="shuffle()">{{ t.shuffle }}</button>
+      <button class="btn" type="button" (click)="flipAll()">
+        {{ flippedCount() === cards().length ? t.hideAll : t.showAll }}
+      </button>
+      <span class="muted small">{{ flippedCount() }}/{{ cards().length }} {{ t.revealed }}</span>
+    </div>
+  </section>
+} @else if (deck() === null) {
+  <p class="muted">{{ t.loadError }}</p>
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" font-family="Inter, system-ui, sans-serif">
+  <title>Layered architecture: presentation, business and persistence layers stacked on top of the database</title>
+  <style>
+    .layer { opacity: 0; animation: drop 0.7s ease-out forwards; }
+    .l1 { animation-delay: 0.2s; }
+    .l2 { animation-delay: 0.6s; }
+    .l3 { animation-delay: 1.0s; }
+    .l4 { animation-delay: 1.4s; }
+    .fade { opacity: 0; animation: fade 0.6s ease-out 1.9s forwards; }
+    .pulse { animation: travel 3s ease-in-out 2.2s infinite; opacity: 0; }
+    .name { fill: #fff; font-size: 17px; font-weight: 700; }
+    .cls { fill: rgba(255,255,255,0.85); font-size: 12.5px; font-family: 'JetBrains Mono', monospace; }
+    .note { fill: #c9d1e3; font-size: 13px; }
+    @keyframes drop { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes travel {
+      0% { opacity: 0; transform: translateY(0); }
+      10% { opacity: 1; }
+      80% { opacity: 1; transform: translateY(262px); }
+      100% { opacity: 0; transform: translateY(262px); }
+    }
+  </style>
+
+  <rect width="640" height="420" rx="16" fill="#151b27"/>
+
+  <!-- Presentation -->
+  <g class="layer l1">
+    <polygon points="150,34 480,34 450,58 120,58" fill="#86a6f8"/>
+    <rect x="120" y="58" width="330" height="54" fill="#4f7df3"/>
+    <polygon points="450,58 480,34 480,88 450,112" fill="#3559b8"/>
+    <text x="138" y="82" class="name">Presentation</text>
+    <text x="138" y="101" class="cls">@RestController · DTOs</text>
+  </g>
+
+  <!-- Business -->
+  <g class="layer l2">
+    <polygon points="150,124 480,124 450,148 120,148" fill="#5fd0a8"/>
+    <rect x="120" y="148" width="330" height="54" fill="#18a37a"/>
+    <polygon points="450,148 480,124 480,178 450,202" fill="#0f7657"/>
+    <text x="138" y="172" class="name">Business</text>
+    <text x="138" y="191" class="cls">@Service · rules · @Transactional</text>
+  </g>
+
+  <!-- Persistence -->
+  <g class="layer l3">
+    <polygon points="150,214 480,214 450,238 120,238" fill="#f0b766"/>
+    <rect x="120" y="238" width="330" height="54" fill="#d9902b"/>
+    <polygon points="450,238 480,214 480,268 450,292" fill="#a4681a"/>
+    <text x="138" y="262" class="name">Persistence</text>
+    <text x="138" y="281" class="cls">@Repository · JPA</text>
+  </g>
+
+  <!-- Database -->
+  <g class="layer l4">
+    <path d="M220,322 v52 a80,16 0 0 0 160,0 v-52" fill="#56607a"/>
+    <ellipse cx="300" cy="322" rx="80" ry="16" fill="#8a94ad"/>
+    <text x="300" y="362" class="name" text-anchor="middle">Database</text>
+  </g>
+
+  <!-- Dependency arrow -->
+  <g class="fade">
+    <line x1="70" y1="60" x2="70" y2="330" stroke="#ffb547" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <polygon points="62,328 78,328 70,344" fill="#ffb547"/>
+    <text x="54" y="200" class="note" text-anchor="middle" transform="rotate(-90 54 200)">calls / depends on</text>
+    <text x="510" y="86" class="note">1. receives HTTP</text>
+    <text x="510" y="176" class="note">2. applies rules</text>
+    <text x="510" y="266" class="note">3. reads / writes</text>
+    <text x="400" y="404" class="note">Never upwards ✕</text>
+  </g>
+  <circle class="pulse" cx="70" cy="66" r="7" fill="#ffb547"/>
+</svg>

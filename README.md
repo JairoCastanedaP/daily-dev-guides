@@ -6,6 +6,8 @@ Bite-sized daily study guides on systems engineering, written in English, with e
 
 - Guides organized by **sections** and **topics**, one folder per topic.
 - Guides written in **Markdown** with Java syntax highlighting.
+- **English / Spanish** with a floating one-click language button.
+- **Visual learning:** animated SVG illustrations, step-by-step flow animations and vocabulary flashcards.
 - A **10-question quiz** per topic: score, grade and a justification for every answer.
 - Best and last score saved in the browser (localStorage).
 - Light / dark theme and responsive layout.
@@ -69,17 +71,74 @@ public/content
 
 4. Register the topic in `catalog.json` with `"status": "ready"` (use `"soon"` to show it as coming soon).
 
+### Spanish version
+
+A floating button (bottom right) switches the whole site between English and Spanish with one click. The choice is remembered in the browser.
+
+- **Content files:** create a twin with `.es` before the extension: `guide.es.md`, `quiz.es.json`, `request-flow.es.json`, `vocabulary.es.json`. Widgets referenced in the guide load the `.es` twin automatically. If a twin is missing, the English file is shown with a notice.
+- **Quizzes:** keep the same `id`, option order and `answer` index in both languages. Answers are kept when you switch language in the middle of a quiz.
+- **Catalog:** add an `es` object to sections and topics: `"es": { "title": "…", "summary": "…" }`.
+- **Images:** reference the translated file directly in `guide.es.md` (e.g. `layers.es.svg`).
+- **UI texts** (buttons, labels) live in `src/app/core/language.service.ts`.
+
+> When running `npm start`, restart the dev server after **adding new files** to `public/` so they are served.
+
+### Visual and interactive content
+
+Paths are relative to the topic folder.
+
+**Images / illustrations** (SVG, PNG, GIF…). Animated SVGs (CSS animations inside the SVG) work too:
+
+```md
+![Alt text](layers.svg)
+```
+
+**Step-by-step animation** — a packet travels between boxes while a caption explains each step:
+
+````md
+```widget
+{ "type": "flow", "src": "request-flow.json" }
+```
+````
+
+```json
+{
+  "title": "Diagram title",
+  "layout": "vertical",
+  "nodes": [{ "id": "a", "label": "Client", "sub": "optional subtitle" }],
+  "steps": [{ "from": "a", "to": "b", "label": "method()", "text": "Explanation", "code": "optional" }]
+}
+```
+
+`layout` can be `vertical` or `horizontal`; a node can also set its own `x`/`y` (canvas 600 px wide).
+
+**Flashcards** — flip cards for vocabulary:
+
+````md
+```widget
+{ "type": "flashcards", "src": "vocabulary.json" }
+```
+````
+
+```json
+{ "title": "Vocabulary of the day", "cards": [{ "front": "word", "back": "meaning", "example": "optional" }] }
+```
+
 ## Project structure
 
 ```text
 src/app
 ├── core
 │   ├── models.ts             # Catalog, Topic, Quiz types
-│   ├── content.service.ts    # loads catalog, guides and quizzes
+│   ├── content.service.ts    # loads catalog, guides and quizzes (with .es fallback)
+│   ├── language.service.ts   # current language + UI texts
 │   ├── markdown.service.ts   # Markdown → HTML with highlighting
 │   └── progress.service.ts   # quiz scores in localStorage
 └── pages
     ├── home                  # list of sections and topics
     ├── guide                 # renders guide.md
     └── quiz                  # quiz, score and explanations
+└── widgets
+    ├── flow-diagram          # step-by-step animated diagram
+    └── flashcards            # vocabulary flip cards
 ```

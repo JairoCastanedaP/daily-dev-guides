@@ -1,0 +1,13 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    { "front": "layer", "back": "Capa: un nivel horizontal de la aplicación con una sola responsabilidad", "example": "The business layer contains the rules." },
+    { "front": "to delegate", "back": "Delegar: pasar una tarea a otro componente", "example": "The controller delegates the work to the service." },
+    { "front": "boundary", "back": "Límite o frontera entre dos partes de un sistema", "example": "The service defines the transaction boundary." },
+    { "front": "to leak", "back": "Filtrarse: cuando detalles de una parte se escapan hacia otra donde no deberían estar", "example": "Returning entities leaks the database model." },
+    { "front": "coupling", "back": "Acoplamiento: cuánto depende un componente de otro", "example": "High coupling makes changes expensive." },
+    { "front": "code smell", "back": "Señal en el código de que algo podría estar mal diseñado", "example": "A 3,000-line service is a code smell." },
+    { "front": "pass-through", "back": "Algo que solo reenvía una llamada sin aportar valor", "example": "This method is a simple pass-through." },
+    { "front": "to skip", "back": "Saltarse: pasar por encima de algo en lugar de atravesarlo", "example": "Don't skip the service layer." }
+  ]
+}

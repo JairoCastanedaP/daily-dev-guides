@@ -1,0 +1,126 @@
+{
+  "title": "Arquitectura por capas",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la regla principal de dependencias en una arquitectura por capas?",
+      "options": [
+        "Cada capa puede llamar libremente a cualquier otra capa",
+        "Las dependencias apuntan hacia abajo: las capas superiores dependen de las inferiores, nunca al revés",
+        "Las capas inferiores dependen de las superiores",
+        "Las capas solo pueden comunicarse a través de un message broker"
+      ],
+      "answer": 1,
+      "explanation": "En una arquitectura por capas las dependencias van de arriba hacia abajo. El controller conoce al service y el service conoce al repository, pero una capa inferior nunca llama ni depende de una capa superior."
+    },
+    {
+      "id": 2,
+      "question": "En una aplicación Spring Boot, ¿cuál es el lugar correcto para las reglas de negocio?",
+      "options": [
+        "La capa de presentación (@RestController)",
+        "La capa de persistencia (@Repository)",
+        "La capa de negocio (@Service)",
+        "La base de datos, usando triggers"
+      ],
+      "answer": 2,
+      "explanation": "La capa de service (negocio) es dueña de las reglas de negocio y los casos de uso. Los controllers solo deben ocuparse de HTTP y los repositories solo del acceso a datos."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué significa 'capas cerradas' (capas estrictas)?",
+      "options": [
+        "Una capa solo puede llamar a la capa inmediatamente inferior",
+        "Una capa no puede modificarse después de publicarse",
+        "Cada capa se ejecuta en su propio servidor",
+        "Las capas no pueden tener métodos públicos"
+      ],
+      "answer": 0,
+      "explanation": "Con capas cerradas, una petición debe pasar por cada capa en orden: controller → service → repository. Una capa no puede saltarse la que está justo debajo."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué está mal en este código?",
+      "code": "@RestController\npublic class OrderController {\n    private final OrderRepository orderRepository;\n\n    @GetMapping(\"/orders/{id}\")\n    public Order find(@PathVariable Long id) {\n        return orderRepository.findById(id).orElseThrow();\n    }\n}",
+      "options": [
+        "Nada, es el enfoque recomendado",
+        "El controller debería usar inyección por campo con @Autowired",
+        "El controller se salta la capa de negocio y devuelve directamente una entidad JPA",
+        "@GetMapping no puede recibir path variables"
+      ],
+      "answer": 2,
+      "explanation": "Hay dos problemas: el controller llama directamente al repository (saltándose la capa de service) y devuelve la entidad JPA en lugar de un DTO de respuesta, filtrando el modelo de persistencia al contrato de la API."
+    },
+    {
+      "id": 5,
+      "question": "¿Dónde se suele colocar @Transactional en una aplicación por capas?",
+      "options": [
+        "En los métodos del controller",
+        "En los métodos del service",
+        "En las clases DTO",
+        "En la clase principal de la aplicación"
+      ],
+      "answer": 1,
+      "explanation": "La capa de service define el límite de la transacción, porque un solo caso de uso puede involucrar varias llamadas al repository que deben confirmarse o fallar juntas."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué un controller REST debería devolver DTOs en lugar de entidades JPA?",
+      "options": [
+        "Porque las entidades no se pueden convertir a JSON",
+        "Para que el modelo de base de datos no se filtre al contrato de la API",
+        "Porque los DTOs siempre son más rápidos",
+        "Porque Spring no permite devolver entidades"
+      ],
+      "answer": 1,
+      "explanation": "Los DTOs desacoplan la API pública del modelo interno de base de datos. Puedes cambiar la entidad (columnas, relaciones) sin romper a los clientes, y evitas problemas como errores de lazy loading o exponer campos sensibles."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál de estas es una desventaja conocida de la arquitectura por capas clásica?",
+      "options": [
+        "Es demasiado difícil de entender para la mayoría de desarrolladores",
+        "No se puede usar con Spring Boot",
+        "La capa de negocio depende de la capa de persistencia, acoplando las reglas de negocio a la infraestructura",
+        "No permite pruebas unitarias"
+      ],
+      "answer": 2,
+      "explanation": "Como el service depende directamente del repository (y a menudo de JPA), la lógica de negocio central queda acoplada a la tecnología de base de datos. La arquitectura hexagonal y la clean architecture invierten esta dependencia."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué es el antipatrón 'sinkhole' (capa de paso)?",
+      "options": [
+        "Cuando una petición atraviesa capas que solo reenvían la llamada sin agregar ninguna lógica",
+        "Cuando la base de datos pierde información",
+        "Cuando un service lanza demasiadas excepciones",
+        "Cuando un controller tiene demasiados endpoints"
+      ],
+      "answer": 0,
+      "explanation": "Un sinkhole ocurre cuando las capas solo pasan la petición a la siguiente sin hacer ningún trabajo, por ejemplo un método del service que solo devuelve repository.findAll(). Unos pocos son normales; muchos indican que las capas aportan poco valor."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué significa 'package by layer' (paquetes por capa)?",
+      "options": [
+        "Cada funcionalidad tiene su propia carpeta con todas sus clases",
+        "Las clases se agrupan por rol técnico: controller, service, repository, entity",
+        "Cada capa es un proyecto Maven separado que se despliega por su cuenta",
+        "Todas las clases están en el mismo paquete"
+      ],
+      "answer": 1,
+      "explanation": "Package by layer agrupa las clases por su responsabilidad técnica (controller, service, repository). La alternativa, package by feature, las agrupa por capacidad de negocio (orders, customers, payments)."
+    },
+    {
+      "id": 10,
+      "question": "¿Para qué tipo de proyecto suele ser una buena opción la arquitectura por capas?",
+      "options": [
+        "Un sistema con reglas de dominio muy complejas que debe ser independiente de cualquier framework",
+        "Una aplicación con mucho CRUD, reglas de negocio simples y un equipo que necesita una estructura conocida",
+        "Una plataforma de decenas de servicios desplegados de forma independiente",
+        "Una aplicación que debe cambiar con frecuencia su tecnología de base de datos y mensajería"
+      ],
+      "answer": 1,
+      "explanation": "La arquitectura por capas brilla en aplicaciones CRUD, proyectos pequeños o medianos y herramientas internas. Para dominios complejos o infraestructura que cambia con frecuencia, la hexagonal o la clean architecture suelen ser mejores opciones."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+@let t = i18n.t();
+@if (diagram(); as d) {
+  <figure class="widget flow">
+    <figcaption class="widget-title">
+      <span class="widget-tag">{{ t.animation }}</span>
+      {{ d.title }}
+    </figcaption>
+
+    <svg
+      class="flow-svg"
+      [attr.viewBox]="'0 0 600 ' + height()"
+      role="img"
+      [attr.aria-label]="d.title"
+    >
+      <defs>
+        <marker
+          id="flow-arrow"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,0 L10,5 L0,10 z" class="flow-arrowhead" />
+        </marker>
+      </defs>
+
+      <!-- Edges: past steps faded, current step highlighted -->
+      @for (e of edges(); track $index; let i = $index) {
+        @if (i <= step()) {
+          <line
+            [attr.x1]="e.x1"
+            [attr.y1]="e.y1"
+            [attr.x2]="e.x2"
+            [attr.y2]="e.y2"
+            class="flow-edge"
+            [class.active]="i === step()"
+            marker-end="url(#flow-arrow)"
+          />
+        }
+      }
+
+      <!-- Nodes -->
+      @for (b of boxes(); track b.node.id) {
+        <g
+          class="flow-node"
+          [class.visited]="visited().has(b.node.id)"
+          [class.active]="current()?.to === b.node.id"
+        >
+          <rect
+            [attr.x]="b.cx - b.w / 2"
+            [attr.y]="b.cy - b.h / 2"
+            [attr.width]="b.w"
+            [attr.height]="b.h"
+            rx="10"
+          />
+          <text [attr.x]="b.cx" [attr.y]="b.node.sub ? b.cy - 4 : b.cy + 5" class="flow-label">
+            {{ b.node.label }}
+          </text>
+          @if (b.node.sub) {
+            <text [attr.x]="b.cx" [attr.y]="b.cy + 15" class="flow-sub">{{ b.node.sub }}</text>
+          }
+        </g>
+      }
+
+      <!-- Label of the current arrow -->
+      @if (current()?.label; as label) {
+        @let e = edges()[step()];
+        <text [attr.x]="e.lx + 10" [attr.y]="e.ly + 4" class="flow-edge-label">{{ label }}</text>
+      }
+
+      <!-- The travelling packet -->
+      <g
+        class="flow-packet"
+        [class.instant]="packet().instant"
+        [style.transform]="'translate(' + packet().x + 'px,' + packet().y + 'px)'"
+      >
+        <circle r="9" />
+      </g>
+    </svg>
+
+    @if (current(); as s) {
+      <div class="flow-caption" aria-live="polite">
+        <span class="flow-step">{{ t.step }} {{ step() + 1 }} {{ t.of }} {{ total() }}</span>
+        <p>{{ s.text }}</p>
+        @if (s.code) {
+          <pre><code class="hljs" [innerHTML]="codeHtml()"></code></pre>
+        }
+      </div>
+    }
+
+    <div class="flow-controls">
+      <button class="btn" type="button" (click)="prev()" [disabled]="step() === 0">{{ t.back }}</button>
+      <button class="btn primary" type="button" (click)="togglePlay()">
+        {{ playing() ? t.pause : isLast() ? t.replay : t.play }}
+      </button>
+      <button class="btn" type="button" (click)="next()" [disabled]="isLast()">{{ t.next }}</button>
+      <div class="flow-dots" role="tablist" aria-label="Steps">
+        @for (s of d.steps; track $index; let i = $index) {
+          <button
+            type="button"
+            class="flow-dot"
+            [class.active]="i === step()"
+            [class.done]="i < step()"
+            [attr.aria-label]="t.goToStep + ' ' + (i + 1)"
+            (click)="goTo(i)"
+          ></button>
+        }
+      </div>
+    </div>
+  </figure>
+} @else if (diagram() === null) {
+  <p class="muted">{{ t.loadError }}</p>
+}
