@@ -1,0 +1,72 @@
+{
+  "title": "Reviewing Luis's PR, comment by comment",
+  "nodeWidth": 210,
+  "nodes": [
+    { "id": "you", "label": "You", "sub": "Reviewer", "x": 150, "y": 60 },
+    { "id": "luis", "label": "Luis", "sub": "Author", "x": 450, "y": 60 },
+    { "id": "laura", "label": "Laura", "sub": "Tech Lead · 2nd reviewer", "x": 150, "y": 240 },
+    { "id": "sonar", "label": "SonarQube", "sub": "Quality bot", "x": 450, "y": 240 }
+  ],
+  "steps": [
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "praise",
+      "text": "YOU: \"praise: Nice work! The tests are really easy to read.\" — 💡 Start with something positive, and mean it."
+    },
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "question",
+      "text": "YOU: \"question: Why did you choose a List here? We only check if the ID exists.\" — 💡 Ask before judging: maybe there's a reason."
+    },
+    {
+      "from": "luis",
+      "to": "you",
+      "label": "To keep the order",
+      "text": "LUIS: \"Good question! I used a List because we need to keep the insertion order for the report.\""
+    },
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "suggestion (non-blocking)",
+      "text": "YOU: \"suggestion (non-blocking): If we used a LinkedHashSet, we would keep the order and the lookup would be faster. Your call!\" — 💡 Second conditional + 'your call' = you decide."
+    },
+    {
+      "from": "sonar",
+      "to": "luis",
+      "label": "Security hotspot",
+      "text": "SONARQUBE: \"1 security hotspot: SQL query built with string concatenation in OrderRepository.\""
+    },
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "issue (blocking)",
+      "text": "YOU: \"issue (blocking): This query concatenates user input, so it's open to SQL injection. Could we use a bind parameter instead?\" — 💡 Blocking, but still polite and with a reason."
+    },
+    {
+      "from": "luis",
+      "to": "you",
+      "label": "Good catch, fixed!",
+      "text": "LUIS: \"Good catch, thanks! Fixed with a named parameter, and I switched to LinkedHashSet too.\""
+    },
+    {
+      "from": "laura",
+      "to": "luis",
+      "label": "nitpick",
+      "text": "LAURA: \"nitpick: we usually name tests should_…_when_…, but feel free to ignore it.\" — 💡 'feel free to ignore' marks it as optional."
+    },
+    {
+      "from": "luis",
+      "to": "laura",
+      "label": "Fair point",
+      "text": "LUIS: \"Fair point, I'll rename them to keep it consistent.\""
+    },
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "LGTM 🚀",
+      "text": "YOU: \"Thanks for the quick changes! LGTM, approved. 🚀\" — 💡 Close the loop with a thank-you."
+    }
+  ]
+}

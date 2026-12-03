@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    { "front": "feedback", "back": "Retroalimentación: comentarios sobre un trabajo para ayudar a mejorarlo", "example": "Thanks for the feedback!" },
+    { "front": "constructive", "back": "Constructivo: útil y pensado para mejorar, no para criticar", "example": "Keep your comments constructive." },
+    { "front": "to point out", "back": "Señalar: hacer que alguien note algo", "example": "She pointed out a possible race condition." },
+    { "front": "to praise", "back": "Elogiar: decir que algo está bien hecho", "example": "Praise good code, not only problems." },
+    { "front": "nitpick", "back": "Detalle muy pequeño, a menudo poco importante", "example": "This is just a nitpick." },
+    { "front": "blocking", "back": "Bloqueante: algo que se debe resolver antes de continuar", "example": "This is a blocking issue." },
+    { "front": "readability", "back": "Legibilidad: qué tan fácil es leer y entender el código", "example": "Short methods improve readability." },
+    { "front": "trade-off", "back": "Compromiso: renunciar a algo para obtener otra cosa", "example": "Caching is a trade-off between speed and freshness." },
+    { "front": "to push back", "back": "Objetar o resistirse con cortesía", "example": "It's OK to push back if you have a good reason." },
+    { "front": "your call", "back": "Tú decides", "example": "Both options work, it's your call." }
+  ]
+}

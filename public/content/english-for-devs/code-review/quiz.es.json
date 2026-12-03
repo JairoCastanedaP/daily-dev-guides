@@ -1,0 +1,125 @@
+{
+  "title": "Comentarios de code review",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál comentario es el más constructivo?",
+      "options": [
+        "Could we extract this into a method? It's repeated in three places.",
+        "This is bad.",
+        "Why would anyone write this?",
+        "Change it."
+      ],
+      "answer": 0,
+      "explanation": "Es específico (extraer a un método), suave (Could we…?) y explica por qué (se repite en tres lugares). Los demás juzgan sin ayudar."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué significa 'suggestion (non-blocking)'?",
+      "options": [
+        "El autor debe corregirlo antes del merge",
+        "El PR está aprobado",
+        "Una idea que el autor puede aceptar o rechazar; no bloquea el merge",
+        "Un bug encontrado por el CI"
+      ],
+      "answer": 2,
+      "explanation": "En Conventional Comments, la decoración '(non-blocking)' le dice al autor que el comentario es opcional. '(blocking)' significa que hay que corregirlo primero."
+    },
+    {
+      "id": 3,
+      "question": "Completa: \"If we ___ a Set, the lookup ___ faster.\"",
+      "options": [
+        "use / will be",
+        "used / will be",
+        "use / would be",
+        "used / would be"
+      ],
+      "answer": 3,
+      "explanation": "El segundo condicional (if + past simple, would + verbo) presenta una alternativa hipotética, lo que suena más suave: 'If we used…, it would be…'."
+    },
+    {
+      "id": 4,
+      "question": "¿Cómo se dice 'Tienes razón'?",
+      "options": [
+        "You have reason.",
+        "You're right.",
+        "You are reason.",
+        "You have right."
+      ],
+      "answer": 1,
+      "explanation": "'Tener razón' es 'to be right': 'You're right.' 'You have reason' es una traducción literal y suena mal."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué pregunta es gramaticalmente correcta?",
+      "options": [
+        "Why you used a List?",
+        "Why you did use a List?",
+        "Why did you use a List here?",
+        "Why used you a List?"
+      ],
+      "answer": 2,
+      "explanation": "Preguntas en past simple: palabra interrogativa + did + sujeto + verbo base: 'Why did you use…?'"
+    },
+    {
+      "id": 6,
+      "question": "¿Cuál es la mejor forma de reportar un problema serio?",
+      "options": [
+        "issue (blocking): This query concatenates user input, which allows SQL injection. Could we use a bind parameter?",
+        "SQL bad.",
+        "nitpick: SQL injection.",
+        "praise: SQL injection."
+      ],
+      "answer": 0,
+      "explanation": "Un problema real de seguridad es un 'issue (blocking)'. El comentario dice qué, por qué y propone una solución, con un tono cortés."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué oración usa 'suggest' correctamente?",
+      "options": [
+        "I suggest you to use Optional.",
+        "I suggest to use Optional.",
+        "I suggest you use to Optional.",
+        "I'd suggest using Optional here."
+      ],
+      "answer": 3,
+      "explanation": "Después de 'suggest' va -ing ('suggest using') o una cláusula con that ('suggest that you use'). 'Suggest you to' es un error típico."
+    },
+    {
+      "id": 8,
+      "question": "Recibes un comentario y estás de acuerdo. ¿Qué respondes?",
+      "options": [
+        "Fine, whatever.",
+        "Fair point, I'll update it.",
+        "I already knew.",
+        "Is your opinion."
+      ],
+      "answer": 1,
+      "explanation": "'Fair point' reconoce al revisor, e 'I'll update it' muestra la siguiente acción."
+    },
+    {
+      "id": 9,
+      "question": "¿Por qué es mejor escribir \"Could we split this method?\" en lugar de \"Your method is too long\"?",
+      "options": [
+        "Suena colaborativo y se enfoca en el código, no en la persona",
+        "La gramática inglesa no permite 'your'",
+        "Es más corto",
+        "Solo los gerentes pueden usar 'you'"
+      ],
+      "answer": 0,
+      "explanation": "Usar 'we' y preguntas convierte la revisión en un trabajo de equipo. Los comentarios sobre 'you' pueden sentirse como una crítica personal."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué petición es correcta y cortés?",
+      "options": [
+        "Is possible to add a test?",
+        "It is possible add a test?",
+        "Would it be possible to add a test?",
+        "Possible add a test?"
+      ],
+      "answer": 2,
+      "explanation": "Las preguntas invierten sujeto y verbo ('Would it be…?' / 'Is it…?'), y el sujeto 'it' es obligatorio. 'Would' hace la petición más suave."
+    }
+  ]
+}

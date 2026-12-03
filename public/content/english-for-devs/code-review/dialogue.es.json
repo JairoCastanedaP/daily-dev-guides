@@ -1,0 +1,96 @@
+{
+  "title": "Revisando el PR de Luis, comentario por comentario",
+  "nodeWidth": 210,
+  "nodes": [
+    {
+      "id": "you",
+      "label": "Tú",
+      "sub": "Revisor",
+      "x": 150,
+      "y": 60
+    },
+    {
+      "id": "luis",
+      "label": "Luis",
+      "sub": "Autor",
+      "x": 450,
+      "y": 60
+    },
+    {
+      "id": "laura",
+      "label": "Laura",
+      "sub": "Tech Lead · 2.ª revisora",
+      "x": 150,
+      "y": 240
+    },
+    {
+      "id": "sonar",
+      "label": "SonarQube",
+      "sub": "Bot de calidad",
+      "x": 450,
+      "y": 240
+    }
+  ],
+  "steps": [
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "praise",
+      "text": "TÚ: \"praise: Nice work! The tests are really easy to read.\" — 💡 Empieza con algo positivo, y que sea sincero."
+    },
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "question",
+      "text": "TÚ: \"question: Why did you choose a List here? We only check if the ID exists.\" — 💡 Pregunta antes de juzgar: tal vez hay una razón."
+    },
+    {
+      "from": "luis",
+      "to": "you",
+      "label": "To keep the order",
+      "text": "LUIS: \"Good question! I used a List because we need to keep the insertion order for the report.\" — 💡 = necesitamos mantener el orden de inserción."
+    },
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "suggestion (non-blocking)",
+      "text": "TÚ: \"suggestion (non-blocking): If we used a LinkedHashSet, we would keep the order and the lookup would be faster. Your call!\" — 💡 Segundo condicional + 'your call' = tú decides."
+    },
+    {
+      "from": "sonar",
+      "to": "luis",
+      "label": "Security hotspot",
+      "text": "SONARQUBE: \"1 security hotspot: SQL query built with string concatenation in OrderRepository.\" — 💡 = consulta SQL construida concatenando strings."
+    },
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "issue (blocking)",
+      "text": "TÚ: \"issue (blocking): This query concatenates user input, so it's open to SQL injection. Could we use a bind parameter instead?\" — 💡 Bloqueante, pero igual cortés y con una razón."
+    },
+    {
+      "from": "luis",
+      "to": "you",
+      "label": "Good catch, fixed!",
+      "text": "LUIS: \"Good catch, thanks! Fixed with a named parameter, and I switched to LinkedHashSet too.\""
+    },
+    {
+      "from": "laura",
+      "to": "luis",
+      "label": "nitpick",
+      "text": "LAURA: \"nitpick: we usually name tests should_…_when_…, but feel free to ignore it.\" — 💡 'feel free to ignore' lo marca como opcional."
+    },
+    {
+      "from": "luis",
+      "to": "laura",
+      "label": "Fair point",
+      "text": "LUIS: \"Fair point, I'll rename them to keep it consistent.\" — 💡 Fair point = buen punto."
+    },
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "LGTM 🚀",
+      "text": "TÚ: \"Thanks for the quick changes! LGTM, approved. 🚀\" — 💡 Cierra con un agradecimiento."
+    }
+  ]
+}

@@ -1278,7 +1278,7 @@
           "id": "code-review",
           "title": "Code Review Comments",
           "summary": "Give and receive feedback politely.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Comentarios de code review",

@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    { "front": "feedback", "back": "Comments about someone's work to help improve it", "example": "Thanks for the feedback!" },
+    { "front": "constructive", "back": "Helpful and intended to improve, not to criticize", "example": "Keep your comments constructive." },
+    { "front": "to point out", "back": "To make someone notice something", "example": "She pointed out a possible race condition." },
+    { "front": "to praise", "back": "To say that something is good", "example": "Praise good code, not only problems." },
+    { "front": "nitpick", "back": "A very small, often unimportant detail", "example": "This is just a nitpick." },
+    { "front": "blocking", "back": "Something that must be solved before continuing", "example": "This is a blocking issue." },
+    { "front": "readability", "back": "How easy the code is to read and understand", "example": "Short methods improve readability." },
+    { "front": "trade-off", "back": "Giving up one thing to get another", "example": "Caching is a trade-off between speed and freshness." },
+    { "front": "to push back", "back": "To disagree or resist politely", "example": "It's OK to push back if you have a good reason." },
+    { "front": "your call", "back": "You decide", "example": "Both options work, it's your call." }
+  ]
+}

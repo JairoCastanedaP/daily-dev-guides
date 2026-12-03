@@ -1,0 +1,125 @@
+{
+  "title": "Code Review Comments",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which comment is the most constructive?",
+      "options": [
+        "Could we extract this into a method? It's repeated in three places.",
+        "This is bad.",
+        "Why would anyone write this?",
+        "Change it."
+      ],
+      "answer": 0,
+      "explanation": "It is specific (extract into a method), soft (Could we…?) and explains why (repeated in three places). The others judge without helping."
+    },
+    {
+      "id": 2,
+      "question": "What does 'suggestion (non-blocking)' mean?",
+      "options": [
+        "The author must fix it before merging",
+        "The PR is approved",
+        "An idea the author can accept or decline; it does not block the merge",
+        "A bug found by the CI"
+      ],
+      "answer": 2,
+      "explanation": "In Conventional Comments, the decoration '(non-blocking)' tells the author that the comment is optional. '(blocking)' means it must be fixed first."
+    },
+    {
+      "id": 3,
+      "question": "Complete: \"If we ___ a Set, the lookup ___ faster.\"",
+      "options": [
+        "use / will be",
+        "used / will be",
+        "use / would be",
+        "used / would be"
+      ],
+      "answer": 3,
+      "explanation": "The second conditional (if + past simple, would + verb) presents a hypothetical alternative, which sounds softer: 'If we used…, it would be…'."
+    },
+    {
+      "id": 4,
+      "question": "How do you say 'Tienes razón'?",
+      "options": [
+        "You have reason.",
+        "You're right.",
+        "You are reason.",
+        "You have right."
+      ],
+      "answer": 1,
+      "explanation": "'Tener razón' is 'to be right': 'You're right.' 'You have reason' is a direct translation and sounds wrong."
+    },
+    {
+      "id": 5,
+      "question": "Which question is grammatically correct?",
+      "options": [
+        "Why you used a List?",
+        "Why you did use a List?",
+        "Why did you use a List here?",
+        "Why used you a List?"
+      ],
+      "answer": 2,
+      "explanation": "Past simple questions: question word + did + subject + base verb: 'Why did you use…?'"
+    },
+    {
+      "id": 6,
+      "question": "Which is the best way to report a serious problem?",
+      "options": [
+        "issue (blocking): This query concatenates user input, which allows SQL injection. Could we use a bind parameter?",
+        "SQL bad.",
+        "nitpick: SQL injection.",
+        "praise: SQL injection."
+      ],
+      "answer": 0,
+      "explanation": "A real security problem is an 'issue (blocking)'. The comment says what, why and proposes a solution, still in a polite way."
+    },
+    {
+      "id": 7,
+      "question": "Which sentence uses 'suggest' correctly?",
+      "options": [
+        "I suggest you to use Optional.",
+        "I suggest to use Optional.",
+        "I suggest you use to Optional.",
+        "I'd suggest using Optional here."
+      ],
+      "answer": 3,
+      "explanation": "'Suggest' is followed by -ing ('suggest using') or by a that-clause ('suggest that you use'). 'Suggest you to' is a typical mistake."
+    },
+    {
+      "id": 8,
+      "question": "You receive a comment and you agree. What do you answer?",
+      "options": [
+        "Fine, whatever.",
+        "Fair point, I'll update it.",
+        "I already knew.",
+        "Is your opinion."
+      ],
+      "answer": 1,
+      "explanation": "'Fair point' acknowledges the reviewer, and 'I'll update it' shows the next action."
+    },
+    {
+      "id": 9,
+      "question": "Why is it better to write \"Could we split this method?\" instead of \"Your method is too long\"?",
+      "options": [
+        "It sounds collaborative and focuses on the code, not on the person",
+        "English grammar does not allow 'your'",
+        "It is shorter",
+        "Only managers can use 'you'"
+      ],
+      "answer": 0,
+      "explanation": "Using 'we' and questions makes the review a team effort. Comments about 'you' can feel like personal criticism."
+    },
+    {
+      "id": 10,
+      "question": "Which request is correct and polite?",
+      "options": [
+        "Is possible to add a test?",
+        "It is possible add a test?",
+        "Would it be possible to add a test?",
+        "Possible add a test?"
+      ],
+      "answer": 2,
+      "explanation": "Questions invert the subject and the verb ('Would it be…?' / 'Is it…?'), and 'it' is needed as the subject. 'Would' makes the request softer."
+    }
+  ]
+}

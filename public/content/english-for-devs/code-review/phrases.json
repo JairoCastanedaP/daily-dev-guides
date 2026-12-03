@@ -1,0 +1,56 @@
+{
+  "title": "Code review phrases",
+  "groups": [
+    {
+      "title": "Praising good work",
+      "phrases": [
+        { "en": "Nice work! These tests are really easy to read.", "es": "¡Buen trabajo! Estas pruebas son muy fáciles de leer." },
+        { "en": "I like how you split this into small methods.", "es": "Me gusta cómo dividiste esto en métodos pequeños." },
+        { "en": "Great idea to use a record here.", "es": "Muy buena idea usar un record aquí." }
+      ]
+    },
+    {
+      "title": "Asking questions",
+      "phrases": [
+        { "en": "Why did you choose a List instead of a Set?", "es": "¿Por qué elegiste una List en lugar de un Set?", "note": "Question: did + subject + verb." },
+        { "en": "What happens if the input is null?", "es": "¿Qué pasa si la entrada es null?" },
+        { "en": "Could you help me understand this part?", "es": "¿Me ayudas a entender esta parte?" },
+        { "en": "Is this covered by a test?", "es": "¿Esto está cubierto por una prueba?" }
+      ]
+    },
+    {
+      "title": "Suggesting improvements",
+      "phrases": [
+        { "en": "Could we extract this into a separate method?", "es": "¿Podríamos extraer esto a un método aparte?", "note": "Could we… = soft and collaborative." },
+        { "en": "What do you think about renaming it to discount?", "es": "¿Qué te parece renombrarlo a discount?" },
+        { "en": "If we used a Set, the lookup would be faster.", "es": "Si usáramos un Set, la búsqueda sería más rápida.", "note": "Second conditional: if + past, would + verb." },
+        { "en": "I'd suggest using Optional here.", "es": "Sugeriría usar Optional aquí.", "note": "suggest + -ing." }
+      ]
+    },
+    {
+      "title": "Pointing out real problems",
+      "phrases": [
+        { "en": "This might fail when the list is empty.", "es": "Esto podría fallar cuando la lista esté vacía." },
+        { "en": "This query is open to SQL injection. Could we use a parameter?", "es": "Esta consulta es vulnerable a SQL injection. ¿Podríamos usar un parámetro?" },
+        { "en": "Blocking: we need to handle this exception before merging.", "es": "Bloqueante: necesitamos manejar esta excepción antes del merge." }
+      ]
+    },
+    {
+      "title": "Optional comments",
+      "phrases": [
+        { "en": "Nitpick: there's an extra blank line here.", "es": "Detalle menor: aquí sobra una línea en blanco." },
+        { "en": "Non-blocking, feel free to ignore.", "es": "No es bloqueante, puedes ignorarlo." },
+        { "en": "Just a thought for the future.", "es": "Solo una idea para el futuro." }
+      ]
+    },
+    {
+      "title": "Receiving feedback",
+      "phrases": [
+        { "en": "Fair point, I'll update it.", "es": "Buen punto, lo actualizo." },
+        { "en": "You're right. Thanks for catching that!", "es": "Tienes razón. ¡Gracias por notarlo!", "note": "'Tener razón' = to be right." },
+        { "en": "Interesting idea. Let me think about it.", "es": "Interesante idea. Déjame pensarlo." },
+        { "en": "Maybe it's easier to discuss this on a quick call?", "es": "¿Quizás es más fácil hablarlo en una llamada rápida?" }
+      ]
+    }
+  ]
+}
