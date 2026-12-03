@@ -1256,7 +1256,7 @@
           "id": "explaining-bugs",
           "title": "Explaining a Bug",
           "summary": "Describe the problem, the cause and the fix.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Explicar un bug",

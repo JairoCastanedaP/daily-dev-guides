@@ -1,0 +1,50 @@
+{
+  "title": "Bug phrases",
+  "groups": [
+    {
+      "title": "Describing the symptom",
+      "phrases": [
+        { "en": "The payment endpoint returns a 500 error.", "es": "El endpoint de pagos devuelve un error 500." },
+        { "en": "The app crashes when I open the settings page.", "es": "La app se cae cuando abro la página de configuración." },
+        { "en": "The request times out after thirty seconds.", "es": "La petición se agota (timeout) después de treinta segundos." },
+        { "en": "It only happens in production, not locally.", "es": "Solo pasa en producción, no en local." }
+      ]
+    },
+    {
+      "title": "Expected vs. actual",
+      "phrases": [
+        { "en": "It should create the order, but nothing is saved.", "es": "Debería crear el pedido, pero no se guarda nada.", "note": "should = what is expected." },
+        { "en": "I expected a 404, but I got a 500.", "es": "Esperaba un 404, pero obtuve un 500." },
+        { "en": "The total is wrong: it shows 120 instead of 100.", "es": "El total está mal: muestra 120 en vez de 100." }
+      ]
+    },
+    {
+      "title": "Reproducing it",
+      "phrases": [
+        { "en": "I can reproduce it every time.", "es": "Lo puedo reproducir siempre." },
+        { "en": "It's intermittent: it happens about one in ten times.", "es": "Es intermitente: pasa más o menos una de cada diez veces." },
+        { "en": "Here are the steps to reproduce it.", "es": "Estos son los pasos para reproducirlo." },
+        { "en": "I can't reproduce it locally.", "es": "No lo puedo reproducir en local." }
+      ]
+    },
+    {
+      "title": "Investigating (not sure yet)",
+      "phrases": [
+        { "en": "It looks like it's related to yesterday's release.", "es": "Parece que está relacionado con el release de ayer.", "note": "Hedging: you are not 100% sure yet." },
+        { "en": "I suspect it's a timezone issue.", "es": "Sospecho que es un problema de zona horaria." },
+        { "en": "I'm still looking into it.", "es": "Todavía lo estoy investigando." },
+        { "en": "Let me check the logs and get back to you.", "es": "Déjame revisar los logs y te respondo." }
+      ]
+    },
+    {
+      "title": "Root cause and fix",
+      "phrases": [
+        { "en": "I found the root cause.", "es": "Encontré la causa raíz." },
+        { "en": "The discount wasn't handled when the code expired.", "es": "El descuento no se manejaba cuando el código expiraba.", "note": "Passive voice: focus on the system, not the person." },
+        { "en": "As a workaround, customers can remove the code.", "es": "Como solución temporal, los clientes pueden quitar el código." },
+        { "en": "I deployed a hotfix and added a test.", "es": "Desplegué un hotfix y agregué una prueba." },
+        { "en": "We rolled back the release.", "es": "Revertimos el release a la versión anterior." }
+      ]
+    }
+  ]
+}

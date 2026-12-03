@@ -1,0 +1,72 @@
+{
+  "title": "An incident on Slack, message by message",
+  "nodeWidth": 210,
+  "nodes": [
+    { "id": "sara", "label": "Sara", "sub": "Product Owner", "x": 150, "y": 60 },
+    { "id": "you", "label": "You", "sub": "Backend developer", "x": 450, "y": 60 },
+    { "id": "marco", "label": "Marco", "sub": "QA engineer", "x": 150, "y": 240 },
+    { "id": "laura", "label": "Laura", "sub": "Tech Lead", "x": 450, "y": 240 }
+  ],
+  "steps": [
+    {
+      "from": "sara",
+      "to": "you",
+      "label": "Customers can't pay!",
+      "text": "SARA: \"Hi! Several customers say they can't complete the payment. Could you take a look?\" — 💡 \"take a look\" = revisar."
+    },
+    {
+      "from": "you",
+      "to": "sara",
+      "label": "When did it start?",
+      "text": "YOU: \"Thanks for the heads-up. I'm looking into it. Do you know when it started?\" — 💡 Ask for facts first: when, who, how many."
+    },
+    {
+      "from": "sara",
+      "to": "you",
+      "label": "Since 9 a.m.",
+      "text": "SARA: \"It's been happening since 9 a.m., more or less.\" — 💡 since + starting point; for + duration."
+    },
+    {
+      "from": "marco",
+      "to": "you",
+      "label": "I can reproduce it.",
+      "text": "MARCO: \"I can reproduce it: if the cart has an expired discount code, the payment endpoint returns a 500.\" — 💡 Zero conditional: if + present, present."
+    },
+    {
+      "from": "you",
+      "to": "laura",
+      "label": "It looks like…",
+      "text": "YOU: \"It looks like it's related to yesterday's release. I'm checking the logs.\" — 💡 Hedging: you are not sure yet."
+    },
+    {
+      "from": "you",
+      "to": "laura",
+      "label": "Found the root cause.",
+      "text": "YOU: \"Found it! The discount is null when the code expires, and it wasn't handled, so the service throws a NullPointerException.\" — 💡 Passive voice + 'throws an exception'."
+    },
+    {
+      "from": "laura",
+      "to": "you",
+      "label": "Should we roll back?",
+      "text": "LAURA: \"Should we roll back the release?\" — 💡 'roll back' is the verb; 'rollback' is the noun."
+    },
+    {
+      "from": "you",
+      "to": "laura",
+      "label": "A hotfix is safer.",
+      "text": "YOU: \"We could, but a hotfix is safer: the release has other fixes. I'll add a null check and a test. It'll take about thirty minutes.\" — 💡 Give an estimate (ETA)."
+    },
+    {
+      "from": "laura",
+      "to": "sara",
+      "label": "We're on it.",
+      "text": "LAURA: \"OK, go ahead. Sara, please tell the customers we're working on it. As a workaround, they can remove the discount code.\""
+    },
+    {
+      "from": "you",
+      "to": "sara",
+      "label": "It's fixed!",
+      "text": "YOU: \"The fix is deployed. Customers with expired codes can pay again, and we added a test so it doesn't happen again.\" — 💡 Impact + status + prevention, no jargon."
+    }
+  ]
+}

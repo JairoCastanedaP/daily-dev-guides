@@ -1,0 +1,96 @@
+{
+  "title": "Un incidente en Slack, mensaje por mensaje",
+  "nodeWidth": 210,
+  "nodes": [
+    {
+      "id": "sara",
+      "label": "Sara",
+      "sub": "Product Owner",
+      "x": 150,
+      "y": 60
+    },
+    {
+      "id": "you",
+      "label": "Tú",
+      "sub": "Desarrollador backend",
+      "x": 450,
+      "y": 60
+    },
+    {
+      "id": "marco",
+      "label": "Marco",
+      "sub": "Ingeniero de QA",
+      "x": 150,
+      "y": 240
+    },
+    {
+      "id": "laura",
+      "label": "Laura",
+      "sub": "Tech Lead",
+      "x": 450,
+      "y": 240
+    }
+  ],
+  "steps": [
+    {
+      "from": "sara",
+      "to": "you",
+      "label": "Customers can't pay!",
+      "text": "SARA: \"Hi! Several customers say they can't complete the payment. Could you take a look?\" — 💡 \"take a look\" = revisar / echar un vistazo."
+    },
+    {
+      "from": "you",
+      "to": "sara",
+      "label": "When did it start?",
+      "text": "TÚ: \"Thanks for the heads-up. I'm looking into it. Do you know when it started?\" — 💡 Primero pide hechos: cuándo, a quién, cuántos."
+    },
+    {
+      "from": "sara",
+      "to": "you",
+      "label": "Since 9 a.m.",
+      "text": "SARA: \"It's been happening since 9 a.m., more or less.\" — 💡 since + punto de inicio; for + duración."
+    },
+    {
+      "from": "marco",
+      "to": "you",
+      "label": "I can reproduce it.",
+      "text": "MARCO: \"I can reproduce it: if the cart has an expired discount code, the payment endpoint returns a 500.\" — 💡 Zero conditional: if + presente, presente."
+    },
+    {
+      "from": "you",
+      "to": "laura",
+      "label": "It looks like…",
+      "text": "TÚ: \"It looks like it's related to yesterday's release. I'm checking the logs.\" — 💡 Hedging: aún no estás seguro."
+    },
+    {
+      "from": "you",
+      "to": "laura",
+      "label": "Found the root cause.",
+      "text": "TÚ: \"Found it! The discount is null when the code expires, and it wasn't handled, so the service throws a NullPointerException.\" — 💡 Voz pasiva + 'throws an exception'."
+    },
+    {
+      "from": "laura",
+      "to": "you",
+      "label": "Should we roll back?",
+      "text": "LAURA: \"Should we roll back the release?\" — 💡 'roll back' es el verbo; 'rollback' es el sustantivo."
+    },
+    {
+      "from": "you",
+      "to": "laura",
+      "label": "A hotfix is safer.",
+      "text": "TÚ: \"We could, but a hotfix is safer: the release has other fixes. I'll add a null check and a test. It'll take about thirty minutes.\" — 💡 Da un estimado de tiempo (ETA)."
+    },
+    {
+      "from": "laura",
+      "to": "sara",
+      "label": "We're on it.",
+      "text": "LAURA: \"OK, go ahead. Sara, please tell the customers we're working on it. As a workaround, they can remove the discount code.\" — 💡 workaround = solución temporal."
+    },
+    {
+      "from": "you",
+      "to": "sara",
+      "label": "It's fixed!",
+      "text": "TÚ: \"The fix is deployed. Customers with expired codes can pay again, and we added a test so it doesn't happen again.\" — 💡 Impacto + estado + prevención, sin jerga."
+    }
+  ]
+}

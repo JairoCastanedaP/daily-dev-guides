@@ -1,0 +1,125 @@
+{
+  "title": "Explicar un bug",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la mejor descripción de un síntoma?",
+      "options": [
+        "The thing is broken.",
+        "Nothing works.",
+        "The /orders endpoint returns a 500 error when the cart has an expired discount code.",
+        "There is a problem with the system."
+      ],
+      "answer": 2,
+      "explanation": "Un buen síntoma dice QUÉ falla (el endpoint /orders), CÓMO (error 500) y CUÁNDO (código de descuento vencido). Las otras opciones no dan información útil."
+    },
+    {
+      "id": 2,
+      "question": "Completa el reporte: \"Expected: the order is created. Actual: ___\"",
+      "options": [
+        "the API returns 500 and no order is saved.",
+        "I expected it.",
+        "it is expected.",
+        "the actual order."
+      ],
+      "answer": 0,
+      "explanation": "'Actual result' describe lo que pasa en realidad. Ojo: en inglés 'actual' significa 'real'; el 'actual' del español se dice 'current'."
+    },
+    {
+      "id": 3,
+      "question": "Completa: \"Yesterday the deploy ___ at 3 p.m.\"",
+      "options": [
+        "fails",
+        "has failed",
+        "failing",
+        "failed"
+      ],
+      "answer": 3,
+      "explanation": "Un evento terminado en un momento pasado específico va en past simple: 'failed'."
+    },
+    {
+      "id": 4,
+      "question": "Todavía no estás seguro de la causa. ¿Qué dices?",
+      "options": [
+        "The cause is the cache, 100%.",
+        "It looks like the problem is related to the cache.",
+        "The cache is guilty.",
+        "Is the cache, sure."
+      ],
+      "answer": 1,
+      "explanation": "Las expresiones de hedging como 'It looks like…', 'It seems that…' o 'I suspect…' muestran que sigues investigando. Evitan conclusiones equivocadas y suenan profesionales."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué verbo significa 'revisar' (los logs)?",
+      "options": [
+        "revise",
+        "correct",
+        "check",
+        "remember"
+      ],
+      "answer": 2,
+      "explanation": "'Check the logs' (o 'look at the logs') es lo correcto. 'Revise' es un falso amigo: significa modificar o corregir un texto."
+    },
+    {
+      "id": 6,
+      "question": "Completa: \"The system ___ at 2 a.m. and was unavailable for an hour.\"",
+      "options": [
+        "went down",
+        "fell down",
+        "dropped down",
+        "felt down"
+      ],
+      "answer": 0,
+      "explanation": "Los sistemas 'go down' (o 'crash'). 'Fall down' es para personas y objetos, y 'felt down' significa sentirse triste."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué es un 'workaround'?",
+      "options": [
+        "Una solución permanente",
+        "Una revisión de código",
+        "Una funcionalidad nueva",
+        "Una forma temporal de evitar el problema mientras está lista la solución real"
+      ],
+      "answer": 3,
+      "explanation": "Ejemplo: 'As a workaround, customers can remove the discount code.' Reduce el impacto mientras el equipo prepara la solución definitiva."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué oración usa bien la voz pasiva para explicar una causa?",
+      "options": [
+        "The cache didn't invalidated after the update.",
+        "The cache wasn't invalidated after the update.",
+        "The cache wasn't invalidate after the update.",
+        "The cache not was invalidated after the update."
+      ],
+      "answer": 1,
+      "explanation": "Voz pasiva = be + participio pasado: 'wasn't invalidated'. Se enfoca en lo que le pasó al sistema, así la explicación no busca culpables."
+    },
+    {
+      "id": 9,
+      "question": "¿Cómo le explicas el incidente a un gerente no técnico?",
+      "options": [
+        "NPE in DiscountMapper line 87 because of an unwrapped empty Optional.",
+        "Something technical, you wouldn't understand.",
+        "Customers with expired discount codes couldn't pay for about two hours. It's fixed now, and we added a test to prevent it.",
+        "It was the database."
+      ],
+      "answer": 2,
+      "explanation": "Las personas no técnicas necesitan el impacto (a quién y por cuánto tiempo), el estado (arreglado) y la prevención, en palabras simples."
+    },
+    {
+      "id": 10,
+      "question": "Completa: \"Customers haven't been able to pay ___ two hours.\"",
+      "options": [
+        "for",
+        "since",
+        "during",
+        "from"
+      ],
+      "answer": 0,
+      "explanation": "Se usa 'for' con una duración (for two hours) y 'since' con un punto de inicio (since 9 a.m.). 'Since two hours' es un error típico de los hispanohablantes."
+    }
+  ]
+}

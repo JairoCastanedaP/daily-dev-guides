@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    { "front": "to crash", "back": "Caerse: dejar de funcionar de golpe", "example": "The app crashes on startup." },
+    { "front": "to throw (an exception)", "back": "Lanzar una excepción en el código", "example": "The method throws a NullPointerException." },
+    { "front": "to time out", "back": "Agotar el tiempo de espera: detenerse porque algo tardó demasiado", "example": "The request times out after 30 seconds." },
+    { "front": "root cause", "back": "Causa raíz: la razón real y original de un problema", "example": "We found the root cause in the mapper." },
+    { "front": "workaround", "back": "Solución temporal para evitar un problema", "example": "Removing the code is a workaround." },
+    { "front": "hotfix", "back": "Corrección urgente desplegada directamente en producción", "example": "We deployed a hotfix in 30 minutes." },
+    { "front": "regression", "back": "Regresión: un bug en algo que antes funcionaba", "example": "This is a regression from version 2.14." },
+    { "front": "edge case", "back": "Caso borde: situación poco común en los límites del uso normal", "example": "An expired code was an edge case we missed." },
+    { "front": "flaky", "back": "Inestable: a veces pasa y a veces falla sin cambios en el código", "example": "That test is flaky." },
+    { "front": "to roll back", "back": "Revertir: volver a la versión anterior", "example": "We rolled back the release." }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Explaining a Bug",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which is the best description of a symptom?",
+      "options": [
+        "The thing is broken.",
+        "Nothing works.",
+        "The /orders endpoint returns a 500 error when the cart has an expired discount code.",
+        "There is a problem with the system."
+      ],
+      "answer": 2,
+      "explanation": "A good symptom says WHAT fails (the /orders endpoint), HOW (500 error) and WHEN (expired discount code). The other options give no useful information."
+    },
+    {
+      "id": 2,
+      "question": "Complete the bug report: \"Expected: the order is created. Actual: ___\"",
+      "options": [
+        "the API returns 500 and no order is saved.",
+        "I expected it.",
+        "it is expected.",
+        "the actual order."
+      ],
+      "answer": 0,
+      "explanation": "'Actual result' describes what really happens. Careful: in English 'actual' means 'real', while the Spanish 'actual' is 'current' in English."
+    },
+    {
+      "id": 3,
+      "question": "Complete: \"Yesterday the deploy ___ at 3 p.m.\"",
+      "options": [
+        "fails",
+        "has failed",
+        "failing",
+        "failed"
+      ],
+      "answer": 3,
+      "explanation": "A finished event at a specific past time takes the past simple: 'failed'."
+    },
+    {
+      "id": 4,
+      "question": "You are not sure about the cause yet. What do you say?",
+      "options": [
+        "The cause is the cache, 100%.",
+        "It looks like the problem is related to the cache.",
+        "The cache is guilty.",
+        "Is the cache, sure."
+      ],
+      "answer": 1,
+      "explanation": "Hedging expressions like 'It looks like…', 'It seems that…' or 'I suspect…' show that you are still investigating. This avoids wrong conclusions and sounds professional."
+    },
+    {
+      "id": 5,
+      "question": "Which verb means 'revisar' (the logs)?",
+      "options": [
+        "revise",
+        "correct",
+        "check",
+        "remember"
+      ],
+      "answer": 2,
+      "explanation": "'Check the logs' (or 'look at the logs') is correct. 'Revise' is a false friend: it means to change or correct a text."
+    },
+    {
+      "id": 6,
+      "question": "Complete: \"The system ___ at 2 a.m. and was unavailable for an hour.\"",
+      "options": [
+        "went down",
+        "fell down",
+        "dropped down",
+        "felt down"
+      ],
+      "answer": 0,
+      "explanation": "Systems 'go down' (or 'crash'). 'Fall down' is for people and objects, and 'felt down' means to feel sad."
+    },
+    {
+      "id": 7,
+      "question": "What is a 'workaround'?",
+      "options": [
+        "A permanent fix",
+        "A code review",
+        "A new feature",
+        "A temporary way to avoid the problem until the real fix is ready"
+      ],
+      "answer": 3,
+      "explanation": "Example: 'As a workaround, customers can remove the discount code.' It reduces the impact while the team prepares the real fix."
+    },
+    {
+      "id": 8,
+      "question": "Which sentence uses the passive voice correctly to explain a cause?",
+      "options": [
+        "The cache didn't invalidated after the update.",
+        "The cache wasn't invalidated after the update.",
+        "The cache wasn't invalidate after the update.",
+        "The cache not was invalidated after the update."
+      ],
+      "answer": 1,
+      "explanation": "Passive voice = be + past participle: 'wasn't invalidated'. It focuses on what happened to the system, which keeps the explanation blameless."
+    },
+    {
+      "id": 9,
+      "question": "How do you explain the incident to a non-technical manager?",
+      "options": [
+        "NPE in DiscountMapper line 87 because of an unwrapped empty Optional.",
+        "Something technical, you wouldn't understand.",
+        "Customers with expired discount codes couldn't pay for about two hours. It's fixed now, and we added a test to prevent it.",
+        "It was the database."
+      ],
+      "answer": 2,
+      "explanation": "Non-technical people need impact (who and how long), status (fixed) and prevention, in simple words."
+    },
+    {
+      "id": 10,
+      "question": "Complete: \"Customers haven't been able to pay ___ two hours.\"",
+      "options": [
+        "for",
+        "since",
+        "during",
+        "from"
+      ],
+      "answer": 0,
+      "explanation": "Use 'for' with a duration (for two hours) and 'since' with a starting point (since 9 a.m.). 'Since two hours' is a typical mistake of Spanish speakers."
+    }
+  ]
+}
