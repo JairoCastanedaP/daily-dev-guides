@@ -8,7 +8,7 @@ import { Lang, LanguageService } from '../core/language.service';
 import { FlashcardDeck, PhraseBook, Topic } from '../core/models';
 import { GamesHub } from './games/games';
 import { PracticeProgressService } from './practice-progress.service';
-import { PracticeCard, PracticePhrase } from './practice.models';
+import { PracticeCard, PracticePhrase, SpeakingBook, SpeakingLevel } from './practice.models';
 import { SpeakingTrainer } from './speaking/speaking';
 
 const ENGLISH_SECTION = 'english-for-devs';
@@ -56,8 +56,16 @@ export class PracticePage {
     { initialValue: [] as PracticeCard[] },
   );
 
+  /** Longer speaking texts (medium and hard levels) of every ready English topic. */
+  private readonly allTexts = toSignal(
+    this.source.pipe(switchMap(([topics, lang]) => this.loadAll(topics, (t) => this.loadTexts(t, lang)))),
+    { initialValue: [] as (PracticePhrase & { level: SpeakingLevel })[] },
+  );
+
   protected readonly phrases = computed(() => this.byTopic(this.allPhrases()));
   protected readonly cards = computed(() => this.byTopic(this.allCards()));
+  protected readonly mediumTexts = computed(() => this.byTopic(this.allTexts()).filter((t) => t.level === 'medium'));
+  protected readonly hardTexts = computed(() => this.byTopic(this.allTexts()).filter((t) => t.level === 'hard'));
 
   constructor() {
     inject(Title).setTitle('English Practice · Daily Dev Guides');
@@ -113,6 +121,26 @@ export class PracticePage {
             es: p.es,
             note: p.note,
             audioUrl: p.audio ? base + p.audio : undefined,
+          })),
+        ),
+      ),
+    );
+  }
+
+  private loadTexts(topic: Topic, lang: Lang): Observable<(PracticePhrase & { level: SpeakingLevel })[]> {
+    const base = this.content.topicPath(ENGLISH_SECTION, topic.id);
+    const topicTitle = this.content.text(topic, 'title');
+    return this.content.getJson<SpeakingBook>(`${base}speaking.json`, lang).pipe(
+      map(({ data }) =>
+        (['medium', 'hard'] as const).flatMap((level) =>
+          (data[level] ?? []).map((t) => ({
+            level,
+            topicId: topic.id,
+            topicTitle,
+            en: t.en,
+            es: t.es,
+            title: lang === 'es' ? (t.titleEs ?? t.title) : t.title,
+            audioUrl: t.audio ? base + t.audio : undefined,
           })),
         ),
       ),

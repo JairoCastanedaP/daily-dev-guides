@@ -144,10 +144,19 @@
   }
 }
 
+/* Word results: underlined in green (good), yellow (not so good) or red (wrong / missing) */
 .w {
-  &.ok { color: var(--success); }
-  &.close { color: var(--warning); background: var(--warning-soft); }
-  &.missed { color: var(--danger); background: var(--danger-soft); text-decoration: underline wavy; }
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.28em;
+  text-decoration-skip-ink: none;
+
+  &.ok { text-decoration-color: var(--success); }
+  &.close { text-decoration-color: var(--warning); }
+  &.missed {
+    text-decoration-color: var(--danger);
+    text-decoration-style: wavy;
+  }
 }
 
 .speak-controls {
@@ -291,10 +300,87 @@
   }
 }
 
-.legend .w {
-  margin-left: 8px;
-  background: none;
-  text-decoration: none;
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  margin-left: 6px;
+  border-radius: 2px;
+
+  &.ok { background: var(--success); }
+  &.close { background: var(--warning); }
+  &.missed { background: var(--danger); }
+}
+
+/* ---------- Difficulty picker ---------- */
+.level-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.level-option {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+
+  span {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  &.on {
+    &.easy { border-color: var(--success); background: var(--success-soft); }
+    &.medium { border-color: var(--warning); background: var(--warning-soft); }
+    &.hard { border-color: var(--danger); background: var(--danger-soft); }
+  }
+}
+
+@media (max-width: 560px) {
+  .level-picker {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Text to read ---------- */
+.speak-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.speak-text {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.55;
+
+  p {
+    margin: 0 0 0.6em;
+  }
+
+  &.long {
+    font-size: 1.12rem;
+    font-weight: 500;
+    line-height: 1.75;
+  }
+}
+
+.phrase-es p {
+  margin: 0 0 0.5em;
 }
 
 .speak-nav {

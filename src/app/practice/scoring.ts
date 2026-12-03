@@ -9,6 +9,8 @@ export interface WordResult {
   /** The word as written in the original phrase (with punctuation). */
   text: string;
   status: WordStatus;
+  /** Paragraph index (texts can have several paragraphs separated by a blank line). */
+  para: number;
 }
 
 export interface SpeakingResult {
@@ -154,7 +156,14 @@ export function padWithSilence(samples: Float32Array, seconds = 0.4, rate = 1600
 
 export function scoreSpeaking(targetPhrase: string, transcript: string): SpeakingResult {
   // Keep the original words for display, and remember which normalized tokens belong to each one
-  const displayWords = targetPhrase.split(/\s+/).filter(Boolean);
+  const displayWords: string[] = [];
+  const paraOf: number[] = [];
+  targetPhrase.split(/\n\s*\n/).forEach((paragraph, p) => {
+    for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+      displayWords.push(word);
+      paraOf.push(p);
+    }
+  });
   const target: string[] = [];
   const owner: number[] = [];
   displayWords.forEach((word, index) => {
@@ -186,7 +195,7 @@ export function scoreSpeaking(targetPhrase: string, transcript: string): Speakin
     const status: WordStatus = statuses.length === 0 || statuses.every((s) => s === 'ok')
       ? 'ok'
       : statuses.includes('missed') ? 'missed' : 'close';
-    return { text, status };
+    return { text, status, para: paraOf[index] };
   });
 
   const ok = tokenStatus.filter((s) => s === 'ok').length;

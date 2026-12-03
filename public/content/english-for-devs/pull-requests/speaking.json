@@ -1,0 +1,40 @@
+{
+  "medium": [
+    {
+      "id": "pr-m1",
+      "en": "This pull request adds validation for expired discount codes. I moved the rule to the domain and added three unit tests. There are no breaking changes in the API. Could you take a look when you have a moment? Please pay special attention to the migration script.",
+      "es": "Este pull request agrega validación para los códigos de descuento vencidos. Moví la regla al dominio y agregué tres pruebas unitarias. No hay cambios que rompan la API. ¿Podrías revisarlo cuando tengas un momento? Por favor presta especial atención al script de migración.",
+      "audio": "audio/this-pull-request-adds-validation-for-expired-disc-a612bd.mp3"
+    },
+    {
+      "id": "pr-m2",
+      "en": "Thanks for the review! I've addressed all the comments. I renamed the variables, added a test for the empty list, and removed the unused imports. I'd prefer to handle the new class in a follow-up pull request, so that this one stays small.",
+      "es": "¡Gracias por la revisión! Ya atendí todos los comentarios. Renombré las variables, agregué una prueba para la lista vacía y eliminé los imports que no se usaban. Preferiría manejar la clase nueva en un pull request posterior, para que este siga siendo pequeño.",
+      "audio": "audio/thanks-for-the-review-i-ve-addressed-all-the-comme-811e20.mp3"
+    },
+    {
+      "id": "pr-m3",
+      "en": "This pull request depends on the previous one, so please merge that one first. It's still a draft, because I want early feedback on the approach before I write the tests. Any comments are welcome.",
+      "es": "Este pull request depende del anterior, así que por favor hagan merge de ese primero. Todavía es un borrador, porque quiero feedback temprano sobre el enfoque antes de escribir las pruebas. Cualquier comentario es bienvenido.",
+      "audio": "audio/this-pull-request-depends-on-the-previous-one-so-p-d6ae7a.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "pr-h1",
+      "title": "Presenting your pull request",
+      "titleEs": "Presentar tu pull request",
+      "en": "Hi team. This pull request adds validation for expired discount codes in the payment flow. Customers with an expired code got a 500 error and couldn't pay, so this change fixes that ticket.\n\nTo solve it, I moved the expiration rule to the Discount class, and the service now returns a 400 error with a clear message instead of throwing an exception. I also added three unit tests that cover valid, expired and missing codes.\n\nTo test it, start the application with the local profile and create an order with an expired code. You should get a 201 response with no discount applied. Could you take a look when you have a moment? Thanks!",
+      "es": "Hola equipo. Este pull request agrega validación para los códigos de descuento vencidos en el flujo de pago. Los clientes con un código vencido recibían un error 500 y no podían pagar, así que este cambio corrige ese ticket.\n\nPara resolverlo, moví la regla de vencimiento a la clase Discount, y ahora el servicio devuelve un error 400 con un mensaje claro en lugar de lanzar una excepción. También agregué tres pruebas unitarias que cubren códigos válidos, vencidos y faltantes.\n\nPara probarlo, arranca la aplicación con el perfil local y crea un pedido con un código vencido. Deberías recibir una respuesta 201 sin descuento aplicado. ¿Podrías revisarlo cuando tengas un momento? ¡Gracias!",
+      "audio": "audio/hi-team-this-pull-request-adds-validation-for-expi-435c25.mp3"
+    },
+    {
+      "id": "pr-h2",
+      "title": "Answering a detailed review",
+      "titleEs": "Responder una revisión detallada",
+      "en": "Thanks for the detailed review, Laura. I've addressed most of your comments. I renamed the short variables, extracted the validation into a separate method, and added a test for the empty discount list. All the checks are green again.\n\nAbout your suggestion to create a new policy class, I think it's a good idea, but it touches three other services. I'd prefer to do it in a follow-up pull request, so that this one stays small and easy to review. What do you think?\n\nIf you agree, I'll create the ticket today and start working on it tomorrow.",
+      "es": "Gracias por la revisión detallada, Laura. Ya atendí la mayoría de tus comentarios. Renombré las variables cortas, extraje la validación a un método aparte y agregué una prueba para la lista de descuentos vacía. Todas las validaciones están en verde otra vez.\n\nSobre tu sugerencia de crear una nueva clase de política, me parece una buena idea, pero toca otros tres servicios. Preferiría hacerlo en un pull request posterior, para que este siga siendo pequeño y fácil de revisar. ¿Qué opinas?\n\nSi estás de acuerdo, creo el ticket hoy y empiezo a trabajar en él mañana.",
+      "audio": "audio/thanks-for-the-detailed-review-laura-i-ve-addresse-248e4f.mp3"
+    }
+  ]
+}

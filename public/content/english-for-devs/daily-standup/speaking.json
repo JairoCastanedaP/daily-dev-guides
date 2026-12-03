@@ -1,0 +1,40 @@
+{
+  "medium": [
+    {
+      "id": "standup-m1",
+      "en": "Yesterday I finished the validation for the orders endpoint and opened a pull request. Today I'm going to work on the error handling, so that the API returns clear messages to the client. I don't have any blockers right now, but I might need some help with the tests later.",
+      "es": "Ayer terminé la validación del endpoint de pedidos y abrí un pull request. Hoy voy a trabajar en el manejo de errores, para que la API devuelva mensajes claros al cliente. No tengo bloqueos por ahora, pero puede que más tarde necesite ayuda con las pruebas.",
+      "audio": "audio/yesterday-i-finished-the-validation-for-the-orders-46fdfa.mp3"
+    },
+    {
+      "id": "standup-m2",
+      "en": "Quick update from my side. I spent most of yesterday looking into the timeout issue in the payment service. It looks like the database connection pool is too small, so today I'm going to test a bigger pool on staging. If it works, I'll open a pull request this afternoon.",
+      "es": "Actualización rápida de mi parte. Pasé casi todo el día de ayer investigando el problema de timeout en el servicio de pagos. Parece que el pool de conexiones a la base de datos es muy pequeño, así que hoy voy a probar un pool más grande en staging. Si funciona, abriré un pull request esta tarde.",
+      "audio": "audio/quick-update-from-my-side-i-spent-most-of-yesterda-711c15.mp3"
+    },
+    {
+      "id": "standup-m3",
+      "en": "Before we finish, just a quick heads-up: the client demo moved to Friday. That means the checkout flow is our top priority this week. If anyone needs help with their tickets, please let me know, and we can sync up after the stand-up.",
+      "es": "Antes de terminar, un aviso rápido: la demo con el cliente se movió para el viernes. Eso significa que el flujo de checkout es nuestra máxima prioridad esta semana. Si alguien necesita ayuda con sus tickets, avísenme y hablamos después de la daily.",
+      "audio": "audio/before-we-finish-just-a-quick-heads-up-the-client-32802a.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "standup-h1",
+      "title": "A complete stand-up update",
+      "titleEs": "Una actualización completa en la daily",
+      "en": "Good morning, everyone. I'll go first. Yesterday I finished the validation for the orders endpoint and I opened a pull request. Laura already left some comments, so this morning I'm going to address them and push the changes.\n\nToday I'm also going to start the integration with the inventory service. I've read the API contract, but I still have a couple of questions about the error codes. Luis, could we sync up for ten minutes after this meeting? Apart from that, no blockers on my side.",
+      "es": "Buenos días a todos. Yo empiezo. Ayer terminé la validación del endpoint de pedidos y abrí un pull request. Laura ya dejó algunos comentarios, así que esta mañana voy a atenderlos y subir los cambios.\n\nHoy también voy a empezar la integración con el servicio de inventario. Ya leí el contrato de la API, pero todavía tengo un par de preguntas sobre los códigos de error. Luis, ¿podemos hablar diez minutos después de esta reunión? Aparte de eso, no tengo bloqueos.",
+      "audio": "audio/good-morning-everyone-i-ll-go-first-yesterday-i-fi-071c02.mp3"
+    },
+    {
+      "id": "standup-h2",
+      "title": "A complicated day",
+      "titleEs": "Un día complicado",
+      "en": "Hi team, here is my update. Yesterday was a bit complicated. I was working on the login bug, but I ran into a problem with the test database: the data was out of date, so I couldn't reproduce the issue. In the end, I asked the DevOps team to refresh it, and now everything is working again.\n\nToday I'm going to continue with the login bug. I think the root cause is in the token refresh logic, so I'll start there. If I'm right, I should have a fix ready by the end of the day.\n\nI'm not blocked right now, but I'm waiting for access to the monitoring dashboard. Sara, could you check that with the security team? Thanks!",
+      "es": "Hola equipo, esta es mi actualización. Ayer fue un día un poco complicado. Estaba trabajando en el bug del login, pero me encontré con un problema en la base de datos de pruebas: los datos estaban desactualizados, así que no pude reproducir el error. Al final le pedí al equipo de DevOps que la actualizara, y ahora todo funciona de nuevo.\n\nHoy voy a seguir con el bug del login. Creo que la causa raíz está en la lógica de renovación del token, así que empezaré por ahí. Si tengo razón, debería tener la solución lista al final del día.\n\nNo estoy bloqueado por ahora, pero estoy esperando acceso al dashboard de monitoreo. Sara, ¿podrías revisarlo con el equipo de seguridad? ¡Gracias!",
+      "audio": "audio/hi-team-here-is-my-update-yesterday-was-a-bit-comp-b50621.mp3"
+    }
+  ]
+}

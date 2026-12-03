@@ -1,0 +1,40 @@
+{
+  "medium": [
+    {
+      "id": "interview-m1",
+      "en": "I'm a backend developer with six years of experience, mainly with Java and Spring Boot. Currently, I build payment microservices for a fintech company. I'm looking for a role with more ownership of the architecture, and that's why this position caught my attention.",
+      "es": "Soy desarrollador backend con seis años de experiencia, principalmente con Java y Spring Boot. Actualmente construyo microservicios de pagos para una empresa fintech. Busco un rol con más responsabilidad sobre la arquitectura, y por eso me llamó la atención esta posición.",
+      "audio": "audio/i-m-a-backend-developer-with-six-years-of-experien-eff0b5.mp3"
+    },
+    {
+      "id": "interview-m2",
+      "en": "That's a good question. RabbitMQ is simpler for task queues, but in our case we needed to replay events, and Kafka keeps the history. We also had Kafka in the platform already, so it was a better fit for us.",
+      "es": "Buena pregunta. RabbitMQ es más simple para colas de tareas, pero en nuestro caso necesitábamos volver a procesar eventos, y Kafka guarda el historial. Además ya teníamos Kafka en la plataforma, así que encajaba mejor.",
+      "audio": "audio/that-s-a-good-question-rabbitmq-is-simpler-for-tas-d656ba.mp3"
+    },
+    {
+      "id": "interview-m3",
+      "en": "Let me make sure I understand the problem. The list can be empty, right? My first idea is a nested loop, but that's quadratic. If I used a hash set, the solution would be linear, so I'll go with the set.",
+      "es": "Déjame asegurarme de que entiendo el problema. La lista puede estar vacía, ¿cierto? Mi primera idea es un ciclo anidado, pero eso es cuadrático. Si usara un hash set, la solución sería lineal, así que usaré el set.",
+      "audio": "audio/let-me-make-sure-i-understand-the-problem-the-list-941708.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "interview-h1",
+      "title": "Tell me about yourself",
+      "titleEs": "Cuéntame sobre ti",
+      "en": "Sure, I'd be happy to tell you about myself. I'm a backend developer with six years of experience, mainly with Java, Spring Boot and Kafka. Currently, I work at a fintech company, where I design and build payment microservices.\n\nBefore that, I worked for three years on a large monolith for an insurance company. My biggest achievement there was leading its migration to a hexagonal architecture, which made the code much easier to test and maintain.\n\nNow I'm looking for a role where I can have more ownership of the architecture and work with a strong engineering culture. That's why this position caught my attention.",
+      "es": "Claro, con gusto te cuento sobre mí. Soy desarrollador backend con seis años de experiencia, principalmente con Java, Spring Boot y Kafka. Actualmente trabajo en una empresa fintech, donde diseño y construyo microservicios de pagos.\n\nAntes de eso, trabajé tres años en un monolito grande para una aseguradora. Mi mayor logro allí fue liderar su migración a una arquitectura hexagonal, lo que hizo el código mucho más fácil de probar y mantener.\n\nAhora busco un rol donde pueda tener más responsabilidad sobre la arquitectura y trabajar con una cultura de ingeniería sólida. Por eso me llamó la atención esta posición.",
+      "audio": "audio/sure-i-d-be-happy-to-tell-you-about-myself-i-m-a-b-e9bba7.mp3"
+    },
+    {
+      "id": "interview-h2",
+      "title": "A STAR story",
+      "titleEs": "Una historia STAR",
+      "en": "One of the most difficult problems I solved was during Black Friday last year. Our checkout API was timing out, and customers couldn't complete their orders. I was in charge of bringing the response time below five hundred milliseconds.\n\nFirst, I profiled the service and found that most of the time was spent on two things: reading product prices from the database and sending confirmation emails. So I added a Redis cache for the prices and moved the emails to an asynchronous Kafka consumer.\n\nAs a result, latency dropped by seventy percent, and we had zero downtime during the whole weekend. I also learned how important it is to load test before big events.",
+      "es": "Uno de los problemas más difíciles que resolví fue durante el Black Friday del año pasado. Nuestra API de checkout tenía timeouts y los clientes no podían completar sus pedidos. Yo estaba a cargo de bajar el tiempo de respuesta a menos de quinientos milisegundos.\n\nPrimero perfilé el servicio y encontré que la mayor parte del tiempo se iba en dos cosas: leer los precios de los productos desde la base de datos y enviar los correos de confirmación. Entonces agregué una caché en Redis para los precios y moví los correos a un consumidor asíncrono de Kafka.\n\nComo resultado, la latencia bajó un setenta por ciento y no tuvimos ninguna caída durante todo el fin de semana. También aprendí lo importante que es hacer pruebas de carga antes de eventos grandes.",
+      "audio": "audio/one-of-the-most-difficult-problems-i-solved-was-du-d13ea4.mp3"
+    }
+  ]
+}

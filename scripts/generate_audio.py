@@ -3,7 +3,8 @@
 Generate natural-sounding MP3 files for every phrase of the "phrases" widget.
 
 For each topic folder that contains a phrases.json, this script:
-  1. Collects the English text of every phrase (phrases.json and phrases.es.json).
+  1. Collects the English text of every phrase (phrases.json, phrases.es.json) and of every
+     speaking practice text (speaking.json: medium and hard levels).
   2. Synthesizes it with Piper (neural TTS, runs locally) into a WAV file.
   3. Encodes the WAV as a small MP3 with GStreamer (lamemp3enc).
   4. Saves it in <topic>/audio/<slug>-<hash>.mp3 and writes the "audio" field
@@ -61,26 +62,33 @@ def synthesize(text: str, target: Path, piper: str, model: str, bitrate: int) ->
         )
 
 
+def items(book: dict) -> list[dict]:
+    """Every entry with an "en" text: phrases (phrases.json) or speaking texts (speaking.json)."""
+    if "groups" in book:
+        return [p for g in book["groups"] for p in g["phrases"]]
+    return [*book.get("medium", []), *book.get("hard", [])]
+
+
 def process_topic(topic: Path, args: argparse.Namespace) -> tuple[int, int]:
-    files = [f for f in (topic / "phrases.json", topic / "phrases.es.json") if f.exists()]
+    names = ("phrases.json", "phrases.es.json", "speaking.json")
+    files = [f for f in (topic / n for n in names) if f.exists()]
     books = {f: json.loads(f.read_text(encoding="utf-8")) for f in files}
     audio_dir = topic / "audio"
     audio_dir.mkdir(exist_ok=True)
 
     created, reused, used = 0, 0, set()
     for book in books.values():
-        for group in book["groups"]:
-            for phrase in group["phrases"]:
-                name = file_name(phrase["en"])
-                target = audio_dir / name
-                if target.exists() and not args.force:
-                    reused += 1 if name not in used else 0
-                else:
-                    print(f"  🔊 {phrase['en']}")
-                    synthesize(phrase["en"], target, args.piper, args.model, args.bitrate)
-                    created += 1
-                used.add(name)
-                phrase["audio"] = f"audio/{name}"
+        for phrase in items(book):
+            name = file_name(phrase["en"])
+            target = audio_dir / name
+            if target.exists() and not args.force:
+                reused += 1 if name not in used else 0
+            else:
+                print(f"  🔊 {phrase['en'][:80]}")
+                synthesize(phrase["en"], target, args.piper, args.model, args.bitrate)
+                created += 1
+            used.add(name)
+            phrase["audio"] = f"audio/{name}"
 
     for f, book in books.items():
         f.write_text(json.dumps(book, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

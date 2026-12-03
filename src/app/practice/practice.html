@@ -47,7 +47,7 @@
 
   @switch (tab()) {
     @case ('speaking') {
-      <app-speaking [phrases]="phrases()" />
+      <app-speaking [phrases]="phrases()" [mediumTexts]="mediumTexts()" [hardTexts]="hardTexts()" />
     }
     @case ('games') {
       <app-games [phrases]="phrases()" [cards]="cards()" />

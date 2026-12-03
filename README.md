@@ -41,9 +41,12 @@ npm run build
 2. **Record** yourself with the microphone.
 3. **Whisper** (`onnx-community/whisper-base.en`, quantized, ~73 MB) transcribes your voice **inside the browser** with
    [transformers.js](https://github.com/huggingface/transformers.js), running in a web worker. Your audio never leaves the device.
-4. The transcript is aligned word by word with the phrase (`src/app/practice/scoring.ts`): green = correct,
-   yellow = almost, red = missing or wrong. Contractions and numbers are normalized ("Let's" = "let us", "500" = "five hundred").
+4. The transcript is aligned word by word with the phrase (`src/app/practice/scoring.ts`): words are **underlined** in green (good),
+   yellow (not so good) or red (wrong or missing). Contractions and numbers are normalized ("Let's" = "let us", "500" = "five hundred").
 5. Compare your recording with the model (shadowing). Best scores are saved in the browser.
+6. Choose the **difficulty**: 🟢 Easy (short phrases), 🟡 Medium (a complete idea, 2–4 sentences) or
+   🔴 Hard (a text with several paragraphs). Medium and hard texts live in `<topic>/speaking.json`
+   (`medium` and `hard` arrays, with `en`, `es`, optional `title`/`titleEs`) and get audio from the same script.
 
 Notes:
 

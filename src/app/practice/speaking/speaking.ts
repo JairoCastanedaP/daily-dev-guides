@@ -1,7 +1,7 @@
 import { Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { LanguageService, TextKey } from '../../core/language.service';
 import { PracticeProgressService } from '../practice-progress.service';
-import { PracticePhrase } from '../practice.models';
+import { PracticePhrase, SpeakingLevel } from '../practice.models';
 import { AudioRecorder, Recording } from '../recorder';
 import { SpeakingResult, padWithSilence, scoreSpeaking } from '../scoring';
 import { SPEECH_MODEL_SIZE_MB, SpeechEngineService } from '../speech-engine.service';
@@ -9,7 +9,10 @@ import { SPEECH_MODEL_SIZE_MB, SpeechEngineService } from '../speech-engine.serv
 type Mode = 'idle' | 'recording' | 'processing' | 'result';
 
 const STORAGE_KEY = 'ddg.speaking.v1';
-const MAX_SECONDS = 12;
+const LEVEL_KEY = 'ddg.speaking.level';
+
+/** Recording limit per difficulty (seconds). */
+const MAX_SECONDS: Record<SpeakingLevel, number> = { easy: 15, medium: 45, hard: 150 };
 
 /**
  * Speaking trainer: listen to the model, record yourself, get a score per word,
@@ -20,7 +23,12 @@ const MAX_SECONDS = 12;
   templateUrl: './speaking.html',
 })
 export class SpeakingTrainer {
+  /** Easy level: short phrases. */
   readonly phrases = input.required<PracticePhrase[]>();
+  /** Medium level: a short paragraph (one complete idea). */
+  readonly mediumTexts = input<PracticePhrase[]>([]);
+  /** Hard level: a text with several paragraphs. */
+  readonly hardTexts = input<PracticePhrase[]>([]);
 
   protected readonly i18n = inject(LanguageService);
   protected readonly engine = inject(SpeechEngineService);
@@ -37,17 +45,33 @@ export class SpeakingTrainer {
   protected readonly myRecording = signal<Recording | null>(null);
   protected readonly micError = signal<TextKey | null>(null);
   protected readonly showMeaning = signal(false);
+  protected readonly difficulty = signal<SpeakingLevel>(this.loadLevel());
+  protected readonly levels: SpeakingLevel[] = ['easy', 'medium', 'hard'];
   /** Best score per phrase (keyed by the English text), saved in the browser. */
   protected readonly best = signal<Record<string, number>>(this.loadBest());
 
+  /** The list for the selected difficulty. */
+  protected readonly items = computed(() => {
+    switch (this.difficulty()) {
+      case 'medium':
+        return this.mediumTexts();
+      case 'hard':
+        return this.hardTexts();
+      default:
+        return this.phrases();
+    }
+  });
+
+  protected readonly maxSeconds = computed(() => MAX_SECONDS[this.difficulty()]);
+
   protected readonly current = computed(() => {
-    const list = this.phrases();
+    const list = this.items();
     const order = this.order();
     return list.length ? list[order[this.index()] ?? 0] : null;
   });
 
   protected readonly stats = computed(() => {
-    const keys = new Set(this.phrases().map((p) => p.en));
+    const keys = new Set(this.items().map((p) => p.en));
     const scores = Object.entries(this.best())
       .filter(([k]) => keys.has(k))
       .map(([, v]) => v);
@@ -70,9 +94,9 @@ export class SpeakingTrainer {
   constructor() {
     this.recorder.onLevel = (level) => this.level.set(level);
 
-    // New list of phrases (topic filter or language change) → restart in order
+    // New list (difficulty, topic filter or language change) → restart in order
     effect(() => {
-      const count = this.phrases().length;
+      const count = this.items().length;
       // untracked: this effect must depend ONLY on the phrase list. resetAttempt() reads
       // myRecording(); tracking it would wipe every new recording right after it is saved.
       untracked(() => {
@@ -88,6 +112,34 @@ export class SpeakingTrainer {
       this.clearTimer();
       this.revokeRecording();
     });
+  }
+
+  /** Paragraphs of the current text (with word results after an attempt). */
+  protected readonly paragraphs = computed(() => {
+    const result = this.result();
+    if (result) {
+      const paras: { text: string; status: string }[][] = [];
+      for (const w of result.words) (paras[w.para] ??= []).push(w);
+      return paras;
+    }
+    return (this.current()?.en ?? '').split(/\n\s*\n/).map((p) => [{ text: p, status: '' }]);
+  });
+
+  /** Spanish meaning split into paragraphs (long texts). */
+  protected readonly meaningParagraphs = computed(() =>
+    (this.current()?.es ?? '').split(/\n\s*\n/).filter(Boolean),
+  );
+
+  protected setDifficulty(level: SpeakingLevel): void {
+    if (this.mode() === 'recording') this.recorder.cancel();
+    this.clearTimer();
+    this.stopPlayback();
+    this.difficulty.set(level);
+    try {
+      localStorage.setItem(LEVEL_KEY, level);
+    } catch {
+      // ignore
+    }
   }
 
   protected loadEngine(): void {
@@ -111,7 +163,7 @@ export class SpeakingTrainer {
     this.elapsed.set(0);
     this.timer = setInterval(() => {
       this.elapsed.update((s) => s + 1);
-      if (this.elapsed() >= MAX_SECONDS) this.finishRecording();
+      if (this.elapsed() >= this.maxSeconds()) this.finishRecording();
     }, 1000);
   }
 
@@ -239,6 +291,15 @@ export class SpeakingTrainer {
         return 'micUnsupported';
       default:
         return 'micUnknown';
+    }
+  }
+
+  private loadLevel(): SpeakingLevel {
+    try {
+      const saved = localStorage.getItem(LEVEL_KEY);
+      return saved === 'medium' || saved === 'hard' ? saved : 'easy';
+    } catch {
+      return 'easy';
     }
   }
 

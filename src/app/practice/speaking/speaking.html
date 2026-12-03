@@ -1,6 +1,26 @@
 @let t = i18n.t();
 @let status = engine.status();
 
+<!-- Difficulty -->
+<div class="level-picker" role="radiogroup" [attr.aria-label]="t.difficulty">
+  @for (lvl of levels; track lvl) {
+    @let key = lvl === 'easy' ? 'levelEasy' : lvl === 'medium' ? 'levelMedium' : 'levelHard';
+    @let desc = lvl === 'easy' ? 'levelEasyDesc' : lvl === 'medium' ? 'levelMediumDesc' : 'levelHardDesc';
+    <button
+      type="button"
+      role="radio"
+      class="level-option"
+      [class]="'level-option ' + lvl"
+      [class.on]="difficulty() === lvl"
+      [attr.aria-checked]="difficulty() === lvl"
+      (click)="setDifficulty(lvl)"
+    >
+      <strong>{{ lvl === 'easy' ? '🟢' : lvl === 'medium' ? '🟡' : '🔴' }} {{ t[key] }}</strong>
+      <span>{{ t[desc] }}</span>
+    </button>
+  }
+</div>
+
 <!-- Stats -->
 <div class="speak-stats">
   <div class="speak-stat">
@@ -43,23 +63,28 @@
   <section class="speak-card" [class.disabled]="status !== 'ready'">
     <div class="speak-top">
       <span class="muted small">
-        {{ t.phraseOf }} {{ index() + 1 }} / {{ order().length }} · {{ phrase.topicTitle }}
+        {{ difficulty() === 'easy' ? t.phraseOf : t.textOf }} {{ index() + 1 }} / {{ order().length }} ·
+        {{ phrase.topicTitle }}
       </span>
       @if (best()[phrase.en] !== undefined) {
         <span class="badge success">{{ t.bestForPhrase }} {{ best()[phrase.en] }}</span>
       }
     </div>
 
-    <!-- The phrase: colored word by word after an attempt -->
-    <p class="speak-phrase" lang="en">
-      @if (result(); as r) {
-        @for (w of r.words; track $index) {
-          <span class="w" [class]="'w ' + w.status">{{ w.text }}</span>{{ ' ' }}
-        }
-      } @else {
-        {{ phrase.en }}
+    @if (phrase.title) {
+      <h3 class="speak-title">{{ phrase.title }}</h3>
+    }
+
+    <!-- The text: underlined word by word after an attempt -->
+    <div class="speak-text" [class.long]="difficulty() !== 'easy'" lang="en">
+      @for (para of paragraphs(); track $index) {
+        <p>
+          @for (w of para; track $index) {
+            <span [class]="w.status ? 'w ' + w.status : ''">{{ w.text }}</span>{{ ' ' }}
+          }
+        </p>
       }
-    </p>
+    </div>
 
     <button
       type="button"
@@ -70,7 +95,11 @@
       {{ t.meaning }}
     </button>
     @if (showMeaning()) {
-      <p class="phrase-es">{{ phrase.es }}</p>
+      <div class="phrase-es">
+        @for (p of meaningParagraphs(); track $index) {
+          <p>{{ p }}</p>
+        }
+      </div>
       @if (phrase.note) {
         <p class="phrase-note">💡 {{ phrase.note }}</p>
       }
@@ -100,12 +129,17 @@
     @switch (mode()) {
       @case ('recording') {
         <div class="rec-status" aria-live="polite">
-          <span class="rec-dot"></span> {{ t.recording }} · {{ elapsed() }}s
+          <span class="rec-dot"></span> {{ t.recording }} · {{ elapsed() }}s / {{ maxSeconds() }}s
           <div class="level"><span [style.width.%]="level() * 100"></span></div>
         </div>
       }
       @case ('processing') {
-        <p class="rec-status"><span class="spinner"></span> {{ t.analyzing }}</p>
+        <p class="rec-status">
+          <span class="spinner"></span> {{ t.analyzing }}
+          @if (difficulty() !== 'easy') {
+            <small>{{ t.analyzingLong }}</small>
+          }
+        </p>
       }
     }
 
@@ -138,9 +172,9 @@
             <span class="muted small">{{ t.extraWords }} {{ r.extra.join(', ') }}</span>
           }
           <span class="legend small">
-            <span class="w ok">■</span> {{ t.legendOk }}
-            <span class="w close">■</span> {{ t.legendClose }}
-            <span class="w missed">■</span> {{ t.legendMissed }}
+            <span class="swatch ok"></span> {{ t.legendOk }}
+            <span class="swatch close"></span> {{ t.legendClose }}
+            <span class="swatch missed"></span> {{ t.legendMissed }}
           </span>
         </div>
       </div>
