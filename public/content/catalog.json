@@ -1,6 +1,600 @@
 {
   "sections": [
     {
+      "id": "java-core",
+      "title": "Java Core",
+      "description": "The language itself, aligned with the OCP Java SE 21 exam (1Z0-830).",
+      "es": {
+        "title": "Java Core",
+        "description": "El lenguaje en sí, alineado con el examen OCP Java SE 21 (1Z0-830)."
+      },
+      "topics": [
+        {
+          "id": "history-what-is-java",
+          "title": "History & What Is Java",
+          "summary": "JDK, JRE, JVM, bytecode and the LTS versions.",
+          "status": "ready",
+          "level": "basic",
+          "es": {
+            "title": "Historia y qué es Java",
+            "summary": "JDK, JRE, JVM, bytecode y las versiones LTS."
+          }
+        },
+        {
+          "id": "variables-types",
+          "title": "Variables & Data Types",
+          "summary": "Primitives, wrappers, var and operators.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Variables y tipos de datos",
+            "summary": "Primitivos, wrappers, var y operadores."
+          }
+        },
+        {
+          "id": "strings",
+          "title": "Strings & Text",
+          "summary": "String, StringBuilder, immutability and text blocks.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Strings y texto",
+            "summary": "String, StringBuilder, inmutabilidad y text blocks."
+          }
+        },
+        {
+          "id": "control-flow",
+          "title": "Control Flow & Pattern Matching",
+          "summary": "Loops, switch expressions and pattern matching.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Control de flujo y pattern matching",
+            "summary": "Ciclos, switch expressions y pattern matching."
+          }
+        },
+        {
+          "id": "oop",
+          "title": "Object-Oriented Programming",
+          "summary": "Classes, encapsulation, inheritance and polymorphism.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Programación orientada a objetos",
+            "summary": "Clases, encapsulamiento, herencia y polimorfismo."
+          }
+        },
+        {
+          "id": "interfaces-abstract",
+          "title": "Interfaces & Abstract Classes",
+          "summary": "Default, static and private methods; when to use each.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Interfaces y clases abstractas",
+            "summary": "Métodos default, static y private; cuándo usar cada una."
+          }
+        },
+        {
+          "id": "records-enums-sealed",
+          "title": "Records, Enums & Sealed Classes",
+          "summary": "Modern ways to model data and closed hierarchies.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Records, enums y sealed classes",
+            "summary": "Formas modernas de modelar datos y jerarquías cerradas."
+          }
+        },
+        {
+          "id": "exceptions",
+          "title": "Exceptions",
+          "summary": "Checked vs. unchecked, try-with-resources and custom exceptions.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Excepciones",
+            "summary": "Checked vs. unchecked, try-with-resources y excepciones propias."
+          }
+        },
+        {
+          "id": "generics",
+          "title": "Generics",
+          "summary": "Type parameters, wildcards and bounded types.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Generics",
+            "summary": "Parámetros de tipo, wildcards y tipos acotados."
+          }
+        },
+        {
+          "id": "collections",
+          "title": "Collections Framework",
+          "summary": "List, Set, Map, Queue, equals/hashCode and Comparator.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Collections Framework",
+            "summary": "List, Set, Map, Queue, equals/hashCode y Comparator."
+          }
+        },
+        {
+          "id": "lambdas",
+          "title": "Lambdas & Functional Interfaces",
+          "summary": "Lambda syntax, method references and java.util.function.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Lambdas e interfaces funcionales",
+            "summary": "Sintaxis lambda, method references y java.util.function."
+          }
+        },
+        {
+          "id": "streams",
+          "title": "Streams & Optional",
+          "summary": "Pipelines, collectors and Optional done right.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Streams y Optional",
+            "summary": "Pipelines, collectors y Optional bien usado."
+          }
+        },
+        {
+          "id": "date-time",
+          "title": "Date & Time API",
+          "summary": "LocalDate, Instant, ZonedDateTime, Duration and Period.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "API de fechas y horas",
+            "summary": "LocalDate, Instant, ZonedDateTime, Duration y Period."
+          }
+        },
+        {
+          "id": "concurrency",
+          "title": "Concurrency & Virtual Threads",
+          "summary": "Threads, ExecutorService, CompletableFuture and virtual threads.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Concurrencia y virtual threads",
+            "summary": "Threads, ExecutorService, CompletableFuture y virtual threads."
+          }
+        },
+        {
+          "id": "io-nio",
+          "title": "I/O & NIO.2",
+          "summary": "Files, Paths, streams of bytes and characters.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "I/O y NIO.2",
+            "summary": "Files, Paths, flujos de bytes y de caracteres."
+          }
+        },
+        {
+          "id": "modules",
+          "title": "Modules (JPMS)",
+          "summary": "module-info.java, exports, requires and services.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Módulos (JPMS)",
+            "summary": "module-info.java, exports, requires y services."
+          }
+        },
+        {
+          "id": "jvm-internals",
+          "title": "JVM Internals: Memory & GC",
+          "summary": "Heap, stack, class loading and garbage collectors.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "JVM por dentro: memoria y GC",
+            "summary": "Heap, stack, class loading y garbage collectors."
+          }
+        }
+      ]
+    },
+    {
+      "id": "design-patterns",
+      "title": "Design Patterns",
+      "description": "SOLID and the classic GoF patterns, with the places where Spring uses them.",
+      "es": {
+        "title": "Patrones de diseño",
+        "description": "SOLID y los patrones clásicos GoF, con los lugares donde Spring los usa."
+      },
+      "topics": [
+        {
+          "id": "solid",
+          "title": "SOLID Principles",
+          "summary": "The five principles behind maintainable object-oriented code.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Principios SOLID",
+            "summary": "Los cinco principios detrás del código orientado a objetos mantenible."
+          }
+        },
+        {
+          "id": "singleton",
+          "title": "Singleton",
+          "summary": "One instance for the whole application, and why Spring beans do it better.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Singleton",
+            "summary": "Una sola instancia para toda la app, y por qué los beans de Spring lo hacen mejor."
+          }
+        },
+        {
+          "id": "factory-method",
+          "title": "Factory Method",
+          "summary": "Let subclasses decide which object to create.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Factory Method",
+            "summary": "Deja que las subclases decidan qué objeto crear."
+          }
+        },
+        {
+          "id": "abstract-factory",
+          "title": "Abstract Factory",
+          "summary": "Create families of related objects.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Abstract Factory",
+            "summary": "Crea familias de objetos relacionados."
+          }
+        },
+        {
+          "id": "builder",
+          "title": "Builder",
+          "summary": "Build complex objects step by step.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Builder",
+            "summary": "Construye objetos complejos paso a paso."
+          }
+        },
+        {
+          "id": "prototype",
+          "title": "Prototype",
+          "summary": "Create new objects by copying existing ones.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Prototype",
+            "summary": "Crea objetos nuevos copiando otros existentes."
+          }
+        },
+        {
+          "id": "adapter",
+          "title": "Adapter",
+          "summary": "Make incompatible interfaces work together.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Adapter",
+            "summary": "Haz que interfaces incompatibles trabajen juntas."
+          }
+        },
+        {
+          "id": "decorator",
+          "title": "Decorator",
+          "summary": "Add behavior to an object without changing its class.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Decorator",
+            "summary": "Agrega comportamiento a un objeto sin cambiar su clase."
+          }
+        },
+        {
+          "id": "facade",
+          "title": "Facade",
+          "summary": "A simple entry point to a complex subsystem.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Facade",
+            "summary": "Un punto de entrada simple a un subsistema complejo."
+          }
+        },
+        {
+          "id": "proxy",
+          "title": "Proxy",
+          "summary": "A stand-in object; the magic behind @Transactional.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Proxy",
+            "summary": "Un objeto sustituto; la magia detrás de @Transactional."
+          }
+        },
+        {
+          "id": "composite",
+          "title": "Composite",
+          "summary": "Treat single objects and groups the same way.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Composite",
+            "summary": "Trata igual a objetos individuales y a grupos."
+          }
+        },
+        {
+          "id": "strategy",
+          "title": "Strategy",
+          "summary": "Swap algorithms at runtime.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Strategy",
+            "summary": "Intercambia algoritmos en tiempo de ejecución."
+          }
+        },
+        {
+          "id": "observer",
+          "title": "Observer",
+          "summary": "Notify many objects when something happens.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Observer",
+            "summary": "Notifica a muchos objetos cuando algo ocurre."
+          }
+        },
+        {
+          "id": "template-method",
+          "title": "Template Method",
+          "summary": "Fixed algorithm skeleton with customizable steps.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Template Method",
+            "summary": "Esqueleto de algoritmo fijo con pasos personalizables."
+          }
+        },
+        {
+          "id": "command",
+          "title": "Command",
+          "summary": "Turn a request into an object.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Command",
+            "summary": "Convierte una petición en un objeto."
+          }
+        },
+        {
+          "id": "chain-of-responsibility",
+          "title": "Chain of Responsibility",
+          "summary": "Pass a request along a chain of handlers.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Chain of Responsibility",
+            "summary": "Pasa una petición por una cadena de manejadores."
+          }
+        },
+        {
+          "id": "state",
+          "title": "State",
+          "summary": "Change behavior when the internal state changes.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "State",
+            "summary": "Cambia el comportamiento cuando cambia el estado interno."
+          }
+        }
+      ]
+    },
+    {
+      "id": "spring-boot",
+      "title": "Spring Boot",
+      "description": "How Spring works under the hood and how to use it in real projects.",
+      "es": {
+        "title": "Spring Boot",
+        "description": "Cómo funciona Spring por dentro y cómo usarlo en proyectos reales."
+      },
+      "topics": [
+        {
+          "id": "ioc-di",
+          "title": "IoC & Dependency Injection",
+          "summary": "Beans, @Component, @Bean, scopes and @Qualifier.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "IoC e inyección de dependencias",
+            "summary": "Beans, @Component, @Bean, scopes y @Qualifier."
+          }
+        },
+        {
+          "id": "auto-configuration",
+          "title": "Auto-configuration & Starters",
+          "summary": "What really happens when the app starts.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Auto-configuración y starters",
+            "summary": "Qué pasa realmente cuando arranca la app."
+          }
+        },
+        {
+          "id": "configuration",
+          "title": "Configuration & Profiles",
+          "summary": "application.yml, profiles and @ConfigurationProperties.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Configuración y profiles",
+            "summary": "application.yml, profiles y @ConfigurationProperties."
+          }
+        },
+        {
+          "id": "spring-data-jpa",
+          "title": "Spring Data JPA",
+          "summary": "Entities, repositories and derived queries.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Spring Data JPA",
+            "summary": "Entidades, repositorios y consultas derivadas."
+          }
+        },
+        {
+          "id": "jpa-relationships",
+          "title": "JPA Relationships & N+1",
+          "summary": "OneToMany, ManyToOne, fetch types and the N+1 problem.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Relaciones JPA y N+1",
+            "summary": "OneToMany, ManyToOne, tipos de fetch y el problema N+1."
+          }
+        },
+        {
+          "id": "transactions",
+          "title": "@Transactional in Depth",
+          "summary": "Propagation, isolation, rollback rules and proxies.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "@Transactional a fondo",
+            "summary": "Propagación, aislamiento, reglas de rollback y proxies."
+          }
+        },
+        {
+          "id": "aop",
+          "title": "Aspect-Oriented Programming",
+          "summary": "Cross-cutting concerns with @Aspect.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Programación orientada a aspectos",
+            "summary": "Temas transversales con @Aspect."
+          }
+        },
+        {
+          "id": "actuator",
+          "title": "Actuator & Observability",
+          "summary": "Health checks, metrics and tracing.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Actuator y observabilidad",
+            "summary": "Health checks, métricas y trazas."
+          }
+        },
+        {
+          "id": "spring-testing",
+          "title": "Testing Spring Apps",
+          "summary": "@WebMvcTest, @DataJpaTest and @SpringBootTest.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Pruebas en Spring",
+            "summary": "@WebMvcTest, @DataJpaTest y @SpringBootTest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rest-apis",
+      "title": "REST APIs",
+      "description": "From HTTP fundamentals to every Spring Web annotation you need.",
+      "es": {
+        "title": "APIs REST",
+        "description": "De los fundamentos de HTTP a todas las anotaciones de Spring Web que necesitas."
+      },
+      "topics": [
+        {
+          "id": "http-fundamentals",
+          "title": "HTTP Fundamentals",
+          "summary": "Methods, status codes, headers and idempotency.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Fundamentos de HTTP",
+            "summary": "Métodos, códigos de estado, headers e idempotencia."
+          }
+        },
+        {
+          "id": "resource-design",
+          "title": "Resource Design",
+          "summary": "Naming, versioning, pagination and filtering.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Diseño de recursos",
+            "summary": "Nombres, versionado, paginación y filtros."
+          }
+        },
+        {
+          "id": "annotations",
+          "title": "Spring Web Annotations",
+          "summary": "@RestController, @GetMapping, @PathVariable, @RequestBody and more.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Anotaciones de Spring Web",
+            "summary": "@RestController, @GetMapping, @PathVariable, @RequestBody y más."
+          }
+        },
+        {
+          "id": "validation",
+          "title": "Validation",
+          "summary": "@Valid, Bean Validation and custom validators.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Validación",
+            "summary": "@Valid, Bean Validation y validadores propios."
+          }
+        },
+        {
+          "id": "error-handling",
+          "title": "Error Handling",
+          "summary": "@RestControllerAdvice, @ExceptionHandler and ProblemDetail.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Manejo de errores",
+            "summary": "@RestControllerAdvice, @ExceptionHandler y ProblemDetail."
+          }
+        },
+        {
+          "id": "openapi",
+          "title": "OpenAPI & Swagger",
+          "summary": "Document your API with springdoc.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "OpenAPI y Swagger",
+            "summary": "Documenta tu API con springdoc."
+          }
+        },
+        {
+          "id": "consuming-apis",
+          "title": "Consuming APIs",
+          "summary": "RestClient, WebClient and OpenFeign.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Consumir APIs",
+            "summary": "RestClient, WebClient y OpenFeign."
+          }
+        }
+      ]
+    },
+    {
       "id": "java-architecture",
       "title": "Java Architecture",
       "description": "How to organize a Java backend: from the classic layered style to hexagonal, clean architecture and microservices.",
@@ -14,6 +608,7 @@
           "title": "Layered Architecture",
           "summary": "The classic N-tier style: controller, service and repository layers with a top-down dependency rule.",
           "status": "ready",
+          "level": "basic",
           "es": {
             "title": "Arquitectura por capas",
             "summary": "El estilo clásico N-tier: capas controller, service y repository con dependencias de arriba hacia abajo."
@@ -24,6 +619,7 @@
           "title": "Hexagonal Architecture",
           "summary": "Ports and adapters: keep the domain at the center and plug the outside world around it.",
           "status": "ready",
+          "level": "intermediate",
           "es": {
             "title": "Arquitectura hexagonal",
             "summary": "Puertos y adaptadores: el dominio en el centro y el mundo exterior conectado a su alrededor."
@@ -34,6 +630,7 @@
           "title": "Clean Architecture",
           "summary": "Entities, use cases and the dependency rule pointing inwards.",
           "status": "ready",
+          "level": "advanced",
           "es": {
             "title": "Clean Architecture",
             "summary": "Entidades, casos de uso y la regla de dependencias apuntando hacia adentro."
@@ -44,9 +641,670 @@
           "title": "Microservices",
           "summary": "Small, independently deployable services organized around business capabilities.",
           "status": "ready",
+          "level": "advanced",
           "es": {
             "title": "Microservicios",
             "summary": "Servicios pequeños, desplegables de forma independiente y organizados por capacidades de negocio."
+          }
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases & SQL",
+      "description": "SQL, Oracle, transactions and how Java talks to the database.",
+      "es": {
+        "title": "Bases de datos y SQL",
+        "description": "SQL, Oracle, transacciones y cómo Java habla con la base de datos."
+      },
+      "topics": [
+        {
+          "id": "sql-essentials",
+          "title": "SQL Essentials",
+          "summary": "SELECT, INSERT, UPDATE, DELETE, GROUP BY and HAVING.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "SQL esencial",
+            "summary": "SELECT, INSERT, UPDATE, DELETE, GROUP BY y HAVING."
+          }
+        },
+        {
+          "id": "joins-subqueries",
+          "title": "Joins & Subqueries",
+          "summary": "INNER, LEFT, RIGHT, FULL joins and subqueries.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Joins y subconsultas",
+            "summary": "Joins INNER, LEFT, RIGHT, FULL y subconsultas."
+          }
+        },
+        {
+          "id": "indexes-execution-plans",
+          "title": "Indexes & Execution Plans",
+          "summary": "Why a query is slow and how to read an execution plan.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Índices y planes de ejecución",
+            "summary": "Por qué una consulta es lenta y cómo leer un plan de ejecución."
+          }
+        },
+        {
+          "id": "transactions-isolation",
+          "title": "Transactions & Isolation Levels",
+          "summary": "ACID, dirty reads, phantom reads and locks.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Transacciones y niveles de aislamiento",
+            "summary": "ACID, lecturas sucias, lecturas fantasma y bloqueos."
+          }
+        },
+        {
+          "id": "normalization",
+          "title": "Normalization",
+          "summary": "1NF, 2NF, 3NF and when to denormalize.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Normalización",
+            "summary": "1FN, 2FN, 3FN y cuándo desnormalizar."
+          }
+        },
+        {
+          "id": "plsql-stored-procedures",
+          "title": "PL/SQL & Stored Procedures",
+          "summary": "Procedures, functions and calling them from Java.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "PL/SQL y procedimientos almacenados",
+            "summary": "Procedimientos, funciones y cómo llamarlos desde Java."
+          }
+        },
+        {
+          "id": "jdbc-vs-jpa",
+          "title": "JDBC vs. JPA",
+          "summary": "Plain JDBC, JdbcTemplate, JPA: when to use each.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "JDBC vs. JPA",
+            "summary": "JDBC puro, JdbcTemplate y JPA: cuándo usar cada uno."
+          }
+        },
+        {
+          "id": "nosql-overview",
+          "title": "NoSQL Overview",
+          "summary": "Document, key-value, column and graph databases.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Panorama NoSQL",
+            "summary": "Bases de documentos, clave-valor, columnares y de grafos."
+          }
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing & Quality",
+      "description": "Tests you can trust and code that is easy to change.",
+      "es": {
+        "title": "Testing y calidad",
+        "description": "Pruebas confiables y código fácil de cambiar."
+      },
+      "topics": [
+        {
+          "id": "junit5",
+          "title": "JUnit 5",
+          "summary": "Tests, assertions, lifecycle and parameterized tests.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "JUnit 5",
+            "summary": "Pruebas, assertions, ciclo de vida y pruebas parametrizadas."
+          }
+        },
+        {
+          "id": "mockito",
+          "title": "Mockito",
+          "summary": "Mocks, stubs, spies and verifications.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Mockito",
+            "summary": "Mocks, stubs, spies y verificaciones."
+          }
+        },
+        {
+          "id": "tdd",
+          "title": "Test-Driven Development",
+          "summary": "Red, green, refactor.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Test-Driven Development",
+            "summary": "Rojo, verde, refactor."
+          }
+        },
+        {
+          "id": "testcontainers",
+          "title": "Testcontainers",
+          "summary": "Integration tests with real databases in Docker.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Testcontainers",
+            "summary": "Pruebas de integración con bases reales en Docker."
+          }
+        },
+        {
+          "id": "contract-testing",
+          "title": "Contract Testing",
+          "summary": "Keep microservices compatible with Spring Cloud Contract or Pact.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Contract testing",
+            "summary": "Mantén compatibles los microservicios con Spring Cloud Contract o Pact."
+          }
+        },
+        {
+          "id": "code-quality",
+          "title": "Code Quality & Coverage",
+          "summary": "JaCoCo, SonarQube and quality gates.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Calidad de código y cobertura",
+            "summary": "JaCoCo, SonarQube y quality gates."
+          }
+        },
+        {
+          "id": "clean-code",
+          "title": "Clean Code",
+          "summary": "Names, functions, comments and refactoring.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Clean Code",
+            "summary": "Nombres, funciones, comentarios y refactoring."
+          }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "description": "Protect your APIs and your users' data.",
+      "es": {
+        "title": "Seguridad",
+        "description": "Protege tus APIs y los datos de tus usuarios."
+      },
+      "topics": [
+        {
+          "id": "owasp-top-10",
+          "title": "OWASP Top 10",
+          "summary": "The most critical web application security risks.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "OWASP Top 10",
+            "summary": "Los riesgos de seguridad web más críticos."
+          }
+        },
+        {
+          "id": "authn-vs-authz",
+          "title": "Authentication vs. Authorization",
+          "summary": "Who you are vs. what you can do.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Autenticación vs. autorización",
+            "summary": "Quién eres vs. qué puedes hacer."
+          }
+        },
+        {
+          "id": "spring-security",
+          "title": "Spring Security",
+          "summary": "The filter chain, users, roles and method security.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Spring Security",
+            "summary": "La cadena de filtros, usuarios, roles y seguridad por método."
+          }
+        },
+        {
+          "id": "jwt",
+          "title": "JWT",
+          "summary": "Structure, signing, validation and common mistakes.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "JWT",
+            "summary": "Estructura, firma, validación y errores comunes."
+          }
+        },
+        {
+          "id": "oauth2-oidc",
+          "title": "OAuth 2.0 & OpenID Connect",
+          "summary": "Flows, tokens and resource servers.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "OAuth 2.0 y OpenID Connect",
+            "summary": "Flujos, tokens y resource servers."
+          }
+        },
+        {
+          "id": "password-hashing",
+          "title": "Password Hashing",
+          "summary": "BCrypt, Argon2 and why never to encrypt passwords.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Hash de contraseñas",
+            "summary": "BCrypt, Argon2 y por qué nunca cifrar contraseñas."
+          }
+        },
+        {
+          "id": "cors-csrf-secrets",
+          "title": "CORS, CSRF & Secrets",
+          "summary": "Browser protections and where to keep secrets.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "CORS, CSRF y secretos",
+            "summary": "Protecciones del navegador y dónde guardar secretos."
+          }
+        }
+      ]
+    },
+    {
+      "id": "devops",
+      "title": "DevOps & Tools",
+      "description": "Everything between your code and production.",
+      "es": {
+        "title": "DevOps y herramientas",
+        "description": "Todo lo que hay entre tu código y producción."
+      },
+      "topics": [
+        {
+          "id": "git-branching",
+          "title": "Git & Branching Strategies",
+          "summary": "Git internals, GitFlow and trunk-based development.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Git y estrategias de ramas",
+            "summary": "Git por dentro, GitFlow y trunk-based development."
+          }
+        },
+        {
+          "id": "maven-gradle",
+          "title": "Maven & Gradle",
+          "summary": "Build lifecycle, dependencies and plugins.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Maven y Gradle",
+            "summary": "Ciclo de build, dependencias y plugins."
+          }
+        },
+        {
+          "id": "docker",
+          "title": "Docker",
+          "summary": "Images, containers, layers and Dockerfiles for Java.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Docker",
+            "summary": "Imágenes, contenedores, capas y Dockerfiles para Java."
+          }
+        },
+        {
+          "id": "docker-compose",
+          "title": "Docker Compose",
+          "summary": "Run your app with its database and broker locally.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Docker Compose",
+            "summary": "Corre tu app con su base de datos y broker en local."
+          }
+        },
+        {
+          "id": "ci-cd",
+          "title": "CI/CD Pipelines",
+          "summary": "Build, test and deploy automatically.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Pipelines CI/CD",
+            "summary": "Compila, prueba y despliega automáticamente."
+          }
+        },
+        {
+          "id": "kubernetes",
+          "title": "Kubernetes Basics",
+          "summary": "Pods, deployments, services and ingress.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Kubernetes básico",
+            "summary": "Pods, deployments, services e ingress."
+          }
+        },
+        {
+          "id": "linux-for-backend",
+          "title": "Linux for Backend Developers",
+          "summary": "Shell, processes, logs, permissions and systemd.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Linux para backend",
+            "summary": "Shell, procesos, logs, permisos y systemd."
+          }
+        },
+        {
+          "id": "networking-basics",
+          "title": "Networking Basics",
+          "summary": "DNS, TCP/IP, ports, TLS and load balancers.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Fundamentos de redes",
+            "summary": "DNS, TCP/IP, puertos, TLS y balanceadores."
+          }
+        }
+      ]
+    },
+    {
+      "id": "messaging",
+      "title": "Messaging",
+      "description": "Asynchronous communication with brokers.",
+      "es": {
+        "title": "Mensajería",
+        "description": "Comunicación asíncrona con brokers."
+      },
+      "topics": [
+        {
+          "id": "kafka-deep-dive",
+          "title": "Kafka Deep Dive",
+          "summary": "Topics, partitions, offsets and consumer groups.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Kafka a fondo",
+            "summary": "Topics, particiones, offsets y consumer groups."
+          }
+        },
+        {
+          "id": "rabbitmq",
+          "title": "RabbitMQ",
+          "summary": "Exchanges, queues, bindings and routing.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "RabbitMQ",
+            "summary": "Exchanges, colas, bindings y enrutamiento."
+          }
+        },
+        {
+          "id": "idempotency-retries",
+          "title": "Idempotency & Retries",
+          "summary": "Process a message twice without breaking anything.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Idempotencia y reintentos",
+            "summary": "Procesa un mensaje dos veces sin romper nada."
+          }
+        },
+        {
+          "id": "dead-letter-queues",
+          "title": "Dead Letter Queues",
+          "summary": "What to do with messages that keep failing.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Dead letter queues",
+            "summary": "Qué hacer con los mensajes que siguen fallando."
+          }
+        }
+      ]
+    },
+    {
+      "id": "system-design",
+      "title": "System Design",
+      "description": "Think beyond one service: scale, availability and trade-offs.",
+      "es": {
+        "title": "System Design",
+        "description": "Piensa más allá de un servicio: escala, disponibilidad y compromisos."
+      },
+      "topics": [
+        {
+          "id": "caching",
+          "title": "Caching",
+          "summary": "Cache-aside, TTL, invalidation and Redis.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Caché",
+            "summary": "Cache-aside, TTL, invalidación y Redis."
+          }
+        },
+        {
+          "id": "scalability",
+          "title": "Scalability",
+          "summary": "Vertical vs. horizontal, stateless services and sharding.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Escalabilidad",
+            "summary": "Vertical vs. horizontal, servicios sin estado y sharding."
+          }
+        },
+        {
+          "id": "cap-theorem",
+          "title": "CAP Theorem",
+          "summary": "Consistency, availability and partition tolerance.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Teorema CAP",
+            "summary": "Consistencia, disponibilidad y tolerancia a particiones."
+          }
+        },
+        {
+          "id": "rate-limiting",
+          "title": "Rate Limiting",
+          "summary": "Token bucket, sliding window and API quotas.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Rate limiting",
+            "summary": "Token bucket, ventana deslizante y cuotas de API."
+          }
+        },
+        {
+          "id": "observability",
+          "title": "Observability",
+          "summary": "Logs, metrics and traces working together.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Observabilidad",
+            "summary": "Logs, métricas y trazas trabajando juntos."
+          }
+        },
+        {
+          "id": "design-walkthrough",
+          "title": "Designing a System Step by Step",
+          "summary": "From requirements to architecture, like in an interview.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Diseñar un sistema paso a paso",
+            "summary": "De los requisitos a la arquitectura, como en una entrevista."
+          }
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "title": "Data Structures & Algorithms",
+      "description": "The fundamentals that technical interviews ask for.",
+      "es": {
+        "title": "Estructuras de datos y algoritmos",
+        "description": "Los fundamentos que piden las entrevistas técnicas."
+      },
+      "topics": [
+        {
+          "id": "big-o",
+          "title": "Big O Notation",
+          "summary": "Measure time and space complexity.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Notación Big O",
+            "summary": "Mide la complejidad en tiempo y espacio."
+          }
+        },
+        {
+          "id": "arrays-hashmaps",
+          "title": "Arrays & Hash Maps",
+          "summary": "The two structures behind most solutions.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Arrays y hash maps",
+            "summary": "Las dos estructuras detrás de la mayoría de soluciones."
+          }
+        },
+        {
+          "id": "lists-stacks-queues",
+          "title": "Lists, Stacks & Queues",
+          "summary": "Linked lists, LIFO and FIFO.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Listas, pilas y colas",
+            "summary": "Listas enlazadas, LIFO y FIFO."
+          }
+        },
+        {
+          "id": "trees-graphs",
+          "title": "Trees & Graphs",
+          "summary": "Binary trees, BFS and DFS.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Árboles y grafos",
+            "summary": "Árboles binarios, BFS y DFS."
+          }
+        },
+        {
+          "id": "sorting-searching",
+          "title": "Sorting & Searching",
+          "summary": "Merge sort, quick sort and binary search.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Ordenamiento y búsqueda",
+            "summary": "Merge sort, quick sort y búsqueda binaria."
+          }
+        },
+        {
+          "id": "recursion-dp",
+          "title": "Recursion & Dynamic Programming",
+          "summary": "Break problems into smaller ones.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Recursión y programación dinámica",
+            "summary": "Divide problemas en otros más pequeños."
+          }
+        }
+      ]
+    },
+    {
+      "id": "english-for-devs",
+      "title": "English for Developers",
+      "description": "The English you need every day at work.",
+      "es": {
+        "title": "Inglés para desarrolladores",
+        "description": "El inglés que necesitas cada día en el trabajo."
+      },
+      "topics": [
+        {
+          "id": "daily-standup",
+          "title": "The Daily Stand-up",
+          "summary": "Talk about yesterday, today and blockers.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "La daily",
+            "summary": "Habla de ayer, hoy y bloqueos."
+          }
+        },
+        {
+          "id": "explaining-bugs",
+          "title": "Explaining a Bug",
+          "summary": "Describe the problem, the cause and the fix.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Explicar un bug",
+            "summary": "Describe el problema, la causa y la solución."
+          }
+        },
+        {
+          "id": "pull-requests",
+          "title": "Writing Pull Requests",
+          "summary": "Titles, descriptions and commit messages.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Escribir pull requests",
+            "summary": "Títulos, descripciones y mensajes de commit."
+          }
+        },
+        {
+          "id": "code-review",
+          "title": "Code Review Comments",
+          "summary": "Give and receive feedback politely.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Comentarios de code review",
+            "summary": "Da y recibe feedback con cortesía."
+          }
+        },
+        {
+          "id": "tech-interviews",
+          "title": "Technical Interviews",
+          "summary": "Introduce yourself and explain your decisions.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Entrevistas técnicas",
+            "summary": "Preséntate y explica tus decisiones."
+          }
+        },
+        {
+          "id": "writing-docs",
+          "title": "Writing Documentation",
+          "summary": "READMEs, ADRs and clear technical writing.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Escribir documentación",
+            "summary": "READMEs, ADRs y escritura técnica clara."
           }
         }
       ]

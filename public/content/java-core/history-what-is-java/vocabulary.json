@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    { "front": "bytecode", "back": "Instructions for the JVM, produced by the compiler", "example": "javac turns source code into bytecode." },
+    { "front": "to compile", "back": "To translate source code into another form a machine can run", "example": "Compile the project before running the tests." },
+    { "front": "runtime", "back": "The moment when the program is running (or the environment that runs it)", "example": "This error only appears at runtime." },
+    { "front": "garbage collector", "back": "The part of the JVM that frees memory of unused objects", "example": "The garbage collector runs in the background." },
+    { "front": "backward compatible", "back": "New versions still work with code written for older ones", "example": "Java is famous for being backward compatible." },
+    { "front": "release cadence", "back": "How often new versions are published", "example": "Java has a six-month release cadence." },
+    { "front": "long-term support", "back": "A version that receives fixes and updates for many years", "example": "We only upgrade to long-term support releases." },
+    { "front": "to launch", "back": "To start a program", "example": "The java command launches the JVM." },
+    { "front": "warm-up", "back": "The first period of execution, before the code is fully optimized", "example": "The service is slower during warm-up." },
+    { "front": "vendor", "back": "A company that builds and sells or supports a product", "example": "Several vendors build OpenJDK distributions." }
+  ]
+}

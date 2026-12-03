@@ -1,0 +1,126 @@
+{
+  "title": "Historia y qué es Java",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Quién creó Java y en qué empresa?",
+      "options": [
+        "Anders Hejlsberg en Microsoft",
+        "James Gosling en Sun Microsystems",
+        "Larry Ellison en Oracle",
+        "Brendan Eich en Netscape"
+      ],
+      "answer": 1,
+      "explanation": "James Gosling lideró el Green Project en Sun Microsystems, que produjo Oak, luego renombrado Java (lanzado en 1995). Oracle compró Sun en 2010. Brendan Eich creó JavaScript, que es otro lenguaje."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué produce el comando javac?",
+      "options": [
+        "Un archivo .exe nativo para el sistema operativo actual",
+        "Un archivo .jar, automáticamente",
+        "Código JavaScript",
+        "Archivos .class que contienen bytecode"
+      ],
+      "answer": 3,
+      "explanation": "javac compila los archivos fuente .java en archivos .class con bytecode, instrucciones para la JVM. Crear un JAR es un paso aparte (la herramienta jar, Maven o Gradle)."
+    },
+    {
+      "id": 3,
+      "question": "¿Por qué se dice que Java es independiente de la plataforma?",
+      "options": [
+        "Porque el código se compila a bytecode, y cada sistema operativo tiene su propia JVM que puede ejecutar ese mismo bytecode",
+        "Porque el código Java siempre se interpreta línea por línea desde el archivo .java",
+        "Porque javac genera un ejecutable distinto para cada sistema operativo al mismo tiempo",
+        "Porque los programas Java solo corren dentro de navegadores web"
+      ],
+      "answer": 0,
+      "explanation": "El bytecode es el mismo en todas partes; lo que cambia es la JVM. Esa es la idea detrás de 'Write once, run anywhere'."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál es la relación entre el JDK, el JRE y la JVM?",
+      "options": [
+        "La JVM contiene al JDK, que contiene al JRE",
+        "El JRE contiene al JDK",
+        "El JDK contiene al JRE, y el JRE contiene a la JVM",
+        "Son tres productos independientes sin nada en común"
+      ],
+      "answer": 2,
+      "explanation": "JDK = JRE + herramientas de desarrollo (javac, jar, jshell…). JRE = JVM + librerías estándar. La JVM es el motor que ejecuta el bytecode."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué lista contiene SOLO versiones LTS (soporte a largo plazo)?",
+      "options": [
+        "9, 10, 11, 12",
+        "8, 9, 17, 22",
+        "11, 16, 21, 24",
+        "8, 11, 17, 21, 25"
+      ],
+      "answer": 3,
+      "explanation": "Desde 2018 sale una versión cada seis meses, y una cada dos años recibe soporte a largo plazo: 8, 11, 17, 21 y 25. Las empresas suelen actualizarse de una LTS a la siguiente."
+    },
+    {
+      "id": 6,
+      "question": "¿Cuál de estos NO es un punto de entrada válido para el lanzamiento clásico 'java NombreClase'?",
+      "code": "A) public static void main(String[] args)\nB) public static int main(String[] args)\nC) static public void main(String... args)\nD) public static void main(String args[])",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 1,
+      "explanation": "main debe devolver void. El orden de public/static puede cambiar, se permiten varargs (String...) y los corchetes pueden ir después del nombre del parámetro (String args[]). Un método que devuelve int compila, pero la JVM no lo usará como punto de entrada."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué hace el compilador JIT?",
+      "options": [
+        "Compila los archivos .java a archivos .class",
+        "Elimina los objetos que ya no se usan",
+        "Compila el bytecode que se ejecuta con frecuencia a código máquina nativo optimizado mientras el programa corre",
+        "Descarga librerías desde Maven Central"
+      ],
+      "answer": 2,
+      "explanation": "JIT significa Just-In-Time. La JVM detecta los métodos 'calientes' y los compila a código máquina para el CPU actual; por eso Java se vuelve más rápido después del calentamiento. El que crea los .class es javac."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué hace el garbage collector?",
+      "options": [
+        "Libera automáticamente la memoria de los objetos que ya no son alcanzables",
+        "Elimina las sentencias import que no se usan",
+        "Borra del disco los archivos .class viejos",
+        "Comprime los archivos JAR"
+      ],
+      "answer": 0,
+      "explanation": "Los objetos se crean en el heap. Cuando ninguna referencia puede alcanzar un objeto, el garbage collector recupera su memoria. Los desarrolladores Java no llaman a free() ni delete."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué es Jakarta EE?",
+      "options": [
+        "Una nueva JVM creada por Eclipse",
+        "El conjunto de especificaciones de Java empresarial antes llamado Java EE (J2EE), ahora administrado por la Eclipse Foundation",
+        "Un framework de JavaScript",
+        "El nuevo nombre de Java ME"
+      ],
+      "answer": 1,
+      "explanation": "Java EE se transfirió a la Eclipse Foundation y se renombró Jakarta EE. Define especificaciones como Servlets, JPA y CDI, que implementan servidores como WebLogic, WildFly y Payara. Sus paquetes pasaron de javax.* a jakarta.*."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué pasa al ejecutar 'java Hello.java' (Java 11 o superior)?",
+      "options": [
+        "Un error: siempre hay que ejecutar javac primero",
+        "javac crea Hello.class en el disco y luego lo ejecuta",
+        "El lanzador compila el archivo fuente en memoria y lo ejecuta, sin crear un archivo .class",
+        "Se abre jshell"
+      ],
+      "answer": 2,
+      "explanation": "Desde Java 11, el lanzador java puede ejecutar un programa de un solo archivo directamente desde el código fuente. Compila en memoria, así que no queda ningún .class en el disco. Es ideal para scripts y pruebas rápidas."
+    }
+  ]
+}

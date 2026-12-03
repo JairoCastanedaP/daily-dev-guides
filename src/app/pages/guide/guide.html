@@ -1,7 +1,12 @@
 @let t = i18n.t();
 <article class="page">
   @if (meta(); as m) {
-    <p class="eyebrow">{{ content.text(m.section, 'title') }}</p>
+    <p class="eyebrow">
+      {{ content.text(m.section, 'title') }}
+      @if (m.topic.level) {
+        · <span [class]="'level ' + m.topic.level">{{ t[m.topic.level] }}</span>
+      }
+    </p>
   }
 
   @switch (state().status) {

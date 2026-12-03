@@ -93,11 +93,51 @@
 }
 
 .nav-section {
-  margin: 0 12px 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
+  text-align: left;
   text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+
+  &.open {
+    color: var(--text);
+
+    .nav-chevron {
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.nav-chevron {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.nav-section-title {
+  flex: 1;
+}
+
+.nav-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--muted);
 }
 

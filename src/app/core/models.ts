@@ -5,11 +5,14 @@ export interface Localized {
   es?: { title?: string; summary?: string; description?: string };
 }
 
+export type TopicLevel = 'basic' | 'intermediate' | 'advanced';
+
 export interface Topic extends Localized {
   id: string;
   title: string;
   summary: string;
   status: TopicStatus;
+  level?: TopicLevel;
 }
 
 export interface Section extends Localized {

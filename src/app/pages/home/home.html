@@ -4,29 +4,60 @@
   <h1>Daily Dev Guides</h1>
   <p class="muted">{{ t.intro }}</p>
 
-  @for (section of content.catalog().sections; track section.id) {
-    <h2>{{ content.text(section, 'title') }}</h2>
-    <p class="muted">{{ content.text(section, 'description') }}</p>
+  @if (today(); as pick) {
+    <a class="today-card" [routerLink]="['/', pick.section.id, pick.topic.id]">
+      <span class="today-label">☀ {{ t.todayTopic }}</span>
+      <span class="muted small">{{ pick.kind === 'next' ? t.todayNext : t.todayReview }}</span>
+      <strong class="today-title">{{ content.text(pick.topic, 'title') }}</strong>
+      <span class="muted small">{{ content.text(pick.section, 'title') }}</span>
+      <span class="btn primary today-btn">{{ t.start }}</span>
+    </a>
+  }
 
-    <div class="card-grid">
-      @for (topic of section.topics; track topic.id) {
-        @if (topic.status === 'ready') {
-          <a class="card link" [routerLink]="['/', section.id, topic.id]">
-            <h3>{{ content.text(topic, 'title') }}</h3>
-            <p>{{ content.text(topic, 'summary') }}</p>
-            @if (progress.get(section.id, topic.id); as p) {
-              <span class="badge success">{{ t.bestScore }} {{ p.best.score }}/{{ p.best.total }}</span>
-            } @else {
-              <span class="badge">{{ t.notStarted }}</span>
-            }
-          </a>
-        } @else {
-          <div class="card disabled">
-            <h3>{{ content.text(topic, 'title') }}</h3>
-            <p>{{ content.text(topic, 'summary') }}</p>
-            <span class="badge">{{ t.comingSoon }}</span>
-          </div>
-        }
+  @for (section of content.catalog().sections; track section.id) {
+    @let readyTopics = ready(section);
+    @let soonTopics = soon(section);
+    @let done = completedCount(section);
+    <div class="home-section">
+      <h2>{{ content.text(section, 'title') }}</h2>
+      <p class="muted">{{ content.text(section, 'description') }}</p>
+
+      <div class="section-progress">
+        <div class="progress-bar" aria-hidden="true">
+          <span [style.width.%]="(done / section.topics.length) * 100"></span>
+        </div>
+        <span class="muted small">
+          {{ section.topics.length }} {{ t.topicsWord }} · {{ readyTopics.length }} {{ t.available }} ·
+          {{ done }} {{ t.completed }}
+        </span>
+      </div>
+
+      @if (readyTopics.length) {
+        <div class="card-grid">
+          @for (topic of readyTopics; track topic.id) {
+            <a class="card link" [routerLink]="['/', section.id, topic.id]">
+              @if (topic.level) {
+                <span class="level" [class]="'level ' + topic.level">{{ t[topic.level] }}</span>
+              }
+              <h3>{{ content.text(topic, 'title') }}</h3>
+              <p>{{ content.text(topic, 'summary') }}</p>
+              @if (progress.get(section.id, topic.id); as p) {
+                <span class="badge success">{{ t.bestScore }} {{ p.best.score }}/{{ p.best.total }}</span>
+              } @else {
+                <span class="badge">{{ t.notStarted }}</span>
+              }
+            </a>
+          }
+        </div>
+      }
+
+      @if (soonTopics.length) {
+        <p class="soon-label">{{ t.comingSoon }}</p>
+        <ul class="chip-list">
+          @for (topic of soonTopics; track topic.id) {
+            <li class="chip" [title]="content.text(topic, 'summary')">{{ content.text(topic, 'title') }}</li>
+          }
+        </ul>
       }
     </div>
   }

@@ -69,7 +69,12 @@ public/content
 
    `answer` is the 0-based index of the correct option.
 
-4. Register the topic in `catalog.json` with `"status": "ready"` (use `"soon"` to show it as coming soon).
+4. Register the topic in `catalog.json` with `"status": "ready"` (use `"soon"` to show it as coming soon)
+   and a `"level"`: `basic`, `intermediate` or `advanced`.
+
+The catalog already contains the full roadmap (13 sections, 106 topics) as `"soon"`: to publish a topic,
+add its folder and switch its status to `"ready"`. The home page suggests **Today's topic**: the first
+ready topic without a quiz score, or the one with the lowest score when everything is done.
 
 ### Spanish version
 

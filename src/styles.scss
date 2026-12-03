@@ -881,3 +881,103 @@ a {
 :root[data-theme='dark'] .flow-band-label.yellow {
   fill: #e3b341;
 }
+
+/* ---------- Home: today's topic, section progress, chips, levels ---------- */
+.today-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 24px 0 8px;
+  padding: 20px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+  color: var(--text);
+  text-decoration: none;
+
+  &:hover .today-btn {
+    filter: brightness(1.08);
+  }
+}
+
+.today-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.today-title {
+  font-size: 1.3rem;
+}
+
+.today-btn {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+.home-section {
+  margin-top: 40px;
+
+  h2 {
+    margin-bottom: 4px;
+  }
+}
+
+.section-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-bottom: 16px;
+
+  .progress-bar {
+    flex: 1 1 180px;
+    max-width: 260px;
+    margin: 0;
+  }
+
+  .progress-bar span {
+    background: var(--success);
+  }
+}
+
+.soon-label {
+  margin: 18px 0 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 4px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.level {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  &.basic { color: var(--success); }
+  &.intermediate { color: var(--warning); }
+  &.advanced { color: var(--danger); }
+}

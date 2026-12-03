@@ -1,0 +1,141 @@
+{
+  "title": "From Hello.java to machine code",
+  "nodeWidth": 150,
+  "bands": [
+    {
+      "label": "Compile time · JDK",
+      "from": 0,
+      "to": 110,
+      "tone": "blue"
+    },
+    {
+      "label": "Run time · JVM",
+      "from": 110,
+      "to": 330,
+      "tone": "green"
+    },
+    {
+      "label": "Hardware",
+      "from": 330,
+      "to": 430,
+      "tone": "yellow"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "label": "Hello.java",
+      "sub": "source code",
+      "x": 100,
+      "y": 55
+    },
+    {
+      "id": "javac",
+      "label": "javac",
+      "sub": "compiler",
+      "x": 300,
+      "y": 55
+    },
+    {
+      "id": "bytecode",
+      "label": "Hello.class",
+      "sub": "bytecode",
+      "x": 470,
+      "y": 55
+    },
+    {
+      "id": "loader",
+      "label": "Class loader",
+      "sub": "loads classes",
+      "x": 470,
+      "y": 165
+    },
+    {
+      "id": "verifier",
+      "label": "Verifier",
+      "sub": "checks bytecode",
+      "x": 300,
+      "y": 165
+    },
+    {
+      "id": "interpreter",
+      "label": "Interpreter",
+      "sub": "runs bytecode",
+      "x": 100,
+      "y": 165
+    },
+    {
+      "id": "jit",
+      "label": "JIT compiler",
+      "sub": "hot code → native",
+      "x": 300,
+      "y": 275
+    },
+    {
+      "id": "gc",
+      "label": "Garbage collector",
+      "sub": "frees the heap",
+      "x": 500,
+      "y": 275
+    },
+    {
+      "id": "cpu",
+      "label": "CPU · OS",
+      "sub": "machine code",
+      "x": 300,
+      "y": 380
+    }
+  ],
+  "steps": [
+    {
+      "from": "source",
+      "to": "javac",
+      "label": "javac Hello.java",
+      "text": "You write human-readable source code and run the compiler. javac checks syntax and types: errors found here are COMPILE-TIME errors.",
+      "code": "public class Hello {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n    }\n}"
+    },
+    {
+      "from": "javac",
+      "to": "bytecode",
+      "label": "Hello.class",
+      "text": "javac produces BYTECODE: instructions for a virtual machine, not for a real CPU. The same .class file works on Windows, Linux and macOS.",
+      "code": "// javap -c Hello\ngetstatic     java/lang/System.out\nldc           \"Hello, Java!\"\ninvokevirtual java/io/PrintStream.println"
+    },
+    {
+      "from": "bytecode",
+      "to": "loader",
+      "label": "java Hello",
+      "text": "The java launcher starts a JVM. The CLASS LOADER finds Hello.class and every class it needs (String, System…) and loads them into memory."
+    },
+    {
+      "from": "loader",
+      "to": "verifier",
+      "label": "verify",
+      "text": "The BYTECODE VERIFIER checks that the code is valid and safe: correct types, no illegal memory access, no broken jumps."
+    },
+    {
+      "from": "verifier",
+      "to": "interpreter",
+      "label": "execute",
+      "text": "The INTERPRETER starts executing the bytecode instruction by instruction. It starts quickly, but it is not the fastest way to run code."
+    },
+    {
+      "from": "interpreter",
+      "to": "jit",
+      "label": "hot method",
+      "text": "The JVM counts how often each method runs. Frequently used ('hot') methods are sent to the JIT (Just-In-Time) compiler."
+    },
+    {
+      "from": "jit",
+      "to": "cpu",
+      "label": "native code",
+      "text": "The JIT compiles hot code into optimized MACHINE CODE for this CPU. That is why Java apps get faster after a short warm-up."
+    },
+    {
+      "from": "jit",
+      "to": "gc",
+      "label": "unused objects",
+      "text": "Meanwhile, objects live in the HEAP. When they are no longer reachable, the GARBAGE COLLECTOR frees their memory automatically. No free() or delete like in C/C++."
+    }
+  ]
+}

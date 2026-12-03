@@ -1,0 +1,126 @@
+{
+  "title": "History & What Is Java",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Who created Java, and at which company?",
+      "options": [
+        "Anders Hejlsberg at Microsoft",
+        "James Gosling at Sun Microsystems",
+        "Larry Ellison at Oracle",
+        "Brendan Eich at Netscape"
+      ],
+      "answer": 1,
+      "explanation": "James Gosling led the Green Project at Sun Microsystems, which produced Oak, later renamed Java (released in 1995). Oracle bought Sun in 2010. Brendan Eich created JavaScript, a different language."
+    },
+    {
+      "id": 2,
+      "question": "What does the javac command produce?",
+      "options": [
+        "A native .exe file for the current operating system",
+        "A .jar file, automatically",
+        "JavaScript code",
+        ".class files that contain bytecode"
+      ],
+      "answer": 3,
+      "explanation": "javac compiles .java source files into .class files with bytecode, instructions for the JVM. Creating a JAR is a separate step (the jar tool, Maven or Gradle)."
+    },
+    {
+      "id": 3,
+      "question": "Why is Java called platform independent?",
+      "options": [
+        "Because the source is compiled to bytecode, and each operating system has its own JVM that can run that same bytecode",
+        "Because Java code is always interpreted line by line from the .java file",
+        "Because javac generates a different executable for every operating system at once",
+        "Because Java programs only run inside web browsers"
+      ],
+      "answer": 0,
+      "explanation": "Bytecode is the same everywhere; what changes is the JVM. That is the idea behind 'Write once, run anywhere'."
+    },
+    {
+      "id": 4,
+      "question": "What is the relationship between the JDK, the JRE and the JVM?",
+      "options": [
+        "The JVM contains the JDK, which contains the JRE",
+        "The JRE contains the JDK",
+        "The JDK contains the JRE, and the JRE contains the JVM",
+        "They are three independent products with nothing in common"
+      ],
+      "answer": 2,
+      "explanation": "JDK = JRE + development tools (javac, jar, jshell…). JRE = JVM + standard libraries. The JVM is the engine that executes bytecode."
+    },
+    {
+      "id": 5,
+      "question": "Which list contains ONLY Long-Term Support (LTS) versions?",
+      "options": [
+        "9, 10, 11, 12",
+        "8, 9, 17, 22",
+        "11, 16, 21, 24",
+        "8, 11, 17, 21, 25"
+      ],
+      "answer": 3,
+      "explanation": "Since 2018 there is a release every six months, and one every two years gets long-term support: 8, 11, 17, 21 and 25. Companies usually upgrade from one LTS to the next."
+    },
+    {
+      "id": 6,
+      "question": "Which of these is NOT a valid entry point for the classic 'java ClassName' launch?",
+      "code": "A) public static void main(String[] args)\nB) public static int main(String[] args)\nC) static public void main(String... args)\nD) public static void main(String args[])",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 1,
+      "explanation": "main must return void. The order of public/static can change, varargs (String...) is allowed, and the brackets can go after the parameter name (String args[]). A method that returns int compiles, but the JVM will not use it as the entry point."
+    },
+    {
+      "id": 7,
+      "question": "What does the JIT compiler do?",
+      "options": [
+        "It compiles .java files into .class files",
+        "It removes objects that are no longer used",
+        "It compiles frequently executed bytecode into optimized native machine code while the program runs",
+        "It downloads libraries from Maven Central"
+      ],
+      "answer": 2,
+      "explanation": "JIT means Just-In-Time. The JVM detects 'hot' methods and compiles them to machine code for the current CPU, which is why Java gets faster after warm-up. javac is the one that creates .class files."
+    },
+    {
+      "id": 8,
+      "question": "What does the garbage collector do?",
+      "options": [
+        "It automatically frees the memory of objects that are no longer reachable",
+        "It removes unused import statements",
+        "It deletes old .class files from disk",
+        "It compresses JAR files"
+      ],
+      "answer": 0,
+      "explanation": "Objects are created on the heap. When no reference can reach an object anymore, the garbage collector reclaims its memory. Java developers do not call free() or delete."
+    },
+    {
+      "id": 9,
+      "question": "What is Jakarta EE?",
+      "options": [
+        "A new JVM created by Eclipse",
+        "The set of enterprise Java specifications formerly called Java EE (J2EE), now managed by the Eclipse Foundation",
+        "A JavaScript framework",
+        "The new name of Java ME"
+      ],
+      "answer": 1,
+      "explanation": "Java EE was transferred to the Eclipse Foundation and renamed Jakarta EE. It defines specs like Servlets, JPA and CDI, implemented by servers such as WebLogic, WildFly and Payara. Its packages moved from javax.* to jakarta.*."
+    },
+    {
+      "id": 10,
+      "question": "What happens when you run 'java Hello.java' (Java 11 or later)?",
+      "options": [
+        "An error: you must always run javac first",
+        "javac creates Hello.class on disk and then runs it",
+        "The launcher compiles the single source file in memory and runs it, without creating a .class file",
+        "It opens jshell"
+      ],
+      "answer": 2,
+      "explanation": "Since Java 11, the java launcher can run a single-file program directly from source. It compiles in memory, so no .class file is left on disk. It is great for scripts and quick tests."
+    }
+  ]
+}

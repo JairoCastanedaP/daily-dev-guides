@@ -3,6 +3,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { ContentService } from './core/content.service';
 import { LanguageService } from './core/language.service';
+import { Section } from './core/models';
 
 type Theme = 'light' | 'dark';
 
@@ -17,12 +18,31 @@ export class App {
   protected readonly i18n = inject(LanguageService);
   protected readonly menuOpen = signal(false);
   protected readonly theme = signal<Theme>(this.initialTheme());
+  /** Sidebar sections that are expanded. The current section opens automatically. */
+  protected readonly expanded = signal<Set<string>>(new Set());
 
   constructor() {
     this.applyTheme(this.theme());
     inject(Router)
-      .events.pipe(filter((e) => e instanceof NavigationEnd))
-      .subscribe(() => this.menuOpen.set(false));
+      .events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe((e) => {
+        this.menuOpen.set(false);
+        const section = e.urlAfterRedirects.split(/[/?#]/)[1];
+        if (section) this.expanded.update((s) => new Set(s).add(section));
+      });
+  }
+
+  protected toggleSection(id: string): void {
+    this.expanded.update((s) => {
+      const next = new Set(s);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  protected readyCount(section: Section): number {
+    return section.topics.filter((t) => t.status === 'ready').length;
   }
 
   protected toggleTheme(): void {

@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    { "front": "bytecode", "back": "Instrucciones para la JVM, generadas por el compilador", "example": "javac turns source code into bytecode." },
+    { "front": "to compile", "back": "Compilar: traducir el código fuente a otra forma que una máquina pueda ejecutar", "example": "Compile the project before running the tests." },
+    { "front": "runtime", "back": "Tiempo de ejecución: el momento en que el programa corre (o el entorno que lo ejecuta)", "example": "This error only appears at runtime." },
+    { "front": "garbage collector", "back": "Recolector de basura: la parte de la JVM que libera la memoria de objetos sin uso", "example": "The garbage collector runs in the background." },
+    { "front": "backward compatible", "back": "Compatible hacia atrás: las versiones nuevas siguen funcionando con código de versiones anteriores", "example": "Java is famous for being backward compatible." },
+    { "front": "release cadence", "back": "Ritmo de publicación: cada cuánto salen versiones nuevas", "example": "Java has a six-month release cadence." },
+    { "front": "long-term support", "back": "Soporte a largo plazo: versión que recibe correcciones durante muchos años", "example": "We only upgrade to long-term support releases." },
+    { "front": "to launch", "back": "Lanzar / iniciar un programa", "example": "The java command launches the JVM." },
+    { "front": "warm-up", "back": "Calentamiento: el primer periodo de ejecución, antes de que el código esté optimizado", "example": "The service is slower during warm-up." },
+    { "front": "vendor", "back": "Proveedor: empresa que construye y vende o da soporte a un producto", "example": "Several vendors build OpenJDK distributions." }
+  ]
+}

@@ -21,22 +21,35 @@
 <div class="layout">
   <nav class="sidebar" [class.open]="menuOpen()" aria-label="Topics">
     @for (section of content.catalog().sections; track section.id) {
-      <p class="nav-section">{{ content.text(section, 'title') }}</p>
-      <ul>
-        @for (topic of section.topics; track topic.id) {
-          <li>
-            @if (topic.status === 'ready') {
-              <a [routerLink]="['/', section.id, topic.id]" routerLinkActive="active">{{
-                content.text(topic, 'title')
-              }}</a>
-            } @else {
-              <span class="nav-soon"
-                >{{ content.text(topic, 'title') }} <small>{{ i18n.t().soon }}</small></span
-              >
-            }
-          </li>
-        }
-      </ul>
+      @let open = expanded().has(section.id);
+      <button
+        type="button"
+        class="nav-section"
+        [class.open]="open"
+        [attr.aria-expanded]="open"
+        (click)="toggleSection(section.id)"
+      >
+        <span class="nav-chevron" aria-hidden="true">▸</span>
+        <span class="nav-section-title">{{ content.text(section, 'title') }}</span>
+        <span class="nav-count">{{ readyCount(section) }}/{{ section.topics.length }}</span>
+      </button>
+      @if (open) {
+        <ul>
+          @for (topic of section.topics; track topic.id) {
+            <li>
+              @if (topic.status === 'ready') {
+                <a [routerLink]="['/', section.id, topic.id]" routerLinkActive="active">{{
+                  content.text(topic, 'title')
+                }}</a>
+              } @else {
+                <span class="nav-soon"
+                  >{{ content.text(topic, 'title') }} <small>{{ i18n.t().soon }}</small></span
+                >
+              }
+            </li>
+          }
+        </ul>
+      }
     }
   </nav>
 
