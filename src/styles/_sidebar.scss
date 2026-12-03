@@ -1,0 +1,336 @@
+/* ==========================================================
+   Sidebar: a "study roadmap" with colored sections,
+   progress rings and a vertical track of topics.
+   Each .nav-group receives its accent color in --c.
+   ========================================================== */
+
+.sidebar {
+  position: sticky;
+  top: var(--topbar-h);
+  flex: 0 0 290px;
+  height: calc(100vh - var(--topbar-h));
+  overflow-y: auto;
+  padding: 16px 12px 32px;
+  border-right: 1px solid var(--border);
+  background:
+    radial-gradient(120% 60% at 0% 0%, var(--accent-soft) 0%, transparent 60%),
+    var(--surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ---------- Header: global progress ---------- */
+.nav-header {
+  display: grid;
+  gap: 8px;
+  margin: 0 4px 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.nav-header-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-header-bar {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hover);
+
+  span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  .published {
+    background: linear-gradient(90deg, var(--accent), #a371f7);
+    opacity: 0.45;
+  }
+
+  .done {
+    background: linear-gradient(90deg, var(--success), #7ee787);
+  }
+}
+
+.nav-header-stats {
+  font-size: 0.78rem;
+  color: var(--muted);
+
+  strong {
+    color: var(--text);
+  }
+}
+
+/* ---------- Section group ---------- */
+.nav-group {
+  --c: var(--accent);
+  position: relative;
+  margin-bottom: 4px;
+  border-radius: 14px;
+  transition: background 0.2s ease;
+
+  &.open {
+    background: color-mix(in srgb, var(--c) 7%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent);
+  }
+}
+
+.nav-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--c) 10%, transparent);
+
+    .nav-icon {
+      transform: translateY(-1px) rotate(-6deg) scale(1.05);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--c);
+    outline-offset: 2px;
+  }
+}
+
+.nav-icon {
+  display: grid;
+  flex: 0 0 34px;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent);
+  font-size: 1.05rem;
+  transition: transform 0.2s ease;
+}
+
+.nav-section-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-section-title {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-section-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Progress ring: track, published (soft) and completed (solid) */
+.nav-ring {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  transform: rotate(-90deg);
+
+  circle {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.4s ease;
+  }
+
+  .track {
+    stroke: var(--border);
+  }
+
+  .ready {
+    stroke: var(--c);
+    opacity: 0.35;
+  }
+
+  .done {
+    stroke: var(--c);
+  }
+
+  /* a zero-length arc would still paint a round cap dot */
+  .empty {
+    display: none;
+  }
+}
+
+.nav-chevron {
+  flex: 0 0 auto;
+  font-size: 1.1rem;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+
+  .nav-group.open & {
+    transform: rotate(90deg);
+    color: var(--c);
+  }
+}
+
+/* ---------- Topics: a vertical roadmap track ---------- */
+.nav-track {
+  position: relative;
+  margin: 2px 0 0;
+  padding: 2px 8px 10px 24px;
+  list-style: none;
+  animation: nav-slide 0.22s ease-out;
+
+  /* the rail */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    bottom: 16px;
+    left: 26px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--c) 60%, transparent),
+      color-mix(in srgb, var(--c) 10%, transparent)
+    );
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  a,
+  .nav-soon {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+      background: color-mix(in srgb, var(--c) 12%, transparent);
+      transform: translateX(2px);
+    }
+
+    &.active {
+      background: color-mix(in srgb, var(--c) 22%, var(--surface));
+      box-shadow:
+        inset 3px 0 0 var(--c),
+        0 4px 14px color-mix(in srgb, var(--c) 25%, transparent);
+      font-weight: 650;
+    }
+  }
+
+  .nav-soon {
+    color: var(--muted);
+    opacity: 0.75;
+  }
+}
+
+/* The node on the rail shows the status of each topic */
+.nav-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 0 14px;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 0.55rem;
+  font-weight: 900;
+  color: #fff;
+
+  .is-ready & {
+    border-color: var(--c);
+    background: var(--c);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent);
+  }
+
+  .is-done & {
+    border-color: var(--success);
+    background: var(--success);
+  }
+
+  .is-ready:has(a.active) & {
+    animation: nav-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes nav-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nav-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 0%, transparent);
+  }
+}
+
+/* ---------- Mobile: off-canvas drawer ---------- */
+@media (max-width: 860px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    z-index: 15;
+    width: min(320px, 88vw);
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 8px 0 30px rgb(0 0 0 / 0.25);
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-track,
+  .nav-node {
+    animation: none !important;
+  }
+}

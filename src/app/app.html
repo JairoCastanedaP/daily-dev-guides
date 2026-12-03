@@ -20,36 +20,76 @@
 
 <div class="layout">
   <nav class="sidebar" [class.open]="menuOpen()" aria-label="Topics">
+    @let tot = totals();
+    <div class="nav-header">
+      <span class="nav-header-title">🧭 {{ i18n.t().roadmap }}</span>
+      <div class="nav-header-bar" aria-hidden="true">
+        <span class="published" [style.width.%]="(tot.ready / tot.topics) * 100"></span>
+        <span class="done" [style.width.%]="(tot.done / tot.topics) * 100"></span>
+      </div>
+      <span class="nav-header-stats">
+        <strong>{{ tot.ready }}</strong>/{{ tot.topics }} {{ i18n.t().published }} ·
+        <strong>{{ tot.done }}</strong> {{ i18n.t().done }}
+      </span>
+    </div>
+
     @for (section of content.catalog().sections; track section.id) {
       @let open = expanded().has(section.id);
-      <button
-        type="button"
-        class="nav-section"
-        [class.open]="open"
-        [attr.aria-expanded]="open"
-        (click)="toggleSection(section.id)"
-      >
-        <span class="nav-chevron" aria-hidden="true">▸</span>
-        <span class="nav-section-title">{{ content.text(section, 'title') }}</span>
-        <span class="nav-count">{{ readyCount(section) }}/{{ section.topics.length }}</span>
-      </button>
-      @if (open) {
-        <ul>
-          @for (topic of section.topics; track topic.id) {
-            <li>
-              @if (topic.status === 'ready') {
-                <a [routerLink]="['/', section.id, topic.id]" routerLinkActive="active">{{
-                  content.text(topic, 'title')
-                }}</a>
-              } @else {
-                <span class="nav-soon"
-                  >{{ content.text(topic, 'title') }} <small>{{ i18n.t().soon }}</small></span
-                >
-              }
-            </li>
-          }
-        </ul>
-      }
+      @let m = meta(section);
+      @let ready = readyCount(section);
+      @let done = doneCount(section);
+      <div class="nav-group" [class.open]="open" [style.--c]="m.color">
+        <button
+          type="button"
+          class="nav-section"
+          [attr.aria-expanded]="open"
+          (click)="toggleSection(section.id)"
+        >
+          <span class="nav-icon" aria-hidden="true">{{ m.icon }}</span>
+          <span class="nav-section-text">
+            <span class="nav-section-title">{{ content.text(section, 'title') }}</span>
+            <span class="nav-section-sub">{{ ready }}/{{ section.topics.length }} · {{ done }} ✓</span>
+          </span>
+          <svg class="nav-ring" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="track" cx="12" cy="12" r="9" />
+            <circle
+              class="ready"
+              [class.empty]="ready === 0"
+              cx="12"
+              cy="12"
+              r="9"
+              [attr.stroke-dasharray]="arc(ready, section.topics.length)"
+            />
+            <circle
+              class="done"
+              [class.empty]="done === 0"
+              cx="12"
+              cy="12"
+              r="9"
+              [attr.stroke-dasharray]="arc(done, section.topics.length)"
+            />
+          </svg>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+
+        @if (open) {
+          <ul class="nav-track">
+            @for (topic of section.topics; track topic.id) {
+              @let isDoneTopic = isDone(section, topic);
+              <li [class]="topic.status === 'ready' ? (isDoneTopic ? 'is-done' : 'is-ready') : 'is-soon'">
+                <span class="nav-node" aria-hidden="true">{{ isDoneTopic ? '✓' : '' }}</span>
+                @if (topic.status === 'ready') {
+                  <a [routerLink]="['/', section.id, topic.id]" routerLinkActive="active">{{
+                    content.text(topic, 'title')
+                  }}</a>
+                } @else {
+                  <span class="nav-soon">{{ content.text(topic, 'title') }}</span>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
     }
   </nav>
 
