@@ -7,6 +7,7 @@ Bite-sized daily study guides on systems engineering, written in English, with e
 - Guides organized by **sections** and **topics**, one folder per topic.
 - Guides written in **Markdown** with Java syntax highlighting.
 - **English / Spanish** with a floating one-click language button.
+- **English practice:** phrases with audio (speech synthesis) and dialogues for daily work situations.
 - **Visual learning:** animated SVG illustrations, step-by-step flow animations and vocabulary flashcards.
 - A **10-question quiz** per topic: score, grade and a justification for every answer.
 - Best and last score saved in the browser (localStorage).
@@ -119,6 +120,18 @@ Paths are relative to the topic folder.
 Optional: `nodeWidth` (box width, default 230) and `bands` to draw colored stripes behind the nodes,
 e.g. layers or rings: `"bands": [{ "label": "Use Cases", "from": 220, "to": 330, "tone": "red" }]`
 (`tone`: `blue`, `green`, `red` or `yellow`).
+
+**Phrases with audio** — useful sentences with a 🔊 button (browser speech synthesis, normal or slow speed) and a "Meaning" toggle. Ideal for the English module:
+
+````md
+```widget
+{ "type": "phrases", "src": "phrases.json" }
+```
+````
+
+```json
+{ "title": "Stand-up phrases", "groups": [{ "title": "Yesterday", "phrases": [{ "en": "I fixed the bug.", "es": "Arreglé el bug.", "note": "optional" }] }] }
+```
 
 **Flashcards** — flip cards for vocabulary:
 

@@ -1245,7 +1245,7 @@
           "id": "daily-standup",
           "title": "The Daily Stand-up",
           "summary": "Talk about yesterday, today and blockers.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "La daily",

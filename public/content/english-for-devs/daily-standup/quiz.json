@@ -1,0 +1,125 @@
+{
+  "title": "The Daily Stand-up",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which sentence is correct for your 'yesterday' update?",
+      "options": [
+        "Yesterday I have fixed the login bug.",
+        "Yesterday I fixed the login bug.",
+        "Yesterday I fix the login bug.",
+        "Yesterday I was fix the login bug."
+      ],
+      "answer": 1,
+      "explanation": "With a past time expression like 'yesterday', English uses the past simple: fixed. The present perfect (have fixed) cannot go with a specific past time."
+    },
+    {
+      "id": 2,
+      "question": "You want to ask something about a ticket. What is the most natural sentence?",
+      "options": [
+        "I have a doubt about the ticket.",
+        "I have a doubt of the ticket.",
+        "I am in doubt with the ticket.",
+        "I have a question about the ticket."
+      ],
+      "answer": 3,
+      "explanation": "'Doubt' means you are not sure something is true or you don't believe it. To ask for information, say 'I have a question about…'. It is one of the most common mistakes of Spanish speakers ('tengo una duda')."
+    },
+    {
+      "id": 3,
+      "question": "Complete: \"Today I ___ on the payment integration.\"",
+      "options": [
+        "have worked",
+        "worked",
+        "'m working",
+        "was working"
+      ],
+      "answer": 2,
+      "explanation": "For something in progress or planned for today, use the present continuous: 'Today I'm working on…'. The other options talk about the past."
+    },
+    {
+      "id": 4,
+      "question": "Which sentence correctly reports a blocker?",
+      "options": [
+        "I'm blocked by the missing API contract.",
+        "I stay blocked for the contract.",
+        "I'm blocking because of the contract.",
+        "I have a block of the contract."
+      ],
+      "answer": 0,
+      "explanation": "'I'm blocked by…' means something is stopping you. 'I'm blocking' would mean that YOU are blocking someone else."
+    },
+    {
+      "id": 5,
+      "question": "In \"Actually, the bug was in the frontend\", what does 'actually' mean?",
+      "options": [
+        "Currently / nowadays",
+        "In fact / in reality",
+        "Usually",
+        "Finally"
+      ],
+      "answer": 1,
+      "explanation": "'Actually' is a false friend: it means 'en realidad', not 'actualmente'. To say 'actualmente', use 'currently' or 'right now'."
+    },
+    {
+      "id": 6,
+      "question": "What does \"Let's take this offline\" mean in a meeting?",
+      "options": [
+        "Let's turn off our computers.",
+        "Let's stop working for today.",
+        "Let's continue without internet.",
+        "Let's discuss this later, outside the meeting, only with the people involved."
+      ],
+      "answer": 3,
+      "explanation": "It is a polite way to stop a long discussion during the stand-up and continue it after, with only the people who need it."
+    },
+    {
+      "id": 7,
+      "question": "Complete: \"Yesterday I ___ the sprint planning.\"",
+      "options": [
+        "assisted to",
+        "assisted",
+        "attended",
+        "attended to"
+      ],
+      "answer": 2,
+      "explanation": "To go to a meeting is 'to attend' (no preposition). 'Assist' means to help someone. 'Attend to' means to deal with something, like 'attend to a customer'."
+    },
+    {
+      "id": 8,
+      "question": "A teammate asks: \"Can you share the spec?\" You decide right now to do it. What do you answer?",
+      "options": [
+        "Sure, I send it after the meeting.",
+        "Sure, I'll send it after the meeting.",
+        "Sure, I sent it after the meeting.",
+        "Sure, I have sent it after the meeting."
+      ],
+      "answer": 1,
+      "explanation": "For a decision or promise made at the moment of speaking, use 'will': 'I'll send it'. Present simple, past simple and present perfect don't work for a future promise."
+    },
+    {
+      "id": 9,
+      "question": "What is a 'heads-up'?",
+      "options": [
+        "An early warning or a piece of advance information",
+        "A meeting where everyone stands up",
+        "A type of blocker",
+        "A high-priority bug"
+      ],
+      "answer": 0,
+      "explanation": "'Just a quick heads-up: the demo moved to Friday' = a short warning so people can prepare."
+    },
+    {
+      "id": 10,
+      "question": "Which is the best stand-up update?",
+      "options": [
+        "So, yesterday, well, I opened the project, I read some code, I had lunch, then I continued reading, and…",
+        "I did things. Today more things.",
+        "Same as yesterday.",
+        "Yesterday I merged the validation PR. Today I'm starting the error handling. No blockers."
+      ],
+      "answer": 3,
+      "explanation": "A good update is short and focused on results: what you finished, what you will do and whether anything blocks you. It takes about 15 seconds."
+    }
+  ]
+}

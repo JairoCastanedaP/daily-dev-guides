@@ -983,3 +983,162 @@ a {
   &.intermediate { color: var(--warning); }
   &.advanced { color: var(--danger); }
 }
+
+/* ---------- Phrases widget (English module) ---------- */
+.phrase-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 8px;
+
+  .btn {
+    margin-left: auto;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+
+  button {
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--muted);
+    cursor: pointer;
+
+    &.on {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+}
+
+:root[data-theme='dark'] .segmented button.on {
+  color: #0f1218;
+}
+
+.phrase-group {
+  margin: 18px 0 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.phrase-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phrase {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &.speaking {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+}
+
+.speak-btn {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: scale(1.08);
+    border-color: var(--accent);
+  }
+
+  .speaking & {
+    animation: speak-pulse 1s ease-in-out infinite;
+  }
+}
+
+.phrase-body {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.phrase-en {
+  font-weight: 600;
+}
+
+.phrase-es {
+  color: var(--success);
+  font-size: 0.92rem;
+}
+
+.phrase-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.meaning-btn {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  padding: 4px 10px;
+  border: 1px dashed var(--border);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--muted);
+  cursor: pointer;
+
+  &.on {
+    border-style: solid;
+    border-color: var(--success);
+    color: var(--success);
+  }
+}
+
+@keyframes speak-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); }
+  50% { box-shadow: 0 0 0 6px var(--accent-soft); }
+}
+
+@media (max-width: 560px) {
+  .phrase {
+    flex-wrap: wrap;
+  }
+
+  /* text takes the full row; the Meaning button drops below it */
+  .phrase-body {
+    flex: 1 1 calc(100% - 60px);
+  }
+
+  .meaning-btn {
+    margin: 0 0 0 48px;
+  }
+}

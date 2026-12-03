@@ -1,0 +1,72 @@
+@let t = i18n.t();
+@if (book(); as b) {
+  <section class="widget phrases">
+    <div class="widget-title">
+      <span class="widget-tag">{{ t.phrases }}</span>
+      {{ b.title }}
+    </div>
+    <p class="muted small">{{ canSpeak ? t.phrasesHint : t.noAudio }}</p>
+    @if (audioFailed()) {
+      <p class="translation-note" role="status">{{ t.audioFailed }}</p>
+    }
+
+    <div class="phrase-toolbar">
+      @if (canSpeak) {
+        <span class="muted small">{{ t.speed }}</span>
+        <div class="segmented" role="group" [attr.aria-label]="t.speed">
+          <button type="button" [class.on]="speed() === 'normal'" (click)="speed.set('normal')">
+            {{ t.normal }}
+          </button>
+          <button type="button" [class.on]="speed() === 'slow'" (click)="speed.set('slow')">
+            🐢 {{ t.slow }}
+          </button>
+        </div>
+      }
+      <button class="btn" type="button" (click)="toggleAll()">
+        {{ revealed().size === total() ? t.hideAllMeanings : t.showAllMeanings }}
+      </button>
+    </div>
+
+    @for (group of b.groups; track group.title; let gi = $index) {
+      <h4 class="phrase-group">{{ group.title }}</h4>
+      <ul class="phrase-list">
+        @for (p of group.phrases; track p.en; let pi = $index) {
+          @let k = key(gi, pi);
+          <li class="phrase" [class.speaking]="speaking() === k">
+            @if (canSpeak) {
+              <button
+                type="button"
+                class="speak-btn"
+                [attr.aria-label]="t.listen + ': ' + p.en"
+                [title]="t.listen"
+                (click)="speak(p.en, k)"
+              >
+                {{ speaking() === k ? '🔉' : '🔊' }}
+              </button>
+            }
+            <div class="phrase-body">
+              <span class="phrase-en" lang="en">{{ p.en }}</span>
+              @if (revealed().has(k)) {
+                <span class="phrase-es">{{ p.es }}</span>
+                @if (p.note) {
+                  <span class="phrase-note">💡 {{ p.note }}</span>
+                }
+              }
+            </div>
+            <button
+              type="button"
+              class="meaning-btn"
+              [class.on]="revealed().has(k)"
+              [attr.aria-pressed]="revealed().has(k)"
+              (click)="toggle(k)"
+            >
+              {{ t.meaning }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+} @else if (book() === null) {
+  <p class="muted">{{ t.loadError }}</p>
+}

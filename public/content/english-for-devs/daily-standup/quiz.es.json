@@ -1,0 +1,125 @@
+{
+  "title": "La daily (stand-up)",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué oración es correcta para contar lo que hiciste ayer?",
+      "options": [
+        "Yesterday I have fixed the login bug.",
+        "Yesterday I fixed the login bug.",
+        "Yesterday I fix the login bug.",
+        "Yesterday I was fix the login bug."
+      ],
+      "answer": 1,
+      "explanation": "Con una expresión de tiempo pasado como 'yesterday', el inglés usa el past simple: fixed. El present perfect (have fixed) no puede ir con un momento pasado específico."
+    },
+    {
+      "id": 2,
+      "question": "Quieres preguntar algo sobre un ticket. ¿Cuál es la oración más natural?",
+      "options": [
+        "I have a doubt about the ticket.",
+        "I have a doubt of the ticket.",
+        "I am in doubt with the ticket.",
+        "I have a question about the ticket."
+      ],
+      "answer": 3,
+      "explanation": "'Doubt' significa que no estás seguro de que algo sea cierto o que no lo crees. Para pedir información se dice 'I have a question about…'. Es uno de los errores más comunes de los hispanohablantes ('tengo una duda')."
+    },
+    {
+      "id": 3,
+      "question": "Completa: \"Today I ___ on the payment integration.\"",
+      "options": [
+        "have worked",
+        "worked",
+        "'m working",
+        "was working"
+      ],
+      "answer": 2,
+      "explanation": "Para algo en curso o planeado para hoy se usa el present continuous: 'Today I'm working on…'. Las otras opciones hablan del pasado."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué oración reporta correctamente un bloqueo?",
+      "options": [
+        "I'm blocked by the missing API contract.",
+        "I stay blocked for the contract.",
+        "I'm blocking because of the contract.",
+        "I have a block of the contract."
+      ],
+      "answer": 0,
+      "explanation": "'I'm blocked by…' significa que algo te está deteniendo. 'I'm blocking' significaría que TÚ estás bloqueando a otra persona."
+    },
+    {
+      "id": 5,
+      "question": "En \"Actually, the bug was in the frontend\", ¿qué significa 'actually'?",
+      "options": [
+        "Actualmente / hoy en día",
+        "En realidad / de hecho",
+        "Normalmente",
+        "Finalmente"
+      ],
+      "answer": 1,
+      "explanation": "'Actually' es un falso amigo: significa 'en realidad', no 'actualmente'. Para decir 'actualmente' usa 'currently' o 'right now'."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué significa \"Let's take this offline\" en una reunión?",
+      "options": [
+        "Apaguemos los computadores.",
+        "Dejemos de trabajar por hoy.",
+        "Sigamos sin internet.",
+        "Hablemos de esto después, fuera de la reunión, solo con las personas involucradas."
+      ],
+      "answer": 3,
+      "explanation": "Es una forma educada de cortar una discusión larga durante la daily y continuarla después, solo con quienes la necesitan."
+    },
+    {
+      "id": 7,
+      "question": "Completa: \"Yesterday I ___ the sprint planning.\"",
+      "options": [
+        "assisted to",
+        "assisted",
+        "attended",
+        "attended to"
+      ],
+      "answer": 2,
+      "explanation": "Ir a una reunión es 'to attend' (sin preposición). 'Assist' significa ayudar a alguien. 'Attend to' significa ocuparse de algo, como 'attend to a customer'."
+    },
+    {
+      "id": 8,
+      "question": "Un compañero pregunta: \"Can you share the spec?\" Decides en ese momento hacerlo. ¿Qué respondes?",
+      "options": [
+        "Sure, I send it after the meeting.",
+        "Sure, I'll send it after the meeting.",
+        "Sure, I sent it after the meeting.",
+        "Sure, I have sent it after the meeting."
+      ],
+      "answer": 1,
+      "explanation": "Para una decisión o promesa hecha en el momento se usa 'will': 'I'll send it'. El presente simple, el past simple y el present perfect no sirven para una promesa futura."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué es un 'heads-up'?",
+      "options": [
+        "Un aviso anticipado o una información previa",
+        "Una reunión donde todos se ponen de pie",
+        "Un tipo de bloqueo",
+        "Un bug de alta prioridad"
+      ],
+      "answer": 0,
+      "explanation": "'Just a quick heads-up: the demo moved to Friday' = un aviso corto para que la gente se prepare."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es la mejor intervención en una daily?",
+      "options": [
+        "So, yesterday, well, I opened the project, I read some code, I had lunch, then I continued reading, and…",
+        "I did things. Today more things.",
+        "Same as yesterday.",
+        "Yesterday I merged the validation PR. Today I'm starting the error handling. No blockers."
+      ],
+      "answer": 3,
+      "explanation": "Una buena intervención es corta y se enfoca en resultados: qué terminaste, qué harás y si algo te bloquea. Toma unos 15 segundos."
+    }
+  ]
+}

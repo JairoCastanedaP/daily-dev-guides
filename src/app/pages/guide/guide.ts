@@ -9,6 +9,7 @@ import { MarkdownService } from '../../core/markdown.service';
 import { GuideSegment } from '../../core/models';
 import { FlashcardsWidget } from '../../widgets/flashcards/flashcards';
 import { FlowDiagramWidget } from '../../widgets/flow-diagram/flow-diagram';
+import { PhrasesWidget } from '../../widgets/phrases/phrases';
 
 type GuideState =
   | { status: 'loading' }
@@ -17,7 +18,7 @@ type GuideState =
 
 @Component({
   selector: 'app-guide',
-  imports: [RouterLink, FlowDiagramWidget, FlashcardsWidget],
+  imports: [RouterLink, FlowDiagramWidget, FlashcardsWidget, PhrasesWidget],
   templateUrl: './guide.html',
 })
 export class Guide {

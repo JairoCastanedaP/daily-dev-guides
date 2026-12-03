@@ -28,7 +28,7 @@ export interface Catalog {
 
 /* ---------- Guide segments and widgets ---------- */
 
-export type WidgetType = 'flow' | 'flashcards';
+export type WidgetType = 'flow' | 'flashcards' | 'phrases';
 
 export type GuideSegment =
   | { kind: 'html'; html: string }
@@ -80,6 +80,24 @@ export interface Flashcard {
 export interface FlashcardDeck {
   title: string;
   cards: Flashcard[];
+}
+
+/** A useful English phrase with its meaning, for the phrases widget. */
+export interface Phrase {
+  en: string;
+  es: string;
+  /** Optional grammar or usage note. */
+  note?: string;
+}
+
+export interface PhraseGroup {
+  title: string;
+  phrases: Phrase[];
+}
+
+export interface PhraseBook {
+  title: string;
+  groups: PhraseGroup[];
 }
 
 /* ---------- Quiz ---------- */

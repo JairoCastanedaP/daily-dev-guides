@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    { "front": "stand-up", "back": "A short daily team meeting", "example": "Our stand-up is at 9:30." },
+    { "front": "blocker", "back": "Something that stops you from continuing your work", "example": "The missing credentials are a blocker." },
+    { "front": "to pick up (a ticket)", "back": "To take a task and start working on it", "example": "I'll pick up the next ticket." },
+    { "front": "to wrap up", "back": "To finish something", "example": "Let's wrap up the meeting." },
+    { "front": "to follow up", "back": "To check something again later or give more information", "example": "I'll follow up with the QA team." },
+    { "front": "to sync up", "back": "To talk briefly to align on something", "example": "Can we sync up after lunch?" },
+    { "front": "to look into", "back": "To investigate", "example": "I'm looking into the timeout issue." },
+    { "front": "to run into", "back": "To find a problem unexpectedly", "example": "I ran into a problem with the migration." },
+    { "front": "heads-up", "back": "An early warning or advance notice", "example": "Thanks for the heads-up!" },
+    { "front": "on my side", "back": "From my part / regarding my work", "example": "No blockers on my side." }
+  ]
+}

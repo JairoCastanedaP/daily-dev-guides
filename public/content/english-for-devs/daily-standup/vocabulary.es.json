@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    { "front": "stand-up", "back": "Reunión diaria corta del equipo (la daily)", "example": "Our stand-up is at 9:30." },
+    { "front": "blocker", "back": "Bloqueo: algo que te impide continuar con tu trabajo", "example": "The missing credentials are a blocker." },
+    { "front": "to pick up (a ticket)", "back": "Tomar una tarea y empezar a trabajar en ella", "example": "I'll pick up the next ticket." },
+    { "front": "to wrap up", "back": "Terminar / cerrar algo", "example": "Let's wrap up the meeting." },
+    { "front": "to follow up", "back": "Hacer seguimiento: revisar algo después o dar más información", "example": "I'll follow up with the QA team." },
+    { "front": "to sync up", "back": "Hablar brevemente para alinearse en algo", "example": "Can we sync up after lunch?" },
+    { "front": "to look into", "back": "Investigar / revisar", "example": "I'm looking into the timeout issue." },
+    { "front": "to run into", "back": "Encontrarse con un problema de forma inesperada", "example": "I ran into a problem with the migration." },
+    { "front": "heads-up", "back": "Aviso anticipado", "example": "Thanks for the heads-up!" },
+    { "front": "on my side", "back": "De mi parte / en lo que me toca", "example": "No blockers on my side." }
+  ]
+}

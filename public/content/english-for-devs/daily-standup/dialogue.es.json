@@ -1,0 +1,90 @@
+{
+  "title": "Una daily real, turno por turno",
+  "nodeWidth": 210,
+  "nodes": [
+    {
+      "id": "ana",
+      "label": "Ana",
+      "sub": "Scrum Master",
+      "x": 150,
+      "y": 60
+    },
+    {
+      "id": "you",
+      "label": "Tú",
+      "sub": "Desarrollador backend",
+      "x": 450,
+      "y": 60
+    },
+    {
+      "id": "luis",
+      "label": "Luis",
+      "sub": "Desarrollador frontend",
+      "x": 150,
+      "y": 240
+    },
+    {
+      "id": "sara",
+      "label": "Sara",
+      "sub": "Product Owner",
+      "x": 450,
+      "y": 240
+    }
+  ],
+  "steps": [
+    {
+      "from": "ana",
+      "to": "you",
+      "label": "Let's get started!",
+      "text": "ANA: \"Good morning, everyone! Let's get started. Do you want to go first?\" — 💡 \"Let's get started\" = empecemos."
+    },
+    {
+      "from": "you",
+      "to": "ana",
+      "label": "Yesterday I finished…",
+      "text": "TÚ: \"Sure! Yesterday I finished the validation for the orders endpoint and opened a PR. Today I'm going to work on the error handling. No blockers on my side.\" — 💡 past simple → going to → bloqueos. 15 segundos, perfecto."
+    },
+    {
+      "from": "ana",
+      "to": "luis",
+      "label": "Over to you, Luis.",
+      "text": "ANA: \"Thanks! Luis, over to you.\" — 💡 \"Over to you\" pasa el turno con amabilidad."
+    },
+    {
+      "from": "luis",
+      "to": "you",
+      "label": "Could you share the spec?",
+      "text": "LUIS: \"Yesterday I worked on the checkout page. Today I'm integrating it with the new endpoint, but I'm blocked: I'm waiting for the API contract. Could you share the OpenAPI spec?\" — 💡 \"I'm blocked\" (no \"I'm blocking\")."
+    },
+    {
+      "from": "you",
+      "to": "luis",
+      "label": "Sure, I'll send it.",
+      "text": "TÚ: \"Sure, I'll send it right after the stand-up.\" — 💡 Usa WILL ('ll) para una promesa que haces en ese momento."
+    },
+    {
+      "from": "ana",
+      "to": "sara",
+      "label": "Anything to add?",
+      "text": "ANA: \"Sara, anything to add from the product side?\" — 💡 = ¿Algo que agregar desde producto?"
+    },
+    {
+      "from": "sara",
+      "to": "ana",
+      "label": "Just a quick heads-up…",
+      "text": "SARA: \"Just a quick heads-up: the client demo moved to Friday, so checkout is our top priority this week.\" — 💡 Un heads-up = un aviso anticipado."
+    },
+    {
+      "from": "luis",
+      "to": "ana",
+      "label": "What about the old flow…?",
+      "text": "LUIS: \"Then, should we keep the old checkout flow too? Because if we change the payment step, maybe the discounts…\" — El tema se está alargando y solo lo necesitan dos personas."
+    },
+    {
+      "from": "ana",
+      "to": "luis",
+      "label": "Let's take this offline.",
+      "text": "ANA: \"Good point, but let's take this offline. Can you and Sara sync up after the stand-up? Thanks, everyone!\" — 💡 Así la daily sigue siendo corta y se respeta el tiempo de todos."
+    }
+  ]
+}

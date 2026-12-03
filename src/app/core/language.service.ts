@@ -83,6 +83,18 @@ const TEXTS = {
     showAll: 'Show all',
     hideAll: 'Hide all',
     revealed: 'revealed',
+    phrases: 'Phrases',
+    phrasesHint: 'Press 🔊 to hear each phrase, repeat it out loud, then check the meaning.',
+    listen: 'Listen',
+    slow: 'Slow',
+    normal: 'Normal',
+    speed: 'Speed:',
+    meaning: 'Meaning',
+    showAllMeanings: 'Show all meanings',
+    hideAllMeanings: 'Hide all meanings',
+    noAudio: 'Your browser does not support speech, but you can still read the phrases.',
+    audioFailed:
+      'This browser has no English voice installed, so the audio cannot play. Try Chrome, Edge, Firefox or your phone.',
   },
   es: {
     switchTo: 'English',
@@ -158,6 +170,18 @@ const TEXTS = {
     showAll: 'Mostrar todas',
     hideAll: 'Ocultar todas',
     revealed: 'reveladas',
+    phrases: 'Frases',
+    phrasesHint: 'Presiona 🔊 para escuchar cada frase, repítela en voz alta y luego revisa el significado.',
+    listen: 'Escuchar',
+    slow: 'Lento',
+    normal: 'Normal',
+    speed: 'Velocidad:',
+    meaning: 'Significado',
+    showAllMeanings: 'Mostrar todos los significados',
+    hideAllMeanings: 'Ocultar todos los significados',
+    noAudio: 'Tu navegador no soporta audio de voz, pero igual puedes leer las frases.',
+    audioFailed:
+      'Este navegador no tiene una voz en inglés instalada, así que el audio no puede sonar. Prueba con Chrome, Edge, Firefox o tu celular.',
   },
 } as const;
 

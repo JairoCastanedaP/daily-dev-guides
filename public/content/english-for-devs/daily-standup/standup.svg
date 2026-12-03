@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="Inter, system-ui, sans-serif">
+  <title>The stand-up structure: yesterday, today and blockers, each with its grammar</title>
+  <style>
+    .pop { opacity: 0; animation: pop 0.6s ease-out forwards; }
+    .c1 { animation-delay: 0.2s; }
+    .c2 { animation-delay: 0.7s; }
+    .c3 { animation-delay: 1.2s; }
+    .ar { opacity: 0; animation: fade 0.4s ease-out forwards; }
+    .a1 { animation-delay: 0.55s; }
+    .a2 { animation-delay: 1.05s; }
+    .timer { stroke-dasharray: 113; stroke-dashoffset: 113; animation: tick 15s linear infinite; }
+    .title { fill: #e4e7ee; font-size: 16px; font-weight: 800; }
+    .sub { fill: #8a94ad; font-size: 12px; }
+    .icon { font-size: 22px; font-weight: 900; text-anchor: middle; }
+    .head { fill: #ffffff; font-size: 14px; font-weight: 800; letter-spacing: 1.5px; }
+    .gram { font-size: 11.5px; font-weight: 700; }
+    .ex { fill: #e4e7ee; font-size: 12.5px; font-style: italic; }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes tick { to { stroke-dashoffset: 0; } }
+  </style>
+
+  <rect width="640" height="320" rx="16" fill="#151b27"/>
+
+  <text x="24" y="38" class="title">The daily stand-up</text>
+  <text x="24" y="58" class="sub">about 15 minutes for the team · 60–90 seconds for you</text>
+
+  <!-- Timer -->
+  <circle cx="598" cy="42" r="18" fill="none" stroke="#2a3140" stroke-width="4"/>
+  <circle cx="598" cy="42" r="18" fill="none" stroke="#ffb547" stroke-width="4" stroke-linecap="round" class="timer" transform="rotate(-90 598 42)"/>
+  <text x="598" y="47" fill="#ffb547" font-size="12" font-weight="800" text-anchor="middle">15'</text>
+
+  <!-- Yesterday -->
+  <g class="pop c1">
+    <rect x="20" y="82" width="186" height="216" rx="14" fill="#18a37a" fill-opacity="0.14" stroke="#5fd0a8" stroke-width="2"/>
+    <circle cx="52" cy="114" r="18" fill="#18a37a"/>
+    <text x="52" y="122" class="icon" fill="#fff">✓</text>
+    <text x="80" y="120" class="head">YESTERDAY</text>
+    <text x="36" y="158" class="gram" fill="#5fd0a8">Past simple</text>
+    <text x="36" y="190" class="ex">I fixed…</text>
+    <text x="36" y="214" class="ex">I finished…</text>
+    <text x="36" y="238" class="ex">I reviewed…</text>
+    <text x="36" y="262" class="ex">I had a meeting…</text>
+  </g>
+
+  <text x="215" y="194" class="ar a1" fill="#8a94ad" font-size="18" font-weight="800" text-anchor="middle">›</text>
+
+  <!-- Today -->
+  <g class="pop c2">
+    <rect x="227" y="82" width="186" height="216" rx="14" fill="#4f7df3" fill-opacity="0.14" stroke="#86a6f8" stroke-width="2"/>
+    <circle cx="259" cy="114" r="18" fill="#4f7df3"/>
+    <text x="259" y="122" class="icon" fill="#fff">→</text>
+    <text x="287" y="120" class="head">TODAY</text>
+    <text x="243" y="158" class="gram" fill="#86a6f8">Present continuous ·</text>
+    <text x="243" y="174" class="gram" fill="#86a6f8">going to · will</text>
+    <text x="243" y="204" class="ex">I'm working on…</text>
+    <text x="243" y="228" class="ex">I'm going to…</text>
+    <text x="243" y="252" class="ex">I'll pair with…</text>
+  </g>
+
+  <text x="422" y="194" class="ar a2" fill="#8a94ad" font-size="18" font-weight="800" text-anchor="middle">›</text>
+
+  <!-- Blockers -->
+  <g class="pop c3">
+    <rect x="434" y="82" width="186" height="216" rx="14" fill="#e5534b" fill-opacity="0.14" stroke="#ff7b72" stroke-width="2"/>
+    <circle cx="466" cy="114" r="18" fill="#e5534b"/>
+    <text x="466" y="122" class="icon" fill="#fff">!</text>
+    <text x="494" y="120" class="head">BLOCKERS</text>
+    <text x="450" y="158" class="gram" fill="#ff7b72">Present</text>
+    <text x="450" y="190" class="ex">I'm blocked by…</text>
+    <text x="450" y="214" class="ex">I'm waiting for…</text>
+    <text x="450" y="238" class="ex">I need help with…</text>
+    <text x="450" y="262" class="ex">No blockers.</text>
+  </g>
+</svg>
