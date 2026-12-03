@@ -88,6 +88,8 @@ export interface Phrase {
   es: string;
   /** Optional grammar or usage note. */
   note?: string;
+  /** Optional pre-generated audio file, relative to the topic folder (e.g. "audio/x.mp3"). */
+  audio?: string;
 }
 
 export interface PhraseGroup {

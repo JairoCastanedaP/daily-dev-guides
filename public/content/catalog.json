@@ -1289,22 +1289,11 @@
           "id": "tech-interviews",
           "title": "Technical Interviews",
           "summary": "Introduce yourself and explain your decisions.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Entrevistas técnicas",
             "summary": "Preséntate y explica tus decisiones."
-          }
-        },
-        {
-          "id": "writing-docs",
-          "title": "Writing Documentation",
-          "summary": "READMEs, ADRs and clear technical writing.",
-          "status": "soon",
-          "level": "intermediate",
-          "es": {
-            "title": "Escribir documentación",
-            "summary": "READMEs, ADRs y escritura técnica clara."
           }
         }
       ]

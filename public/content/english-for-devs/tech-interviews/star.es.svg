@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Inter, system-ui, sans-serif">
+  <title>El método STAR: situación, tarea, acción y resultado, con un ejemplo</title>
+  <style>
+    .q { opacity: 0; animation: pop 0.5s ease-out forwards; }
+    .q1 { animation-delay: 0.1s; } .q2 { animation-delay: 0.5s; } .q3 { animation-delay: 0.9s; } .q4 { animation-delay: 1.3s; }
+    .big { font-size: 44px; font-weight: 900; }
+    .name { fill: #e4e7ee; font-size: 14px; font-weight: 800; }
+    .hint { fill: #8a94ad; font-size: 11px; }
+    .ex { fill: #e4e7ee; font-size: 12px; font-style: italic; }
+    @keyframes pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+  </style>
+
+  <rect width="640" height="300" rx="16" fill="#151b27"/>
+
+  <!-- S -->
+  <g class="q q1">
+    <rect x="16" y="16" width="300" height="128" rx="12" fill="#4f7df3" fill-opacity="0.14" stroke="#86a6f8"/>
+    <text x="32" y="68" class="big" fill="#86a6f8">S</text>
+    <text x="78" y="44" class="name">Situación</text>
+    <text x="78" y="60" class="hint">el contexto, en breve</text>
+    <text x="78" y="90" class="ex">"Our checkout API was</text>
+    <text x="78" y="106" class="ex">timing out during</text>
+    <text x="78" y="122" class="ex">Black Friday."</text>
+  </g>
+  <!-- T -->
+  <g class="q q2">
+    <rect x="324" y="16" width="300" height="128" rx="12" fill="#18a37a" fill-opacity="0.14" stroke="#5fd0a8"/>
+    <text x="340" y="68" class="big" fill="#5fd0a8">T</text>
+    <text x="386" y="44" class="name">Tarea</text>
+    <text x="386" y="60" class="hint">tu responsabilidad</text>
+    <text x="386" y="90" class="ex">"I was in charge of</text>
+    <text x="386" y="106" class="ex">bringing the response</text>
+    <text x="386" y="122" class="ex">time below 500 ms."</text>
+  </g>
+  <!-- A -->
+  <g class="q q3">
+    <rect x="16" y="156" width="300" height="128" rx="12" fill="#e3b341" fill-opacity="0.14" stroke="#e3b341"/>
+    <text x="32" y="208" class="big" fill="#e3b341">A</text>
+    <text x="78" y="184" class="name">Acción</text>
+    <text x="78" y="200" class="hint">lo que TÚ hiciste (usa "I")</text>
+    <text x="78" y="230" class="ex">"I profiled the service,</text>
+    <text x="78" y="246" class="ex">added Redis caching and</text>
+    <text x="78" y="262" class="ex">moved emails to Kafka."</text>
+  </g>
+  <!-- R -->
+  <g class="q q4">
+    <rect x="324" y="156" width="300" height="128" rx="12" fill="#3fb950" fill-opacity="0.14" stroke="#7ee787"/>
+    <text x="340" y="208" class="big" fill="#7ee787">R</text>
+    <text x="386" y="184" class="name">Resultado</text>
+    <text x="386" y="200" class="hint">el impacto, con números</text>
+    <text x="386" y="230" class="ex">"Latency dropped by 70%,</text>
+    <text x="386" y="246" class="ex">and we had zero downtime</text>
+    <text x="386" y="262" class="ex">that year."</text>
+  </g>
+</svg>

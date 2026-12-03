@@ -7,7 +7,7 @@ Bite-sized daily study guides on systems engineering, written in English, with e
 - Guides organized by **sections** and **topics**, one folder per topic.
 - Guides written in **Markdown** with Java syntax highlighting.
 - **English / Spanish** with a floating one-click language button.
-- **English practice:** phrases with audio (speech synthesis) and dialogues for daily work situations.
+- **English practice:** phrases with natural audio (Piper neural voice, browser speech as fallback) and dialogues for daily work situations.
 - **Visual learning:** animated SVG illustrations, step-by-step flow animations and vocabulary flashcards.
 - A **10-question quiz** per topic: score, grade and a justification for every answer.
 - Best and last score saved in the browser (localStorage).
@@ -132,6 +132,18 @@ e.g. layers or rings: `"bands": [{ "label": "Use Cases", "from": 220, "to": 330,
 ```json
 { "title": "Stand-up phrases", "groups": [{ "title": "Yesterday", "phrases": [{ "en": "I fixed the bug.", "es": "Arreglé el bug.", "note": "optional" }] }] }
 ```
+
+#### Natural audio for the phrases
+
+Each phrase can have a pre-generated MP3 recorded with **[Piper](https://github.com/rhasspy/piper)** (neural text-to-speech that runs locally) and the **LJSpeech** voice (public domain). If a phrase has no `audio` field, the widget falls back to the browser's speech synthesis.
+
+After adding or changing phrases, regenerate the audio (only new phrases are synthesized):
+
+```bash
+python3 scripts/generate_audio.py --piper /path/to/piper/piper --model /path/to/en_US-ljspeech-high.onnx
+```
+
+Requirements: the Piper binary (`piper_linux_x86_64.tar.gz` from the Piper releases), the voice files `en_US-ljspeech-high.onnx` and `.onnx.json` from [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/high), and GStreamer with `lamemp3enc` (`gst-launch-1.0`). The files go to `<topic>/audio/` and the script writes the `audio` field into `phrases.json` and `phrases.es.json`.
 
 **Flashcards** — flip cards for vocabulary:
 

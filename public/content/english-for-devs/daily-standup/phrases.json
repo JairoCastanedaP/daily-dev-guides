@@ -4,47 +4,137 @@
     {
       "title": "Opening and passing the turn",
       "phrases": [
-        { "en": "Good morning, everyone. Let's get started.", "es": "Buenos días a todos. Empecemos." },
-        { "en": "Who wants to go first?", "es": "¿Quién quiere empezar?" },
-        { "en": "I can go first.", "es": "Yo puedo empezar." },
-        { "en": "Over to you, Luis.", "es": "Te toca, Luis. / Te paso la palabra, Luis.", "note": "A friendly way to pass the turn." }
+        {
+          "en": "Good morning, everyone. Let's get started.",
+          "es": "Buenos días a todos. Empecemos.",
+          "audio": "audio/good-morning-everyone-let-s-get-started-675cff.mp3"
+        },
+        {
+          "en": "Who wants to go first?",
+          "es": "¿Quién quiere empezar?",
+          "audio": "audio/who-wants-to-go-first-ae4b16.mp3"
+        },
+        {
+          "en": "I can go first.",
+          "es": "Yo puedo empezar.",
+          "audio": "audio/i-can-go-first-f259ac.mp3"
+        },
+        {
+          "en": "Over to you, Luis.",
+          "es": "Te toca, Luis. / Te paso la palabra, Luis.",
+          "note": "A friendly way to pass the turn.",
+          "audio": "audio/over-to-you-luis-2b053a.mp3"
+        }
       ]
     },
     {
       "title": "Yesterday",
       "phrases": [
-        { "en": "Yesterday I finished the validation for the orders endpoint.", "es": "Ayer terminé la validación del endpoint de pedidos.", "note": "Past simple: finish → finished." },
-        { "en": "I worked on the login bug, but it's not done yet.", "es": "Trabajé en el bug del login, pero todavía no está terminado." },
-        { "en": "I reviewed two pull requests.", "es": "Revisé dos pull requests." },
-        { "en": "I had a meeting with the QA team about the release.", "es": "Tuve una reunión con el equipo de QA sobre el release.", "note": "Irregular verb: have → had." }
+        {
+          "en": "Yesterday I finished the validation for the orders endpoint.",
+          "es": "Ayer terminé la validación del endpoint de pedidos.",
+          "note": "Past simple: finish → finished.",
+          "audio": "audio/yesterday-i-finished-the-validation-for-the-orders-4824eb.mp3"
+        },
+        {
+          "en": "I worked on the login bug, but it's not done yet.",
+          "es": "Trabajé en el bug del login, pero todavía no está terminado.",
+          "audio": "audio/i-worked-on-the-login-bug-but-it-s-not-done-yet-f26d94.mp3"
+        },
+        {
+          "en": "I reviewed two pull requests.",
+          "es": "Revisé dos pull requests.",
+          "audio": "audio/i-reviewed-two-pull-requests-894c11.mp3"
+        },
+        {
+          "en": "I had a meeting with the QA team about the release.",
+          "es": "Tuve una reunión con el equipo de QA sobre el release.",
+          "note": "Irregular verb: have → had.",
+          "audio": "audio/i-had-a-meeting-with-the-qa-team-about-the-release-cc848e.mp3"
+        }
       ]
     },
     {
       "title": "Today",
       "phrases": [
-        { "en": "Today I'm going to work on the error handling.", "es": "Hoy voy a trabajar en el manejo de errores.", "note": "Going to = a plan you already decided." },
-        { "en": "I'm picking up the next ticket from the board.", "es": "Voy a tomar el siguiente ticket del tablero.", "note": "To pick up a ticket = to take it and start working on it." },
-        { "en": "I'll pair with Luis on the integration.", "es": "Voy a trabajar en pareja con Luis en la integración." },
-        { "en": "I'm planning to deploy to staging this afternoon.", "es": "Planeo desplegar en staging esta tarde." }
+        {
+          "en": "Today I'm going to work on the error handling.",
+          "es": "Hoy voy a trabajar en el manejo de errores.",
+          "note": "Going to = a plan you already decided.",
+          "audio": "audio/today-i-m-going-to-work-on-the-error-handling-687e24.mp3"
+        },
+        {
+          "en": "I'm picking up the next ticket from the board.",
+          "es": "Voy a tomar el siguiente ticket del tablero.",
+          "note": "To pick up a ticket = to take it and start working on it.",
+          "audio": "audio/i-m-picking-up-the-next-ticket-from-the-board-43aaed.mp3"
+        },
+        {
+          "en": "I'll pair with Luis on the integration.",
+          "es": "Voy a trabajar en pareja con Luis en la integración.",
+          "audio": "audio/i-ll-pair-with-luis-on-the-integration-e59d2a.mp3"
+        },
+        {
+          "en": "I'm planning to deploy to staging this afternoon.",
+          "es": "Planeo desplegar en staging esta tarde.",
+          "audio": "audio/i-m-planning-to-deploy-to-staging-this-afternoon-a25266.mp3"
+        }
       ]
     },
     {
       "title": "Blockers",
       "phrases": [
-        { "en": "No blockers on my side.", "es": "No tengo bloqueos." },
-        { "en": "I'm blocked by the missing API contract.", "es": "Estoy bloqueado porque falta el contrato de la API." },
-        { "en": "I'm waiting for access to the test database.", "es": "Estoy esperando acceso a la base de datos de pruebas." },
-        { "en": "I need some help with the Kafka configuration.", "es": "Necesito algo de ayuda con la configuración de Kafka." }
+        {
+          "en": "No blockers on my side.",
+          "es": "No tengo bloqueos.",
+          "audio": "audio/no-blockers-on-my-side-243308.mp3"
+        },
+        {
+          "en": "I'm blocked by the missing API contract.",
+          "es": "Estoy bloqueado porque falta el contrato de la API.",
+          "audio": "audio/i-m-blocked-by-the-missing-api-contract-9cd344.mp3"
+        },
+        {
+          "en": "I'm waiting for access to the test database.",
+          "es": "Estoy esperando acceso a la base de datos de pruebas.",
+          "audio": "audio/i-m-waiting-for-access-to-the-test-database-54134f.mp3"
+        },
+        {
+          "en": "I need some help with the Kafka configuration.",
+          "es": "Necesito algo de ayuda con la configuración de Kafka.",
+          "audio": "audio/i-need-some-help-with-the-kafka-configuration-959ec8.mp3"
+        }
       ]
     },
     {
       "title": "Closing and follow-ups",
       "phrases": [
-        { "en": "Let's take this offline.", "es": "Hablemos de esto después, fuera de la reunión.", "note": "Used when a topic is too long for the stand-up." },
-        { "en": "Can we sync up after the stand-up?", "es": "¿Podemos hablar después de la daily?" },
-        { "en": "I'll follow up on that by email.", "es": "Le haré seguimiento a eso por correo." },
-        { "en": "Just a quick heads-up: the demo moved to Friday.", "es": "Un aviso rápido: la demo se movió para el viernes." },
-        { "en": "Sorry, could you repeat that, please?", "es": "Perdón, ¿podrías repetir eso, por favor?" }
+        {
+          "en": "Let's take this offline.",
+          "es": "Hablemos de esto después, fuera de la reunión.",
+          "note": "Used when a topic is too long for the stand-up.",
+          "audio": "audio/let-s-take-this-offline-3a34bf.mp3"
+        },
+        {
+          "en": "Can we sync up after the stand-up?",
+          "es": "¿Podemos hablar después de la daily?",
+          "audio": "audio/can-we-sync-up-after-the-stand-up-56aa2f.mp3"
+        },
+        {
+          "en": "I'll follow up on that by email.",
+          "es": "Le haré seguimiento a eso por correo.",
+          "audio": "audio/i-ll-follow-up-on-that-by-email-0ab670.mp3"
+        },
+        {
+          "en": "Just a quick heads-up: the demo moved to Friday.",
+          "es": "Un aviso rápido: la demo se movió para el viernes.",
+          "audio": "audio/just-a-quick-heads-up-the-demo-moved-to-friday-8f6c0c.mp3"
+        },
+        {
+          "en": "Sorry, could you repeat that, please?",
+          "es": "Perdón, ¿podrías repetir eso, por favor?",
+          "audio": "audio/sorry-could-you-repeat-that-please-74e8a8.mp3"
+        }
       ]
     }
   ]

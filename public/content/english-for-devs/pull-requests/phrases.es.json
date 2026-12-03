@@ -7,20 +7,24 @@
         {
           "en": "This PR adds validation for expired discount codes.",
           "es": "Este PR agrega validación para los códigos de descuento vencidos.",
-          "note": "Presente simple: lo que hace el PR."
+          "note": "Presente simple: lo que hace el PR.",
+          "audio": "audio/this-pr-adds-validation-for-expired-discount-codes-8734a1.mp3"
         },
         {
           "en": "I moved the rule to the domain and added three tests.",
           "es": "Moví la regla al dominio y agregué tres pruebas.",
-          "note": "Past simple: lo que hiciste."
+          "note": "Past simple: lo que hiciste.",
+          "audio": "audio/i-moved-the-rule-to-the-domain-and-added-three-tes-78d17c.mp3"
         },
         {
           "en": "No breaking changes in the API.",
-          "es": "No hay cambios que rompan la API."
+          "es": "No hay cambios que rompan la API.",
+          "audio": "audio/no-breaking-changes-in-the-api-ad9925.mp3"
         },
         {
           "en": "This PR depends on #118, so please merge that one first.",
-          "es": "Este PR depende del #118, así que por favor hagan merge de ese primero."
+          "es": "Este PR depende del #118, así que por favor hagan merge de ese primero.",
+          "audio": "audio/this-pr-depends-on-118-so-please-merge-that-one-fi-304e7c.mp3"
         }
       ]
     },
@@ -29,15 +33,18 @@
       "phrases": [
         {
           "en": "We need this so that customers with expired codes can still pay.",
-          "es": "Necesitamos esto para que los clientes con códigos vencidos puedan pagar."
+          "es": "Necesitamos esto para que los clientes con códigos vencidos puedan pagar.",
+          "audio": "audio/we-need-this-so-that-customers-with-expired-codes-a59138.mp3"
         },
         {
           "en": "The current approach doesn't scale when the catalog grows.",
-          "es": "El enfoque actual no escala cuando crece el catálogo."
+          "es": "El enfoque actual no escala cuando crece el catálogo.",
+          "audio": "audio/the-current-approach-doesn-t-scale-when-the-catalo-ed309a.mp3"
         },
         {
           "en": "This closes JIRA-123.",
-          "es": "Esto cierra el ticket JIRA-123."
+          "es": "Esto cierra el ticket JIRA-123.",
+          "audio": "audio/this-closes-jira-123-114e34.mp3"
         }
       ]
     },
@@ -46,19 +53,23 @@
       "phrases": [
         {
           "en": "It's ready for review.",
-          "es": "Está listo para revisión."
+          "es": "Está listo para revisión.",
+          "audio": "audio/it-s-ready-for-review-452946.mp3"
         },
         {
           "en": "Could you take a look when you have a moment?",
-          "es": "¿Podrías revisarlo cuando tengas un momento?"
+          "es": "¿Podrías revisarlo cuando tengas un momento?",
+          "audio": "audio/could-you-take-a-look-when-you-have-a-moment-5db24b.mp3"
         },
         {
           "en": "Please pay special attention to the migration script.",
-          "es": "Por favor presta especial atención al script de migración."
+          "es": "Por favor presta especial atención al script de migración.",
+          "audio": "audio/please-pay-special-attention-to-the-migration-scri-c47979.mp3"
         },
         {
           "en": "It's still a draft. Early feedback is welcome.",
-          "es": "Todavía es un borrador. Se agradece feedback temprano."
+          "es": "Todavía es un borrador. Se agradece feedback temprano.",
+          "audio": "audio/it-s-still-a-draft-early-feedback-is-welcome-6ecbe1.mp3"
         }
       ]
     },
@@ -67,25 +78,30 @@
       "phrases": [
         {
           "en": "Good catch! Fixed in the last commit.",
-          "es": "¡Bien visto! Corregido en el último commit."
+          "es": "¡Bien visto! Corregido en el último commit.",
+          "audio": "audio/good-catch-fixed-in-the-last-commit-84320a.mp3"
         },
         {
           "en": "Could you clarify what you mean?",
-          "es": "¿Podrías aclarar a qué te refieres?"
+          "es": "¿Podrías aclarar a qué te refieres?",
+          "audio": "audio/could-you-clarify-what-you-mean-1db1e3.mp3"
         },
         {
           "en": "I see your point, but I'd prefer to keep it. What do you think?",
           "es": "Entiendo tu punto, pero preferiría dejarlo así. ¿Qué opinas?",
-          "note": "Forma cortés de no estar de acuerdo."
+          "note": "Forma cortés de no estar de acuerdo.",
+          "audio": "audio/i-see-your-point-but-i-d-prefer-to-keep-it-what-do-e502c8.mp3"
         },
         {
           "en": "Good idea. I'll handle it in a follow-up PR.",
-          "es": "Buena idea. Lo manejo en un PR posterior."
+          "es": "Buena idea. Lo manejo en un PR posterior.",
+          "audio": "audio/good-idea-i-ll-handle-it-in-a-follow-up-pr-730f82.mp3"
         },
         {
           "en": "I've addressed all the comments. Could you take another look?",
           "es": "Ya atendí todos los comentarios. ¿Podrías revisarlo de nuevo?",
-          "note": "address = atender / resolver (comentarios)."
+          "note": "address = atender / resolver (comentarios).",
+          "audio": "audio/i-ve-addressed-all-the-comments-could-you-take-ano-1ee754.mp3"
         }
       ]
     },
@@ -94,20 +110,24 @@
       "phrases": [
         {
           "en": "Looks good to me. Approved!",
-          "es": "Me parece bien. ¡Aprobado!"
+          "es": "Me parece bien. ¡Aprobado!",
+          "audio": "audio/looks-good-to-me-approved-3009c8.mp3"
         },
         {
           "en": "Nit: this variable name could be clearer.",
           "es": "Detalle menor: el nombre de esta variable podría ser más claro.",
-          "note": "nit = un comentario pequeño que no bloquea."
+          "note": "nit = un comentario pequeño que no bloquea.",
+          "audio": "audio/nit-this-variable-name-could-be-clearer-987e2c.mp3"
         },
         {
           "en": "What happens if the list is empty?",
-          "es": "¿Qué pasa si la lista está vacía?"
+          "es": "¿Qué pasa si la lista está vacía?",
+          "audio": "audio/what-happens-if-the-list-is-empty-7a472a.mp3"
         },
         {
           "en": "Could we add a test for this case?",
-          "es": "¿Podríamos agregar una prueba para este caso?"
+          "es": "¿Podríamos agregar una prueba para este caso?",
+          "audio": "audio/could-we-add-a-test-for-this-case-abc168.mp3"
         }
       ]
     }

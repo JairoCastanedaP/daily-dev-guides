@@ -4,46 +4,129 @@
     {
       "title": "Describing the symptom",
       "phrases": [
-        { "en": "The payment endpoint returns a 500 error.", "es": "El endpoint de pagos devuelve un error 500." },
-        { "en": "The app crashes when I open the settings page.", "es": "La app se cae cuando abro la página de configuración." },
-        { "en": "The request times out after thirty seconds.", "es": "La petición se agota (timeout) después de treinta segundos." },
-        { "en": "It only happens in production, not locally.", "es": "Solo pasa en producción, no en local." }
+        {
+          "en": "The payment endpoint returns a 500 error.",
+          "es": "El endpoint de pagos devuelve un error 500.",
+          "audio": "audio/the-payment-endpoint-returns-a-500-error-b05b7b.mp3"
+        },
+        {
+          "en": "The app crashes when I open the settings page.",
+          "es": "La app se cae cuando abro la página de configuración.",
+          "audio": "audio/the-app-crashes-when-i-open-the-settings-page-1866d8.mp3"
+        },
+        {
+          "en": "The request times out after thirty seconds.",
+          "es": "La petición se agota (timeout) después de treinta segundos.",
+          "audio": "audio/the-request-times-out-after-thirty-seconds-0b005e.mp3"
+        },
+        {
+          "en": "It only happens in production, not locally.",
+          "es": "Solo pasa en producción, no en local.",
+          "audio": "audio/it-only-happens-in-production-not-locally-3a8adc.mp3"
+        }
       ]
     },
     {
       "title": "Expected vs. actual",
       "phrases": [
-        { "en": "It should create the order, but nothing is saved.", "es": "Debería crear el pedido, pero no se guarda nada.", "note": "should = what is expected." },
-        { "en": "I expected a 404, but I got a 500.", "es": "Esperaba un 404, pero obtuve un 500." },
-        { "en": "The total is wrong: it shows 120 instead of 100.", "es": "El total está mal: muestra 120 en vez de 100." }
+        {
+          "en": "It should create the order, but nothing is saved.",
+          "es": "Debería crear el pedido, pero no se guarda nada.",
+          "note": "should = what is expected.",
+          "audio": "audio/it-should-create-the-order-but-nothing-is-saved-7dab8b.mp3"
+        },
+        {
+          "en": "I expected a 404, but I got a 500.",
+          "es": "Esperaba un 404, pero obtuve un 500.",
+          "audio": "audio/i-expected-a-404-but-i-got-a-500-b77a83.mp3"
+        },
+        {
+          "en": "The total is wrong: it shows 120 instead of 100.",
+          "es": "El total está mal: muestra 120 en vez de 100.",
+          "audio": "audio/the-total-is-wrong-it-shows-120-instead-of-100-5ac7b4.mp3"
+        }
       ]
     },
     {
       "title": "Reproducing it",
       "phrases": [
-        { "en": "I can reproduce it every time.", "es": "Lo puedo reproducir siempre." },
-        { "en": "It's intermittent: it happens about one in ten times.", "es": "Es intermitente: pasa más o menos una de cada diez veces." },
-        { "en": "Here are the steps to reproduce it.", "es": "Estos son los pasos para reproducirlo." },
-        { "en": "I can't reproduce it locally.", "es": "No lo puedo reproducir en local." }
+        {
+          "en": "I can reproduce it every time.",
+          "es": "Lo puedo reproducir siempre.",
+          "audio": "audio/i-can-reproduce-it-every-time-7de2e4.mp3"
+        },
+        {
+          "en": "It's intermittent: it happens about one in ten times.",
+          "es": "Es intermitente: pasa más o menos una de cada diez veces.",
+          "audio": "audio/it-s-intermittent-it-happens-about-one-in-ten-time-bf0a96.mp3"
+        },
+        {
+          "en": "Here are the steps to reproduce it.",
+          "es": "Estos son los pasos para reproducirlo.",
+          "audio": "audio/here-are-the-steps-to-reproduce-it-9380a2.mp3"
+        },
+        {
+          "en": "I can't reproduce it locally.",
+          "es": "No lo puedo reproducir en local.",
+          "audio": "audio/i-can-t-reproduce-it-locally-438f4b.mp3"
+        }
       ]
     },
     {
       "title": "Investigating (not sure yet)",
       "phrases": [
-        { "en": "It looks like it's related to yesterday's release.", "es": "Parece que está relacionado con el release de ayer.", "note": "Hedging: you are not 100% sure yet." },
-        { "en": "I suspect it's a timezone issue.", "es": "Sospecho que es un problema de zona horaria." },
-        { "en": "I'm still looking into it.", "es": "Todavía lo estoy investigando." },
-        { "en": "Let me check the logs and get back to you.", "es": "Déjame revisar los logs y te respondo." }
+        {
+          "en": "It looks like it's related to yesterday's release.",
+          "es": "Parece que está relacionado con el release de ayer.",
+          "note": "Hedging: you are not 100% sure yet.",
+          "audio": "audio/it-looks-like-it-s-related-to-yesterday-s-release-b4af3a.mp3"
+        },
+        {
+          "en": "I suspect it's a timezone issue.",
+          "es": "Sospecho que es un problema de zona horaria.",
+          "audio": "audio/i-suspect-it-s-a-timezone-issue-2565db.mp3"
+        },
+        {
+          "en": "I'm still looking into it.",
+          "es": "Todavía lo estoy investigando.",
+          "audio": "audio/i-m-still-looking-into-it-90bc4b.mp3"
+        },
+        {
+          "en": "Let me check the logs and get back to you.",
+          "es": "Déjame revisar los logs y te respondo.",
+          "audio": "audio/let-me-check-the-logs-and-get-back-to-you-6fb328.mp3"
+        }
       ]
     },
     {
       "title": "Root cause and fix",
       "phrases": [
-        { "en": "I found the root cause.", "es": "Encontré la causa raíz." },
-        { "en": "The discount wasn't handled when the code expired.", "es": "El descuento no se manejaba cuando el código expiraba.", "note": "Passive voice: focus on the system, not the person." },
-        { "en": "As a workaround, customers can remove the code.", "es": "Como solución temporal, los clientes pueden quitar el código." },
-        { "en": "I deployed a hotfix and added a test.", "es": "Desplegué un hotfix y agregué una prueba." },
-        { "en": "We rolled back the release.", "es": "Revertimos el release a la versión anterior." }
+        {
+          "en": "I found the root cause.",
+          "es": "Encontré la causa raíz.",
+          "audio": "audio/i-found-the-root-cause-75f3bc.mp3"
+        },
+        {
+          "en": "The discount wasn't handled when the code expired.",
+          "es": "El descuento no se manejaba cuando el código expiraba.",
+          "note": "Passive voice: focus on the system, not the person.",
+          "audio": "audio/the-discount-wasn-t-handled-when-the-code-expired-8da151.mp3"
+        },
+        {
+          "en": "As a workaround, customers can remove the code.",
+          "es": "Como solución temporal, los clientes pueden quitar el código.",
+          "audio": "audio/as-a-workaround-customers-can-remove-the-code-ac1c62.mp3"
+        },
+        {
+          "en": "I deployed a hotfix and added a test.",
+          "es": "Desplegué un hotfix y agregué una prueba.",
+          "audio": "audio/i-deployed-a-hotfix-and-added-a-test-94eb4a.mp3"
+        },
+        {
+          "en": "We rolled back the release.",
+          "es": "Revertimos el release a la versión anterior.",
+          "audio": "audio/we-rolled-back-the-release-3ffba9.mp3"
+        }
       ]
     }
   ]

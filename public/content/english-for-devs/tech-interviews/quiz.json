@@ -1,0 +1,125 @@
+{
+  "title": "Technical Interviews",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Complete: \"I've been working with Java ___ 2019.\"",
+      "options": [
+        "for",
+        "since",
+        "from",
+        "during"
+      ],
+      "answer": 1,
+      "explanation": "'Since' + a starting point (since 2019). 'For' + a duration (for six years). Both go with the present perfect."
+    },
+    {
+      "id": 2,
+      "question": "What does the STAR method stand for?",
+      "options": [
+        "Start, Talk, Ask, Repeat",
+        "Skills, Tools, Achievements, Roles",
+        "Summary, Technology, Architecture, Review",
+        "Situation, Task, Action, Result"
+      ],
+      "answer": 3,
+      "explanation": "STAR = Situation (context), Task (your responsibility), Action (what you did) and Result (the impact, ideally with numbers)."
+    },
+    {
+      "id": 3,
+      "question": "Complete: \"I'm very ___ in this position.\"",
+      "options": [
+        "interested",
+        "interesting",
+        "interest",
+        "interests"
+      ],
+      "answer": 0,
+      "explanation": "'Interested' describes how you feel. 'Interesting' describes something that causes interest: 'This position is interesting.'"
+    },
+    {
+      "id": 4,
+      "question": "Which is the best way to start your answer to \"Tell me about yourself\"?",
+      "options": [
+        "I was born in 1990 in a small town…",
+        "My hobbies are football and movies.",
+        "I'm a backend developer with six years of experience, mainly with Java and Spring Boot.",
+        "What do you want to know?"
+      ],
+      "answer": 2,
+      "explanation": "Start with your current professional profile (present), then your past experience, and finish with why you want this job (future)."
+    },
+    {
+      "id": 5,
+      "question": "You are asked about a technology you haven't used. What is the best answer?",
+      "options": [
+        "I don't know. (and stay silent)",
+        "Next question, please.",
+        "That's not important.",
+        "I haven't used it directly, but I've used RabbitMQ, which solves a similar problem. I'd approach it like this…"
+      ],
+      "answer": 3,
+      "explanation": "Be honest, connect it with something you know and reason out loud. Interviewers value how you think, not only what you already know."
+    },
+    {
+      "id": 6,
+      "question": "During live coding, what should you do?",
+      "options": [
+        "Stay silent until the code is finished.",
+        "Think out loud: \"First, I'd clarify the input. Then I'd start with a simple solution and improve it.\"",
+        "Say \"I need Google for this.\"",
+        "Say \"This is easy\" and start typing."
+      ],
+      "answer": 1,
+      "explanation": "Thinking out loud shows your reasoning, lets the interviewer help you and turns the exercise into a conversation."
+    },
+    {
+      "id": 7,
+      "question": "Why should you use \"I\" instead of only \"we\" in a STAR answer?",
+      "options": [
+        "To show your personal contribution to the result",
+        "Because 'we' is grammatically wrong",
+        "To sound more humble",
+        "Because interviewers don't like teams"
+      ],
+      "answer": 0,
+      "explanation": "The interviewer is evaluating you. 'We migrated the system' hides your role; 'I designed the migration plan' shows it. You can still mention the team."
+    },
+    {
+      "id": 8,
+      "question": "Complete: \"I ___ with Kafka in two projects.\"",
+      "options": [
+        "work",
+        "am working",
+        "have worked",
+        "working"
+      ],
+      "answer": 2,
+      "explanation": "Life experience without a specific time uses the present perfect: 'I have worked with Kafka in two projects.'"
+    },
+    {
+      "id": 9,
+      "question": "You didn't understand the question. What do you say?",
+      "options": [
+        "What?",
+        "Sorry, could you repeat the question, please?",
+        "Repeat.",
+        "I didn't understood."
+      ],
+      "answer": 1,
+      "explanation": "'Sorry, could you repeat the question, please?' is polite and completely normal. Note: 'didn't understood' is incorrect; after didn't, use the base verb."
+    },
+    {
+      "id": 10,
+      "question": "Which is a good question to ask the interviewer in a technical round?",
+      "options": [
+        "How many vacation days can I take in my first week?",
+        "Do I really have to work every day?",
+        "No, I don't have questions.",
+        "What does a typical day look like for the team?"
+      ],
+      "answer": 3,
+      "explanation": "Questions about the team, the process and the challenges show real interest. Salary and vacations are usually discussed in a separate conversation."
+    }
+  ]
+}

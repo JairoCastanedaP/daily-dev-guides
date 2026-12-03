@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    { "front": "background", "back": "Tu formación y experiencia previa", "example": "I have a background in banking systems." },
+    { "front": "achievement", "back": "Logro: algo importante que hiciste con éxito", "example": "My biggest achievement was the migration." },
+    { "front": "to be in charge of", "back": "Estar a cargo de algo", "example": "I was in charge of the payment API." },
+    { "front": "to lead (led)", "back": "Liderar un equipo o un proyecto", "example": "I led a team of three developers." },
+    { "front": "to walk someone through", "back": "Explicarle algo a alguien paso a paso", "example": "Can you walk me through your solution?" },
+    { "front": "to think out loud", "back": "Pensar en voz alta mientras resuelves un problema", "example": "Please think out loud while you code." },
+    { "front": "strength", "back": "Fortaleza: algo en lo que eres bueno", "example": "One of my strengths is debugging." },
+    { "front": "to handle", "back": "Manejar / gestionar algo", "example": "How do you handle tight deadlines?" },
+    { "front": "ownership", "back": "Asumir la responsabilidad de algo de principio a fin", "example": "I took ownership of the release process." },
+    { "front": "to be a good fit", "back": "Encajar bien con un rol o un equipo", "example": "I think I'd be a good fit for this team." }
+  ]
+}

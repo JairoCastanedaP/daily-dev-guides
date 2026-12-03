@@ -1,0 +1,71 @@
+{
+  "title": "A mock technical interview",
+  "nodeWidth": 210,
+  "nodes": [
+    { "id": "emma", "label": "Emma", "sub": "Engineering Manager", "x": 150, "y": 60 },
+    { "id": "you", "label": "You", "sub": "Candidate", "x": 450, "y": 60 },
+    { "id": "editor", "label": "Shared editor", "sub": "Live coding", "x": 300, "y": 240 }
+  ],
+  "steps": [
+    {
+      "from": "emma",
+      "to": "you",
+      "label": "Tell me about yourself.",
+      "text": "EMMA: \"Thanks for joining! To start, could you tell me a bit about yourself?\""
+    },
+    {
+      "from": "you",
+      "to": "emma",
+      "label": "Present → past → future",
+      "text": "YOU: \"Sure! I'm a backend developer with six years of experience, mainly with Java and Spring Boot. Currently, I build payment microservices at a fintech. Before that, I led a monolith migration. Now I'm looking for more ownership of the architecture, and that's why this role caught my attention.\" — 💡 present → past → future."
+    },
+    {
+      "from": "emma",
+      "to": "you",
+      "label": "A challenge you faced?",
+      "text": "EMMA: \"Great. Can you tell me about a difficult technical problem you solved?\" — 💡 This is a STAR question."
+    },
+    {
+      "from": "you",
+      "to": "emma",
+      "label": "Situation + Task",
+      "text": "YOU: \"Sure. Our checkout API was timing out during Black Friday. I was in charge of bringing the response time below 500 milliseconds.\" — 💡 S + T: context and your responsibility."
+    },
+    {
+      "from": "you",
+      "to": "emma",
+      "label": "Action + Result",
+      "text": "YOU: \"I profiled the service, added Redis caching and moved email sending to Kafka. As a result, latency dropped by 70%, and we had zero downtime that year.\" — 💡 A + R: use 'I' and give a number."
+    },
+    {
+      "from": "emma",
+      "to": "you",
+      "label": "Why Kafka?",
+      "text": "EMMA: \"Why did you choose Kafka and not RabbitMQ?\""
+    },
+    {
+      "from": "you",
+      "to": "emma",
+      "label": "It depends: trade-off",
+      "text": "YOU: \"Good question. RabbitMQ is simpler for task queues, but we needed to replay events, and Kafka keeps the history. We also had Kafka in the platform already, so it was a better fit.\" — 💡 Comparatives + reasons."
+    },
+    {
+      "from": "emma",
+      "to": "editor",
+      "label": "Coding exercise",
+      "text": "EMMA: \"Let's do a short exercise: find the first duplicated order ID in a list.\""
+    },
+    {
+      "from": "you",
+      "to": "editor",
+      "label": "Thinking out loud",
+      "text": "YOU: \"Let me make sure I understand: the list can be empty, right? My first idea is a nested loop, but that's O(n squared). If I used a HashSet, it would be O(n). I'll go with the set.\" — 💡 Clarify → simple idea → improve."
+    },
+    {
+      "from": "you",
+      "to": "emma",
+      "label": "My questions",
+      "text": "YOU: \"Thank you! I'd love to know: what does a typical day look like for the team, and how do you do code reviews?\" — 💡 Always have two or three questions ready."
+    }
+  ]
+}

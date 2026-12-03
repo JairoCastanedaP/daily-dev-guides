@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    { "front": "background", "back": "Your previous education and experience", "example": "I have a background in banking systems." },
+    { "front": "achievement", "back": "Something important you did successfully", "example": "My biggest achievement was the migration." },
+    { "front": "to be in charge of", "back": "To be responsible for something", "example": "I was in charge of the payment API." },
+    { "front": "to lead (led)", "back": "To guide a team or a project", "example": "I led a team of three developers." },
+    { "front": "to walk someone through", "back": "To explain something step by step", "example": "Can you walk me through your solution?" },
+    { "front": "to think out loud", "back": "To say your thoughts while you solve a problem", "example": "Please think out loud while you code." },
+    { "front": "strength", "back": "Something you are good at", "example": "One of my strengths is debugging." },
+    { "front": "to handle", "back": "To deal with or manage something", "example": "How do you handle tight deadlines?" },
+    { "front": "ownership", "back": "Taking responsibility for something from start to end", "example": "I took ownership of the release process." },
+    { "front": "to be a good fit", "back": "To match well with a role or a team", "example": "I think I'd be a good fit for this team." }
+  ]
+}

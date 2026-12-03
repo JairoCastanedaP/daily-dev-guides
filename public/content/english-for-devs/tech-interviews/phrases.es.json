@@ -1,0 +1,140 @@
+{
+  "title": "Frases para entrevistas",
+  "groups": [
+    {
+      "title": "Presentarte",
+      "phrases": [
+        {
+          "en": "I'm a backend developer with six years of experience.",
+          "es": "Soy desarrollador backend con seis años de experiencia.",
+          "note": "a/an antes de tu profesión.",
+          "audio": "audio/i-m-a-backend-developer-with-six-years-of-experien-d33d37.mp3"
+        },
+        {
+          "en": "I mainly work with Java, Spring Boot and Kafka.",
+          "es": "Trabajo principalmente con Java, Spring Boot y Kafka.",
+          "audio": "audio/i-mainly-work-with-java-spring-boot-and-kafka-d35fe1.mp3"
+        },
+        {
+          "en": "Currently, I build payment microservices for a fintech.",
+          "es": "Actualmente construyo microservicios de pagos para una fintech.",
+          "note": "currently = actualmente (no 'actually').",
+          "audio": "audio/currently-i-build-payment-microservices-for-a-fint-638226.mp3"
+        },
+        {
+          "en": "I'm looking for a role with more ownership of the architecture.",
+          "es": "Busco un rol con más responsabilidad sobre la arquitectura.",
+          "audio": "audio/i-m-looking-for-a-role-with-more-ownership-of-the-cbddba.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Hablar de tu experiencia",
+      "phrases": [
+        {
+          "en": "I've been working with Spring Boot since 2019.",
+          "es": "Trabajo con Spring Boot desde 2019.",
+          "note": "since + punto de inicio, con present perfect.",
+          "audio": "audio/i-ve-been-working-with-spring-boot-since-2019-6d2e16.mp3"
+        },
+        {
+          "en": "I've used Kafka in two production projects.",
+          "es": "He usado Kafka en dos proyectos en producción.",
+          "audio": "audio/i-ve-used-kafka-in-two-production-projects-867a2c.mp3"
+        },
+        {
+          "en": "I was in charge of migrating the monolith.",
+          "es": "Estuve a cargo de migrar el monolito.",
+          "audio": "audio/i-was-in-charge-of-migrating-the-monolith-161e88.mp3"
+        },
+        {
+          "en": "I led a team of three developers.",
+          "es": "Lideré un equipo de tres desarrolladores.",
+          "note": "Irregular: lead → led.",
+          "audio": "audio/i-led-a-team-of-three-developers-fc7deb.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Pensar en voz alta",
+      "phrases": [
+        {
+          "en": "Let me make sure I understand the problem.",
+          "es": "Déjame asegurarme de que entiendo el problema.",
+          "audio": "audio/let-me-make-sure-i-understand-the-problem-314183.mp3"
+        },
+        {
+          "en": "First, I'd start with a simple solution.",
+          "es": "Primero, empezaría con una solución simple.",
+          "audio": "audio/first-i-d-start-with-a-simple-solution-52489b.mp3"
+        },
+        {
+          "en": "This works, but it's O(n squared). Let me improve it.",
+          "es": "Esto funciona, pero es O(n al cuadrado). Déjame mejorarlo.",
+          "audio": "audio/this-works-but-it-s-o-n-squared-let-me-improve-it-8ddfb6.mp3"
+        },
+        {
+          "en": "If I had more time, I would add caching.",
+          "es": "Si tuviera más tiempo, agregaría caché.",
+          "note": "Segundo condicional.",
+          "audio": "audio/if-i-had-more-time-i-would-add-caching-2548e2.mp3"
+        },
+        {
+          "en": "The trade-off here is memory versus speed.",
+          "es": "El compromiso aquí es memoria contra velocidad.",
+          "audio": "audio/the-trade-off-here-is-memory-versus-speed-244caf.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Cuando no sabes o no entiendes",
+      "phrases": [
+        {
+          "en": "Sorry, could you repeat the question, please?",
+          "es": "Perdón, ¿podrías repetir la pregunta, por favor?",
+          "audio": "audio/sorry-could-you-repeat-the-question-please-597858.mp3"
+        },
+        {
+          "en": "That's a good question. Let me think for a moment.",
+          "es": "Buena pregunta. Déjame pensarlo un momento.",
+          "audio": "audio/that-s-a-good-question-let-me-think-for-a-moment-e27ce5.mp3"
+        },
+        {
+          "en": "I'm not one hundred percent sure, but my guess would be…",
+          "es": "No estoy cien por ciento seguro, pero mi suposición sería…",
+          "audio": "audio/i-m-not-one-hundred-percent-sure-but-my-guess-woul-5a4c9d.mp3"
+        },
+        {
+          "en": "I haven't used it directly, but I've worked with something similar.",
+          "es": "No lo he usado directamente, pero he trabajado con algo similar.",
+          "audio": "audio/i-haven-t-used-it-directly-but-i-ve-worked-with-so-b20d22.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Preguntarle al entrevistador",
+      "phrases": [
+        {
+          "en": "What does a typical day look like for the team?",
+          "es": "¿Cómo es un día típico para el equipo?",
+          "audio": "audio/what-does-a-typical-day-look-like-for-the-team-a2ae2c.mp3"
+        },
+        {
+          "en": "How do you do code reviews and deployments?",
+          "es": "¿Cómo hacen los code reviews y los despliegues?",
+          "audio": "audio/how-do-you-do-code-reviews-and-deployments-d3aebd.mp3"
+        },
+        {
+          "en": "What are the biggest technical challenges right now?",
+          "es": "¿Cuáles son los mayores retos técnicos en este momento?",
+          "audio": "audio/what-are-the-biggest-technical-challenges-right-no-817064.mp3"
+        },
+        {
+          "en": "What are the next steps in the process?",
+          "es": "¿Cuáles son los siguientes pasos del proceso?",
+          "audio": "audio/what-are-the-next-steps-in-the-process-596710.mp3"
+        }
+      ]
+    }
+  ]
+}

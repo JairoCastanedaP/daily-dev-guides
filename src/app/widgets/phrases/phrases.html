@@ -5,13 +5,14 @@
       <span class="widget-tag">{{ t.phrases }}</span>
       {{ b.title }}
     </div>
-    <p class="muted small">{{ canSpeak ? t.phrasesHint : t.noAudio }}</p>
+    @let audible = canSpeak || hasRecordings();
+    <p class="muted small">{{ audible ? t.phrasesHint : t.noAudio }}</p>
     @if (audioFailed()) {
       <p class="translation-note" role="status">{{ t.audioFailed }}</p>
     }
 
     <div class="phrase-toolbar">
-      @if (canSpeak) {
+      @if (audible) {
         <span class="muted small">{{ t.speed }}</span>
         <div class="segmented" role="group" [attr.aria-label]="t.speed">
           <button type="button" [class.on]="speed() === 'normal'" (click)="speed.set('normal')">
@@ -33,13 +34,13 @@
         @for (p of group.phrases; track p.en; let pi = $index) {
           @let k = key(gi, pi);
           <li class="phrase" [class.speaking]="speaking() === k">
-            @if (canSpeak) {
+            @if (p.audio || canSpeak) {
               <button
                 type="button"
                 class="speak-btn"
                 [attr.aria-label]="t.listen + ': ' + p.en"
                 [title]="t.listen"
-                (click)="speak(p.en, k)"
+                (click)="play(p, k)"
               >
                 {{ speaking() === k ? '🔉' : '🔊' }}
               </button>

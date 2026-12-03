@@ -1,0 +1,125 @@
+{
+  "title": "Entrevistas técnicas",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Completa: \"I've been working with Java ___ 2019.\"",
+      "options": [
+        "for",
+        "since",
+        "from",
+        "during"
+      ],
+      "answer": 1,
+      "explanation": "'Since' + un punto de inicio (since 2019). 'For' + una duración (for six years). Ambos van con el present perfect."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué significa el método STAR?",
+      "options": [
+        "Start, Talk, Ask, Repeat",
+        "Skills, Tools, Achievements, Roles",
+        "Summary, Technology, Architecture, Review",
+        "Situation, Task, Action, Result"
+      ],
+      "answer": 3,
+      "explanation": "STAR = Situation (contexto), Task (tu responsabilidad), Action (lo que hiciste) y Result (el impacto, idealmente con números)."
+    },
+    {
+      "id": 3,
+      "question": "Completa: \"I'm very ___ in this position.\"",
+      "options": [
+        "interested",
+        "interesting",
+        "interest",
+        "interests"
+      ],
+      "answer": 0,
+      "explanation": "'Interested' describe cómo te sientes. 'Interesting' describe algo que causa interés: 'This position is interesting.'"
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál es la mejor forma de empezar tu respuesta a \"Tell me about yourself\"?",
+      "options": [
+        "I was born in 1990 in a small town…",
+        "My hobbies are football and movies.",
+        "I'm a backend developer with six years of experience, mainly with Java and Spring Boot.",
+        "What do you want to know?"
+      ],
+      "answer": 2,
+      "explanation": "Empieza con tu perfil profesional actual (presente), luego tu experiencia anterior y termina con por qué quieres este trabajo (futuro)."
+    },
+    {
+      "id": 5,
+      "question": "Te preguntan por una tecnología que no has usado. ¿Cuál es la mejor respuesta?",
+      "options": [
+        "I don't know. (y quedarte en silencio)",
+        "Next question, please.",
+        "That's not important.",
+        "I haven't used it directly, but I've used RabbitMQ, which solves a similar problem. I'd approach it like this…"
+      ],
+      "answer": 3,
+      "explanation": "Sé honesto, conéctalo con algo que conoces y razona en voz alta. Los entrevistadores valoran cómo piensas, no solo lo que ya sabes."
+    },
+    {
+      "id": 6,
+      "question": "Durante el live coding, ¿qué deberías hacer?",
+      "options": [
+        "Quedarte en silencio hasta terminar el código.",
+        "Pensar en voz alta: \"First, I'd clarify the input. Then I'd start with a simple solution and improve it.\"",
+        "Decir \"I need Google for this.\"",
+        "Decir \"This is easy\" y empezar a escribir."
+      ],
+      "answer": 1,
+      "explanation": "Pensar en voz alta muestra tu razonamiento, permite que el entrevistador te ayude y convierte el ejercicio en una conversación."
+    },
+    {
+      "id": 7,
+      "question": "¿Por qué deberías usar \"I\" y no solo \"we\" en una respuesta STAR?",
+      "options": [
+        "Para mostrar tu aporte personal al resultado",
+        "Porque 'we' es gramaticalmente incorrecto",
+        "Para sonar más humilde",
+        "Porque a los entrevistadores no les gustan los equipos"
+      ],
+      "answer": 0,
+      "explanation": "Te están evaluando a ti. 'We migrated the system' esconde tu rol; 'I designed the migration plan' lo muestra. Igual puedes mencionar al equipo."
+    },
+    {
+      "id": 8,
+      "question": "Completa: \"I ___ with Kafka in two projects.\"",
+      "options": [
+        "work",
+        "am working",
+        "have worked",
+        "working"
+      ],
+      "answer": 2,
+      "explanation": "La experiencia de vida sin un momento específico usa el present perfect: 'I have worked with Kafka in two projects.'"
+    },
+    {
+      "id": 9,
+      "question": "No entendiste la pregunta. ¿Qué dices?",
+      "options": [
+        "What?",
+        "Sorry, could you repeat the question, please?",
+        "Repeat.",
+        "I didn't understood."
+      ],
+      "answer": 1,
+      "explanation": "'Sorry, could you repeat the question, please?' es cortés y totalmente normal. Ojo: 'didn't understood' es incorrecto; después de didn't va el verbo base."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es una buena pregunta para el entrevistador en una ronda técnica?",
+      "options": [
+        "How many vacation days can I take in my first week?",
+        "Do I really have to work every day?",
+        "No, I don't have questions.",
+        "What does a typical day look like for the team?"
+      ],
+      "answer": 3,
+      "explanation": "Las preguntas sobre el equipo, el proceso y los retos muestran interés real. El salario y las vacaciones suelen hablarse en una conversación aparte."
+    }
+  ]
+}
