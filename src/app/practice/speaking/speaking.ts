@@ -1,5 +1,6 @@
 import { Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { LanguageService, TextKey } from '../../core/language.service';
+import { PracticeProgressService } from '../practice-progress.service';
 import { PracticePhrase } from '../practice.models';
 import { AudioRecorder, Recording } from '../recorder';
 import { SpeakingResult, padWithSilence, scoreSpeaking } from '../scoring';
@@ -23,6 +24,7 @@ export class SpeakingTrainer {
 
   protected readonly i18n = inject(LanguageService);
   protected readonly engine = inject(SpeechEngineService);
+  private readonly progress = inject(PracticeProgressService);
   protected readonly modelSize = SPEECH_MODEL_SIZE_MB;
 
   protected readonly order = signal<number[]>([]);
@@ -127,6 +129,7 @@ export class SpeakingTrainer {
       this.transcript.set(text);
       this.result.set(result);
       this.saveBest(phrase.en, result.score);
+      this.progress.addXp(Math.round(result.score / 10));
       this.mode.set('result');
     } catch {
       this.micError.set('micUnknown');

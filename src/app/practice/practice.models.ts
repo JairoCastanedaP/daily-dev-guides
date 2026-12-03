@@ -8,3 +8,17 @@ export interface PracticePhrase {
   /** Absolute URL of the model recording, if any. */
   audioUrl?: string;
 }
+
+/** A vocabulary card (from the topics' vocabulary.json), used by the games. */
+export interface PracticeCard {
+  /** Unique key: topicId/front. */
+  key: string;
+  topicId: string;
+  /** The English word or expression. */
+  front: string;
+  /** Its meaning (English definition, or Spanish in the Spanish version). */
+  back: string;
+  example?: string;
+}
+
+export type GameId = 'quiz' | 'dictation' | 'builder' | 'gap' | 'memory' | 'review';

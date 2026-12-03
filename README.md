@@ -52,6 +52,22 @@ Notes:
 - The score measures how clearly the words were understood, not the accent.
 - In development builds the engine is exposed as `window.ddgSpeech` for manual testing.
 
+## English Practice (games)
+
+The **Games** tab reuses the phrases and vocabulary of the English topics (no extra content needed):
+
+| Game | What you do |
+| --- | --- |
+| 🧠 Daily Review | Spaced repetition (Leitner boxes): known cards come back later and later, forgotten ones tomorrow. Up to 10 new cards a day. |
+| ⚡ Quick Quiz | Choose the meaning of a word against a 15-second timer; streaks give bonus XP. |
+| 🎧 Dictation | Listen to the phrase (normal or slow) and type it; scored word by word. |
+| 🧩 Sentence Builder | Tap the shuffled words in the right order. |
+| ✏️ Fill the Gap | Choose the missing word of a phrase. |
+| 🃏 Memory Match | Match each word with its meaning. |
+
+Every activity (including speaking) gives **XP**. The page shows your **level**, **day streak** and **daily goal** (50 XP).
+Progress is stored in the browser (`localStorage`, key `ddg.practice.v1`).
+
 ## Content structure
 
 All the study content lives in `public/content`, so adding a topic does not require touching Angular code.
