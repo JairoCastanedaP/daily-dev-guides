@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    { "front": "loosely coupled", "back": "Poco acoplado: que depende muy poco de los demás", "example": "Events keep services loosely coupled." },
+    { "front": "bounded context", "back": "Contexto delimitado: frontera dentro de la cual un modelo de negocio y sus palabras tienen un solo significado", "example": "Each service matches a bounded context." },
+    { "front": "to scale out", "back": "Escalar horizontalmente: agregar más instancias para soportar más carga", "example": "We scale out only the order service." },
+    { "front": "eventual consistency", "back": "Consistencia eventual: los datos quedan consistentes después de un tiempo, no al instante", "example": "Stock is updated with eventual consistency." },
+    { "front": "fallback", "back": "Respuesta alternativa que se usa cuando algo falla", "example": "The circuit breaker returns a fallback." },
+    { "front": "to compensate", "back": "Compensar: deshacer el efecto de un paso anterior", "example": "The saga compensates by cancelling the order." },
+    { "front": "cascading failure", "back": "Fallo en cascada: un fallo que se propaga de un servicio a otros", "example": "Timeouts help prevent cascading failures." },
+    { "front": "observability", "back": "Observabilidad: qué tan bien entiendes un sistema a partir de sus logs, métricas y trazas", "example": "Without observability, debugging is a hunt." },
+    { "front": "granularity", "back": "Granularidad: qué tan grande o pequeña es cada pieza", "example": "Choose the right granularity for services." },
+    { "front": "to roll out", "back": "Desplegar o liberar algo de forma gradual a los usuarios", "example": "We rolled out the new payment service on Tuesday." }
+  ]
+}

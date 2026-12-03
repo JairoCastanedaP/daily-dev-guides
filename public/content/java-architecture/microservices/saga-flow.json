@@ -1,0 +1,56 @@
+{
+  "title": "Choreography saga: the payment fails and the steps are compensated",
+  "nodeWidth": 180,
+  "nodes": [
+    { "id": "order", "label": "Orders", "sub": "order-service", "x": 110, "y": 55 },
+    { "id": "kafka", "label": "Kafka", "sub": "event bus", "x": 300, "y": 175 },
+    { "id": "inventory", "label": "Inventory", "sub": "inventory-service", "x": 490, "y": 295 },
+    { "id": "payment", "label": "Payments", "sub": "payment-service", "x": 490, "y": 55 }
+  ],
+  "steps": [
+    {
+      "from": "order",
+      "to": "kafka",
+      "label": "OrderCreated",
+      "text": "Local transaction 1: order-service saves the order as PENDING and publishes OrderCreated."
+    },
+    {
+      "from": "kafka",
+      "to": "inventory",
+      "label": "OrderCreated",
+      "text": "Local transaction 2: inventory-service reserves the stock in its own database."
+    },
+    {
+      "from": "inventory",
+      "to": "kafka",
+      "label": "StockReserved",
+      "text": "It publishes StockReserved so the next step can start."
+    },
+    {
+      "from": "kafka",
+      "to": "payment",
+      "label": "StockReserved",
+      "text": "Local transaction 3: payment-service tries to charge the customer's card…"
+    },
+    {
+      "from": "payment",
+      "to": "kafka",
+      "label": "PaymentFailed ✕",
+      "text": "…but the card is declined. There is no global rollback, so payment-service publishes PaymentFailed."
+    },
+    {
+      "from": "kafka",
+      "to": "inventory",
+      "label": "PaymentFailed",
+      "text": "COMPENSATION: inventory-service reacts by releasing the reserved stock.",
+      "code": "inventory.release(event.orderId());"
+    },
+    {
+      "from": "kafka",
+      "to": "order",
+      "label": "PaymentFailed",
+      "text": "COMPENSATION: order-service marks the order as CANCELLED. Every service is consistent again, eventually.",
+      "code": "order.cancel(\"Payment declined\");"
+    }
+  ]
+}

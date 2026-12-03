@@ -1,0 +1,126 @@
+{
+  "title": "Microservicios",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué definición describe mejor una arquitectura de microservicios?",
+      "options": [
+        "Una aplicación grande dividida en paquetes de Java",
+        "Varios servicios que comparten la misma base de datos",
+        "Servicios pequeños, desplegables de forma independiente, organizados por capacidades de negocio y cada uno dueño de sus datos",
+        "Un framework frontend para construir componentes pequeños"
+      ],
+      "answer": 2,
+      "explanation": "Los microservicios son aplicaciones separadas, cada una enfocada en una capacidad de negocio, con sus propios datos y su propio ciclo de despliegue. Dividir paquetes dentro de una app sigue siendo un monolito."
+    },
+    {
+      "id": 2,
+      "question": "¿Por qué cada microservicio tiene su propia base de datos?",
+      "options": [
+        "Para mantener los servicios poco acoplados: cada uno es dueño de sus datos y los demás acceden solo por su API o sus eventos",
+        "Porque así las licencias de base de datos son más baratas",
+        "Porque las consultas SQL son más rápidas en bases pequeñas",
+        "Porque Spring Boot lo exige"
+      ],
+      "answer": 0,
+      "explanation": "Si dos servicios comparten tablas, un cambio en el esquema de uno puede romper al otro, y ya no se pueden desplegar de forma independiente. Ser dueño de los datos mantiene la frontera real."
+    },
+    {
+      "id": 3,
+      "question": "¿Cuál es el rol principal de un API Gateway?",
+      "options": [
+        "Almacenar los eventos del sistema",
+        "Ejecutar las migraciones de base de datos",
+        "Compilar todos los servicios juntos",
+        "Ser el único punto de entrada que enruta las peticiones a los servicios y maneja temas transversales como autenticación y límite de peticiones"
+      ],
+      "answer": 3,
+      "explanation": "Los clientes hablan con una sola dirección. El gateway (por ejemplo Spring Cloud Gateway) envía cada petición al servicio correcto y centraliza temas como seguridad, CORS y rate limiting."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué afirmación sobre comunicación síncrona vs. asíncrona es correcta?",
+      "options": [
+        "La comunicación asíncrona siempre es más rápida",
+        "Con eventos asíncronos el productor no espera a los consumidores, lo que reduce el acoplamiento temporal pero hace que los datos sean eventualmente consistentes",
+        "REST no se puede usar entre microservicios",
+        "Los eventos requieren que todos los servicios compartan una base de datos"
+      ],
+      "answer": 1,
+      "explanation": "Con eventos (Kafka, RabbitMQ) el consumidor puede incluso estar caído y procesar el mensaje después. El costo es que el sistema solo queda consistente cuando todos los consumidores procesaron el evento."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué hace un circuit breaker?",
+      "options": [
+        "Deja de llamar por un tiempo a un servicio que está fallando y devuelve un fallback, evitando fallos en cascada",
+        "Cifra el tráfico entre servicios",
+        "Balancea la carga entre instancias",
+        "Crea índices en la base de datos"
+      ],
+      "answer": 0,
+      "explanation": "Cuando fallan demasiadas llamadas, el circuito se 'abre' y las llamadas fallan rápido (o usan un fallback) en lugar de acumularse y agotar los hilos. Después de un tiempo vuelve a intentar. Resilience4j es la librería habitual en Java."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué es el patrón Saga?",
+      "options": [
+        "Un commit en dos fases entre varias bases de datos",
+        "Una librería de logs para microservicios",
+        "Una secuencia de transacciones locales donde cada paso publica un evento, y los fallos se deshacen con acciones de compensación",
+        "Un archivo de configuración del API Gateway"
+      ],
+      "answer": 2,
+      "explanation": "Sin una base de datos compartida no hay transacción global. Una saga coordina transacciones locales; si un paso falla, los pasos anteriores se compensan (por ejemplo, liberar stock o cancelar el pedido)."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué antipatrón muestra esta configuración?",
+      "code": "# order-service/application.yml\nspring.datasource.url: jdbc:postgresql://db:5432/shop\n\n# billing-service/application.yml\nspring.datasource.url: jdbc:postgresql://db:5432/shop\n\n-- ambos servicios leen y escriben la tabla \"orders\"",
+      "options": [
+        "Saga",
+        "CQRS",
+        "Strangler fig",
+        "Base de datos compartida: los servicios quedan acoplados a través de las mismas tablas"
+      ],
+      "answer": 3,
+      "explanation": "Dos servicios que usan el mismo esquema no pueden evolucionar ni desplegarse de forma independiente. billing-service debería obtener los datos de pedidos desde la API de order-service o desde sus eventos."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué es un 'monolito distribuido'?",
+      "options": [
+        "Un monolito desplegado en la nube",
+        "Servicios que se despliegan por separado pero están tan acoplados (BD compartida, largas cadenas de llamadas síncronas, publicaciones conjuntas) que deben cambiar y desplegarse juntos",
+        "Un monolito modular con módulos internos claros",
+        "Una sola función serverless"
+      ],
+      "answer": 1,
+      "explanation": "Tiene todos los costos de los microservicios (red, operación) y ninguno de sus beneficios (despliegues independientes). Es uno de los resultados más comunes de dividir mal un sistema."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué herramienta te ayuda a seguir una petición a través de varios servicios?",
+      "options": [
+        "Lombok",
+        "Flyway",
+        "Trazabilidad distribuida (Micrometer Tracing + Zipkin o Jaeger) con un trace id propagado en cada llamada",
+        "Checkstyle"
+      ],
+      "answer": 2,
+      "explanation": "Un trace id viaja con la petición en los headers HTTP y en los mensajes. Las herramientas de trazas muestran todo el recorrido y el tiempo en cada servicio, algo esencial para depurar."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuándo suele ser mejor un monolito (modular) que los microservicios?",
+      "options": [
+        "Un equipo pequeño construyendo un producto nuevo cuyas fronteras de dominio aún no están claras",
+        "Cientos de desarrolladores trabajando en el mismo producto",
+        "Partes del sistema que necesitan escalar de forma muy distinta",
+        "Equipos que deben publicar de forma independiente todos los días"
+      ],
+      "answer": 0,
+      "explanation": "Los microservicios son caros de operar y las fronteras equivocadas son costosas de corregir. Con un equipo pequeño y un dominio que evoluciona, un monolito modular es más simple; los módulos pueden volverse servicios más adelante."
+    }
+  ]
+}

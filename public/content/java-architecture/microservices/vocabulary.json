@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    { "front": "loosely coupled", "back": "Depending very little on each other", "example": "Events keep services loosely coupled." },
+    { "front": "bounded context", "back": "A clear boundary inside which a business model and its words have one meaning", "example": "Each service matches a bounded context." },
+    { "front": "to scale out", "back": "To add more instances to handle more load", "example": "We scale out only the order service." },
+    { "front": "eventual consistency", "back": "Data becomes consistent after some time, not immediately", "example": "Stock is updated with eventual consistency." },
+    { "front": "fallback", "back": "An alternative response used when something fails", "example": "The circuit breaker returns a fallback." },
+    { "front": "to compensate", "back": "To undo the effect of a previous step", "example": "The saga compensates by cancelling the order." },
+    { "front": "cascading failure", "back": "A failure that spreads from one service to others", "example": "Timeouts help prevent cascading failures." },
+    { "front": "observability", "back": "How well you can understand a system from its logs, metrics and traces", "example": "Without observability, debugging is a hunt." },
+    { "front": "granularity", "back": "How big or small each piece is", "example": "Choose the right granularity for services." },
+    { "front": "to roll out", "back": "To release something gradually to users", "example": "We rolled out the new payment service on Tuesday." }
+  ]
+}

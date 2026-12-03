@@ -1,0 +1,150 @@
+{
+  "title": "Crear un pedido: una llamada síncrona y luego eventos asíncronos",
+  "nodeWidth": 150,
+  "bands": [
+    {
+      "label": "Borde",
+      "from": 0,
+      "to": 105,
+      "tone": "blue"
+    },
+    {
+      "label": "Servicios",
+      "from": 105,
+      "to": 215,
+      "tone": "green"
+    },
+    {
+      "label": "Mensajería",
+      "from": 215,
+      "to": 315,
+      "tone": "yellow"
+    },
+    {
+      "label": "Consumidores asíncronos",
+      "from": 315,
+      "to": 425,
+      "tone": "red"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Cliente",
+      "sub": "Web · Móvil",
+      "x": 90,
+      "y": 52
+    },
+    {
+      "id": "gateway",
+      "label": "API Gateway",
+      "sub": "Spring Cloud Gateway",
+      "x": 300,
+      "y": 52
+    },
+    {
+      "id": "order",
+      "label": "Pedidos",
+      "sub": "order-service",
+      "x": 300,
+      "y": 160
+    },
+    {
+      "id": "customer",
+      "label": "Clientes",
+      "sub": "customer-service",
+      "x": 90,
+      "y": 160
+    },
+    {
+      "id": "orderdb",
+      "label": "BD Pedidos",
+      "sub": "PostgreSQL",
+      "x": 510,
+      "y": 160
+    },
+    {
+      "id": "kafka",
+      "label": "Kafka",
+      "sub": "topic: order-events",
+      "x": 300,
+      "y": 265
+    },
+    {
+      "id": "inventory",
+      "label": "Inventario",
+      "sub": "inventory-service",
+      "x": 150,
+      "y": 370
+    },
+    {
+      "id": "notification",
+      "label": "Notificaciones",
+      "sub": "notification-service",
+      "x": 450,
+      "y": 370
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "gateway",
+      "label": "POST /api/orders",
+      "text": "El cliente solo conoce UNA dirección: el API Gateway. Este revisa el token y decide qué servicio recibe la petición.",
+      "code": "{ \"customerId\": 42, \"amount\": 150.00 }"
+    },
+    {
+      "from": "gateway",
+      "to": "order",
+      "label": "enruta",
+      "text": "El gateway enruta /api/orders/** a order-service. El service discovery encuentra una instancia sana (puede haber varias).",
+      "code": "uri: lb://order-service"
+    },
+    {
+      "from": "order",
+      "to": "customer",
+      "label": "GET status (síncrono)",
+      "text": "order-service necesita una respuesta YA (¿este cliente puede comprar?), así que hace una llamada REST SÍNCRONA, protegida por un circuit breaker.",
+      "code": "customers.statusOf(command.customerId());"
+    },
+    {
+      "from": "customer",
+      "to": "order",
+      "label": "ACTIVE",
+      "text": "customer-service responde desde su propia base de datos. order-service nunca lee directamente la tabla de clientes."
+    },
+    {
+      "from": "order",
+      "to": "orderdb",
+      "label": "INSERT (local tx)",
+      "text": "order-service guarda el pedido en SU PROPIA base de datos, con estado PENDING. Es una transacción local.",
+      "code": "orders.save(Order.pending(command.customerId(), command.amount()));"
+    },
+    {
+      "from": "order",
+      "to": "kafka",
+      "label": "OrderCreated",
+      "text": "Publica un evento OrderCreated y NO espera a nadie. Ni siquiera sabe quién está escuchando.",
+      "code": "kafka.send(\"order-events\", key, new OrderCreatedEvent(...));"
+    },
+    {
+      "from": "order",
+      "to": "gateway",
+      "label": "201 Created",
+      "text": "El cliente recibe su respuesta de inmediato. El resto del trabajo ocurre en segundo plano: esto es consistencia eventual."
+    },
+    {
+      "from": "kafka",
+      "to": "inventory",
+      "label": "OrderCreated",
+      "text": "Mientras tanto, inventory-service consume el evento y reserva stock en su propia base de datos. Si estaba caído, se pone al día cuando vuelve.",
+      "code": "@KafkaListener(topics = \"order-events\", groupId = \"inventory-service\")"
+    },
+    {
+      "from": "kafka",
+      "to": "notification",
+      "label": "OrderCreated",
+      "text": "notification-service consume el MISMO evento de forma independiente y le envía un correo al cliente. Agregar un consumidor nuevo no requiere cambios en order-service."
+    }
+  ]
+}

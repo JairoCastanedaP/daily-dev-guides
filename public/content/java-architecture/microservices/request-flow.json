@@ -1,0 +1,82 @@
+{
+  "title": "Place an order: one synchronous call, then asynchronous events",
+  "nodeWidth": 150,
+  "bands": [
+    { "label": "Edge", "from": 0, "to": 105, "tone": "blue" },
+    { "label": "Services", "from": 105, "to": 215, "tone": "green" },
+    { "label": "Messaging", "from": 215, "to": 315, "tone": "yellow" },
+    { "label": "Async consumers", "from": 315, "to": 425, "tone": "red" }
+  ],
+  "nodes": [
+    { "id": "client", "label": "Client", "sub": "Web · Mobile", "x": 90, "y": 52 },
+    { "id": "gateway", "label": "API Gateway", "sub": "Spring Cloud Gateway", "x": 300, "y": 52 },
+    { "id": "order", "label": "Orders", "sub": "order-service", "x": 300, "y": 160 },
+    { "id": "customer", "label": "Customers", "sub": "customer-service", "x": 90, "y": 160 },
+    { "id": "orderdb", "label": "Orders DB", "sub": "PostgreSQL", "x": 510, "y": 160 },
+    { "id": "kafka", "label": "Kafka", "sub": "topic: order-events", "x": 300, "y": 265 },
+    { "id": "inventory", "label": "Inventory", "sub": "inventory-service", "x": 150, "y": 370 },
+    { "id": "notification", "label": "Notification", "sub": "notification-service", "x": 450, "y": 370 }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "gateway",
+      "label": "POST /api/orders",
+      "text": "The client only knows ONE address: the API Gateway. It checks the token and decides which service gets the request.",
+      "code": "{ \"customerId\": 42, \"amount\": 150.00 }"
+    },
+    {
+      "from": "gateway",
+      "to": "order",
+      "label": "route",
+      "text": "The gateway routes /api/orders/** to order-service. Service discovery finds a healthy instance (there may be several).",
+      "code": "uri: lb://order-service"
+    },
+    {
+      "from": "order",
+      "to": "customer",
+      "label": "GET status (sync)",
+      "text": "order-service needs an answer NOW (can this customer buy?), so it makes a SYNCHRONOUS REST call, protected by a circuit breaker.",
+      "code": "customers.statusOf(command.customerId());"
+    },
+    {
+      "from": "customer",
+      "to": "order",
+      "label": "ACTIVE",
+      "text": "customer-service answers from its own database. order-service never reads the customers table directly."
+    },
+    {
+      "from": "order",
+      "to": "orderdb",
+      "label": "INSERT (local tx)",
+      "text": "order-service saves the order in ITS OWN database, with status PENDING. This is a local transaction.",
+      "code": "orders.save(Order.pending(command.customerId(), command.amount()));"
+    },
+    {
+      "from": "order",
+      "to": "kafka",
+      "label": "OrderCreated",
+      "text": "It publishes an OrderCreated event and does NOT wait for anyone. It does not even know who is listening.",
+      "code": "kafka.send(\"order-events\", key, new OrderCreatedEvent(...));"
+    },
+    {
+      "from": "order",
+      "to": "gateway",
+      "label": "201 Created",
+      "text": "The client gets its answer immediately. The rest of the work happens in the background: this is eventual consistency."
+    },
+    {
+      "from": "kafka",
+      "to": "inventory",
+      "label": "OrderCreated",
+      "text": "Meanwhile, inventory-service consumes the event and reserves stock in its own database. If it was down, it catches up when it comes back.",
+      "code": "@KafkaListener(topics = \"order-events\", groupId = \"inventory-service\")"
+    },
+    {
+      "from": "kafka",
+      "to": "notification",
+      "label": "OrderCreated",
+      "text": "notification-service consumes the SAME event independently and emails the customer. Adding a new consumer requires no change in order-service."
+    }
+  ]
+}

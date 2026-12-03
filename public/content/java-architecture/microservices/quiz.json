@@ -1,0 +1,126 @@
+{
+  "title": "Microservices",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which definition best describes a microservices architecture?",
+      "options": [
+        "One large application split into Java packages",
+        "Several services that share the same database",
+        "Small, independently deployable services organized around business capabilities, each owning its own data",
+        "A frontend framework for building small components"
+      ],
+      "answer": 2,
+      "explanation": "Microservices are separate applications, each focused on one business capability, with its own data and its own deployment lifecycle. Splitting packages inside one app is still a monolith."
+    },
+    {
+      "id": 2,
+      "question": "Why does each microservice have its own database?",
+      "options": [
+        "To keep services loosely coupled: each one owns its data and others access it only through its API or events",
+        "Because database licenses are cheaper that way",
+        "Because SQL queries are faster in small databases",
+        "Because Spring Boot requires it"
+      ],
+      "answer": 0,
+      "explanation": "If two services share tables, a change in one schema can break the other, and they can no longer be deployed independently. Owning the data keeps the boundary real."
+    },
+    {
+      "id": 3,
+      "question": "What is the main role of an API Gateway?",
+      "options": [
+        "To store the events of the system",
+        "To run database migrations",
+        "To compile all the services together",
+        "To be the single entry point that routes requests to services and handles cross-cutting concerns like authentication and rate limiting"
+      ],
+      "answer": 3,
+      "explanation": "Clients talk to one address. The gateway (e.g. Spring Cloud Gateway) routes each request to the right service and centralizes concerns such as security, CORS and rate limiting."
+    },
+    {
+      "id": 4,
+      "question": "Which statement about synchronous vs. asynchronous communication is correct?",
+      "options": [
+        "Asynchronous communication is always faster",
+        "With asynchronous events the producer does not wait for consumers, which reduces temporal coupling but makes data eventually consistent",
+        "REST cannot be used between microservices",
+        "Events require all services to share a database"
+      ],
+      "answer": 1,
+      "explanation": "With events (Kafka, RabbitMQ) the consumer can even be down and process the message later. The trade-off is that the system is consistent only after all consumers have processed the event."
+    },
+    {
+      "id": 5,
+      "question": "What does a circuit breaker do?",
+      "options": [
+        "It stops calling a failing service for a while and returns a fallback, preventing cascading failures",
+        "It encrypts the traffic between services",
+        "It balances the load between instances",
+        "It creates indexes in the database"
+      ],
+      "answer": 0,
+      "explanation": "When too many calls fail, the circuit 'opens' and calls fail fast (or use a fallback) instead of piling up and exhausting threads. After a while it tries again. Resilience4j is the usual Java library."
+    },
+    {
+      "id": 6,
+      "question": "What is the Saga pattern?",
+      "options": [
+        "A two-phase commit across several databases",
+        "A logging library for microservices",
+        "A sequence of local transactions where each step publishes an event, and failures are undone with compensating actions",
+        "A configuration file for the API Gateway"
+      ],
+      "answer": 2,
+      "explanation": "Without a shared database there is no global transaction. A saga coordinates local transactions; if a step fails, previous steps are compensated (e.g. release stock, cancel the order)."
+    },
+    {
+      "id": 7,
+      "question": "Which anti-pattern does this setup show?",
+      "code": "# order-service/application.yml\nspring.datasource.url: jdbc:postgresql://db:5432/shop\n\n# billing-service/application.yml\nspring.datasource.url: jdbc:postgresql://db:5432/shop\n\n-- both services read and write the table \"orders\"",
+      "options": [
+        "Saga",
+        "CQRS",
+        "Strangler fig",
+        "Shared database: the services are coupled through the same tables"
+      ],
+      "answer": 3,
+      "explanation": "Two services using the same schema cannot evolve or be deployed independently. billing-service should get order data from order-service's API or from its events."
+    },
+    {
+      "id": 8,
+      "question": "What is a 'distributed monolith'?",
+      "options": [
+        "A monolith deployed in the cloud",
+        "Services that are deployed separately but are so coupled (shared DB, long chains of synchronous calls, shared releases) that they must change and deploy together",
+        "A modular monolith with clear internal modules",
+        "A single serverless function"
+      ],
+      "answer": 1,
+      "explanation": "It has all the costs of microservices (network, operations) and none of the benefits (independent deploys). It is one of the most common results of splitting a system badly."
+    },
+    {
+      "id": 9,
+      "question": "Which tool helps you follow one request across several services?",
+      "options": [
+        "Lombok",
+        "Flyway",
+        "Distributed tracing (Micrometer Tracing + Zipkin or Jaeger) with a trace id propagated in every call",
+        "Checkstyle"
+      ],
+      "answer": 2,
+      "explanation": "A trace id travels with the request through HTTP headers and messages. Tracing tools show the whole path and the time spent in each service, which is essential for debugging."
+    },
+    {
+      "id": 10,
+      "question": "When is a (modular) monolith usually a better choice than microservices?",
+      "options": [
+        "A small team building a new product whose domain boundaries are still unclear",
+        "Hundreds of developers working on the same product",
+        "Parts of the system that need very different scaling",
+        "Teams that must release independently every day"
+      ],
+      "answer": 0,
+      "explanation": "Microservices are expensive to operate and wrong boundaries are costly to fix. With a small team and an evolving domain, a modular monolith is simpler; modules can become services later."
+    }
+  ]
+}

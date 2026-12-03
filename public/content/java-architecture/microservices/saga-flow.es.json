@@ -1,0 +1,80 @@
+{
+  "title": "Saga por coreografía: el pago falla y los pasos se compensan",
+  "nodeWidth": 180,
+  "nodes": [
+    {
+      "id": "order",
+      "label": "Pedidos",
+      "sub": "order-service",
+      "x": 110,
+      "y": 55
+    },
+    {
+      "id": "kafka",
+      "label": "Kafka",
+      "sub": "bus de eventos",
+      "x": 300,
+      "y": 175
+    },
+    {
+      "id": "inventory",
+      "label": "Inventario",
+      "sub": "inventory-service",
+      "x": 490,
+      "y": 295
+    },
+    {
+      "id": "payment",
+      "label": "Pagos",
+      "sub": "payment-service",
+      "x": 490,
+      "y": 55
+    }
+  ],
+  "steps": [
+    {
+      "from": "order",
+      "to": "kafka",
+      "label": "OrderCreated",
+      "text": "Transacción local 1: order-service guarda el pedido como PENDING y publica OrderCreated."
+    },
+    {
+      "from": "kafka",
+      "to": "inventory",
+      "label": "OrderCreated",
+      "text": "Transacción local 2: inventory-service reserva el stock en su propia base de datos."
+    },
+    {
+      "from": "inventory",
+      "to": "kafka",
+      "label": "StockReserved",
+      "text": "Publica StockReserved para que pueda empezar el siguiente paso."
+    },
+    {
+      "from": "kafka",
+      "to": "payment",
+      "label": "StockReserved",
+      "text": "Transacción local 3: payment-service intenta cobrar la tarjeta del cliente…"
+    },
+    {
+      "from": "payment",
+      "to": "kafka",
+      "label": "PaymentFailed ✕",
+      "text": "…pero la tarjeta es rechazada. No hay rollback global, así que payment-service publica PaymentFailed."
+    },
+    {
+      "from": "kafka",
+      "to": "inventory",
+      "label": "PaymentFailed",
+      "text": "COMPENSACIÓN: inventory-service reacciona liberando el stock reservado.",
+      "code": "inventory.release(event.orderId());"
+    },
+    {
+      "from": "kafka",
+      "to": "order",
+      "label": "PaymentFailed",
+      "text": "COMPENSACIÓN: order-service marca el pedido como CANCELLED. Todos los servicios vuelven a ser consistentes, eventualmente.",
+      "code": "order.cancel(\"Payment declined\");"
+    }
+  ]
+}
