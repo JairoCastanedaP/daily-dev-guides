@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    { "front": "pull request", "back": "Solicitud para integrar tu rama, donde el equipo revisa el código", "example": "I opened a pull request for the fix." },
+    { "front": "to merge", "back": "Integrar / combinar una rama en otra", "example": "Merge it into develop after the review." },
+    { "front": "to rebase", "back": "Mover tus commits encima de la última versión de otra rama", "example": "Please rebase on develop before merging." },
+    { "front": "merge conflict", "back": "Conflicto: cuando Git no puede combinar automáticamente dos cambios en las mismas líneas", "example": "I fixed the merge conflict in the pom.xml." },
+    { "front": "reviewer", "back": "Revisor: la persona que lee y aprueba tu código", "example": "I added Laura as a reviewer." },
+    { "front": "to address (comments)", "back": "Atender / resolver algo", "example": "I've addressed all the comments." },
+    { "front": "nit", "back": "Detalle pequeño que no bloquea en una revisión", "example": "Just a nit: rename this method." },
+    { "front": "follow-up", "back": "Tarea o PR posterior que continúa el trabajo", "example": "Let's do it in a follow-up PR." },
+    { "front": "draft PR", "back": "PR en borrador: todavía no está listo para la revisión final", "example": "I opened it as a draft PR to get early feedback." },
+    { "front": "to squash", "back": "Combinar varios commits en uno solo", "example": "We squash the commits when merging." }
+  ]
+}

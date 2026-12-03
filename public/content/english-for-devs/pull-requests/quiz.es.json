@@ -1,0 +1,125 @@
+{
+  "title": "Escribir pull requests",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es el mejor título para un pull request?",
+      "options": [
+        "Changes",
+        "Fixed some stuff",
+        "Adding the validation for orders and some refactors",
+        "Add validation for expired discount codes"
+      ],
+      "answer": 3,
+      "explanation": "Un buen título es específico y usa el modo imperativo: 'Add…'. 'Changes' y 'Fixed some stuff' no dicen nada, y el tercero mezcla dos temas y usa -ing."
+    },
+    {
+      "id": 2,
+      "question": "Completa la frase de prueba: \"If applied, this commit will ___.\"",
+      "options": [
+        "Fixed the null check in DiscountService",
+        "Fix the null check in DiscountService",
+        "Fixing the null check in DiscountService",
+        "Fixes were done in DiscountService"
+      ],
+      "answer": 1,
+      "explanation": "Los mensajes de commit van en imperativo: 'Fix…'. Así completan la frase 'If applied, this commit will fix the null check…'."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué significa 'LGTM' en un code review?",
+      "options": [
+        "Looks good to me",
+        "Let's go to the meeting",
+        "Large green test matrix",
+        "Leave git to me"
+      ],
+      "answer": 0,
+      "explanation": "LGTM = 'Looks good to me' (me parece bien). Normalmente significa que el revisor aprueba el PR."
+    },
+    {
+      "id": 4,
+      "question": "Un revisor escribe: \"nit: rename 'd' to 'discount'\". ¿Qué es un 'nit'?",
+      "options": [
+        "Un error que bloquea y debe corregirse antes del merge",
+        "Una solicitud de funcionalidad nueva",
+        "Una sugerencia pequeña que no bloquea, sobre un detalle menor",
+        "Una prueba que falla"
+      ],
+      "answer": 2,
+      "explanation": "'Nit' viene de 'nitpick'. Marca un detalle pequeño (nombres, formato). Puedes corregirlo, pero no debería bloquear el merge."
+    },
+    {
+      "id": 5,
+      "question": "El revisor encontró un problema real. ¿Cuál es la mejor respuesta?",
+      "options": [
+        "OK.",
+        "Good catch! Fixed in a1b2c3d.",
+        "No.",
+        "I did what I wanted."
+      ],
+      "answer": 1,
+      "explanation": "'Good catch!' agradece al revisor, y señalar el commit (a1b2c3d) facilita verificar la corrección."
+    },
+    {
+      "id": 6,
+      "question": "¿Cómo dices 'Ya corregí las observaciones' en un PR?",
+      "options": [
+        "I corrected the observations.",
+        "I fixed the observances.",
+        "I made the remarks.",
+        "I've addressed the review comments."
+      ],
+      "answer": 3,
+      "explanation": "En una revisión, las 'observaciones' son 'comments' o 'feedback', y se 'address' (se atienden). 'Observations' suena a algo que viste o notaste."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué mensaje de Conventional Commits es correcto para la corrección de un bug?",
+      "options": [
+        "fix: handle expired discount codes",
+        "feat: handle expired discount codes",
+        "docs: handle expired discount codes",
+        "chore: handle expired discount codes"
+      ],
+      "answer": 0,
+      "explanation": "'fix' es para correcciones de bugs, 'feat' para funcionalidades nuevas, 'docs' para documentación y 'chore' para herramientas o dependencias."
+    },
+    {
+      "id": 8,
+      "question": "Completa: \"This PR depends ___ #45.\"",
+      "options": [
+        "of",
+        "from",
+        "on",
+        "in"
+      ],
+      "answer": 2,
+      "explanation": "El verbo es 'depend on'. 'Depends of' es una traducción literal de 'depende de' y es incorrecto."
+    },
+    {
+      "id": 9,
+      "question": "No estás de acuerdo con una sugerencia. ¿Qué escribes?",
+      "options": [
+        "You are wrong.",
+        "No, I won't change it.",
+        "Whatever.",
+        "I see your point, but I'd prefer to keep it because it's easier to test. What do you think?"
+      ],
+      "answer": 3,
+      "explanation": "Reconoce la idea ('I see your point'), da una razón ('because…') e invita a conversar ('What do you think?'). Así la revisión sigue siendo respetuosa."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué sección 'How to test' es la más útil?",
+      "options": [
+        "I tested it.",
+        "1. Start the app. 2. POST /api/orders with code SUMMER24. 3. Expect 201 and no discount applied.",
+        "It works on my machine.",
+        "Test it yourself."
+      ],
+      "answer": 1,
+      "explanation": "Pasos concretos y el resultado esperado permiten que revisores y QA verifiquen el cambio rápido, sin tener que preguntarte."
+    }
+  ]
+}

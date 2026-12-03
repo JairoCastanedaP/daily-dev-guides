@@ -1,0 +1,115 @@
+{
+  "title": "Frases para pull requests",
+  "groups": [
+    {
+      "title": "Describir tus cambios",
+      "phrases": [
+        {
+          "en": "This PR adds validation for expired discount codes.",
+          "es": "Este PR agrega validación para los códigos de descuento vencidos.",
+          "note": "Presente simple: lo que hace el PR."
+        },
+        {
+          "en": "I moved the rule to the domain and added three tests.",
+          "es": "Moví la regla al dominio y agregué tres pruebas.",
+          "note": "Past simple: lo que hiciste."
+        },
+        {
+          "en": "No breaking changes in the API.",
+          "es": "No hay cambios que rompan la API."
+        },
+        {
+          "en": "This PR depends on #118, so please merge that one first.",
+          "es": "Este PR depende del #118, así que por favor hagan merge de ese primero."
+        }
+      ]
+    },
+    {
+      "title": "Explicar el porqué",
+      "phrases": [
+        {
+          "en": "We need this so that customers with expired codes can still pay.",
+          "es": "Necesitamos esto para que los clientes con códigos vencidos puedan pagar."
+        },
+        {
+          "en": "The current approach doesn't scale when the catalog grows.",
+          "es": "El enfoque actual no escala cuando crece el catálogo."
+        },
+        {
+          "en": "This closes JIRA-123.",
+          "es": "Esto cierra el ticket JIRA-123."
+        }
+      ]
+    },
+    {
+      "title": "Pedir una revisión",
+      "phrases": [
+        {
+          "en": "It's ready for review.",
+          "es": "Está listo para revisión."
+        },
+        {
+          "en": "Could you take a look when you have a moment?",
+          "es": "¿Podrías revisarlo cuando tengas un momento?"
+        },
+        {
+          "en": "Please pay special attention to the migration script.",
+          "es": "Por favor presta especial atención al script de migración."
+        },
+        {
+          "en": "It's still a draft. Early feedback is welcome.",
+          "es": "Todavía es un borrador. Se agradece feedback temprano."
+        }
+      ]
+    },
+    {
+      "title": "Responder al feedback",
+      "phrases": [
+        {
+          "en": "Good catch! Fixed in the last commit.",
+          "es": "¡Bien visto! Corregido en el último commit."
+        },
+        {
+          "en": "Could you clarify what you mean?",
+          "es": "¿Podrías aclarar a qué te refieres?"
+        },
+        {
+          "en": "I see your point, but I'd prefer to keep it. What do you think?",
+          "es": "Entiendo tu punto, pero preferiría dejarlo así. ¿Qué opinas?",
+          "note": "Forma cortés de no estar de acuerdo."
+        },
+        {
+          "en": "Good idea. I'll handle it in a follow-up PR.",
+          "es": "Buena idea. Lo manejo en un PR posterior."
+        },
+        {
+          "en": "I've addressed all the comments. Could you take another look?",
+          "es": "Ya atendí todos los comentarios. ¿Podrías revisarlo de nuevo?",
+          "note": "address = atender / resolver (comentarios)."
+        }
+      ]
+    },
+    {
+      "title": "Como revisor",
+      "phrases": [
+        {
+          "en": "Looks good to me. Approved!",
+          "es": "Me parece bien. ¡Aprobado!"
+        },
+        {
+          "en": "Nit: this variable name could be clearer.",
+          "es": "Detalle menor: el nombre de esta variable podría ser más claro.",
+          "note": "nit = un comentario pequeño que no bloquea."
+        },
+        {
+          "en": "What happens if the list is empty?",
+          "es": "¿Qué pasa si la lista está vacía?"
+        },
+        {
+          "en": "Could we add a test for this case?",
+          "es": "¿Podríamos agregar una prueba para este caso?"
+        }
+      ]
+    }
+  ]
+}

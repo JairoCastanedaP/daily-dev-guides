@@ -1,0 +1,125 @@
+{
+  "title": "Writing Pull Requests",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which is the best pull request title?",
+      "options": [
+        "Changes",
+        "Fixed some stuff",
+        "Adding the validation for orders and some refactors",
+        "Add validation for expired discount codes"
+      ],
+      "answer": 3,
+      "explanation": "A good title is specific and uses the imperative mood: 'Add…'. 'Changes' and 'Fixed some stuff' say nothing, and the third one mixes two topics and uses -ing."
+    },
+    {
+      "id": 2,
+      "question": "Complete the test sentence: \"If applied, this commit will ___.\"",
+      "options": [
+        "Fixed the null check in DiscountService",
+        "Fix the null check in DiscountService",
+        "Fixing the null check in DiscountService",
+        "Fixes were done in DiscountService"
+      ],
+      "answer": 1,
+      "explanation": "Commit messages use the imperative: 'Fix…'. It completes the sentence 'If applied, this commit will fix the null check…'."
+    },
+    {
+      "id": 3,
+      "question": "What does 'LGTM' mean in a code review?",
+      "options": [
+        "Looks good to me",
+        "Let's go to the meeting",
+        "Large green test matrix",
+        "Leave git to me"
+      ],
+      "answer": 0,
+      "explanation": "LGTM = 'Looks good to me'. It usually means the reviewer approves the PR."
+    },
+    {
+      "id": 4,
+      "question": "A reviewer writes: \"nit: rename 'd' to 'discount'\". What is a 'nit'?",
+      "options": [
+        "A blocking error that must be fixed before merging",
+        "A new feature request",
+        "A small, non-blocking suggestion about a minor detail",
+        "A failing test"
+      ],
+      "answer": 2,
+      "explanation": "'Nit' comes from 'nitpick'. It marks a small detail (naming, formatting). You can fix it, but it should not block the merge."
+    },
+    {
+      "id": 5,
+      "question": "The reviewer found a real problem. What is the best reply?",
+      "options": [
+        "OK.",
+        "Good catch! Fixed in a1b2c3d.",
+        "No.",
+        "I did what I wanted."
+      ],
+      "answer": 1,
+      "explanation": "'Good catch!' thanks the reviewer, and pointing to the commit (a1b2c3d) makes it easy to verify the fix."
+    },
+    {
+      "id": 6,
+      "question": "How do you say 'Ya corregí las observaciones' in a PR?",
+      "options": [
+        "I corrected the observations.",
+        "I fixed the observances.",
+        "I made the remarks.",
+        "I've addressed the review comments."
+      ],
+      "answer": 3,
+      "explanation": "In a review, 'observaciones' are 'comments' or 'feedback', and you 'address' them. 'Observations' sounds like something you watched or noticed."
+    },
+    {
+      "id": 7,
+      "question": "Which Conventional Commits message is correct for a bug fix?",
+      "options": [
+        "fix: handle expired discount codes",
+        "feat: handle expired discount codes",
+        "docs: handle expired discount codes",
+        "chore: handle expired discount codes"
+      ],
+      "answer": 0,
+      "explanation": "'fix' is for bug fixes, 'feat' for new features, 'docs' for documentation and 'chore' for tooling or dependencies."
+    },
+    {
+      "id": 8,
+      "question": "Complete: \"This PR depends ___ #45.\"",
+      "options": [
+        "of",
+        "from",
+        "on",
+        "in"
+      ],
+      "answer": 2,
+      "explanation": "The verb is 'depend on'. 'Depends of' is a direct translation of 'depende de' and is incorrect."
+    },
+    {
+      "id": 9,
+      "question": "You disagree with a suggestion. What do you write?",
+      "options": [
+        "You are wrong.",
+        "No, I won't change it.",
+        "Whatever.",
+        "I see your point, but I'd prefer to keep it because it's easier to test. What do you think?"
+      ],
+      "answer": 3,
+      "explanation": "Acknowledge the idea ('I see your point'), give a reason ('because…') and invite discussion ('What do you think?'). It keeps the review respectful."
+    },
+    {
+      "id": 10,
+      "question": "Which 'How to test' section is the most useful?",
+      "options": [
+        "I tested it.",
+        "1. Start the app. 2. POST /api/orders with code SUMMER24. 3. Expect 201 and no discount applied.",
+        "It works on my machine.",
+        "Test it yourself."
+      ],
+      "answer": 1,
+      "explanation": "Concrete steps and the expected result let reviewers and QA verify the change quickly, without asking you."
+    }
+  ]
+}

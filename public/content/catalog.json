@@ -1267,7 +1267,7 @@
           "id": "pull-requests",
           "title": "Writing Pull Requests",
           "summary": "Titles, descriptions and commit messages.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Escribir pull requests",

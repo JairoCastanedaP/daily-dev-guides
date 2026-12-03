@@ -1,0 +1,72 @@
+{
+  "title": "From 'opened' to 'merged', comment by comment",
+  "nodeWidth": 210,
+  "nodes": [
+    { "id": "you", "label": "You", "sub": "Author", "x": 150, "y": 60 },
+    { "id": "laura", "label": "Laura", "sub": "Reviewer · Tech Lead", "x": 450, "y": 60 },
+    { "id": "ci", "label": "CI pipeline", "sub": "GitHub Actions", "x": 150, "y": 240 },
+    { "id": "marco", "label": "Marco", "sub": "QA engineer", "x": 450, "y": 240 }
+  ],
+  "steps": [
+    {
+      "from": "you",
+      "to": "ci",
+      "label": "git push",
+      "text": "You push the branch and open the PR: \"feat: add validation for expired discount codes\". The CI pipeline starts automatically."
+    },
+    {
+      "from": "ci",
+      "to": "you",
+      "label": "✓ All checks passed",
+      "text": "CI: \"✓ Build · ✓ Tests (128) · ✓ Quality gate\". Green checks first, then ask for a review."
+    },
+    {
+      "from": "you",
+      "to": "laura",
+      "label": "PTAL",
+      "text": "YOU: \"Hi Laura! It's ready for review. Could you take a look when you have a moment? Please pay special attention to the migration script.\" — 💡 PTAL = please take a look."
+    },
+    {
+      "from": "laura",
+      "to": "you",
+      "label": "What if the list is empty?",
+      "text": "LAURA: \"Nice work! Two comments: what happens if the discount list is empty? And nit: 'd' could be 'discount'.\" — 💡 'nit' = a small, non-blocking detail."
+    },
+    {
+      "from": "you",
+      "to": "laura",
+      "label": "Good catch!",
+      "text": "YOU: \"Good catch! It threw an exception. I've added a guard and a test. Renamed the variable too.\" — 💡 Present perfect for recent changes: I've added."
+    },
+    {
+      "from": "laura",
+      "to": "you",
+      "label": "Extract a class?",
+      "text": "LAURA: \"Should we extract the rule into a DiscountPolicy class?\""
+    },
+    {
+      "from": "you",
+      "to": "laura",
+      "label": "Follow-up PR",
+      "text": "YOU: \"Good idea, but it touches other services. I'd prefer to handle it in a follow-up PR to keep this one small. What do you think?\" — 💡 Polite disagreement + a proposal."
+    },
+    {
+      "from": "laura",
+      "to": "marco",
+      "label": "LGTM",
+      "text": "LAURA: \"Makes sense. LGTM! Marco, could you test it on staging?\" — 💡 LGTM = looks good to me."
+    },
+    {
+      "from": "marco",
+      "to": "you",
+      "label": "Tested on staging ✓",
+      "text": "MARCO: \"Tested on staging with SUMMER24 and two valid codes. Everything works as expected.\""
+    },
+    {
+      "from": "you",
+      "to": "ci",
+      "label": "Squash and merge",
+      "text": "YOU: \"Thanks, both! Merging now.\" The PR is squashed into one commit on develop and the ticket JIRA-123 closes automatically."
+    }
+  ]
+}
