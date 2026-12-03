@@ -1,0 +1,90 @@
+{
+  "title": "Follow one request through real hosts, IPs and ports",
+  "nodeWidth": 190,
+  "bands": [
+    { "label": "Internet", "from": 0, "to": 100, "tone": "red" },
+    { "label": "DMZ · 10.10.0.0/24", "from": 100, "to": 200, "tone": "blue" },
+    { "label": "App zone · 10.20.1.0/24", "from": 200, "to": 410, "tone": "green" },
+    { "label": "Data zone · 10.30.1.0/24", "from": 410, "to": 520, "tone": "yellow" }
+  ],
+  "nodes": [
+    { "id": "client", "label": "Browser", "sub": "shop.example.com", "x": 300, "y": 50 },
+    { "id": "lb", "label": "F5 BIG-IP", "sub": "VIP 10.10.0.10:443", "x": 300, "y": 150 },
+    { "id": "gateway", "label": "API Gateway", "sub": "gw01 · 10.20.1.10:8080", "x": 300, "y": 255 },
+    { "id": "orders1", "label": "ms_orders_1", "sub": "appnode01 · 10.20.1.21:8001", "x": 130, "y": 360 },
+    { "id": "orders2", "label": "ms_orders_2", "sub": "appnode02 · 10.20.1.22:8001", "x": 470, "y": 360 },
+    { "id": "oracle", "label": "Oracle 19c", "sub": "dbora01 · 10.30.1.50:1521", "x": 130, "y": 465 },
+    { "id": "kafka", "label": "Kafka", "sub": "10.30.1.61-63:9092", "x": 470, "y": 465 }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "lb",
+      "label": "HTTPS :443",
+      "text": "DNS resolves shop.example.com to the public address of the F5, which forwards to the virtual IP (VIP) 10.10.0.10. The TLS certificate lives here, so traffic inside the data center can be plain HTTP (or re-encrypted).",
+      "code": "POST https://shop.example.com/api/orders"
+    },
+    {
+      "from": "lb",
+      "to": "gateway",
+      "label": "HTTP :8080",
+      "text": "The firewall only allows the load balancer to reach the gateway on port 8080. Nobody from the Internet can talk to the application servers directly."
+    },
+    {
+      "from": "gateway",
+      "to": "orders1",
+      "label": "10.20.1.21:8001",
+      "text": "The gateway matches /api/orders/** and picks an instance of order-service with round robin. This time it is ms_orders_1, a WebLogic managed server on appnode01.",
+      "code": "uri: lb://order-service   # instances: 10.20.1.21:8001, 10.20.1.22:8001"
+    },
+    {
+      "from": "orders1",
+      "to": "oracle",
+      "label": "JDBC :1521",
+      "text": "order-service takes a connection from the WebLogic data source pool (JNDI jdbc/OrdersDS) and runs the INSERT in its own pluggable database, ORDERSPDB.",
+      "code": "jdbc:oracle:thin:@//10.30.1.50:1521/ORDERSPDB"
+    },
+    {
+      "from": "oracle",
+      "to": "orders1",
+      "label": "COMMIT",
+      "text": "Oracle commits the local transaction and returns the generated id."
+    },
+    {
+      "from": "orders1",
+      "to": "kafka",
+      "label": ":9092 OrderCreated",
+      "text": "The service publishes OrderCreated to the Kafka cluster (three brokers, so the event survives if one broker fails)."
+    },
+    {
+      "from": "orders1",
+      "to": "gateway",
+      "label": "201 Created",
+      "text": "The response goes back the same way: managed server → gateway…"
+    },
+    {
+      "from": "gateway",
+      "to": "lb",
+      "label": "201",
+      "text": "…gateway → load balancer, which re-encrypts it with TLS…"
+    },
+    {
+      "from": "lb",
+      "to": "client",
+      "label": "201 + JSON",
+      "text": "…and the browser receives the answer. Total path: 4 hosts and 3 network zones."
+    },
+    {
+      "from": "gateway",
+      "to": "orders2",
+      "label": "10.20.1.22:8001",
+      "text": "FAILOVER: appnode01 goes down. Health checks mark ms_orders_1 as unavailable and the next request goes to ms_orders_2. Meanwhile, Node Manager tries to restart the failed server. Users notice nothing."
+    },
+    {
+      "from": "orders2",
+      "to": "oracle",
+      "label": "JDBC :1521",
+      "text": "Both instances use the SAME database (ORDERSPDB): instances of one service share data, different services do not."
+    }
+  ]
+}

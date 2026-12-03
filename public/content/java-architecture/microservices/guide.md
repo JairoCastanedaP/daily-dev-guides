@@ -185,6 +185,126 @@ There are two styles:
 | Configuration per environment | Centralized config | Spring Cloud Config, Kubernetes ConfigMaps |
 | Migrate from a monolith step by step | Strangler fig | Gateway routes |
 
+## From theory to infrastructure
+
+Diagrams with boxes called "service A" are easy to understand, but where do those services actually **run**? Here is a realistic **on-premise** deployment, very common in banks, insurance companies and government: microservices packaged as WAR files, running on a **WebLogic cluster** behind an **F5 load balancer**, with an **Oracle** database. All IPs are example values.
+
+![On-premise infrastructure with load balancer, API gateway, WebLogic cluster, Oracle and Kafka](infrastructure.svg)
+
+### How to read it
+
+- **Network zones and firewalls:** the **DMZ** is the only zone reachable from the Internet. The **App zone** hosts the application servers, and the **Data zone** hosts databases and brokers. Firewalls (FW) only open the ports that are strictly needed.
+- **Load balancer (F5 BIG-IP):** exposes one **VIP** (virtual IP), terminates TLS and forwards traffic to the gateway.
+- **API Gateway:** routes `/api/orders/**` and `/api/customers/**` to the right instances.
+- **WebLogic domain:** the unit of administration.
+  - **AdminServer** (`:7001`): console and configuration. It does **not** serve business traffic.
+  - **Cluster** `ms_cluster`: a group of managed servers that share configuration and deployments.
+  - **Managed servers:** each one is a **JVM** with its own port. `ms_orders_1` (`:8001`) runs `order-service.war`, and `ms_customers_1` (`:8002`) runs `customer-service.war`.
+  - **Node Manager** (`:5556`): an agent on each machine that starts, stops and **restarts** managed servers.
+- **Two nodes, two instances of each service:** if `appnode01` fails, `appnode02` keeps serving. That is **high availability**.
+- **Oracle Database 19c:** one container database (CDB) with a **pluggable database (PDB) per service**. This keeps "database per service" without paying for a separate server for each service.
+- **Kafka:** three brokers, so events survive the loss of one broker.
+
+### Host inventory
+
+| Host | IP | Role | Ports |
+| --- | --- | --- | --- |
+| `lb-f5-01` | `10.10.0.10` (VIP) | F5 BIG-IP load balancer | 443 |
+| `gw01` | `10.20.1.10` | Spring Cloud Gateway | 8080 |
+| `wls-admin` | `10.20.1.5` | WebLogic AdminServer | 7001 |
+| `appnode01` | `10.20.1.21` | `ms_orders_1`, `ms_customers_1`, Node Manager | 8001, 8002, 5556 |
+| `appnode02` | `10.20.1.22` | `ms_orders_2`, `ms_customers_2`, Node Manager | 8001, 8002, 5556 |
+| `dbora01` | `10.30.1.50` | Oracle Database 19c (19.22): `ORDERSPDB`, `CUSTPDB` | 1521 |
+| `kafka01-03` | `10.30.1.61`–`63` | Kafka brokers | 9092 |
+
+### Firewall rules
+
+| Source | Destination | Port | Why |
+| --- | --- | --- | --- |
+| Internet | `10.10.0.10` | 443 | Users (HTTPS) |
+| `10.10.0.0/24` (F5) | `10.20.1.10` | 8080 | API traffic to the gateway |
+| `10.20.1.10` (gateway) | `10.20.1.21`–`22` | 8001, 8002 | Gateway to the microservices |
+| `10.20.1.21`–`22` | `10.30.1.50` | 1521 | JDBC to Oracle |
+| `10.20.1.21`–`22` | `10.30.1.61`–`63` | 9092 | Publish and consume events |
+| Admin network | `10.20.1.5` | 7001 | WebLogic console |
+| *Anything else* | — | — | **Denied** |
+
+### Follow a request through the infrastructure
+
+```widget
+{ "type": "flow", "src": "infra-flow.json" }
+```
+
+### The configuration that connects the pieces
+
+**1. Gateway → instances.** Without Eureka, the gateway can use a static list of instances (Spring Cloud `SimpleDiscoveryClient`):
+
+```yaml
+# api-gateway: application.yml
+spring:
+  cloud:
+    discovery:
+      client:
+        simple:
+          instances:
+            order-service:
+              - uri: http://10.20.1.21:8001
+              - uri: http://10.20.1.22:8001
+            customer-service:
+              - uri: http://10.20.1.21:8002
+              - uri: http://10.20.1.22:8002
+```
+
+**2. WebLogic data source → Oracle.** The connection pool is defined in WebLogic (console or WLST) and targeted to the cluster:
+
+```plaintext
+Name ............ OrdersDS
+JNDI name ....... jdbc/OrdersDS
+URL ............. jdbc:oracle:thin:@//10.30.1.50:1521/ORDERSPDB
+Driver .......... oracle.jdbc.OracleDriver
+User ............ ORDERS_APP
+Capacity ........ initial 5 · max 30
+Targets ......... ms_cluster
+```
+
+The service does not know the IP or the password; it only looks up the JNDI name:
+
+```properties
+# order-service: application.properties
+spring.datasource.jndi-name=jdbc/OrdersDS
+```
+
+**3. Spring Boot as a WAR on WebLogic:**
+
+```java
+@SpringBootApplication
+public class OrderServiceApplication extends SpringBootServletInitializer {
+
+    public static void main(String[] args) {
+        SpringApplication.run(OrderServiceApplication.class, args);
+    }
+}
+```
+
+Set `<packaging>war</packaging>` in the `pom.xml` and mark the embedded Tomcat as `provided`, because WebLogic is the server now.
+
+> **Version check:** Spring Boot 3 uses the `jakarta.*` namespace (Jakarta EE 9+), so it needs **WebLogic 15.1.1 or later**. On WebLogic 12c or 14c (`javax.*`) you must stay on Spring Boot 2.7.
+
+### The same picture in Kubernetes
+
+| On-premise (WebLogic) | Kubernetes |
+| --- | --- |
+| F5 + VIP | Cloud load balancer + Ingress |
+| AdminServer | Control plane (API server) |
+| Node `appnode01` | Worker node |
+| Managed server `ms_orders_1` | Pod |
+| Cluster with 2 managed servers | Deployment with `replicas: 2` |
+| Node Manager restarts a server | kubelet restarts a container (liveness probe) |
+| Static instance list in the gateway | Service with DNS: `order-service.shop.svc` |
+| JDBC data source (JNDI) | Secret + ConfigMap + HikariCP |
+
+The concepts stay the same: **entry point, routing, several instances per service, health checks, a database per service**. Only the tools change.
+
 ## Strengths
 
 - **Independent deployment** and faster releases per team.

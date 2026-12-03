@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Inter, system-ui, sans-serif">
+  <title>On-premise infrastructure: load balancer, API gateway, WebLogic cluster with two nodes, Oracle database and Kafka, with IPs and ports</title>
+  <style>
+    .fade { opacity: 0; animation: fade 0.6s ease-out forwards; }
+    .z1 { animation-delay: 0.1s; }
+    .z2 { animation-delay: 0.4s; }
+    .z3 { animation-delay: 0.7s; }
+    .z4 { animation-delay: 1.0s; }
+    .z5 { animation-delay: 1.3s; }
+    .z6 { animation-delay: 1.6s; }
+    .z7 { animation-delay: 1.9s; }
+    .flow { stroke-dasharray: 6 5; animation: dash 1s linear infinite; }
+    .zone { font-size: 12px; font-weight: 800; letter-spacing: 1.2px; }
+    .net { fill: #aab3c5; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; }
+    .h { fill: #ffffff; font-size: 12px; font-weight: 700; }
+    .t { fill: #e4e7ee; font-size: 10.5px; }
+    .ip { fill: #ffd27a; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; }
+    .ms { fill: #ffffff; font-size: 10.5px; font-weight: 700; }
+    .war { fill: rgba(255,255,255,0.8); font-size: 9.5px; }
+    .muted { fill: #8a94ad; font-size: 9.5px; }
+    .port { fill: #ffd27a; font-size: 10px; font-weight: 700; font-family: 'JetBrains Mono', monospace; paint-order: stroke; stroke: #151b27; stroke-width: 4px; }
+    .mid { text-anchor: middle; }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes dash { to { stroke-dashoffset: -22; } }
+  </style>
+
+  <rect width="800" height="560" rx="16" fill="#151b27"/>
+
+  <!-- ===== Zones ===== -->
+  <g class="fade z1">
+    <rect x="150" y="30" width="160" height="500" rx="12" fill="#4f7df3" fill-opacity="0.08" stroke="#4f7df3" stroke-dasharray="6 5"/>
+    <text x="162" y="52" class="zone" fill="#86a6f8">DMZ</text>
+    <text x="162" y="67" class="net">10.10.0.0/24</text>
+
+    <rect x="330" y="30" width="320" height="500" rx="12" fill="#18a37a" fill-opacity="0.07" stroke="#18a37a" stroke-dasharray="6 5"/>
+    <text x="342" y="52" class="zone" fill="#5fd0a8">APP ZONE</text>
+    <text x="342" y="67" class="net">10.20.1.0/24</text>
+
+    <rect x="670" y="30" width="120" height="500" rx="12" fill="#e3b341" fill-opacity="0.07" stroke="#e3b341" stroke-dasharray="6 5"/>
+    <text x="680" y="52" class="zone" fill="#e3b341">DATA ZONE</text>
+    <text x="680" y="67" class="net">10.30.1.0/24</text>
+
+    <!-- Firewalls -->
+    <line x1="320" y1="30" x2="320" y2="530" stroke="#e5534b" stroke-width="2" stroke-dasharray="3 5"/>
+    <text x="320" y="22" class="zone mid" fill="#ff7b72">FW</text>
+    <line x1="660" y1="30" x2="660" y2="530" stroke="#e5534b" stroke-width="2" stroke-dasharray="3 5"/>
+    <text x="660" y="22" class="zone mid" fill="#ff7b72">FW</text>
+  </g>
+
+  <!-- ===== Client ===== -->
+  <g class="fade z2">
+    <rect x="16" y="238" width="112" height="74" rx="10" fill="#1e2638" stroke="#aab3c5"/>
+    <text x="72" y="262" class="h mid">Users</text>
+    <text x="72" y="279" class="t mid">browser · app</text>
+    <text x="72" y="297" class="net mid">shop.example.com</text>
+  </g>
+
+  <!-- ===== Load balancer ===== -->
+  <g class="fade z2">
+    <rect x="165" y="232" width="130" height="86" rx="10" fill="#2a3f78" stroke="#86a6f8"/>
+    <text x="230" y="254" class="h mid">Load Balancer</text>
+    <text x="230" y="270" class="t mid">F5 BIG-IP</text>
+    <text x="230" y="288" class="ip mid">VIP 10.10.0.10</text>
+    <text x="230" y="305" class="muted mid">TLS ends here</text>
+  </g>
+
+  <!-- ===== API Gateway ===== -->
+  <g class="fade z3">
+    <rect x="355" y="78" width="270" height="48" rx="10" fill="#1e2638" stroke="#5fd0a8"/>
+    <text x="490" y="98" class="h mid">API Gateway · Spring Cloud Gateway</text>
+    <text x="490" y="116" class="ip mid">gw01 · 10.20.1.10:8080</text>
+  </g>
+
+  <!-- ===== WebLogic domain ===== -->
+  <g class="fade z4">
+    <rect x="345" y="140" width="290" height="378" rx="10" fill="#d9902b" fill-opacity="0.07" stroke="#d9902b"/>
+    <text x="355" y="157" class="t" fill="#f0b766" style="fill:#f0b766;font-weight:700">WebLogic 15.1.1 · domain: shop_domain</text>
+    <rect x="355" y="166" width="270" height="296" rx="8" fill="none" stroke="#f0b766" stroke-dasharray="4 4"/>
+    <text x="363" y="181" class="muted" style="fill:#f0b766">Cluster: ms_cluster</text>
+
+    <!-- AdminServer -->
+    <rect x="355" y="472" width="270" height="36" rx="8" fill="#2f3a52" stroke="#f0b766"/>
+    <text x="490" y="494" class="t mid">AdminServer · <tspan class="ip">10.20.1.5:7001</tspan> · /console</text>
+  </g>
+
+  <!-- Node 1 -->
+  <g class="fade z5">
+    <rect x="365" y="190" width="120" height="262" rx="8" fill="#1e2638" stroke="#86a6f8"/>
+    <text x="372" y="207" class="h">appnode01</text>
+    <text x="372" y="221" class="ip">10.20.1.21</text>
+    <rect x="375" y="232" width="100" height="58" rx="6" fill="#4f7df3"/>
+    <text x="425" y="250" class="ms mid">ms_orders_1</text>
+    <text x="425" y="265" class="ip mid" style="fill:#fff">:8001</text>
+    <text x="425" y="280" class="war mid">order-service.war</text>
+    <rect x="375" y="298" width="100" height="58" rx="6" fill="#18a37a"/>
+    <text x="425" y="316" class="ms mid">ms_customers_1</text>
+    <text x="425" y="331" class="ip mid" style="fill:#fff">:8002</text>
+    <text x="425" y="346" class="war mid">customer-service.war</text>
+    <rect x="375" y="366" width="100" height="28" rx="6" fill="#2f3a52"/>
+    <text x="425" y="384" class="war mid">NodeManager :5556</text>
+    <text x="425" y="414" class="muted mid">8 vCPU · 16 GB RAM</text>
+    <text x="425" y="430" class="muted mid">Oracle Linux 8</text>
+  </g>
+
+  <!-- Node 2 -->
+  <g class="fade z5">
+    <rect x="495" y="190" width="120" height="262" rx="8" fill="#1e2638" stroke="#86a6f8"/>
+    <text x="502" y="207" class="h">appnode02</text>
+    <text x="502" y="221" class="ip">10.20.1.22</text>
+    <rect x="505" y="232" width="100" height="58" rx="6" fill="#4f7df3"/>
+    <text x="555" y="250" class="ms mid">ms_orders_2</text>
+    <text x="555" y="265" class="ip mid" style="fill:#fff">:8001</text>
+    <text x="555" y="280" class="war mid">order-service.war</text>
+    <rect x="505" y="298" width="100" height="58" rx="6" fill="#18a37a"/>
+    <text x="555" y="316" class="ms mid">ms_customers_2</text>
+    <text x="555" y="331" class="ip mid" style="fill:#fff">:8002</text>
+    <text x="555" y="346" class="war mid">customer-service.war</text>
+    <rect x="505" y="366" width="100" height="28" rx="6" fill="#2f3a52"/>
+    <text x="555" y="384" class="war mid">NodeManager :5556</text>
+    <text x="555" y="414" class="muted mid">8 vCPU · 16 GB RAM</text>
+    <text x="555" y="430" class="muted mid">Oracle Linux 8</text>
+  </g>
+
+  <!-- ===== Oracle ===== -->
+  <g class="fade z6">
+    <path d="M680,108 v104 a50,12 0 0 0 100,0 v-104" fill="#b8322c"/>
+    <ellipse cx="730" cy="108" rx="50" ry="12" fill="#e5534b"/>
+    <text x="730" y="138" class="h mid">Oracle DB</text>
+    <text x="730" y="154" class="t mid">19c · 19.22</text>
+    <text x="730" y="170" class="t mid">dbora01</text>
+    <text x="730" y="186" class="ip mid">10.30.1.50</text>
+    <text x="730" y="202" class="ip mid">:1521</text>
+    <rect x="680" y="232" width="100" height="44" rx="6" fill="#2f3a52"/>
+    <text x="730" y="250" class="war mid">PDB: ORDERSPDB</text>
+    <text x="730" y="266" class="war mid">PDB: CUSTPDB</text>
+  </g>
+
+  <!-- ===== Kafka ===== -->
+  <g class="fade z6">
+    <rect x="680" y="320" width="100" height="92" rx="10" fill="#3a3220" stroke="#ffb547"/>
+    <text x="730" y="342" class="h mid">Kafka 3.7</text>
+    <text x="730" y="358" class="t mid">3 brokers</text>
+    <text x="730" y="376" class="ip mid">10.30.1.61-63</text>
+    <text x="730" y="394" class="ip mid">:9092</text>
+  </g>
+
+  <!-- ===== Connections ===== -->
+  <g class="fade z7">
+    <line x1="128" y1="275" x2="165" y2="275" stroke="#aab3c5" stroke-width="2" class="flow"/>
+    <text x="146" y="266" class="port mid">:443</text>
+
+    <line x1="295" y1="262" x2="355" y2="110" stroke="#86a6f8" stroke-width="2" class="flow"/>
+    <text x="336" y="196" class="port mid">:8080</text>
+
+    <line x1="465" y1="126" x2="462" y2="232" stroke="#5fd0a8" stroke-width="2" class="flow"/>
+    <line x1="595" y1="126" x2="592" y2="232" stroke="#5fd0a8" stroke-width="2" class="flow"/>
+    <text x="530" y="136" class="port mid">round robin · :8001 / :8002</text>
+
+    <line x1="625" y1="290" x2="680" y2="170" stroke="#e5534b" stroke-width="2" class="flow"/>
+    <text x="650" y="218" class="port mid">:1521</text>
+
+    <line x1="625" y1="330" x2="680" y2="366" stroke="#ffb547" stroke-width="2" class="flow"/>
+    <text x="652" y="335" class="port mid">:9092</text>
+  </g>
+
+  <!-- ===== Travelling requests (round robin to node 1 and node 2) ===== -->
+  <circle r="6" fill="#ffd27a" opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.95;1" dur="6s" begin="2.4s" repeatCount="indefinite"/>
+    <animateMotion dur="6s" begin="2.4s" repeatCount="indefinite"
+      path="M72,275 L230,275 L330,175 L355,110 L465,126 L462,250 L425,262 L620,290 L680,170 L730,160"/>
+  </circle>
+  <circle r="6" fill="#7ee2b8" opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.95;1" dur="6s" begin="5.4s" repeatCount="indefinite"/>
+    <animateMotion dur="6s" begin="5.4s" repeatCount="indefinite"
+      path="M72,275 L230,275 L330,175 L355,110 L595,126 L592,250 L555,262 L620,290 L680,170 L730,160"/>
+  </circle>
+
+  <text x="400" y="550" class="muted mid">Example values · private IP ranges (RFC 1918)</text>
+</svg>

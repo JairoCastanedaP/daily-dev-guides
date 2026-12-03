@@ -1,0 +1,152 @@
+{
+  "title": "Sigue una petición a través de hosts, IPs y puertos reales",
+  "nodeWidth": 190,
+  "bands": [
+    {
+      "label": "Internet",
+      "from": 0,
+      "to": 100,
+      "tone": "red"
+    },
+    {
+      "label": "DMZ · 10.10.0.0/24",
+      "from": 100,
+      "to": 200,
+      "tone": "blue"
+    },
+    {
+      "label": "Zona app · 10.20.1.0/24",
+      "from": 200,
+      "to": 410,
+      "tone": "green"
+    },
+    {
+      "label": "Zona datos · 10.30.1.0/24",
+      "from": 410,
+      "to": 520,
+      "tone": "yellow"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Navegador",
+      "sub": "shop.example.com",
+      "x": 300,
+      "y": 50
+    },
+    {
+      "id": "lb",
+      "label": "F5 BIG-IP",
+      "sub": "VIP 10.10.0.10:443",
+      "x": 300,
+      "y": 150
+    },
+    {
+      "id": "gateway",
+      "label": "API Gateway",
+      "sub": "gw01 · 10.20.1.10:8080",
+      "x": 300,
+      "y": 255
+    },
+    {
+      "id": "orders1",
+      "label": "ms_orders_1",
+      "sub": "appnode01 · 10.20.1.21:8001",
+      "x": 130,
+      "y": 360
+    },
+    {
+      "id": "orders2",
+      "label": "ms_orders_2",
+      "sub": "appnode02 · 10.20.1.22:8001",
+      "x": 470,
+      "y": 360
+    },
+    {
+      "id": "oracle",
+      "label": "Oracle 19c",
+      "sub": "dbora01 · 10.30.1.50:1521",
+      "x": 130,
+      "y": 465
+    },
+    {
+      "id": "kafka",
+      "label": "Kafka",
+      "sub": "10.30.1.61-63:9092",
+      "x": 470,
+      "y": 465
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "lb",
+      "label": "HTTPS :443",
+      "text": "El DNS resuelve shop.example.com a la dirección pública del F5, que la reenvía a la IP virtual (VIP) 10.10.0.10. El certificado TLS vive aquí, así que el tráfico dentro del centro de datos puede ir en HTTP simple (o volver a cifrarse).",
+      "code": "POST https://shop.example.com/api/orders"
+    },
+    {
+      "from": "lb",
+      "to": "gateway",
+      "label": "HTTP :8080",
+      "text": "El firewall solo permite que el balanceador llegue al gateway por el puerto 8080. Nadie desde Internet puede hablar directamente con los servidores de aplicación."
+    },
+    {
+      "from": "gateway",
+      "to": "orders1",
+      "label": "10.20.1.21:8001",
+      "text": "El gateway reconoce /api/orders/** y elige una instancia de order-service con round robin. Esta vez es ms_orders_1, un managed server de WebLogic en appnode01.",
+      "code": "uri: lb://order-service   # instances: 10.20.1.21:8001, 10.20.1.22:8001"
+    },
+    {
+      "from": "orders1",
+      "to": "oracle",
+      "label": "JDBC :1521",
+      "text": "order-service toma una conexión del pool del data source de WebLogic (JNDI jdbc/OrdersDS) y ejecuta el INSERT en su propia base de datos enchufable, ORDERSPDB.",
+      "code": "jdbc:oracle:thin:@//10.30.1.50:1521/ORDERSPDB"
+    },
+    {
+      "from": "oracle",
+      "to": "orders1",
+      "label": "COMMIT",
+      "text": "Oracle confirma la transacción local y devuelve el id generado."
+    },
+    {
+      "from": "orders1",
+      "to": "kafka",
+      "label": ":9092 OrderCreated",
+      "text": "El servicio publica OrderCreated en el cluster de Kafka (tres brokers, así el evento sobrevive si un broker falla)."
+    },
+    {
+      "from": "orders1",
+      "to": "gateway",
+      "label": "201 Created",
+      "text": "La respuesta regresa por el mismo camino: managed server → gateway…"
+    },
+    {
+      "from": "gateway",
+      "to": "lb",
+      "label": "201",
+      "text": "…gateway → balanceador, que la vuelve a cifrar con TLS…"
+    },
+    {
+      "from": "lb",
+      "to": "client",
+      "label": "201 + JSON",
+      "text": "…y el navegador recibe la respuesta. Recorrido total: 4 hosts y 3 zonas de red."
+    },
+    {
+      "from": "gateway",
+      "to": "orders2",
+      "label": "10.20.1.22:8001",
+      "text": "FAILOVER: appnode01 se cae. Los health checks marcan ms_orders_1 como no disponible y la siguiente petición va a ms_orders_2. Mientras tanto, Node Manager intenta reiniciar el servidor caído. Los usuarios no notan nada."
+    },
+    {
+      "from": "orders2",
+      "to": "oracle",
+      "label": "JDBC :1521",
+      "text": "Ambas instancias usan la MISMA base de datos (ORDERSPDB): las instancias de un mismo servicio comparten datos; servicios distintos, no."
+    }
+  ]
+}

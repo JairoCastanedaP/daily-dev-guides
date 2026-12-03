@@ -185,6 +185,126 @@ Hay dos estilos:
 | Configuración por ambiente | Configuración centralizada | Spring Cloud Config, ConfigMaps de Kubernetes |
 | Migrar desde un monolito paso a paso | Strangler fig | Rutas del gateway |
 
+## De la teoría a la infraestructura
+
+Los diagramas con cajas llamadas "servicio A" son fáciles de entender, pero ¿dónde **corren** realmente esos servicios? Este es un despliegue **on-premise** realista, muy común en bancos, aseguradoras y entidades de gobierno: microservicios empaquetados como WAR, corriendo en un **cluster de WebLogic** detrás de un **balanceador F5**, con una base de datos **Oracle**. Todas las IPs son valores de ejemplo.
+
+![Infraestructura on-premise con balanceador, API gateway, cluster WebLogic, Oracle y Kafka](infrastructure.es.svg)
+
+### Cómo leerlo
+
+- **Zonas de red y firewalls:** la **DMZ** es la única zona accesible desde Internet. La **zona app** aloja los servidores de aplicación y la **zona de datos** aloja las bases de datos y los brokers. Los firewalls (FW) solo abren los puertos estrictamente necesarios.
+- **Balanceador de carga (F5 BIG-IP):** expone una **VIP** (IP virtual), termina el TLS y reenvía el tráfico al gateway.
+- **API Gateway:** enruta `/api/orders/**` y `/api/customers/**` a las instancias correctas.
+- **Dominio WebLogic:** la unidad de administración.
+  - **AdminServer** (`:7001`): consola y configuración. **No** atiende tráfico de negocio.
+  - **Cluster** `ms_cluster`: un grupo de managed servers que comparten configuración y despliegues.
+  - **Managed servers:** cada uno es una **JVM** con su propio puerto. `ms_orders_1` (`:8001`) corre `order-service.war` y `ms_customers_1` (`:8002`) corre `customer-service.war`.
+  - **Node Manager** (`:5556`): un agente en cada máquina que inicia, detiene y **reinicia** los managed servers.
+- **Dos nodos, dos instancias de cada servicio:** si `appnode01` falla, `appnode02` sigue atendiendo. Eso es **alta disponibilidad**.
+- **Oracle Database 19c:** una base de datos contenedora (CDB) con una **base de datos enchufable (PDB) por servicio**. Así se mantiene "una base de datos por servicio" sin pagar un servidor distinto para cada uno.
+- **Kafka:** tres brokers, así los eventos sobreviven a la caída de uno.
+
+### Inventario de hosts
+
+| Host | IP | Rol | Puertos |
+| --- | --- | --- | --- |
+| `lb-f5-01` | `10.10.0.10` (VIP) | Balanceador F5 BIG-IP | 443 |
+| `gw01` | `10.20.1.10` | Spring Cloud Gateway | 8080 |
+| `wls-admin` | `10.20.1.5` | AdminServer de WebLogic | 7001 |
+| `appnode01` | `10.20.1.21` | `ms_orders_1`, `ms_customers_1`, Node Manager | 8001, 8002, 5556 |
+| `appnode02` | `10.20.1.22` | `ms_orders_2`, `ms_customers_2`, Node Manager | 8001, 8002, 5556 |
+| `dbora01` | `10.30.1.50` | Oracle Database 19c (19.22): `ORDERSPDB`, `CUSTPDB` | 1521 |
+| `kafka01-03` | `10.30.1.61`–`63` | Brokers de Kafka | 9092 |
+
+### Reglas de firewall
+
+| Origen | Destino | Puerto | Para qué |
+| --- | --- | --- | --- |
+| Internet | `10.10.0.10` | 443 | Usuarios (HTTPS) |
+| `10.10.0.0/24` (F5) | `10.20.1.10` | 8080 | Tráfico de la API hacia el gateway |
+| `10.20.1.10` (gateway) | `10.20.1.21`–`22` | 8001, 8002 | Del gateway a los microservicios |
+| `10.20.1.21`–`22` | `10.30.1.50` | 1521 | JDBC hacia Oracle |
+| `10.20.1.21`–`22` | `10.30.1.61`–`63` | 9092 | Publicar y consumir eventos |
+| Red de administración | `10.20.1.5` | 7001 | Consola de WebLogic |
+| *Todo lo demás* | — | — | **Denegado** |
+
+### Sigue una petición a través de la infraestructura
+
+```widget
+{ "type": "flow", "src": "infra-flow.json" }
+```
+
+### La configuración que conecta las piezas
+
+**1. Gateway → instancias.** Sin Eureka, el gateway puede usar una lista estática de instancias (`SimpleDiscoveryClient` de Spring Cloud):
+
+```yaml
+# api-gateway: application.yml
+spring:
+  cloud:
+    discovery:
+      client:
+        simple:
+          instances:
+            order-service:
+              - uri: http://10.20.1.21:8001
+              - uri: http://10.20.1.22:8001
+            customer-service:
+              - uri: http://10.20.1.21:8002
+              - uri: http://10.20.1.22:8002
+```
+
+**2. Data source de WebLogic → Oracle.** El pool de conexiones se define en WebLogic (consola o WLST) y se asigna al cluster:
+
+```plaintext
+Name ............ OrdersDS
+JNDI name ....... jdbc/OrdersDS
+URL ............. jdbc:oracle:thin:@//10.30.1.50:1521/ORDERSPDB
+Driver .......... oracle.jdbc.OracleDriver
+User ............ ORDERS_APP
+Capacity ........ initial 5 · max 30
+Targets ......... ms_cluster
+```
+
+El servicio no conoce la IP ni la contraseña; solo busca el nombre JNDI:
+
+```properties
+# order-service: application.properties
+spring.datasource.jndi-name=jdbc/OrdersDS
+```
+
+**3. Spring Boot como WAR en WebLogic:**
+
+```java
+@SpringBootApplication
+public class OrderServiceApplication extends SpringBootServletInitializer {
+
+    public static void main(String[] args) {
+        SpringApplication.run(OrderServiceApplication.class, args);
+    }
+}
+```
+
+Pon `<packaging>war</packaging>` en el `pom.xml` y marca el Tomcat embebido como `provided`, porque ahora el servidor es WebLogic.
+
+> **Ojo con las versiones:** Spring Boot 3 usa el namespace `jakarta.*` (Jakarta EE 9+), así que necesita **WebLogic 15.1.1 o superior**. En WebLogic 12c o 14c (`javax.*`) debes quedarte en Spring Boot 2.7.
+
+### La misma imagen en Kubernetes
+
+| On-premise (WebLogic) | Kubernetes |
+| --- | --- |
+| F5 + VIP | Balanceador de la nube + Ingress |
+| AdminServer | Plano de control (API server) |
+| Nodo `appnode01` | Worker node |
+| Managed server `ms_orders_1` | Pod |
+| Cluster con 2 managed servers | Deployment con `replicas: 2` |
+| Node Manager reinicia un servidor | kubelet reinicia un contenedor (liveness probe) |
+| Lista estática de instancias en el gateway | Service con DNS: `order-service.shop.svc` |
+| Data source JDBC (JNDI) | Secret + ConfigMap + HikariCP |
+
+Los conceptos son los mismos: **punto de entrada, enrutamiento, varias instancias por servicio, health checks, una base de datos por servicio**. Solo cambian las herramientas.
+
 ## Ventajas
 
 - **Despliegue independiente** y publicaciones más rápidas por equipo.
