@@ -1,0 +1,161 @@
+@let t = i18n.t();
+@let status = engine.status();
+
+<!-- Stats -->
+<div class="speak-stats">
+  <div class="speak-stat">
+    <strong>{{ stats().practiced }}/{{ stats().total }}</strong>
+    <span>{{ t.practicedStats }}</span>
+  </div>
+  <div class="speak-stat">
+    <strong>{{ stats().practiced ? stats().average : '—' }}</strong>
+    <span>{{ t.averageStats }}</span>
+  </div>
+</div>
+
+@if (status !== 'ready') {
+  <!-- The speech engine must be downloaded once -->
+  <section class="widget engine-card">
+    <div class="widget-title"><span class="widget-tag">AI</span> {{ t.engineTitle }}</div>
+    <p class="muted">🔒 {{ t.engineIntro }}</p>
+    @switch (status) {
+      @case ('loading') {
+        <p class="small">{{ t.engineLoading }} {{ engine.progress() }}%</p>
+        <div class="progress-bar" aria-hidden="true">
+          <span [style.width.%]="engine.progress()"></span>
+        </div>
+      }
+      @case ('error') {
+        <p class="translation-note">{{ t.engineError }} <small>{{ engine.error() }}</small></p>
+        <button class="btn primary" type="button" (click)="loadEngine()">{{ t.retry }}</button>
+      }
+      @default {
+        <button class="btn primary" type="button" (click)="loadEngine()">
+          ⬇ {{ t.engineDownload }} (~{{ modelSize }} MB)
+        </button>
+        <p class="muted small">{{ t.engineSize }}</p>
+      }
+    }
+  </section>
+}
+
+@if (current(); as phrase) {
+  <section class="speak-card" [class.disabled]="status !== 'ready'">
+    <div class="speak-top">
+      <span class="muted small">
+        {{ t.phraseOf }} {{ index() + 1 }} / {{ order().length }} · {{ phrase.topicTitle }}
+      </span>
+      @if (best()[phrase.en] !== undefined) {
+        <span class="badge success">{{ t.bestForPhrase }} {{ best()[phrase.en] }}</span>
+      }
+    </div>
+
+    <!-- The phrase: colored word by word after an attempt -->
+    <p class="speak-phrase" lang="en">
+      @if (result(); as r) {
+        @for (w of r.words; track $index) {
+          <span class="w" [class]="'w ' + w.status">{{ w.text }}</span>{{ ' ' }}
+        }
+      } @else {
+        {{ phrase.en }}
+      }
+    </p>
+
+    <button
+      type="button"
+      class="meaning-btn"
+      [class.on]="showMeaning()"
+      (click)="showMeaning.set(!showMeaning())"
+    >
+      {{ t.meaning }}
+    </button>
+    @if (showMeaning()) {
+      <p class="phrase-es">{{ phrase.es }}</p>
+      @if (phrase.note) {
+        <p class="phrase-note">💡 {{ phrase.note }}</p>
+      }
+    }
+
+    <!-- Controls -->
+    <div class="speak-controls">
+      <button class="btn" type="button" (click)="playModel()">🔊 {{ t.listenModel }}</button>
+
+      <button
+        type="button"
+        class="mic-btn"
+        [class.recording]="mode() === 'recording'"
+        [disabled]="status !== 'ready' || mode() === 'processing'"
+        [attr.aria-label]="mode() === 'recording' ? t.stop : t.record"
+        (click)="toggleRecording()"
+      >
+        <span class="mic-icon">{{ mode() === 'recording' ? '■' : '🎤' }}</span>
+        <span class="mic-label">{{ mode() === 'recording' ? t.stop : t.record }}</span>
+      </button>
+
+      @if (myRecording()) {
+        <button class="btn" type="button" (click)="playMine()">{{ t.playMine }}</button>
+      }
+    </div>
+
+    @switch (mode()) {
+      @case ('recording') {
+        <div class="rec-status" aria-live="polite">
+          <span class="rec-dot"></span> {{ t.recording }} · {{ elapsed() }}s
+          <div class="level"><span [style.width.%]="level() * 100"></span></div>
+        </div>
+      }
+      @case ('processing') {
+        <p class="rec-status"><span class="spinner"></span> {{ t.analyzing }}</p>
+      }
+    }
+
+    @if (micError(); as err) {
+      <p class="translation-note" role="alert">{{ t[err] }}</p>
+    }
+
+    <!-- Result -->
+    @if (result(); as r) {
+      <div class="speak-result">
+        <svg class="score-ring" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="34" class="ring-track" />
+          <circle
+            cx="40"
+            cy="40"
+            r="34"
+            class="ring-value"
+            [class.high]="r.score >= 75"
+            [class.mid]="r.score >= 50 && r.score < 75"
+            [attr.stroke-dasharray]="ringDash(r.score)"
+          />
+          <text x="40" y="46" text-anchor="middle">{{ r.score }}</text>
+        </svg>
+        <div class="speak-result-text">
+          <strong>{{ t[feedback()] }}</strong>
+          <span class="muted small">
+            {{ t.weHeard }} <em>“{{ transcript() || t.nothingHeard }}”</em>
+          </span>
+          @if (r.extra.length) {
+            <span class="muted small">{{ t.extraWords }} {{ r.extra.join(', ') }}</span>
+          }
+          <span class="legend small">
+            <span class="w ok">■</span> {{ t.legendOk }}
+            <span class="w close">■</span> {{ t.legendClose }}
+            <span class="w missed">■</span> {{ t.legendMissed }}
+          </span>
+        </div>
+      </div>
+      <div class="speak-controls">
+        <button class="btn" type="button" (click)="playModel()">{{ t.playModel }}</button>
+        <button class="btn" type="button" (click)="playMine()">{{ t.playMine }}</button>
+        <button class="btn" type="button" (click)="retry()">{{ t.tryAgain2 }}</button>
+      </div>
+    }
+
+    <div class="speak-nav">
+      <button class="btn" type="button" (click)="previous()">{{ t.prevPhrase }}</button>
+      <button class="btn" type="button" (click)="shuffle()">{{ t.shuffle2 }}</button>
+      <button class="btn primary" type="button" (click)="next()">{{ t.nextPhrase }}</button>
+    </div>
+    <p class="muted small">{{ t.tip }}</p>
+  </section>
+}

@@ -7,7 +7,7 @@ Bite-sized daily study guides on systems engineering, written in English, with e
 - Guides organized by **sections** and **topics**, one folder per topic.
 - Guides written in **Markdown** with Java syntax highlighting.
 - **English / Spanish** with a floating one-click language button.
-- **English practice:** phrases with natural audio (Piper neural voice, browser speech as fallback) and dialogues for daily work situations.
+- **English Practice:** speaking trainer with an in-browser AI score (Whisper), plus phrases with natural audio (Piper neural voice, browser speech as fallback) and dialogues for daily work situations.
 - **Visual learning:** animated SVG illustrations, step-by-step flow animations and vocabulary flashcards.
 - A **10-question quiz** per topic: score, grade and a justification for every answer.
 - Best and last score saved in the browser (localStorage).
@@ -32,6 +32,25 @@ Production build (output in `dist/daily-dev-guides/browser`):
 ```bash
 npm run build
 ```
+
+## English Practice (speaking)
+
+`/practice` lets you repeat the phrases of the English module out loud and get a score:
+
+1. **Listen** to the model recording (Piper audio).
+2. **Record** yourself with the microphone.
+3. **Whisper** (`onnx-community/whisper-base.en`, quantized, ~73 MB) transcribes your voice **inside the browser** with
+   [transformers.js](https://github.com/huggingface/transformers.js), running in a web worker. Your audio never leaves the device.
+4. The transcript is aligned word by word with the phrase (`src/app/practice/scoring.ts`): green = correct,
+   yellow = almost, red = missing or wrong. Contractions and numbers are normalized ("Let's" = "let us", "500" = "five hundred").
+5. Compare your recording with the model (shadowing). Best scores are saved in the browser.
+
+Notes:
+
+- The model is downloaded once from huggingface.co and the ONNX runtime (WASM) from cdn.jsdelivr.net; the browser caches both.
+- The microphone only works on **HTTPS** (or `localhost`), so the published site needs a certificate.
+- The score measures how clearly the words were understood, not the accent.
+- In development builds the engine is exposed as `window.ddgSpeech` for manual testing.
 
 ## Content structure
 

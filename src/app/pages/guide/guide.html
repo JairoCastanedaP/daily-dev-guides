@@ -46,6 +46,9 @@
 
       <div class="actions">
         <a class="btn primary" [routerLink]="['/', section(), topic(), 'quiz']">{{ t.takeQuiz }}</a>
+        @if (section() === 'english-for-devs') {
+          <a class="btn" routerLink="/practice" [queryParams]="{ topic: topic() }">{{ t.practiceSpeakingCta }}</a>
+        }
         <a class="btn" routerLink="/">{{ t.allTopics }}</a>
       </div>
     }

@@ -50,7 +50,9 @@ export class App {
       .events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe((e) => {
         this.menuOpen.set(false);
-        const section = e.urlAfterRedirects.split(/[/?#]/)[1];
+        const first = e.urlAfterRedirects.split(/[/?#]/)[1];
+        // English Practice lives inside the English module
+        const section = first === 'practice' ? 'english-for-devs' : first;
         if (section) this.expanded.update((s) => new Set(s).add(section));
       });
   }

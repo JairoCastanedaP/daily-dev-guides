@@ -74,6 +74,15 @@
 
         @if (open) {
           <ul class="nav-track">
+            @if (section.id === 'english-for-devs') {
+              <!-- English Practice: first item of the English module -->
+              <li class="is-practice">
+                <span class="nav-node" aria-hidden="true">🎯</span>
+                <a class="practice-item" routerLink="/practice" routerLinkActive="active">
+                  {{ i18n.t().practice }} <small>🎤</small>
+                </a>
+              </li>
+            }
             @for (topic of section.topics; track topic.id) {
               @let isDoneTopic = isDone(section, topic);
               <li [class]="topic.status === 'ready' ? (isDoneTopic ? 'is-done' : 'is-ready') : 'is-soon'">

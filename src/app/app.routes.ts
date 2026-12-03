@@ -7,6 +7,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
+    path: 'practice',
+    loadComponent: () => import('./practice/practice').then((m) => m.PracticePage),
+  },
+  {
     path: ':section/:topic',
     loadComponent: () => import('./pages/guide/guide').then((m) => m.Guide),
   },

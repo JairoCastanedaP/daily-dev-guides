@@ -1,0 +1,364 @@
+/* ==========================================================
+   English Practice: tabs, topic filter and speaking trainer
+   ========================================================== */
+
+.practice-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 20px 0 14px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+
+  button {
+    flex: 1 1 auto;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    font: inherit;
+    font-weight: 650;
+    color: var(--muted);
+    cursor: pointer;
+
+    small {
+      margin-left: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    &.on {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+}
+
+:root[data-theme='dark'] .practice-tabs button.on {
+  color: #0f1218;
+}
+
+.chip-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.chip-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  cursor: pointer;
+
+  &.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 650;
+  }
+}
+
+/* ---------- Stats ---------- */
+.speak-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.speak-stat {
+  display: grid;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+
+  strong {
+    font-size: 1.4rem;
+  }
+
+  span {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+}
+
+.engine-card .btn {
+  margin: 6px 0;
+}
+
+/* ---------- Trainer card ---------- */
+.speak-card {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+
+  &.disabled .mic-btn {
+    opacity: 0.4;
+  }
+
+  .meaning-btn {
+    justify-self: start;
+  }
+
+  .phrase-es,
+  .phrase-note {
+    margin: 0;
+  }
+}
+
+.speak-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.speak-phrase {
+  margin: 4px 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.4;
+
+  .w {
+    border-radius: 4px;
+    padding: 0 2px;
+  }
+}
+
+.w {
+  &.ok { color: var(--success); }
+  &.close { color: var(--warning); background: var(--warning-soft); }
+  &.missed { color: var(--danger); background: var(--danger-soft); text-decoration: underline wavy; }
+}
+
+.speak-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.mic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px 10px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e5534b, #f778ba);
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgb(229 83 75 / 0.35);
+  transition: transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.04);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &.recording {
+    animation: mic-pulse 1.2s ease-in-out infinite;
+  }
+}
+
+.mic-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.25);
+  font-size: 1.1rem;
+}
+
+.rec-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+
+  .level {
+    flex: 1 1 120px;
+    max-width: 220px;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--hover);
+
+    span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--success), var(--warning), var(--danger));
+      transition: width 0.08s linear;
+    }
+  }
+}
+
+.rec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--danger);
+  animation: blink 1s step-start infinite;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---------- Result ---------- */
+.speak-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--hover);
+}
+
+.score-ring {
+  flex: 0 0 84px;
+  width: 84px;
+  height: 84px;
+
+  circle {
+    fill: none;
+    stroke-width: 7;
+  }
+
+  .ring-track {
+    stroke: var(--border);
+  }
+
+  .ring-value {
+    stroke: var(--danger);
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 40px 40px;
+    transition: stroke-dasharray 0.6s ease;
+
+    &.mid { stroke: var(--warning); }
+    &.high { stroke: var(--success); }
+  }
+
+  text {
+    fill: var(--text);
+    font-size: 20px;
+    font-weight: 800;
+  }
+}
+
+.speak-result-text {
+  display: grid;
+  flex: 1 1 220px;
+  gap: 4px;
+
+  strong {
+    font-size: 1.05rem;
+  }
+}
+
+.legend .w {
+  margin-left: 8px;
+  background: none;
+  text-decoration: none;
+}
+
+.speak-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+
+  .btn.primary {
+    margin-left: auto;
+  }
+}
+
+/* ---------- Entry point: first item of the English module in the sidebar ---------- */
+.nav-track .is-practice {
+  margin-bottom: 6px;
+
+  .nav-node {
+    border: 0;
+    background: var(--surface);
+    font-size: 0.75rem;
+  }
+
+  a.practice-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid color-mix(in srgb, #f778ba 45%, transparent);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, #f778ba 16%, transparent),
+      color-mix(in srgb, #a371f7 14%, transparent)
+    );
+    font-weight: 700;
+
+    small {
+      margin-left: auto;
+    }
+
+    &:hover,
+    &.active {
+      border-color: #f778ba;
+    }
+  }
+}
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(229 83 75 / 0.5); }
+  50% { box-shadow: 0 0 0 12px rgb(229 83 75 / 0); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-btn.recording,
+  .rec-dot,
+  .spinner {
+    animation: none;
+  }
+}

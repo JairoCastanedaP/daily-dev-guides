@@ -1,6 +1,72 @@
 {
   "sections": [
     {
+      "id": "english-for-devs",
+      "title": "English for Developers",
+      "description": "The English you need every day at work.",
+      "es": {
+        "title": "Inglés para desarrolladores",
+        "description": "El inglés que necesitas cada día en el trabajo."
+      },
+      "topics": [
+        {
+          "id": "daily-standup",
+          "title": "The Daily Stand-up",
+          "summary": "Talk about yesterday, today and blockers.",
+          "status": "ready",
+          "level": "basic",
+          "es": {
+            "title": "La daily",
+            "summary": "Habla de ayer, hoy y bloqueos."
+          }
+        },
+        {
+          "id": "explaining-bugs",
+          "title": "Explaining a Bug",
+          "summary": "Describe the problem, the cause and the fix.",
+          "status": "ready",
+          "level": "basic",
+          "es": {
+            "title": "Explicar un bug",
+            "summary": "Describe el problema, la causa y la solución."
+          }
+        },
+        {
+          "id": "pull-requests",
+          "title": "Writing Pull Requests",
+          "summary": "Titles, descriptions and commit messages.",
+          "status": "ready",
+          "level": "basic",
+          "es": {
+            "title": "Escribir pull requests",
+            "summary": "Títulos, descripciones y mensajes de commit."
+          }
+        },
+        {
+          "id": "code-review",
+          "title": "Code Review Comments",
+          "summary": "Give and receive feedback politely.",
+          "status": "ready",
+          "level": "intermediate",
+          "es": {
+            "title": "Comentarios de code review",
+            "summary": "Da y recibe feedback con cortesía."
+          }
+        },
+        {
+          "id": "tech-interviews",
+          "title": "Technical Interviews",
+          "summary": "Introduce yourself and explain your decisions.",
+          "status": "ready",
+          "level": "intermediate",
+          "es": {
+            "title": "Entrevistas técnicas",
+            "summary": "Preséntate y explica tus decisiones."
+          }
+        }
+      ]
+    },
+    {
       "id": "java-core",
       "title": "Java Core",
       "description": "The language itself, aligned with the OCP Java SE 21 exam (1Z0-830).",
@@ -1228,72 +1294,6 @@
           "es": {
             "title": "Recursión y programación dinámica",
             "summary": "Divide problemas en otros más pequeños."
-          }
-        }
-      ]
-    },
-    {
-      "id": "english-for-devs",
-      "title": "English for Developers",
-      "description": "The English you need every day at work.",
-      "es": {
-        "title": "Inglés para desarrolladores",
-        "description": "El inglés que necesitas cada día en el trabajo."
-      },
-      "topics": [
-        {
-          "id": "daily-standup",
-          "title": "The Daily Stand-up",
-          "summary": "Talk about yesterday, today and blockers.",
-          "status": "ready",
-          "level": "basic",
-          "es": {
-            "title": "La daily",
-            "summary": "Habla de ayer, hoy y bloqueos."
-          }
-        },
-        {
-          "id": "explaining-bugs",
-          "title": "Explaining a Bug",
-          "summary": "Describe the problem, the cause and the fix.",
-          "status": "ready",
-          "level": "basic",
-          "es": {
-            "title": "Explicar un bug",
-            "summary": "Describe el problema, la causa y la solución."
-          }
-        },
-        {
-          "id": "pull-requests",
-          "title": "Writing Pull Requests",
-          "summary": "Titles, descriptions and commit messages.",
-          "status": "ready",
-          "level": "basic",
-          "es": {
-            "title": "Escribir pull requests",
-            "summary": "Títulos, descripciones y mensajes de commit."
-          }
-        },
-        {
-          "id": "code-review",
-          "title": "Code Review Comments",
-          "summary": "Give and receive feedback politely.",
-          "status": "ready",
-          "level": "intermediate",
-          "es": {
-            "title": "Comentarios de code review",
-            "summary": "Da y recibe feedback con cortesía."
-          }
-        },
-        {
-          "id": "tech-interviews",
-          "title": "Technical Interviews",
-          "summary": "Introduce yourself and explain your decisions.",
-          "status": "ready",
-          "level": "intermediate",
-          "es": {
-            "title": "Entrevistas técnicas",
-            "summary": "Preséntate y explica tus decisiones."
           }
         }
       ]

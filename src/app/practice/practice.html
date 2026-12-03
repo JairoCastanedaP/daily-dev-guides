@@ -1,0 +1,33 @@
+@let t = i18n.t();
+<section class="page practice">
+  <p class="eyebrow">English for Developers</p>
+  <h1>🎯 {{ t.practice }}</h1>
+  <p class="muted">{{ t.practiceIntro }}</p>
+
+  <div class="practice-tabs" role="tablist">
+    <button type="button" role="tab" [class.on]="tab() === 'speaking'" [attr.aria-selected]="tab() === 'speaking'" (click)="tab.set('speaking')">
+      🎤 {{ t.practiceSpeaking }}
+    </button>
+    <button type="button" role="tab" disabled [attr.aria-selected]="false">
+      🎮 {{ t.practiceGames }} <small>{{ t.comingSoonPractice }}</small>
+    </button>
+    <button type="button" role="tab" disabled [attr.aria-selected]="false">
+      ✍️ {{ t.practiceWriting }} <small>{{ t.comingSoonPractice }}</small>
+    </button>
+  </div>
+
+  <div class="chip-filter" role="group">
+    <button type="button" class="chip-btn" [class.on]="filter() === 'all'" (click)="selectTopic('all')">
+      {{ t.practiceAll }}
+    </button>
+    @for (topic of topics(); track topic.id) {
+      <button type="button" class="chip-btn" [class.on]="filter() === topic.id" (click)="selectTopic(topic.id)">
+        {{ content.text(topic, 'title') }}
+      </button>
+    }
+  </div>
+
+  @if (tab() === 'speaking') {
+    <app-speaking [phrases]="phrases()" />
+  }
+</section>
