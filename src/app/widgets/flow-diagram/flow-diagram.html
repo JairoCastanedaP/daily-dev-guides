@@ -26,6 +26,20 @@
         </marker>
       </defs>
 
+      <!-- Optional background bands (layers / rings) -->
+      @for (band of d.bands ?? []; track band.label) {
+        <rect
+          x="0"
+          [attr.y]="band.from"
+          width="600"
+          [attr.height]="band.to - band.from"
+          [attr.class]="'flow-band ' + (band.tone ?? 'blue')"
+        />
+        <text x="592" [attr.y]="band.from + 15" [attr.class]="'flow-band-label ' + (band.tone ?? 'blue')">
+          {{ band.label }}
+        </text>
+      }
+
       <!-- Edges: past steps faded, current step highlighted -->
       @for (e of edges(); track $index; let i = $index) {
         @if (i <= step()) {

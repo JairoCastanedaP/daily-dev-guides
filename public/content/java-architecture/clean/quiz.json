@@ -1,0 +1,126 @@
+{
+  "title": "Clean Architecture",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does the Dependency Rule of Clean Architecture say?",
+      "options": [
+        "Inner circles can call outer circles freely",
+        "Source-code dependencies can only point inward: nothing in an inner circle can know about something in an outer circle",
+        "Every class must implement an interface",
+        "The database must be at the center of the design"
+      ],
+      "answer": 1,
+      "explanation": "The Dependency Rule is the heart of Clean Architecture. Inner circles (entities, use cases) must not mention any name, class or data format from outer circles (controllers, frameworks, databases)."
+    },
+    {
+      "id": 2,
+      "question": "Which circle is at the center of Clean Architecture?",
+      "options": [
+        "Use Cases",
+        "Frameworks & Drivers",
+        "Interface Adapters",
+        "Entities (enterprise business rules)"
+      ],
+      "answer": 3,
+      "explanation": "Entities are in the center because they hold the most general and stable business rules. Around them come Use Cases, then Interface Adapters, and finally Frameworks & Drivers."
+    },
+    {
+      "id": 3,
+      "question": "In which circle does CreateOrderInteractor belong?",
+      "options": [
+        "Use Cases (application business rules)",
+        "Entities",
+        "Frameworks & Drivers",
+        "Interface Adapters"
+      ],
+      "answer": 0,
+      "explanation": "An interactor implements a use case: it orchestrates entities and gateways to perform one application action. That is the Use Cases circle."
+    },
+    {
+      "id": 4,
+      "question": "What is the role of a presenter?",
+      "options": [
+        "To store data in the database",
+        "To send HTTP requests to third-party services",
+        "To convert the use case's response model into the format the view or delivery mechanism needs, such as a view model",
+        "To define enterprise business rules"
+      ],
+      "answer": 2,
+      "explanation": "The presenter implements the output boundary and handles presentation decisions (formats, labels, codes). This keeps formatting logic out of the use case."
+    },
+    {
+      "id": 5,
+      "question": "What is wrong with this interactor?",
+      "code": "import org.springframework.http.ResponseEntity;\n\npublic class CreateOrderInteractor {\n    public ResponseEntity<OrderDto> execute(CreateOrderRequestModel request) {\n        Order saved = gateway.save(Order.create(request.customerId(), request.amount()));\n        return ResponseEntity.status(201).body(OrderDto.from(saved));\n    }\n}",
+      "options": [
+        "Nothing, returning ResponseEntity is recommended",
+        "It should be annotated with @Controller",
+        "The method should be static",
+        "The use case depends on a web-framework class from an outer circle, breaking the Dependency Rule"
+      ],
+      "answer": 3,
+      "explanation": "ResponseEntity belongs to Spring Web, which lives in the outermost circle. A use case must return (or present) a plain response model; the controller decides the HTTP status."
+    },
+    {
+      "id": 6,
+      "question": "How can a use case save data without depending on the database?",
+      "options": [
+        "By calling JDBC directly from the interactor",
+        "By defining a gateway interface in the Use Cases circle that an outer adapter implements",
+        "By asking the controller to save it",
+        "By using a static global repository"
+      ],
+      "answer": 1,
+      "explanation": "The use case owns an interface such as OrderGateway. An adapter like JpaOrderGateway implements it. At runtime the call goes outward, but the source-code dependency points inward (dependency inversion)."
+    },
+    {
+      "id": 7,
+      "question": "What kind of data should cross the boundaries between circles?",
+      "options": [
+        "JPA entities, to avoid mapping",
+        "HttpServletRequest objects",
+        "Simple data structures (request and response models) defined by the inner circle",
+        "Spring beans"
+      ],
+      "answer": 2,
+      "explanation": "Crossing data should be simple and independent of frameworks, and expressed in the inner circle's terms. Passing JPA entities or HTTP objects inward would create dependencies on outer circles."
+    },
+    {
+      "id": 8,
+      "question": "How is Clean Architecture related to hexagonal architecture?",
+      "options": [
+        "They are the same family: both isolate the core and invert dependencies; Clean adds explicit circles inside the core and the presenter idea",
+        "They are completely opposite approaches",
+        "Clean Architecture is only for frontend applications",
+        "Hexagonal is a newer version of Clean Architecture"
+      ],
+      "answer": 0,
+      "explanation": "Uncle Bob presented Clean Architecture as a synthesis of hexagonal, onion and similar architectures. The shared idea is a framework-independent core with dependencies pointing toward it."
+    },
+    {
+      "id": 9,
+      "question": "What does 'screaming architecture' mean?",
+      "options": [
+        "Logging every error with a high level",
+        "Throwing exceptions loudly",
+        "Splitting the system into microservices",
+        "The top-level structure should reveal the use cases and business domain, not the framework"
+      ],
+      "answer": 3,
+      "explanation": "When you open the project, the folders should 'scream' what the system does (createorder, cancelorder…), not which framework it uses (controllers, services, repositories)."
+    },
+    {
+      "id": 10,
+      "question": "How can you enforce the Dependency Rule automatically in a Java project?",
+      "options": [
+        "With comments at the top of each class",
+        "With separate Maven/Gradle modules or architecture tests (e.g. ArchUnit) that fail the build when an inner package imports an outer one",
+        "By asking reviewers to remember it",
+        "It cannot be enforced"
+      ],
+      "answer": 1,
+      "explanation": "Modules make illegal imports impossible to compile, and ArchUnit tests fail the build when a rule is broken. Both turn the diagram into something the compiler or the test suite checks."
+    }
+  ]
+}

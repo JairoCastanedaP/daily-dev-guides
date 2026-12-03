@@ -1,0 +1,126 @@
+{
+  "title": "Clean Architecture",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué dice la regla de dependencias de Clean Architecture?",
+      "options": [
+        "Los círculos internos pueden llamar libremente a los externos",
+        "Las dependencias del código solo pueden apuntar hacia adentro: nada de un círculo interno puede saber algo de un círculo externo",
+        "Cada clase debe implementar una interfaz",
+        "La base de datos debe estar en el centro del diseño"
+      ],
+      "answer": 1,
+      "explanation": "La regla de dependencias es el corazón de Clean Architecture. Los círculos internos (entidades, casos de uso) no deben mencionar ningún nombre, clase o formato de datos de los círculos externos (controllers, frameworks, bases de datos)."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué círculo está en el centro de Clean Architecture?",
+      "options": [
+        "Casos de uso",
+        "Frameworks y drivers",
+        "Adaptadores de interfaz",
+        "Entidades (reglas de negocio empresariales)"
+      ],
+      "answer": 3,
+      "explanation": "Las entidades están en el centro porque contienen las reglas de negocio más generales y estables. A su alrededor vienen los casos de uso, luego los adaptadores de interfaz y, por último, los frameworks y drivers."
+    },
+    {
+      "id": 3,
+      "question": "¿A qué círculo pertenece CreateOrderInteractor?",
+      "options": [
+        "Casos de uso (reglas de negocio de la aplicación)",
+        "Entidades",
+        "Frameworks y drivers",
+        "Adaptadores de interfaz"
+      ],
+      "answer": 0,
+      "explanation": "Un interactor implementa un caso de uso: orquesta entidades y gateways para realizar una acción de la aplicación. Ese es el círculo de Casos de uso."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál es el rol de un presenter?",
+      "options": [
+        "Guardar datos en la base de datos",
+        "Enviar peticiones HTTP a servicios de terceros",
+        "Convertir el response model del caso de uso al formato que necesita la vista o el mecanismo de entrega, como un view model",
+        "Definir las reglas de negocio empresariales"
+      ],
+      "answer": 2,
+      "explanation": "El presenter implementa la frontera de salida y toma las decisiones de presentación (formatos, etiquetas, códigos). Así la lógica de formato queda fuera del caso de uso."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué está mal en este interactor?",
+      "code": "import org.springframework.http.ResponseEntity;\n\npublic class CreateOrderInteractor {\n    public ResponseEntity<OrderDto> execute(CreateOrderRequestModel request) {\n        Order saved = gateway.save(Order.create(request.customerId(), request.amount()));\n        return ResponseEntity.status(201).body(OrderDto.from(saved));\n    }\n}",
+      "options": [
+        "Nada, devolver ResponseEntity es lo recomendado",
+        "Debería tener la anotación @Controller",
+        "El método debería ser static",
+        "El caso de uso depende de una clase del framework web, que está en un círculo externo, y rompe la regla de dependencias"
+      ],
+      "answer": 3,
+      "explanation": "ResponseEntity pertenece a Spring Web, que vive en el círculo más externo. Un caso de uso debe devolver (o presentar) un response model simple; el controller decide el código HTTP."
+    },
+    {
+      "id": 6,
+      "question": "¿Cómo puede un caso de uso guardar datos sin depender de la base de datos?",
+      "options": [
+        "Llamando a JDBC directamente desde el interactor",
+        "Definiendo una interfaz gateway en el círculo de Casos de uso que un adaptador externo implementa",
+        "Pidiéndole al controller que lo guarde",
+        "Usando un repositorio global estático"
+      ],
+      "answer": 1,
+      "explanation": "El caso de uso es dueño de una interfaz como OrderGateway. Un adaptador como JpaOrderGateway la implementa. En tiempo de ejecución la llamada va hacia afuera, pero la dependencia del código apunta hacia adentro (inversión de dependencias)."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué tipo de datos deben cruzar las fronteras entre círculos?",
+      "options": [
+        "Entidades JPA, para evitar mapeos",
+        "Objetos HttpServletRequest",
+        "Estructuras de datos simples (request y response models) definidas por el círculo interno",
+        "Beans de Spring"
+      ],
+      "answer": 2,
+      "explanation": "Los datos que cruzan deben ser simples, independientes de frameworks y expresados en los términos del círculo interno. Pasar entidades JPA u objetos HTTP hacia adentro crearía dependencias hacia círculos externos."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué relación hay entre Clean Architecture y la arquitectura hexagonal?",
+      "options": [
+        "Son de la misma familia: ambas aíslan el núcleo e invierten las dependencias; Clean agrega círculos explícitos dentro del núcleo y la idea del presenter",
+        "Son enfoques completamente opuestos",
+        "Clean Architecture es solo para aplicaciones frontend",
+        "La hexagonal es una versión más nueva de Clean Architecture"
+      ],
+      "answer": 0,
+      "explanation": "Uncle Bob presentó Clean Architecture como una síntesis de la hexagonal, la cebolla y arquitecturas similares. La idea compartida es un núcleo independiente de frameworks con las dependencias apuntando hacia él."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué significa 'screaming architecture'?",
+      "options": [
+        "Registrar cada error con un nivel alto de log",
+        "Lanzar excepciones de forma ruidosa",
+        "Dividir el sistema en microservicios",
+        "La estructura principal debe mostrar los casos de uso y el dominio del negocio, no el framework"
+      ],
+      "answer": 3,
+      "explanation": "Al abrir el proyecto, las carpetas deberían 'gritar' lo que hace el sistema (createorder, cancelorder…), no qué framework usa (controllers, services, repositories)."
+    },
+    {
+      "id": 10,
+      "question": "¿Cómo puedes hacer cumplir automáticamente la regla de dependencias en un proyecto Java?",
+      "options": [
+        "Con comentarios al inicio de cada clase",
+        "Con módulos separados de Maven/Gradle o pruebas de arquitectura (por ejemplo ArchUnit) que hagan fallar el build cuando un paquete interno importa uno externo",
+        "Pidiéndole a los revisores que lo recuerden",
+        "No se puede hacer cumplir"
+      ],
+      "answer": 1,
+      "explanation": "Los módulos hacen que los imports prohibidos no compilen, y las pruebas de ArchUnit hacen fallar el build cuando se rompe una regla. Ambos convierten el diagrama en algo que el compilador o las pruebas verifican."
+    }
+  ]
+}

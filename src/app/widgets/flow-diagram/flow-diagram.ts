@@ -69,7 +69,7 @@ export class FlowDiagramWidget {
     if (!d) return [];
     const n = d.nodes.length;
     const horizontal = d.layout === 'horizontal';
-    const w = horizontal ? Math.min(NODE_W, WIDTH / n - 16) : NODE_W;
+    const w = d.nodeWidth ?? (horizontal ? Math.min(NODE_W, WIDTH / n - 16) : NODE_W);
     return d.nodes.map((node, i) => ({
       node,
       w,
@@ -81,7 +81,9 @@ export class FlowDiagramWidget {
 
   protected readonly height = computed(() => {
     const boxes = this.boxes();
-    return boxes.length ? Math.max(...boxes.map((b) => b.cy + b.h / 2)) + PAD : 100;
+    const bands = this.diagram()?.bands ?? [];
+    const fromBoxes = boxes.length ? Math.max(...boxes.map((b) => b.cy + b.h / 2)) + PAD : 100;
+    return Math.max(fromBoxes, ...bands.map((b) => b.to));
   });
 
   protected readonly edges = computed<Edge[]>(() => {

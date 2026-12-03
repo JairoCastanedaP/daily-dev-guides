@@ -589,6 +589,11 @@ a {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
+  /* halo so the label stays readable over boxes and bands */
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 
 .flow-packet {
@@ -847,4 +852,32 @@ a {
       display: none;
     }
   }
+}
+
+/* ---------- Flow diagram bands (layers / rings) ---------- */
+.flow-band {
+  fill-opacity: 0.1;
+
+  &.blue { fill: #4f7df3; }
+  &.green { fill: #18a37a; }
+  &.red { fill: #e5534b; }
+  &.yellow { fill: #e3b341; }
+}
+
+.flow-band-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-anchor: end;
+  text-transform: uppercase;
+  opacity: 0.9;
+
+  &.blue { fill: #4f7df3; }
+  &.green { fill: #18a37a; }
+  &.red { fill: #e5534b; }
+  &.yellow { fill: #b8860b; }
+}
+
+:root[data-theme='dark'] .flow-band-label.yellow {
+  fill: #e3b341;
 }

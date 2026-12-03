@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    { "front": "concentric", "back": "Having the same center, like the rings of a target", "example": "The architecture is drawn as concentric circles." },
+    { "front": "interactor", "back": "The object that implements a use case", "example": "CreateOrderInteractor orchestrates the rules." },
+    { "front": "boundary", "back": "The interface where one circle meets another", "example": "The controller calls the input boundary." },
+    { "front": "presenter", "back": "The object that formats the use case's output for the view", "example": "The presenter builds the view model." },
+    { "front": "gateway", "back": "An interface used to access data or external systems", "example": "OrderGateway hides the database." },
+    { "front": "to cross", "back": "To go from one side of something to the other", "example": "Only simple data should cross a boundary." },
+    { "front": "to enforce", "back": "To make sure a rule is followed", "example": "ArchUnit enforces the dependency rule." },
+    { "front": "to scream", "back": "To shout; here, to make something very obvious", "example": "The packages scream the use cases." },
+    { "front": "ceremony", "back": "Extra formal steps or code that a method requires", "example": "Clean Architecture has a lot of ceremony." },
+    { "front": "to over-engineer", "back": "To design something more complex than needed", "example": "Don't over-engineer a simple CRUD app." }
+  ]
+}

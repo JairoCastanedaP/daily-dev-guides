@@ -50,9 +50,20 @@ export interface FlowStep {
   code?: string;
 }
 
+/** Horizontal colored stripe behind the nodes, e.g. a layer or a ring. */
+export interface FlowBand {
+  label: string;
+  from: number;
+  to: number;
+  tone?: 'blue' | 'green' | 'red' | 'yellow';
+}
+
 export interface FlowDiagram {
   title: string;
   layout?: 'vertical' | 'horizontal';
+  /** Box width in canvas units (default 230). */
+  nodeWidth?: number;
+  bands?: FlowBand[];
   nodes: FlowNode[];
   steps: FlowStep[];
 }

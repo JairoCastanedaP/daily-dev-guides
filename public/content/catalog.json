@@ -33,7 +33,7 @@
           "id": "clean",
           "title": "Clean Architecture",
           "summary": "Entities, use cases and the dependency rule pointing inwards.",
-          "status": "soon",
+          "status": "ready",
           "es": {
             "title": "Clean Architecture",
             "summary": "Entidades, casos de uso y la regla de dependencias apuntando hacia adentro."

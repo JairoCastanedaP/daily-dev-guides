@@ -1,0 +1,96 @@
+{
+  "title": "Follow a POST /api/orders request across the circles",
+  "nodeWidth": 180,
+  "bands": [
+    { "label": "Frameworks & Drivers", "from": 0, "to": 110, "tone": "blue" },
+    { "label": "Interface Adapters", "from": 110, "to": 220, "tone": "green" },
+    { "label": "Use Cases", "from": 220, "to": 330, "tone": "red" },
+    { "label": "Entities", "from": 330, "to": 440, "tone": "yellow" }
+  ],
+  "nodes": [
+    { "id": "client", "label": "Client", "sub": "HTTP · Spring MVC", "x": 100, "y": 58 },
+    { "id": "controller", "label": "OrderController", "sub": "Controller", "x": 100, "y": 168 },
+    { "id": "interactor", "label": "Interactor", "sub": "CreateOrderInteractor", "x": 300, "y": 278 },
+    { "id": "entity", "label": "Order", "sub": "Entity · business rules", "x": 300, "y": 388 },
+    { "id": "gateway", "label": "OrderGateway", "sub": "interface", "x": 500, "y": 278 },
+    { "id": "jpa", "label": "JpaOrderGateway", "sub": "Gateway implementation", "x": 500, "y": 168 },
+    { "id": "db", "label": "Database", "sub": "JPA · MySQL", "x": 500, "y": 58 },
+    { "id": "output", "label": "OutputBoundary", "sub": "interface", "x": 100, "y": 278 },
+    { "id": "presenter", "label": "OrderPresenter", "sub": "Presenter", "x": 300, "y": 168 }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "controller",
+      "label": "POST /api/orders",
+      "text": "Spring MVC (a framework, outer circle) receives the HTTP request and calls the controller, which lives in the Interface Adapters circle.",
+      "code": "{ \"customerId\": 42, \"amount\": 150.00 }"
+    },
+    {
+      "from": "controller",
+      "to": "interactor",
+      "label": "execute(requestModel)",
+      "text": "The controller converts the HTTP body into a simple request model and calls the INPUT BOUNDARY. We cross into the Use Cases circle.",
+      "code": "createOrder.execute(new CreateOrderRequestModel(body.customerId(), body.amount()));"
+    },
+    {
+      "from": "interactor",
+      "to": "entity",
+      "label": "Order.create(...)",
+      "text": "The interactor uses the ENTITY, the innermost circle, which applies the enterprise rule (maximum amount).",
+      "code": "Order order = Order.create(request.customerId(), request.amount());"
+    },
+    {
+      "from": "interactor",
+      "to": "gateway",
+      "label": "save(order)",
+      "text": "To store the order, the interactor calls OrderGateway: an interface that lives in the Use Cases circle. It does not know JPA exists.",
+      "code": "Order saved = gateway.save(order);"
+    },
+    {
+      "from": "gateway",
+      "to": "jpa",
+      "label": "implemented by",
+      "text": "At runtime the call goes OUTWARD to JpaOrderGateway, but the source-code dependency points INWARD: JpaOrderGateway implements the interface."
+    },
+    {
+      "from": "jpa",
+      "to": "db",
+      "label": "INSERT INTO orders",
+      "text": "The gateway implementation maps the entity to a JPA entity and Hibernate writes it to the database."
+    },
+    {
+      "from": "db",
+      "to": "jpa",
+      "label": "id = 1001",
+      "text": "The database returns the generated id to the gateway implementation."
+    },
+    {
+      "from": "jpa",
+      "to": "interactor",
+      "label": "saved Order",
+      "text": "The gateway returns a domain Order to the interactor. No JPA class ever crosses into the Use Cases circle."
+    },
+    {
+      "from": "interactor",
+      "to": "output",
+      "label": "present(responseModel)",
+      "text": "Instead of returning an HTTP response, the interactor hands a simple response model to the OUTPUT BOUNDARY.",
+      "code": "presenter.present(new CreateOrderResponseModel(saved.getId(), saved.getAmount()));"
+    },
+    {
+      "from": "output",
+      "to": "presenter",
+      "label": "implemented by",
+      "text": "OrderPresenter implements the output boundary. It decides the FORMAT: an order code and a currency string. Formatting never pollutes the use case.",
+      "code": "new OrderViewModel(\"ORD-\" + response.orderId(), currency.format(response.amount()));"
+    },
+    {
+      "from": "presenter",
+      "to": "client",
+      "label": "201 + view model",
+      "text": "The controller returns the presenter's view model with 201 Created. Every dependency pointed inward, even though the data travelled out and back.",
+      "code": "{ \"code\": \"ORD-1001\", \"amount\": \"$150.00\" }"
+    }
+  ]
+}

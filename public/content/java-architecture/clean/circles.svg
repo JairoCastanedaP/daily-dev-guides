@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" font-family="Inter, system-ui, sans-serif">
+  <title>Clean Architecture: four concentric circles with entities in the center</title>
+  <style>
+    .ring { opacity: 0; transform-origin: 250px 205px; animation: grow 0.7s ease-out forwards; }
+    .r1 { animation-delay: 0.1s; }
+    .r2 { animation-delay: 0.4s; }
+    .r3 { animation-delay: 0.7s; }
+    .r4 { animation-delay: 1.0s; }
+    .fade { opacity: 0; animation: fade 0.5s ease-out forwards; }
+    .d1 { animation-delay: 1.4s; }
+    .d2 { animation-delay: 1.6s; }
+    .d3 { animation-delay: 1.8s; }
+    .d4 { animation-delay: 2.0s; }
+    .d5 { animation-delay: 2.3s; }
+    .flow { stroke-dasharray: 7 6; animation: dash 1.1s linear infinite; }
+    .name { font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .lg-title { fill: #e4e7ee; font-size: 13px; font-weight: 700; }
+    .lg-sub { fill: #aab3c5; font-size: 11.5px; }
+    .note { fill: #c9d1e3; font-size: 13px; text-anchor: middle; }
+    @keyframes grow { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes dash { to { stroke-dashoffset: -26; } }
+  </style>
+  <defs>
+    <marker id="arrIn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffffff"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="430" rx="16" fill="#151b27"/>
+
+  <!-- Rings: outer first so inner ones are drawn on top -->
+  <g class="ring r1">
+    <circle cx="250" cy="205" r="190" fill="#2f5fd0"/>
+    <text x="250" y="45" class="name" fill="#ffffff">Frameworks &amp; Drivers</text>
+  </g>
+  <g class="ring r2">
+    <circle cx="250" cy="205" r="145" fill="#159069"/>
+    <text x="250" y="86" class="name" fill="#ffffff">Interface Adapters</text>
+  </g>
+  <g class="ring r3">
+    <circle cx="250" cy="205" r="100" fill="#cf4a43"/>
+    <text x="250" y="133" class="name" fill="#ffffff">Use Cases</text>
+  </g>
+  <g class="ring r4">
+    <circle cx="250" cy="205" r="55" fill="#e3b341"/>
+    <text x="250" y="210" class="name" fill="#1d2330">Entities</text>
+  </g>
+
+  <!-- Dependency arrow: from outside to the center -->
+  <g class="fade d5">
+    <line x1="116" y1="339" x2="207" y2="248" stroke="#ffffff" stroke-width="2.5" class="flow" marker-end="url(#arrIn)"/>
+    <text x="250" y="420" class="note">Source-code dependencies point only INWARD</text>
+  </g>
+
+  <!-- Legend -->
+  <g class="fade d1">
+    <circle cx="460" cy="74" r="7" fill="#e3b341"/>
+    <text x="474" y="79" class="lg-title">Entities</text>
+    <text x="474" y="97" class="lg-sub">Enterprise rules</text>
+    <text x="474" y="113" class="lg-sub">Order · Money</text>
+  </g>
+  <g class="fade d2">
+    <circle cx="460" cy="154" r="7" fill="#cf4a43"/>
+    <text x="474" y="159" class="lg-title">Use Cases</text>
+    <text x="474" y="177" class="lg-sub">Interactors</text>
+    <text x="474" y="193" class="lg-sub">Boundaries · Gateways</text>
+  </g>
+  <g class="fade d3">
+    <circle cx="460" cy="234" r="7" fill="#159069"/>
+    <text x="474" y="239" class="lg-title">Interface Adapters</text>
+    <text x="474" y="257" class="lg-sub">Controllers · Presenters</text>
+    <text x="474" y="273" class="lg-sub">Gateway implementations</text>
+  </g>
+  <g class="fade d4">
+    <circle cx="460" cy="314" r="7" fill="#2f5fd0"/>
+    <text x="474" y="319" class="lg-title">Frameworks &amp; Drivers</text>
+    <text x="474" y="337" class="lg-sub">Spring · JPA · MySQL</text>
+    <text x="474" y="353" class="lg-sub">Web · UI · devices</text>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    { "front": "concentric", "back": "Concéntrico: que tiene el mismo centro, como los anillos de un tiro al blanco", "example": "The architecture is drawn as concentric circles." },
+    { "front": "interactor", "back": "Interactor: el objeto que implementa un caso de uso", "example": "CreateOrderInteractor orchestrates the rules." },
+    { "front": "boundary", "back": "Frontera: la interfaz donde un círculo se encuentra con otro", "example": "The controller calls the input boundary." },
+    { "front": "presenter", "back": "Presentador: el objeto que da formato a la salida del caso de uso para la vista", "example": "The presenter builds the view model." },
+    { "front": "gateway", "back": "Pasarela: interfaz para acceder a datos o sistemas externos", "example": "OrderGateway hides the database." },
+    { "front": "to cross", "back": "Cruzar: pasar de un lado a otro de algo", "example": "Only simple data should cross a boundary." },
+    { "front": "to enforce", "back": "Hacer cumplir: asegurar que una regla se respete", "example": "ArchUnit enforces the dependency rule." },
+    { "front": "to scream", "back": "Gritar; aquí, hacer algo muy evidente", "example": "The packages scream the use cases." },
+    { "front": "ceremony", "back": "Ceremonia: pasos o código formal extra que exige un método", "example": "Clean Architecture has a lot of ceremony." },
+    { "front": "to over-engineer", "back": "Sobrediseñar: hacer algo más complejo de lo necesario", "example": "Don't over-engineer a simple CRUD app." }
+  ]
+}

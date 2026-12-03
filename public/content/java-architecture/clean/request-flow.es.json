@@ -1,0 +1,170 @@
+{
+  "title": "Sigue una petición POST /api/orders a través de los círculos",
+  "nodeWidth": 180,
+  "bands": [
+    {
+      "label": "Frameworks y drivers",
+      "from": 0,
+      "to": 110,
+      "tone": "blue"
+    },
+    {
+      "label": "Adaptadores de interfaz",
+      "from": 110,
+      "to": 220,
+      "tone": "green"
+    },
+    {
+      "label": "Casos de uso",
+      "from": 220,
+      "to": 330,
+      "tone": "red"
+    },
+    {
+      "label": "Entidades",
+      "from": 330,
+      "to": 440,
+      "tone": "yellow"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Cliente",
+      "sub": "HTTP · Spring MVC",
+      "x": 100,
+      "y": 58
+    },
+    {
+      "id": "controller",
+      "label": "OrderController",
+      "sub": "Controller",
+      "x": 100,
+      "y": 168
+    },
+    {
+      "id": "interactor",
+      "label": "Interactor",
+      "sub": "CreateOrderInteractor",
+      "x": 300,
+      "y": 278
+    },
+    {
+      "id": "entity",
+      "label": "Order",
+      "sub": "Entidad · reglas de negocio",
+      "x": 300,
+      "y": 388
+    },
+    {
+      "id": "gateway",
+      "label": "OrderGateway",
+      "sub": "interfaz",
+      "x": 500,
+      "y": 278
+    },
+    {
+      "id": "jpa",
+      "label": "JpaOrderGateway",
+      "sub": "Implementación del gateway",
+      "x": 500,
+      "y": 168
+    },
+    {
+      "id": "db",
+      "label": "Base de datos",
+      "sub": "JPA · MySQL",
+      "x": 500,
+      "y": 58
+    },
+    {
+      "id": "output",
+      "label": "OutputBoundary",
+      "sub": "interfaz",
+      "x": 100,
+      "y": 278
+    },
+    {
+      "id": "presenter",
+      "label": "OrderPresenter",
+      "sub": "Presenter",
+      "x": 300,
+      "y": 168
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "controller",
+      "label": "POST /api/orders",
+      "text": "Spring MVC (un framework, círculo externo) recibe la petición HTTP y llama al controller, que vive en el círculo de Adaptadores de interfaz.",
+      "code": "{ \"customerId\": 42, \"amount\": 150.00 }"
+    },
+    {
+      "from": "controller",
+      "to": "interactor",
+      "label": "execute(requestModel)",
+      "text": "El controller convierte el cuerpo HTTP en un request model simple y llama a la FRONTERA DE ENTRADA (input boundary). Entramos al círculo de Casos de uso.",
+      "code": "createOrder.execute(new CreateOrderRequestModel(body.customerId(), body.amount()));"
+    },
+    {
+      "from": "interactor",
+      "to": "entity",
+      "label": "Order.create(...)",
+      "text": "El interactor usa la ENTIDAD, el círculo más interno, que aplica la regla empresarial (monto máximo).",
+      "code": "Order order = Order.create(request.customerId(), request.amount());"
+    },
+    {
+      "from": "interactor",
+      "to": "gateway",
+      "label": "save(order)",
+      "text": "Para guardar el pedido, el interactor llama a OrderGateway: una interfaz que vive en el círculo de Casos de uso. No sabe que JPA existe.",
+      "code": "Order saved = gateway.save(order);"
+    },
+    {
+      "from": "gateway",
+      "to": "jpa",
+      "label": "implemented by",
+      "text": "En tiempo de ejecución la llamada va HACIA AFUERA, a JpaOrderGateway, pero la dependencia del código apunta HACIA ADENTRO: JpaOrderGateway implementa la interfaz."
+    },
+    {
+      "from": "jpa",
+      "to": "db",
+      "label": "INSERT INTO orders",
+      "text": "La implementación del gateway convierte la entidad en una entidad JPA y Hibernate la escribe en la base de datos."
+    },
+    {
+      "from": "db",
+      "to": "jpa",
+      "label": "id = 1001",
+      "text": "La base de datos devuelve el id generado a la implementación del gateway."
+    },
+    {
+      "from": "jpa",
+      "to": "interactor",
+      "label": "saved Order",
+      "text": "El gateway devuelve un Order del dominio al interactor. Ninguna clase JPA entra al círculo de Casos de uso."
+    },
+    {
+      "from": "interactor",
+      "to": "output",
+      "label": "present(responseModel)",
+      "text": "En lugar de devolver una respuesta HTTP, el interactor entrega un response model simple a la FRONTERA DE SALIDA (output boundary).",
+      "code": "presenter.present(new CreateOrderResponseModel(saved.getId(), saved.getAmount()));"
+    },
+    {
+      "from": "output",
+      "to": "presenter",
+      "label": "implemented by",
+      "text": "OrderPresenter implementa la frontera de salida. Decide el FORMATO: un código de pedido y un texto de moneda. El formato nunca ensucia el caso de uso.",
+      "code": "new OrderViewModel(\"ORD-\" + response.orderId(), currency.format(response.amount()));"
+    },
+    {
+      "from": "presenter",
+      "to": "client",
+      "label": "201 + view model",
+      "text": "El controller devuelve el view model del presenter con 201 Created. Todas las dependencias apuntaron hacia adentro, aunque los datos salieron y volvieron.",
+      "code": "{ \"code\": \"ORD-1001\", \"amount\": \"$150.00\" }"
+    }
+  ]
+}

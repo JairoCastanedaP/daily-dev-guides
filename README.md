@@ -111,6 +111,9 @@ Paths are relative to the topic folder.
 ```
 
 `layout` can be `vertical` or `horizontal`; a node can also set its own `x`/`y` (canvas 600 px wide).
+Optional: `nodeWidth` (box width, default 230) and `bands` to draw colored stripes behind the nodes,
+e.g. layers or rings: `"bands": [{ "label": "Use Cases", "from": 220, "to": 330, "tone": "red" }]`
+(`tone`: `blue`, `green`, `red` or `yellow`).
 
 **Flashcards** — flip cards for vocabulary:
 
