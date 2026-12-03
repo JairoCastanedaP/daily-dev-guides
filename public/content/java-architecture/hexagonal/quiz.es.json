@@ -1,0 +1,126 @@
+{
+  "title": "Arquitectura hexagonal",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es el objetivo principal de la arquitectura hexagonal?",
+      "options": [
+        "Dividir la aplicación en muchos microservicios",
+        "Hacer más rápidas las consultas SQL",
+        "Aislar la lógica de negocio de las tecnologías externas para que ambas puedan cambiar de forma independiente",
+        "Reemplazar Spring por Java puro"
+      ],
+      "answer": 2,
+      "explanation": "La arquitectura hexagonal mantiene el dominio y los casos de uso en el centro, libres de detalles técnicos. Las bases de datos, los frameworks web y la mensajería se conectan mediante adaptadores, así que pueden cambiar sin tocar la lógica de negocio."
+    },
+    {
+      "id": 2,
+      "question": "En la arquitectura hexagonal, ¿qué es un puerto?",
+      "options": [
+        "Una interfaz definida por el núcleo de la aplicación que describe cómo se comunica con el exterior",
+        "El número de puerto de red donde escucha la aplicación",
+        "Un @RestController de Spring",
+        "Una tabla de la base de datos"
+      ],
+      "answer": 0,
+      "explanation": "Un puerto es una interfaz que pertenece al núcleo. Los puertos de entrada describen lo que la aplicación ofrece (casos de uso); los puertos de salida describen lo que necesita del exterior (guardar, cargar, enviar…)."
+    },
+    {
+      "id": 3,
+      "question": "¿Cuál de estos es un adaptador PRIMARIO (driving)?",
+      "options": [
+        "Una clase JPA que implementa SaveOrderPort",
+        "Un productor de Kafka que publica eventos",
+        "Un cliente SMTP que envía correos",
+        "Un REST controller que recibe peticiones HTTP y llama a un caso de uso"
+      ],
+      "answer": 3,
+      "explanation": "Los adaptadores primarios inician la interacción: llaman a la aplicación a través de un puerto de entrada. Los REST controllers, comandos CLI, schedulers y tests son adaptadores primarios. Las otras opciones son adaptadores secundarios, a los que llama la aplicación."
+    },
+    {
+      "id": 4,
+      "question": "¿En qué dirección apuntan las dependencias?",
+      "options": [
+        "El dominio depende de los adaptadores",
+        "Hacia adentro: los adaptadores dependen de los puertos y el núcleo no depende de nada externo",
+        "En ambas direcciones, según el caso de uso",
+        "No hay dependencias entre las partes"
+      ],
+      "answer": 1,
+      "explanation": "Todas las dependencias apuntan hacia el núcleo. Un adaptador primario usa un puerto de entrada; un adaptador secundario implementa un puerto de salida. El dominio y los casos de uso nunca importan clases de Spring, JPA u otra infraestructura."
+    },
+    {
+      "id": 5,
+      "question": "¿Cuál es el problema de esta clase de dominio?",
+      "code": "package com.example.shop.domain.model;\n\n@Entity\n@Table(name = \"orders\")\npublic class Order {\n    @Id @GeneratedValue\n    private Long id;\n    private BigDecimal amount;\n}",
+      "options": [
+        "Ninguno, es la forma recomendada",
+        "Debería usar Lombok",
+        "El modelo de dominio está acoplado a JPA; la entidad JPA debería vivir en el adaptador de persistencia y el dominio debería ser Java puro",
+        "Debería ser un record"
+      ],
+      "answer": 2,
+      "explanation": "Las anotaciones JPA son un detalle de persistencia. Ponerlas en el dominio hace que el núcleo dependa de la tecnología de base de datos. En la arquitectura hexagonal el adaptador tiene su propia entidad JPA (por ejemplo OrderJpaEntity) y la convierte al Order del dominio."
+    },
+    {
+      "id": 6,
+      "question": "¿Quién implementa un puerto de salida como SaveOrderPort?",
+      "options": [
+        "La entidad de dominio",
+        "El REST controller",
+        "El servicio de aplicación (caso de uso)",
+        "Un adaptador secundario en la infraestructura, por ejemplo un adaptador de persistencia JPA"
+      ],
+      "answer": 3,
+      "explanation": "El núcleo declara el puerto de salida y lo usa; un adaptador secundario fuera del núcleo lo implementa. Así el caso de uso puede guardar datos sin saber qué tecnología lo hace."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué principio permite que el núcleo use una base de datos sin depender de ella?",
+      "options": [
+        "El Principio de Inversión de Dependencias",
+        "El Principio Abierto/Cerrado",
+        "DRY (Don't Repeat Yourself)",
+        "YAGNI (You Aren't Gonna Need It)"
+      ],
+      "answer": 0,
+      "explanation": "Con la inversión de dependencias, el código de alto nivel (el caso de uso) depende de una abstracción que le pertenece (el puerto), y el código de bajo nivel (el adaptador JPA) implementa esa abstracción. La dependencia en el código queda invertida respecto a la arquitectura por capas."
+    },
+    {
+      "id": 8,
+      "question": "¿Cuál es la principal ventaja de la arquitectura hexagonal para las pruebas?",
+      "options": [
+        "Ya no hace falta escribir pruebas",
+        "Los casos de uso se pueden probar con pruebas unitarias rápidas, reemplazando los adaptadores secundarios por fakes en memoria o mocks, sin base de datos ni contexto de Spring",
+        "Las pruebas solo pueden ejecutarse en producción",
+        "Solo son posibles las pruebas end-to-end"
+      ],
+      "answer": 1,
+      "explanation": "Como el núcleo solo depende de interfaces, una prueba puede crear el servicio con Java puro y pasarle un adaptador falso. Estas pruebas se ejecutan en milisegundos y se enfocan en las reglas de negocio."
+    },
+    {
+      "id": 9,
+      "question": "La arquitectura hexagonal también se conoce como…",
+      "options": [
+        "MVC (Model-View-Controller)",
+        "Arquitectura N-tier",
+        "Arquitectura de microkernel",
+        "Puertos y Adaptadores (Ports and Adapters)"
+      ],
+      "answer": 3,
+      "explanation": "Alistair Cockburn la presentó en 2005 como 'Ports and Adapters'. El hexágono es solo un dibujo que muestra un núcleo con varios lados donde se pueden conectar adaptadores."
+    },
+    {
+      "id": 10,
+      "question": "¿En qué situación la arquitectura hexagonal probablemente es exagerada?",
+      "options": [
+        "Un sistema de larga vida con reglas de negocio complejas",
+        "Una aplicación que debe poder cambiar su tecnología de base de datos o mensajería",
+        "Una app CRUD pequeña, casi sin reglas de negocio y de vida corta",
+        "Un servicio con muchas integraciones con APIs externas"
+      ],
+      "answer": 2,
+      "explanation": "Los puertos, adaptadores y mappers agregan código. Si casi no hay reglas que proteger, esa estructura extra cuesta más de lo que aporta; un diseño por capas simple suele ser suficiente."
+    }
+  ]
+}

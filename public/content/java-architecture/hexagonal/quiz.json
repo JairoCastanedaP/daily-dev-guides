@@ -1,0 +1,126 @@
+{
+  "title": "Hexagonal Architecture",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the main goal of hexagonal architecture?",
+      "options": [
+        "To split the application into many microservices",
+        "To make SQL queries faster",
+        "To isolate the business logic from external technologies so both can change independently",
+        "To replace Spring with plain Java"
+      ],
+      "answer": 2,
+      "explanation": "Hexagonal architecture keeps the domain and use cases at the center, free of technical details. Databases, web frameworks and messaging are plugged in through adapters, so they can change without touching the business logic."
+    },
+    {
+      "id": 2,
+      "question": "In hexagonal architecture, what is a port?",
+      "options": [
+        "An interface defined by the application core that describes how it talks to the outside world",
+        "The network port number where the application listens",
+        "A Spring @RestController",
+        "A database table"
+      ],
+      "answer": 0,
+      "explanation": "A port is an interface owned by the core. Input ports describe what the application offers (use cases); output ports describe what it needs from the outside (save, load, send…)."
+    },
+    {
+      "id": 3,
+      "question": "Which of these is a DRIVING (primary) adapter?",
+      "options": [
+        "A JPA class that implements SaveOrderPort",
+        "A Kafka producer that publishes events",
+        "An SMTP client that sends emails",
+        "A REST controller that receives HTTP requests and calls a use case"
+      ],
+      "answer": 3,
+      "explanation": "Driving adapters start the interaction: they call the application through an input port. REST controllers, CLI commands, schedulers and tests are driving adapters. The other options are driven adapters, which the application calls."
+    },
+    {
+      "id": 4,
+      "question": "In which direction do dependencies point?",
+      "options": [
+        "The domain depends on the adapters",
+        "Inward: adapters depend on the ports, and the core depends on nothing external",
+        "In both directions, depending on the use case",
+        "There are no dependencies between parts"
+      ],
+      "answer": 1,
+      "explanation": "All dependencies point toward the core. A driving adapter uses an input port; a driven adapter implements an output port. The domain and use cases never import Spring, JPA or other infrastructure classes."
+    },
+    {
+      "id": 5,
+      "question": "What is the problem with this domain class?",
+      "code": "package com.example.shop.domain.model;\n\n@Entity\n@Table(name = \"orders\")\npublic class Order {\n    @Id @GeneratedValue\n    private Long id;\n    private BigDecimal amount;\n}",
+      "options": [
+        "Nothing, this is the recommended way",
+        "It should use Lombok",
+        "The domain model is coupled to JPA; the JPA entity should live in the persistence adapter and the domain should be plain Java",
+        "It should be a record"
+      ],
+      "answer": 2,
+      "explanation": "JPA annotations are a persistence detail. Putting them in the domain makes the core depend on the database technology. In hexagonal architecture the adapter has its own JPA entity (e.g. OrderJpaEntity) and maps it to the domain Order."
+    },
+    {
+      "id": 6,
+      "question": "Who implements an output port such as SaveOrderPort?",
+      "options": [
+        "The domain entity",
+        "The REST controller",
+        "The application service (use case)",
+        "A driven adapter in the infrastructure, for example a JPA persistence adapter"
+      ],
+      "answer": 3,
+      "explanation": "The core declares the output port and uses it; a driven adapter outside the core implements it. That is how the use case can save data without knowing which technology does it."
+    },
+    {
+      "id": 7,
+      "question": "Which principle allows the core to use a database without depending on it?",
+      "options": [
+        "The Dependency Inversion Principle",
+        "The Open/Closed Principle",
+        "DRY (Don't Repeat Yourself)",
+        "YAGNI (You Aren't Gonna Need It)"
+      ],
+      "answer": 0,
+      "explanation": "With dependency inversion, high-level code (the use case) depends on an abstraction it owns (the port), and low-level code (the JPA adapter) implements that abstraction. The source-code dependency is inverted compared with layered architecture."
+    },
+    {
+      "id": 8,
+      "question": "What is the main testing advantage of hexagonal architecture?",
+      "options": [
+        "You no longer need to write tests",
+        "Use cases can be tested with fast unit tests by replacing driven adapters with in-memory fakes or mocks, without a database or Spring context",
+        "Tests can only run in production",
+        "Only end-to-end tests are possible"
+      ],
+      "answer": 1,
+      "explanation": "Because the core only depends on interfaces, a test can create the service with plain Java and pass a fake adapter. These tests run in milliseconds and focus on business rules."
+    },
+    {
+      "id": 9,
+      "question": "Hexagonal architecture is also known as…",
+      "options": [
+        "MVC (Model-View-Controller)",
+        "N-tier architecture",
+        "Microkernel architecture",
+        "Ports and Adapters"
+      ],
+      "answer": 3,
+      "explanation": "Alistair Cockburn introduced it in 2005 as 'Ports and Adapters'. The hexagon is only a drawing that shows a core with several sides where adapters can be plugged in."
+    },
+    {
+      "id": 10,
+      "question": "In which situation is hexagonal architecture probably overkill?",
+      "options": [
+        "A long-lived system with complex business rules",
+        "An application that must be able to swap its database or messaging technology",
+        "A small CRUD app with almost no business rules and a short life",
+        "A service with many integrations with external APIs"
+      ],
+      "answer": 2,
+      "explanation": "Ports, adapters and mappers add code. If there are almost no rules to protect, that extra structure costs more than it gives; a simple layered design is usually enough."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Cambia el adaptador: probar el núcleo sin base de datos",
+  "layout": "vertical",
+  "nodes": [
+    { "id": "test", "label": "CreateOrderServiceTest", "sub": "JUnit · sin Spring · sin BD" },
+    { "id": "service", "label": "CreateOrderService", "sub": "Núcleo de la aplicación" },
+    { "id": "outport", "label": "SaveOrderPort", "sub": "Puerto de salida (interfaz)" },
+    { "id": "fake", "label": "InMemoryOrderAdapter", "sub": "Adaptador falso (un HashMap)" }
+  ],
+  "steps": [
+    {
+      "from": "test",
+      "to": "service",
+      "label": "new CreateOrderService(fake)",
+      "text": "La prueba crea el servicio con Java puro y le pasa un adaptador FALSO en lugar del JPA. No se levanta ningún contexto de Spring.",
+      "code": "CreateOrderUseCase useCase = new CreateOrderService(new InMemoryOrderAdapter());"
+    },
+    {
+      "from": "service",
+      "to": "outport",
+      "label": "save(order)",
+      "text": "El servicio llama al puerto de salida exactamente igual que en producción. No nota la diferencia."
+    },
+    {
+      "from": "outport",
+      "to": "fake",
+      "label": "implemented by",
+      "text": "Esta vez el puerto lo implementa un adaptador en memoria que guarda los pedidos en un HashMap.",
+      "code": "class InMemoryOrderAdapter implements SaveOrderPort {\n    private final Map<Long, Order> db = new HashMap<>();\n    public Order save(Order o) { Order s = o.withId((long) db.size() + 1); db.put(s.getId(), s); return s; }\n}"
+    },
+    {
+      "from": "fake",
+      "to": "service",
+      "label": "Order(id = 1)",
+      "text": "El fake devuelve el pedido guardado al instante. Sin red, sin base de datos, sin Docker."
+    },
+    {
+      "from": "service",
+      "to": "test",
+      "label": "assertThat(...)",
+      "text": "La prueba verifica el resultado de negocio. Se ejecuta en milisegundos: esta es la gran recompensa de puertos y adaptadores.",
+      "code": "assertThat(order.getId()).isNotNull();"
+    }
+  ]
+}

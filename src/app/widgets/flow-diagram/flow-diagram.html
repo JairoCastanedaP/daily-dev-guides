@@ -67,7 +67,15 @@
       <!-- Label of the current arrow -->
       @if (current()?.label; as label) {
         @let e = edges()[step()];
-        <text [attr.x]="e.lx + 10" [attr.y]="e.ly + 4" class="flow-edge-label">{{ label }}</text>
+        @let rightSide = e.lx > 380;
+        <text
+          [attr.x]="rightSide ? e.lx - 10 : e.lx + 10"
+          [attr.y]="e.ly + 4"
+          [attr.text-anchor]="rightSide ? 'end' : 'start'"
+          class="flow-edge-label"
+        >
+          {{ label }}
+        </text>
       }
 
       <!-- The travelling packet -->

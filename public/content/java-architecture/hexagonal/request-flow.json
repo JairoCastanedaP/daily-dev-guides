@@ -1,0 +1,140 @@
+{
+  "title": "Follow a POST /api/orders request through ports and adapters",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "sub": "HTTP request",
+      "x": 150,
+      "y": 45
+    },
+    {
+      "id": "web",
+      "label": "OrderController",
+      "sub": "Driving adapter",
+      "x": 150,
+      "y": 150
+    },
+    {
+      "id": "inport",
+      "label": "CreateOrderUseCase",
+      "sub": "Input port (interface)",
+      "x": 150,
+      "y": 255
+    },
+    {
+      "id": "service",
+      "label": "CreateOrderService",
+      "sub": "Application core",
+      "x": 300,
+      "y": 365
+    },
+    {
+      "id": "domain",
+      "label": "Order",
+      "sub": "Domain model + rules",
+      "x": 300,
+      "y": 470
+    },
+    {
+      "id": "outport",
+      "label": "SaveOrderPort",
+      "sub": "Output port (interface)",
+      "x": 450,
+      "y": 255
+    },
+    {
+      "id": "adapter",
+      "label": "OrderPersistenceAdapter",
+      "sub": "Driven adapter (JPA)",
+      "x": 450,
+      "y": 150
+    },
+    {
+      "id": "db",
+      "label": "Database",
+      "sub": "MySQL · PostgreSQL",
+      "x": 450,
+      "y": 45
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "web",
+      "label": "POST /api/orders",
+      "text": "The request reaches the REST controller. The controller is a DRIVING adapter: it starts the action.",
+      "code": "{ \"customerId\": 42, \"amount\": 150.00 }"
+    },
+    {
+      "from": "web",
+      "to": "inport",
+      "label": "createOrder(cmd)",
+      "text": "The controller converts the HTTP request into a command and calls the INPUT PORT. It only knows the interface, not the implementation.",
+      "code": "createOrderUseCase.createOrder(new CreateOrderCommand(42L, amount));"
+    },
+    {
+      "from": "inport",
+      "to": "service",
+      "label": "implemented by",
+      "text": "CreateOrderService implements the input port. We are now inside the core: no HTTP, no JPA, just Java."
+    },
+    {
+      "from": "service",
+      "to": "domain",
+      "label": "Order.create(...)",
+      "text": "The service asks the DOMAIN to create the order. The business rule (maximum amount) lives inside the Order class itself: it returns a valid Order or throws a BusinessException.",
+      "code": "Order order = Order.create(command.customerId(), command.amount());"
+    },
+    {
+      "from": "service",
+      "to": "outport",
+      "label": "save(order)",
+      "text": "The service needs to store the order, so it calls the OUTPUT PORT. It still has no idea that a database exists.",
+      "code": "return saveOrderPort.save(order);"
+    },
+    {
+      "from": "outport",
+      "to": "adapter",
+      "label": "implemented by",
+      "text": "The persistence adapter implements SaveOrderPort. It maps the domain Order to a JPA entity."
+    },
+    {
+      "from": "adapter",
+      "to": "db",
+      "label": "INSERT INTO orders",
+      "text": "Only the DRIVEN adapter talks to the database. Replace this adapter (MongoDB, an external API, an in-memory fake) and the core does not change."
+    },
+    {
+      "from": "db",
+      "to": "adapter",
+      "label": "id = 1001",
+      "text": "The database stores the row and returns the generated id to the adapter. Now the result travels back to the core."
+    },
+    {
+      "from": "adapter",
+      "to": "outport",
+      "label": "saved Order",
+      "text": "The adapter maps the JPA entity back to a domain Order and returns it through the output port."
+    },
+    {
+      "from": "outport",
+      "to": "service",
+      "label": "Order",
+      "text": "The service receives a domain object. It never saw a JPA entity."
+    },
+    {
+      "from": "service",
+      "to": "inport",
+      "label": "Order",
+      "text": "The use case returns the domain Order through the input port."
+    },
+    {
+      "from": "inport",
+      "to": "web",
+      "label": "201 Created",
+      "text": "The controller maps the Order to an OrderResponse DTO and answers 201 Created. Every technology stayed at the edges; the core only spoke Java.",
+      "code": "return ResponseEntity.status(HttpStatus.CREATED).body(OrderResponse.from(order));"
+    }
+  ]
+}

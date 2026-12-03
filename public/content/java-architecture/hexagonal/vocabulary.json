@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    { "front": "port", "back": "An interface owned by the core that defines how it talks to the outside", "example": "SaveOrderPort is an output port." },
+    { "front": "adapter", "back": "A component that connects a technology to a port", "example": "The JPA adapter implements the port." },
+    { "front": "driving (primary)", "back": "Something that starts the action by calling the application", "example": "A REST controller is a driving adapter." },
+    { "front": "driven (secondary)", "back": "Something the application calls to get work done", "example": "The database sits behind a driven adapter." },
+    { "front": "to plug in", "back": "To connect a component so it starts working with the system", "example": "You can plug in a new adapter for Kafka." },
+    { "front": "to swap", "back": "To replace one thing with another", "example": "In tests we swap the JPA adapter for a fake." },
+    { "front": "inward", "back": "Toward the center or inside", "example": "Dependencies point inward." },
+    { "front": "fake", "back": "A simple working implementation used only in tests", "example": "An in-memory fake replaces the database." },
+    { "front": "boilerplate", "back": "Repetitive code that is needed but adds little logic", "example": "Mappers add some boilerplate." },
+    { "front": "overkill", "back": "More than what is needed for the situation", "example": "Hexagonal is overkill for a tiny CRUD app." }
+  ]
+}

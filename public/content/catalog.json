@@ -23,7 +23,7 @@
           "id": "hexagonal",
           "title": "Hexagonal Architecture",
           "summary": "Ports and adapters: keep the domain at the center and plug the outside world around it.",
-          "status": "soon",
+          "status": "ready",
           "es": {
             "title": "Arquitectura hexagonal",
             "summary": "Puertos y adaptadores: el dominio en el centro y el mundo exterior conectado a su alrededor."

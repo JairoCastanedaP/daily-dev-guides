@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Inter, system-ui, sans-serif">
+  <title>Hexagonal architecture: the domain in the center, ports on the border and adapters outside</title>
+  <style>
+    .pop { opacity: 0; transform-origin: 320px 215px; animation: pop 0.7s ease-out forwards; }
+    .ring { animation-delay: 0.1s; }
+    .core { animation-delay: 0.5s; }
+    .fade { opacity: 0; animation: fade 0.5s ease-out forwards; }
+    .d1 { animation-delay: 1.0s; }
+    .d2 { animation-delay: 1.3s; }
+    .d3 { animation-delay: 1.6s; }
+    .d4 { animation-delay: 2.0s; }
+    .flow { stroke-dasharray: 6 5; animation: dash 1.2s linear infinite; }
+    .title { fill: #fff; font-size: 17px; font-weight: 700; }
+    .sub { fill: rgba(255,255,255,0.85); font-size: 12px; }
+    .ad { fill: #e4e7ee; font-size: 13px; font-weight: 600; }
+    .head { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
+    .note { fill: #c9d1e3; font-size: 13px; }
+    @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes dash { to { stroke-dashoffset: -22; } }
+  </style>
+  <defs>
+    <marker id="arrL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#86a6f8"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f0b766"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="400" rx="16" fill="#151b27"/>
+
+  <!-- Application ring (use cases + ports) -->
+  <g class="pop ring">
+    <polygon points="445,215 382.5,323.3 257.5,323.3 195,215 257.5,106.7 382.5,106.7" fill="#2a3f78" stroke="#86a6f8" stroke-width="2"/>
+    <text x="320" y="136" class="sub" text-anchor="middle">Application · use cases</text>
+    <text x="320" y="306" class="sub" text-anchor="middle">ports = interfaces</text>
+  </g>
+
+  <!-- Domain core -->
+  <g class="pop core">
+    <polygon points="385,215 352.5,271.3 287.5,271.3 255,215 287.5,158.7 352.5,158.7" fill="#18a37a" stroke="#5fd0a8" stroke-width="2"/>
+    <text x="320" y="211" class="title" text-anchor="middle">Domain</text>
+    <text x="320" y="230" class="sub" text-anchor="middle">Order · rules</text>
+  </g>
+
+  <!-- Ports (plugs on the border) -->
+  <g class="fade d1">
+    <rect x="219" y="154" width="14" height="14" rx="3" fill="#ffb547"/>
+    <rect x="219" y="262" width="14" height="14" rx="3" fill="#ffb547"/>
+    <rect x="407" y="154" width="14" height="14" rx="3" fill="#ffb547"/>
+    <rect x="407" y="262" width="14" height="14" rx="3" fill="#ffb547"/>
+  </g>
+
+  <!-- Driving adapters (left) -->
+  <g class="fade d2">
+    <text x="90" y="88" class="head" fill="#86a6f8" text-anchor="middle">DRIVING · PRIMARY</text>
+    <rect x="20" y="110" width="140" height="44" rx="10" fill="#1e2638" stroke="#86a6f8"/>
+    <text x="90" y="137" class="ad" text-anchor="middle">REST API</text>
+    <rect x="20" y="190" width="140" height="44" rx="10" fill="#1e2638" stroke="#86a6f8"/>
+    <text x="90" y="217" class="ad" text-anchor="middle">CLI · Scheduler</text>
+    <rect x="20" y="270" width="140" height="44" rx="10" fill="#1e2638" stroke="#86a6f8"/>
+    <text x="90" y="297" class="ad" text-anchor="middle">Tests</text>
+    <line x1="160" y1="132" x2="216" y2="159" stroke="#86a6f8" stroke-width="2" class="flow" marker-end="url(#arrL)"/>
+    <line x1="160" y1="212" x2="216" y2="166" stroke="#86a6f8" stroke-width="2" class="flow" marker-end="url(#arrL)"/>
+    <line x1="160" y1="292" x2="216" y2="270" stroke="#86a6f8" stroke-width="2" class="flow" marker-end="url(#arrL)"/>
+  </g>
+
+  <!-- Driven adapters (right) -->
+  <g class="fade d3">
+    <text x="550" y="88" class="head" fill="#f0b766" text-anchor="middle">DRIVEN · SECONDARY</text>
+    <rect x="480" y="110" width="140" height="44" rx="10" fill="#1e2638" stroke="#f0b766"/>
+    <text x="550" y="137" class="ad" text-anchor="middle">Database · JPA</text>
+    <rect x="480" y="190" width="140" height="44" rx="10" fill="#1e2638" stroke="#f0b766"/>
+    <text x="550" y="217" class="ad" text-anchor="middle">Kafka</text>
+    <rect x="480" y="270" width="140" height="44" rx="10" fill="#1e2638" stroke="#f0b766"/>
+    <text x="550" y="297" class="ad" text-anchor="middle">Email · HTTP client</text>
+    <line x1="480" y1="132" x2="424" y2="159" stroke="#f0b766" stroke-width="2" class="flow" marker-end="url(#arrR)"/>
+    <line x1="480" y1="212" x2="424" y2="266" stroke="#f0b766" stroke-width="2" class="flow" marker-end="url(#arrR)"/>
+    <line x1="480" y1="292" x2="424" y2="270" stroke="#f0b766" stroke-width="2" class="flow" marker-end="url(#arrR)"/>
+  </g>
+
+  <g class="fade d4">
+    <text x="320" y="368" class="note" text-anchor="middle">All arrows point INWARD: adapters depend on ports, the domain depends on nothing</text>
+  </g>
+</svg>

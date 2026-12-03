@@ -1,0 +1,15 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    { "front": "port", "back": "Puerto: interfaz del núcleo que define cómo se comunica con el exterior", "example": "SaveOrderPort is an output port." },
+    { "front": "adapter", "back": "Adaptador: componente que conecta una tecnología con un puerto", "example": "The JPA adapter implements the port." },
+    { "front": "driving (primary)", "back": "Primario: algo que inicia la acción llamando a la aplicación", "example": "A REST controller is a driving adapter." },
+    { "front": "driven (secondary)", "back": "Secundario: algo a lo que la aplicación llama para hacer un trabajo", "example": "The database sits behind a driven adapter." },
+    { "front": "to plug in", "back": "Enchufar / conectar un componente para que funcione con el sistema", "example": "You can plug in a new adapter for Kafka." },
+    { "front": "to swap", "back": "Intercambiar: reemplazar una cosa por otra", "example": "In tests we swap the JPA adapter for a fake." },
+    { "front": "inward", "back": "Hacia adentro / hacia el centro", "example": "Dependencies point inward." },
+    { "front": "fake", "back": "Implementación simple y funcional que se usa solo en pruebas", "example": "An in-memory fake replaces the database." },
+    { "front": "boilerplate", "back": "Código repetitivo necesario pero con poca lógica", "example": "Mappers add some boilerplate." },
+    { "front": "overkill", "back": "Exagerado: más de lo que la situación necesita", "example": "Hexagonal is overkill for a tiny CRUD app." }
+  ]
+}
