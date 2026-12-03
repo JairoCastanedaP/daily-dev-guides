@@ -1,0 +1,138 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--topbar-h);
+  padding: 0 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-mark {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.layout {
+  display: flex;
+}
+
+.sidebar {
+  position: sticky;
+  top: var(--topbar-h);
+  flex: 0 0 260px;
+  height: calc(100vh - var(--topbar-h));
+  overflow-y: auto;
+  padding: 20px 12px;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+
+  ul {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+
+  a,
+  .nav-soon {
+    display: block;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--hover);
+    }
+
+    &.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+  }
+
+  .nav-soon {
+    color: var(--muted);
+
+    small {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+}
+
+.nav-section {
+  margin: 0 12px 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 16px 64px;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    z-index: 15;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--topbar-h) 0 0 0;
+    z-index: 10;
+    background: rgb(0 0 0 / 0.4);
+  }
+}

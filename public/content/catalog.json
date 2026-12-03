@@ -1,0 +1,35 @@
+{
+  "sections": [
+    {
+      "id": "java-architecture",
+      "title": "Java Architecture",
+      "description": "How to organize a Java backend: from the classic layered style to hexagonal, clean architecture and microservices.",
+      "topics": [
+        {
+          "id": "layered",
+          "title": "Layered Architecture",
+          "summary": "The classic N-tier style: controller, service and repository layers with a top-down dependency rule.",
+          "status": "ready"
+        },
+        {
+          "id": "hexagonal",
+          "title": "Hexagonal Architecture",
+          "summary": "Ports and adapters: keep the domain at the center and plug the outside world around it.",
+          "status": "soon"
+        },
+        {
+          "id": "clean",
+          "title": "Clean Architecture",
+          "summary": "Entities, use cases and the dependency rule pointing inwards.",
+          "status": "soon"
+        },
+        {
+          "id": "microservices",
+          "title": "Microservices",
+          "summary": "Small, independently deployable services organized around business capabilities.",
+          "status": "soon"
+        }
+      ]
+    }
+  ]
+}

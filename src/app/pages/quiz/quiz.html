@@ -1,0 +1,115 @@
+<section class="page">
+  @if (meta(); as m) {
+    <p class="eyebrow">{{ m.section.title }} · Quiz</p>
+    <h1>{{ m.topic.title }}</h1>
+  }
+
+  @switch (state().status) {
+    @case ('loading') {
+      <p class="muted">Loading quiz…</p>
+    }
+    @case ('error') {
+      <p class="muted">This topic does not have a quiz yet.</p>
+      <a class="btn" routerLink="/">Back to all topics</a>
+    }
+    @case ('ready') {
+      @if (quiz(); as q) {
+        @if (submitted()) {
+          <div class="score-card">
+            <div class="score">
+              {{ score() }}<small>/{{ total() }}</small>
+            </div>
+            <div>
+              <span class="badge" [class]="grade().tone">{{ grade().label }}</span>
+              <h2>{{ (score() / total()) * 100 | number: '1.0-0' }}% correct</h2>
+              <p class="muted">{{ grade().message }}</p>
+            </div>
+          </div>
+          <p class="muted">Review every answer and its justification below.</p>
+        } @else {
+          <p class="muted">
+            Choose one answer per question. You will get your score and an explanation for every
+            answer at the end.
+            @if (previous(); as p) {
+              Your best score so far: <strong>{{ p.best.score }}/{{ p.best.total }}</strong>.
+            }
+          </p>
+          <div class="progress-bar" aria-hidden="true">
+            <span [style.width.%]="(answeredCount() / total()) * 100"></span>
+          </div>
+        }
+
+        @for (question of q.questions; track question.id; let i = $index) {
+          @let chosen = answers()[question.id];
+          @let isCorrect = chosen === question.answer;
+          <fieldset
+            class="question"
+            [class.correct]="submitted() && isCorrect"
+            [class.wrong]="submitted() && !isCorrect"
+          >
+            <legend>
+              <span class="question-number">
+                Question {{ i + 1 }} of {{ total() }}
+                @if (submitted()) {
+                  · {{ isCorrect ? 'Correct' : 'Incorrect' }}
+                }
+              </span>
+              {{ question.question }}
+            </legend>
+
+            @if (question.code) {
+              <pre><code>{{ question.code }}</code></pre>
+            }
+
+            <div class="options">
+              @for (option of question.options; track $index; let o = $index) {
+                <label
+                  class="option"
+                  [class.selected]="!submitted() && chosen === o"
+                  [class.is-answer]="submitted() && o === question.answer"
+                  [class.is-wrong]="submitted() && chosen === o && !isCorrect"
+                  [class.locked]="submitted()"
+                >
+                  <input
+                    type="radio"
+                    [name]="'q' + question.id"
+                    [checked]="chosen === o"
+                    [disabled]="submitted()"
+                    (change)="select(question.id, o)"
+                  />
+                  <span
+                    ><strong>{{ letters[o] }}.</strong> {{ option }}</span
+                  >
+                </label>
+              }
+            </div>
+
+            @if (submitted()) {
+              <div class="explanation">
+                <strong>
+                  Correct answer: {{ letters[question.answer] }}
+                  @if (!isCorrect) {
+                    · you chose {{ letters[chosen] }}
+                  }
+                </strong>
+                {{ question.explanation }}
+              </div>
+            }
+          </fieldset>
+        }
+
+        <div class="actions">
+          @if (submitted()) {
+            <button class="btn primary" type="button" (click)="retry()">Try again</button>
+            <a class="btn" [routerLink]="['/', section(), topic()]">Back to the guide</a>
+          } @else {
+            <button class="btn primary" type="button" [disabled]="!allAnswered()" (click)="submit()">
+              Submit answers ({{ answeredCount() }}/{{ total() }})
+            </button>
+            <a class="btn" [routerLink]="['/', section(), topic()]">Back to the guide</a>
+          }
+        </div>
+      }
+    }
+  }
+</section>

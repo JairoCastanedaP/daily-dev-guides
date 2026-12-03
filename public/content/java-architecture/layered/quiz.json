@@ -1,0 +1,126 @@
+{
+  "title": "Layered Architecture",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the main dependency rule in a layered architecture?",
+      "options": [
+        "Each layer can call any other layer freely",
+        "Dependencies point downwards: upper layers depend on lower layers, never the opposite",
+        "Lower layers depend on upper layers",
+        "Layers must communicate only through a message broker"
+      ],
+      "answer": 1,
+      "explanation": "In a layered architecture dependencies go top-down. The controller knows the service and the service knows the repository, but a lower layer never calls or depends on an upper layer."
+    },
+    {
+      "id": 2,
+      "question": "In a Spring Boot application, which layer is the right place for business rules?",
+      "options": [
+        "The presentation layer (@RestController)",
+        "The persistence layer (@Repository)",
+        "The business layer (@Service)",
+        "The database, using triggers"
+      ],
+      "answer": 2,
+      "explanation": "The service (business) layer owns the business rules and use cases. Controllers should only handle HTTP concerns, and repositories should only handle data access."
+    },
+    {
+      "id": 3,
+      "question": "What does 'closed layers' (strict layering) mean?",
+      "options": [
+        "A layer can only call the layer immediately below it",
+        "A layer cannot be modified after it is released",
+        "Each layer runs in its own server",
+        "Layers cannot have public methods"
+      ],
+      "answer": 0,
+      "explanation": "With closed layers, a request must go through every layer in order: controller → service → repository. A layer cannot skip the one directly below it."
+    },
+    {
+      "id": 4,
+      "question": "What is wrong with this code?",
+      "code": "@RestController\npublic class OrderController {\n    private final OrderRepository orderRepository;\n\n    @GetMapping(\"/orders/{id}\")\n    public Order find(@PathVariable Long id) {\n        return orderRepository.findById(id).orElseThrow();\n    }\n}",
+      "options": [
+        "Nothing, this is the recommended approach",
+        "The controller should use field injection with @Autowired",
+        "The controller skips the business layer and returns a JPA entity directly",
+        "@GetMapping cannot receive path variables"
+      ],
+      "answer": 2,
+      "explanation": "There are two problems: the controller calls the repository directly (skipping the service layer) and it returns the JPA entity instead of a response DTO, leaking the persistence model into the API contract."
+    },
+    {
+      "id": 5,
+      "question": "Where should @Transactional usually be placed in a layered application?",
+      "options": [
+        "On the controller methods",
+        "On the service methods",
+        "On the DTO classes",
+        "On the main application class"
+      ],
+      "answer": 1,
+      "explanation": "The service layer defines the transaction boundary because a single use case may involve several repository calls that must succeed or fail together."
+    },
+    {
+      "id": 6,
+      "question": "Why should a REST controller return DTOs instead of JPA entities?",
+      "options": [
+        "Because entities cannot be converted to JSON",
+        "To keep the database model from leaking into the API contract",
+        "Because DTOs are always faster",
+        "Because Spring does not allow returning entities"
+      ],
+      "answer": 1,
+      "explanation": "DTOs decouple the public API from the internal database model. You can change the entity (columns, relations) without breaking clients, and you avoid problems like lazy-loading errors or exposing sensitive fields."
+    },
+    {
+      "id": 7,
+      "question": "Which of these is a well-known weakness of the classic layered architecture?",
+      "options": [
+        "It is too hard for most developers to understand",
+        "It cannot be used with Spring Boot",
+        "The business layer depends on the persistence layer, coupling business rules to infrastructure",
+        "It does not allow unit testing"
+      ],
+      "answer": 2,
+      "explanation": "Because the service depends directly on the repository (and often on JPA), the core business logic is coupled to the database technology. Hexagonal and clean architecture invert this dependency."
+    },
+    {
+      "id": 8,
+      "question": "What is the 'sinkhole' (pass-through) anti-pattern?",
+      "options": [
+        "When a request goes through layers that only forward the call without adding any logic",
+        "When the database loses data",
+        "When a service throws too many exceptions",
+        "When a controller has too many endpoints"
+      ],
+      "answer": 0,
+      "explanation": "A sinkhole happens when layers just pass the request to the next one without doing any work, for example a service method that only returns repository.findAll(). A few are normal; many of them suggest the layers add little value."
+    },
+    {
+      "id": 9,
+      "question": "What does 'package by layer' mean?",
+      "options": [
+        "Each feature has its own folder with all its classes",
+        "Classes are grouped by technical role: controller, service, repository, entity",
+        "Every layer is a separate Maven project that must be deployed alone",
+        "All classes are in the same package"
+      ],
+      "answer": 1,
+      "explanation": "Package by layer groups classes by their technical responsibility (controller, service, repository). The alternative, package by feature, groups them by business capability (orders, customers, payments)."
+    },
+    {
+      "id": 10,
+      "question": "For which kind of project is a layered architecture usually a good choice?",
+      "options": [
+        "A system with very complex domain rules that must be independent of any framework",
+        "A CRUD-heavy application with simple business rules and a team that needs a familiar structure",
+        "A platform of dozens of independently deployed services",
+        "An application that must frequently swap its database and messaging technology"
+      ],
+      "answer": 1,
+      "explanation": "Layered architecture shines in CRUD applications, small or medium projects and internal tools. For complex domains or frequently changing infrastructure, hexagonal or clean architecture are usually better options."
+    }
+  ]
+}

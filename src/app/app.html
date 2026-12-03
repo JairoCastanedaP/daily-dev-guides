@@ -1,0 +1,48 @@
+<header class="topbar">
+  <button
+    class="icon-btn menu-btn"
+    type="button"
+    aria-label="Toggle navigation"
+    [attr.aria-expanded]="menuOpen()"
+    (click)="menuOpen.set(!menuOpen())"
+  >
+    ☰
+  </button>
+  <a routerLink="/" class="brand">
+    <span class="brand-mark">&#123;d&#125;</span>
+    <span>Daily Dev Guides</span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" type="button" aria-label="Toggle theme" (click)="toggleTheme()">
+    {{ theme() === 'dark' ? '☀' : '☾' }}
+  </button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" [class.open]="menuOpen()" aria-label="Topics">
+    @for (section of content.catalog().sections; track section.id) {
+      <p class="nav-section">{{ section.title }}</p>
+      <ul>
+        @for (topic of section.topics; track topic.id) {
+          <li>
+            @if (topic.status === 'ready') {
+              <a [routerLink]="['/', section.id, topic.id]" routerLinkActive="active">{{
+                topic.title
+              }}</a>
+            } @else {
+              <span class="nav-soon">{{ topic.title }} <small>soon</small></span>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </nav>
+
+  @if (menuOpen()) {
+    <div class="backdrop" (click)="menuOpen.set(false)"></div>
+  }
+
+  <main class="main">
+    <router-outlet />
+  </main>
+</div>

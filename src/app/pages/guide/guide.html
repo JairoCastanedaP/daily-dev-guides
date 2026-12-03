@@ -1,0 +1,30 @@
+<article class="page">
+  @if (meta(); as m) {
+    <p class="eyebrow">{{ m.section.title }}</p>
+  }
+
+  @switch (state().status) {
+    @case ('loading') {
+      <p class="muted">Loading guide…</p>
+    }
+    @case ('error') {
+      <h1>Guide not found</h1>
+      <p class="muted">This topic does not have a guide yet.</p>
+      <a class="btn" routerLink="/">Back to all topics</a>
+    }
+    @case ('ready') {
+      @if (state(); as s) {
+        @if (s.status === 'ready') {
+          <div class="prose" [innerHTML]="s.html"></div>
+        }
+      }
+
+      <div class="actions">
+        <a class="btn primary" [routerLink]="['/', section(), topic(), 'quiz']">
+          Take the quiz (10 questions) →
+        </a>
+        <a class="btn" routerLink="/">All topics</a>
+      </div>
+    }
+  }
+</article>
