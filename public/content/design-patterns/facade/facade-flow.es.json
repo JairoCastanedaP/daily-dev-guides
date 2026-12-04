@@ -1,0 +1,87 @@
+{
+  "title": "Una llamada de entrada, cuatro subsistemas orquestados",
+  "nodeWidth": 132,
+  "nodes": [
+    {
+      "id": "client",
+      "label": "OrderController",
+      "sub": "cliente",
+      "x": 300,
+      "y": 45
+    },
+    {
+      "id": "facade",
+      "label": "CheckoutFacade",
+      "sub": "la fachada",
+      "x": 300,
+      "y": 150
+    },
+    {
+      "id": "inventory",
+      "label": "Inventory",
+      "sub": "reserve()",
+      "x": 78,
+      "y": 280
+    },
+    {
+      "id": "payment",
+      "label": "Payment",
+      "sub": "charge()",
+      "x": 226,
+      "y": 280
+    },
+    {
+      "id": "shipping",
+      "label": "Shipping",
+      "sub": "schedule()",
+      "x": 374,
+      "y": 280
+    },
+    {
+      "id": "notification",
+      "label": "Notification",
+      "sub": "sendConfirmation()",
+      "x": 522,
+      "y": 280
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "facade",
+      "label": "placeOrder(cart, customer)",
+      "text": "El controlador hace UNA llamada. No sabe cuántos servicios participan."
+    },
+    {
+      "from": "facade",
+      "to": "inventory",
+      "label": "reserve(items)",
+      "text": "Paso 1: reservar el stock, para que nadie más compre la última unidad mientras cobramos."
+    },
+    {
+      "from": "facade",
+      "to": "payment",
+      "label": "charge(customer, total)",
+      "text": "Paso 2: cobrar al cliente. Si falla, la fachada llama a inventory.release(): la lógica de compensación también vive aquí, en un solo lugar.",
+      "code": "try {\n    payment = payments.charge(customer, cart.total());\n} catch (PaymentException e) {\n    inventory.release(cart.items());   // undo step 1\n    throw e;\n}"
+    },
+    {
+      "from": "facade",
+      "to": "shipping",
+      "label": "schedule(order)",
+      "text": "Paso 3: programar la entrega."
+    },
+    {
+      "from": "facade",
+      "to": "notification",
+      "label": "sendConfirmation(order)",
+      "text": "Paso 4: enviar el correo de confirmación."
+    },
+    {
+      "from": "facade",
+      "to": "client",
+      "label": "Confirmation #1042",
+      "text": "El cliente recibe un resultado simple. La orquestación, el orden de los pasos y el manejo de errores quedan ocultos detrás de la fachada."
+    }
+  ]
+}

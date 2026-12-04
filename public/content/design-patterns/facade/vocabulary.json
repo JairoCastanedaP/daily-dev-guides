@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "facade",
+      "back": "The front of a building; a simple entry point that hides complexity",
+      "example": "The checkout facade hides four services."
+    },
+    {
+      "front": "subsystem",
+      "back": "A group of classes that work together on one area",
+      "example": "Payments is a complex subsystem."
+    },
+    {
+      "front": "to orchestrate",
+      "back": "To coordinate several steps or services in the right order",
+      "example": "The facade orchestrates the checkout."
+    },
+    {
+      "front": "entry point",
+      "back": "The place where a flow or a request starts",
+      "example": "placeOrder() is the only entry point."
+    },
+    {
+      "front": "to hide",
+      "back": "To keep something out of sight",
+      "example": "The facade hides the details."
+    },
+    {
+      "front": "compensation",
+      "back": "An action that undoes a previous step when something fails",
+      "example": "Releasing the stock is a compensation."
+    },
+    {
+      "front": "loose coupling",
+      "back": "When parts depend on each other as little as possible",
+      "example": "A facade improves loose coupling."
+    },
+    {
+      "front": "god object",
+      "back": "A class that knows and does too much",
+      "example": "Don't let the facade become a god object."
+    }
+  ]
+}

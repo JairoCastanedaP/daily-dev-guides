@@ -1,0 +1,121 @@
+{
+  "fix": [
+    {
+      "id": "cp-f1",
+      "wrong": "A bundle can contains products and other bundles.",
+      "correct": [
+        "A bundle can contain products and other bundles."
+      ],
+      "explanation": "After 'can', use the base form: contain.",
+      "explanationEs": "Después de 'can' se usa la forma base: contain.",
+      "sub": 0
+    },
+    {
+      "id": "cp-f2",
+      "wrong": "Both implements the same interface.",
+      "correct": [
+        "Both implement the same interface."
+      ],
+      "explanation": "'Both' is plural: implement.",
+      "explanationEs": "'Both' es plural: implement.",
+      "sub": 0
+    },
+    {
+      "id": "cp-f3",
+      "wrong": "Each bundle ask its children and adds up the results.",
+      "correct": [
+        "Each bundle asks its children and adds up the results."
+      ],
+      "explanation": "'Each bundle' is singular: asks.",
+      "explanationEs": "'Each bundle' es singular: asks.",
+      "sub": 1
+    },
+    {
+      "id": "cp-f4",
+      "wrong": "The cart treats a product and a bundle of the same way.",
+      "correct": [
+        "The cart treats a product and a bundle the same way.",
+        "The cart treats a product and a bundle in the same way."
+      ],
+      "explanation": "Say 'the same way' or 'in the same way', not 'of the same way'.",
+      "explanationEs": "Se dice 'the same way' o 'in the same way', no 'of the same way'.",
+      "sub": 1
+    },
+    {
+      "id": "cp-f5",
+      "wrong": "We should prevent that a bundle contains itself.",
+      "correct": [
+        "We should prevent a bundle from containing itself."
+      ],
+      "explanation": "The structure is 'prevent something from doing something'.",
+      "explanationEs": "La estructura es 'prevent something from doing something'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "cp-g1",
+      "title": "Propose a composite for menus",
+      "titleEs": "Propón un composite para menús",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Your admin panel has menus with items and submenus, and submenus can contain more submenus. Today the rendering code has nested loops and instanceof checks, and it only supports two levels. Write a short proposal to the team.",
+      "situationEs": "Tu panel de administración tiene menús con ítems y submenús, y los submenús pueden contener más submenús. Hoy el código de renderizado tiene ciclos anidados y verificaciones instanceof, y solo soporta dos niveles. Escribe una propuesta corta al equipo.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the current problem",
+          "labelEs": "Describe el problema actual",
+          "keywords": [
+            "instanceof",
+            "two levels",
+            "nested loops",
+            "today"
+          ]
+        },
+        {
+          "label": "Propose one interface",
+          "labelEs": "Propón una interfaz",
+          "keywords": [
+            "interface",
+            "menu component",
+            "menuitem"
+          ]
+        },
+        {
+          "label": "Explain leaf and composite",
+          "labelEs": "Explica hoja y compuesto",
+          "keywords": [
+            "leaf",
+            "composite",
+            "submenu",
+            "contain"
+          ]
+        },
+        {
+          "label": "Mention recursion",
+          "labelEs": "Menciona la recursión",
+          "keywords": [
+            "recursive",
+            "recursively",
+            "any depth"
+          ]
+        },
+        {
+          "label": "Mention a safety rule",
+          "labelEs": "Menciona una regla de seguridad",
+          "keywords": [
+            "itself",
+            "cycle",
+            "depth",
+            "validate"
+          ]
+        }
+      ],
+      "model": "Today our menu rendering uses nested loops and instanceof checks, and it only supports two levels of submenus.\n\nI propose the composite pattern: one MenuComponent interface with a render() method. A MenuItem is a leaf, and a Submenu is a composite that holds a list of MenuComponents, so it can contain items or other submenus. render() would work recursively, at any depth, and the client code would just call render() on the root.\n\nWe should also validate that a submenu never contains itself, to avoid infinite loops."
+    }
+  ]
+}

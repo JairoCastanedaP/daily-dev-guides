@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "ad-f1",
+      "wrong": "The SDK don't match our interface.",
+      "correct": [
+        "The SDK doesn't match our interface.",
+        "The SDK does not match our interface."
+      ],
+      "explanation": "'The SDK' is third person singular: doesn't.",
+      "explanationEs": "'The SDK' es tercera persona del singular: doesn't.",
+      "sub": 0
+    },
+    {
+      "id": "ad-f2",
+      "wrong": "We can't change the code of third-party.",
+      "correct": [
+        "We can't change the third-party code."
+      ],
+      "explanation": "'Third-party' works as an adjective before the noun: the third-party code.",
+      "explanationEs": "'Third-party' funciona como adjetivo antes del sustantivo: the third-party code.",
+      "sub": 0
+    },
+    {
+      "id": "ad-f3",
+      "wrong": "The adapter translate the request and the response.",
+      "correct": [
+        "The adapter translates the request and the response."
+      ],
+      "explanation": "'The adapter' is third person singular: translates.",
+      "explanationEs": "'The adapter' es tercera persona del singular: translates.",
+      "sub": 1
+    },
+    {
+      "id": "ad-f4",
+      "wrong": "No PayPal types should to leak into the domain.",
+      "correct": [
+        "No PayPal types should leak into the domain."
+      ],
+      "explanation": "After 'should', use the verb without 'to'.",
+      "explanationEs": "Después de 'should' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "ad-f5",
+      "wrong": "If we change of provider, we only write a new adapter.",
+      "correct": [
+        "If we change providers, we only write a new adapter.",
+        "If we change the provider, we only write a new adapter."
+      ],
+      "explanation": "In English you 'change providers' or 'change the provider', without 'of'.",
+      "explanationEs": "En inglés se dice 'change providers' o 'change the provider', sin 'of'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "ad-g1",
+      "title": "Propose an adapter for a shipping API",
+      "titleEs": "Propón un adapter para una API de envíos",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Your team will integrate with a new shipping company. Their Java client has a method createGuia(String nit, int weightGrams) and returns a Map with Spanish keys. Your code already has a ShippingProvider interface. Write a short technical proposal.",
+      "situationEs": "Tu equipo se integrará con una nueva empresa de envíos. Su cliente Java tiene un método createGuia(String nit, int weightGrams) y devuelve un Map con claves en español. Tu código ya tiene una interfaz ShippingProvider. Escribe una propuesta técnica corta.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain the mismatch",
+          "labelEs": "Explica la incompatibilidad",
+          "keywords": [
+            "doesn't match",
+            "different",
+            "incompatible"
+          ]
+        },
+        {
+          "label": "Propose an adapter",
+          "labelEs": "Propón un adapter",
+          "keywords": [
+            "adapter"
+          ]
+        },
+        {
+          "label": "Explain what it translates",
+          "labelEs": "Explica qué traduce",
+          "keywords": [
+            "translate",
+            "map",
+            "convert"
+          ]
+        },
+        {
+          "label": "Keep their types out",
+          "labelEs": "Mantén fuera sus tipos",
+          "keywords": [
+            "leak",
+            "domain",
+            "outside"
+          ]
+        },
+        {
+          "label": "Mention testing",
+          "labelEs": "Menciona las pruebas",
+          "keywords": [
+            "test"
+          ]
+        }
+      ],
+      "model": "The new shipping client doesn't match our ShippingProvider interface: it uses different names, weights in grams and a Map with Spanish keys as a response.\n\nI propose a CarrierXAdapter that implements ShippingProvider and wraps their client. It would translate our Shipment into their parameters and map their response into our TrackingNumber, including their error codes. Their types would never leak into the domain.\n\nWe can test the adapter with a fake client, and the rest of the code won't change."
+    }
+  ]
+}

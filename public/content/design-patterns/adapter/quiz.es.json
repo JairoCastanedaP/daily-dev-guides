@@ -1,0 +1,125 @@
+{
+  "title": "Adapter",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Adapter?",
+      "options": [
+        "Convertir la interfaz de una clase en otra interfaz que esperan los clientes",
+        "Agregar comportamiento a un objeto dinámicamente",
+        "Crear familias de objetos",
+        "Controlar el acceso a un objeto"
+      ],
+      "answer": 0,
+      "explanation": "Un adapter permite que clases con interfaces incompatibles trabajen juntas, como un adaptador de enchufe de viaje."
+    },
+    {
+      "id": 2,
+      "question": "En el ejemplo de PayPal, ¿qué clase es el 'adaptee'?",
+      "options": [
+        "PaymentGateway",
+        "PayPalAdapter",
+        "PayPalClient",
+        "CheckoutService"
+      ],
+      "answer": 2,
+      "explanation": "El adaptee es la clase existente con la interfaz incompatible: el SDK de terceros."
+    },
+    {
+      "id": 3,
+      "question": "¿Cuándo sueles necesitar un adapter?",
+      "options": [
+        "Cuando no puedes (o no quieres) cambiar una clase cuya interfaz no coincide con la tuya",
+        "Cuando necesitas una sola instancia",
+        "Cuando una clase tiene demasiados constructores",
+        "Cuando quieres copiar objetos"
+      ],
+      "answer": 0,
+      "explanation": "Los SDK de terceros, el código legado y las APIs externas son los casos clásicos."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué diferencia hay entre un adapter de objeto y un adapter de clase?",
+      "options": [
+        "No hay ninguna",
+        "El adapter de objeto envuelve al adaptee (composición); el de clase lo extiende (herencia)",
+        "Los adapters de clase son solo para interfaces",
+        "Los adapters de objeto necesitan reflexión"
+      ],
+      "answer": 1,
+      "explanation": "En Java se prefiere el adapter de objeto: funciona con clases final y puede adaptar cualquier subclase del adaptee."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué método del JDK es un adapter?",
+      "options": [
+        "Arrays.asList(array)",
+        "Math.abs()",
+        "System.gc()",
+        "Thread.start()"
+      ],
+      "answer": 0,
+      "explanation": "Hace que un array parezca una List. InputStreamReader es otro: adapta un flujo de bytes a un Reader de caracteres."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué NO debería hacer un adapter?",
+      "options": [
+        "Traducir tipos",
+        "Contener reglas de negocio",
+        "Mapear excepciones",
+        "Renombrar métodos"
+      ],
+      "answer": 1,
+      "explanation": "Un adapter solo traduce. Las decisiones de negocio pertenecen al dominio, no al código de integración."
+    },
+    {
+      "id": 7,
+      "question": "¿Por qué es importante mapear las excepciones del adaptee dentro del adapter?",
+      "options": [
+        "Por rendimiento",
+        "Para que los tipos de terceros no se filtren en el código de negocio",
+        "Porque Java lo exige",
+        "No es importante"
+      ],
+      "answer": 1,
+      "explanation": "Si PayPalException llega al servicio, el servicio vuelve a depender de PayPal y el adapter pierde su valor."
+    },
+    {
+      "id": 8,
+      "question": "En la arquitectura hexagonal, ¿qué es un 'driven adapter'?",
+      "options": [
+        "Una clase que implementa un puerto llamando a una base de datos, una API o una cola",
+        "Un controlador REST",
+        "Una entidad de dominio",
+        "Un perfil de Spring"
+      ],
+      "answer": 0,
+      "explanation": "Es exactamente este patrón: el puerto es la interfaz target y la tecnología es el adaptee."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué diferencia hay entre Adapter y Facade?",
+      "options": [
+        "Adapter hace que una interfaz existente coincida con una esperada; Facade define una interfaz nueva y más simple para un subsistema",
+        "Son lo mismo",
+        "Facade es solo para bases de datos",
+        "Adapter siempre envuelve varias clases"
+      ],
+      "answer": 0,
+      "explanation": "Adapter: 'que encaje'. Facade: 'que sea simple'."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué componente de Spring es un adapter?",
+      "options": [
+        "HandlerAdapter en Spring MVC",
+        "@Value",
+        "@Profile",
+        "ApplicationRunner"
+      ],
+      "answer": 0,
+      "explanation": "El DispatcherServlet llama a handlers muy distintos (controladores anotados, endpoints funcionales…) a través de HandlerAdapters."
+    }
+  ]
+}

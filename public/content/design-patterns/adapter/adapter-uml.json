@@ -1,0 +1,129 @@
+{
+  "title": "Adapter: make the PayPal SDK look like our PaymentGateway",
+  "width": 700,
+  "build": true,
+  "classes": [
+    {
+      "id": "client",
+      "name": "CheckoutService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ pay(order)"
+      ]
+    },
+    {
+      "id": "target",
+      "name": "PaymentGateway",
+      "kind": "interface",
+      "x": 250,
+      "y": 20,
+      "methods": [
+        "+ charge(order): PaymentResult"
+      ]
+    },
+    {
+      "id": "stripe",
+      "name": "StripeGateway",
+      "x": 20,
+      "y": 170,
+      "methods": [
+        "+ charge(order)"
+      ]
+    },
+    {
+      "id": "adaptee",
+      "name": "PayPalClient",
+      "x": 470,
+      "y": 170,
+      "methods": [
+        "+ makePayment(String, double)",
+        "+ status(): String"
+      ]
+    },
+    {
+      "id": "adapter",
+      "name": "PayPalAdapter",
+      "x": 250,
+      "y": 170,
+      "fields": [
+        "- client: PayPalClient"
+      ],
+      "methods": [
+        "+ charge(order)",
+        "- toResult(response)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "client",
+      "to": "target",
+      "type": "association"
+    },
+    {
+      "from": "stripe",
+      "to": "target",
+      "type": "implements"
+    },
+    {
+      "from": "adapter",
+      "to": "target",
+      "type": "implements"
+    },
+    {
+      "from": "adapter",
+      "to": "adaptee",
+      "type": "association",
+      "label": "wraps"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "client",
+        "target"
+      ],
+      "links": [
+        "client>target"
+      ],
+      "text": "The TARGET: the interface our code expects. CheckoutService only knows PaymentGateway.charge(order)."
+    },
+    {
+      "focus": [
+        "stripe"
+      ],
+      "links": [
+        "stripe>target"
+      ],
+      "text": "Stripe was easy: we wrote StripeGateway ourselves, so it implements the interface directly."
+    },
+    {
+      "focus": [
+        "adaptee"
+      ],
+      "text": "The ADAPTEE: PayPal's SDK. Useful, but INCOMPATIBLE: different method name, an email instead of an order, a double instead of Money, a String status. And we can't modify it."
+    },
+    {
+      "focus": [
+        "adapter"
+      ],
+      "links": [
+        "adapter>target",
+        "adapter>adaptee"
+      ],
+      "text": "The ADAPTER implements the target and WRAPS the adaptee. It translates the call in, and the result out.",
+      "code": "public class PayPalAdapter implements PaymentGateway {\n    private final PayPalClient client;\n\n    public PaymentResult charge(Order order) {\n        PayPalResponse r = client.makePayment(\n                order.customerEmail(),\n                order.total().toUsd().doubleValue());\n        return toResult(r);\n    }\n}"
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>target"
+      ],
+      "text": "The client never knows PayPal is behind the interface. Switching providers is a configuration change."
+    }
+  ]
+}

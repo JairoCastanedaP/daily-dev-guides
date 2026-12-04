@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "fc-l1",
+      "textId": "facade-m1",
+      "questions": [
+        {
+          "q": "Which clients repeat the checkout steps?",
+          "options": [
+            "Only the controller",
+            "The controller, the batch job and the admin tool",
+            "The database",
+            "The mobile app"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the speaker propose?",
+          "options": [
+            "Deleting the batch job",
+            "Hiding the steps behind one checkout facade",
+            "Adding more steps",
+            "A new database"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "fc-l2",
+      "textId": "facade-m2",
+      "questions": [
+        {
+          "q": "How many methods does the facade have?",
+          "options": [
+            "Two",
+            "Five",
+            "Twenty",
+            "Fifty"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What should go back to the domain?",
+          "options": [
+            "The controllers",
+            "The discount rules",
+            "The facade",
+            "The tests"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "fc-l3",
+      "textId": "facade-h1",
+      "questions": [
+        {
+          "q": "How many calls did the home screen make?",
+          "options": [
+            "Two",
+            "Five",
+            "Seven",
+            "Ten"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What did they build?",
+          "options": [
+            "A new database",
+            "A backend for frontend",
+            "A mobile cache",
+            "A new microservice per screen"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What must the facade NOT do?",
+          "options": [
+            "Call services",
+            "Collect business rules",
+            "Combine results",
+            "Run in parallel"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

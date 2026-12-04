@@ -24,7 +24,7 @@
         </defs>
 
         <!-- Relations (under the boxes) -->
-        @for (l of links(); track l.key) {
+        @for (l of links(); track l.key + l.rel.type) {
           @if (linkShown(l)) {
             <g class="uml-link" [class]="'uml-link ' + linkState(l)">
               <line

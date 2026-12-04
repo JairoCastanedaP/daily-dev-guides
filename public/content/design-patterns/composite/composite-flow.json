@@ -1,0 +1,110 @@
+{
+  "title": "price() travels down the tree and the sums come back up",
+  "nodeWidth": 150,
+  "nodes": [
+    {
+      "id": "cart",
+      "label": "CartService",
+      "sub": "client",
+      "x": 300,
+      "y": 40
+    },
+    {
+      "id": "office",
+      "label": "Home-office bundle",
+      "sub": "bundle −10%",
+      "x": 300,
+      "y": 145
+    },
+    {
+      "id": "laptop",
+      "label": "Laptop",
+      "sub": "product $800",
+      "x": 120,
+      "y": 255
+    },
+    {
+      "id": "acc",
+      "label": "Accessories pack",
+      "sub": "bundle −5%",
+      "x": 420,
+      "y": 255
+    },
+    {
+      "id": "mouse",
+      "label": "Mouse",
+      "sub": "product $25",
+      "x": 330,
+      "y": 365
+    },
+    {
+      "id": "keyboard",
+      "label": "Keyboard",
+      "sub": "product $45",
+      "x": 510,
+      "y": 365
+    }
+  ],
+  "steps": [
+    {
+      "from": "cart",
+      "to": "office",
+      "label": "price()",
+      "text": "The cart asks the top-level item for its price. It doesn't know (or care) that it's a bundle of bundles."
+    },
+    {
+      "from": "office",
+      "to": "laptop",
+      "label": "price()",
+      "text": "The bundle asks its first child. The laptop is a leaf…"
+    },
+    {
+      "from": "laptop",
+      "to": "office",
+      "label": "$800",
+      "text": "…so it simply returns its price."
+    },
+    {
+      "from": "office",
+      "to": "acc",
+      "label": "price()",
+      "text": "The second child is another bundle. Same call, same interface: the recursion goes one level deeper."
+    },
+    {
+      "from": "acc",
+      "to": "mouse",
+      "label": "price()",
+      "text": "The accessories pack asks its own children…"
+    },
+    {
+      "from": "mouse",
+      "to": "acc",
+      "label": "$25",
+      "text": "…the mouse answers $25…"
+    },
+    {
+      "from": "acc",
+      "to": "keyboard",
+      "label": "price()",
+      "text": "…then the keyboard…"
+    },
+    {
+      "from": "keyboard",
+      "to": "acc",
+      "label": "$45",
+      "text": "…$45."
+    },
+    {
+      "from": "acc",
+      "to": "office",
+      "label": "$66.50",
+      "text": "The pack adds 25 + 45 = 70, applies its 5% discount and returns $66.50."
+    },
+    {
+      "from": "office",
+      "to": "cart",
+      "label": "$779.85",
+      "text": "The top bundle adds 800 + 66.50 = 866.50 and applies 10%: $779.85. One call, the whole tree priced."
+    }
+  ]
+}

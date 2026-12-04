@@ -1,0 +1,131 @@
+{
+  "title": "Facade: un punto de entrada simple para un checkout complejo",
+  "width": 700,
+  "build": true,
+  "classes": [
+    {
+      "id": "client",
+      "name": "OrderController",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ placeOrder(request)"
+      ]
+    },
+    {
+      "id": "facade",
+      "name": "CheckoutFacade",
+      "x": 250,
+      "y": 20,
+      "methods": [
+        "+ placeOrder(cart, customer)"
+      ]
+    },
+    {
+      "id": "inventory",
+      "name": "InventoryService",
+      "x": 20,
+      "y": 170,
+      "methods": [
+        "+ reserve(items)",
+        "+ release(items)"
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "PaymentService",
+      "x": 480,
+      "y": 170,
+      "methods": [
+        "+ charge(customer, total)"
+      ]
+    },
+    {
+      "id": "shipping",
+      "name": "ShippingService",
+      "x": 60,
+      "y": 300,
+      "methods": [
+        "+ schedule(order)"
+      ]
+    },
+    {
+      "id": "notification",
+      "name": "NotificationService",
+      "x": 440,
+      "y": 300,
+      "methods": [
+        "+ sendConfirmation(order)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "client",
+      "to": "facade",
+      "type": "association"
+    },
+    {
+      "from": "facade",
+      "to": "inventory",
+      "type": "association"
+    },
+    {
+      "from": "facade",
+      "to": "payment",
+      "type": "association"
+    },
+    {
+      "from": "facade",
+      "to": "shipping",
+      "type": "association"
+    },
+    {
+      "from": "facade",
+      "to": "notification",
+      "type": "association"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "client"
+      ],
+      "text": "Hacer un pedido toca 4 subsistemas, en el orden correcto, con compensación cuando algo falla. Sin una fachada, CADA cliente (controlador REST, proceso batch, herramienta de admin) repite ese baile."
+    },
+    {
+      "focus": [
+        "inventory",
+        "payment",
+        "shipping",
+        "notification"
+      ],
+      "text": "El SUBSISTEMA: clases poderosas con APIs detalladas. No saben que la fachada existe y se pueden seguir usando directamente."
+    },
+    {
+      "focus": [
+        "facade"
+      ],
+      "links": [
+        "facade>inventory",
+        "facade>payment",
+        "facade>shipping",
+        "facade>notification"
+      ],
+      "text": "La FACHADA sabe qué clases del subsistema llamar y en qué orden. Ofrece UN método de alto nivel.",
+      "code": "public Confirmation placeOrder(Cart cart, Customer customer) {\n    inventory.reserve(cart.items());\n    Payment payment = payments.charge(customer, cart.total());\n    Order order = orders.save(cart, payment);\n    shipping.schedule(order);\n    notifications.sendConfirmation(order);\n    return Confirmation.of(order);\n}"
+    },
+    {
+      "focus": [
+        "client",
+        "facade"
+      ],
+      "links": [
+        "client>facade"
+      ],
+      "text": "El cliente ahora depende de UNA clase con UN método. Se lee como el negocio: 'hacer el pedido'.",
+      "code": "@PostMapping(\"/orders\")\nConfirmation placeOrder(@RequestBody OrderRequest request) {\n    return checkout.placeOrder(request.cart(), currentCustomer());\n}"
+    }
+  ]
+}

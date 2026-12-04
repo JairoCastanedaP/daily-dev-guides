@@ -1,0 +1,125 @@
+{
+  "title": "Facade",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Facade?",
+      "options": [
+        "Ofrecer una interfaz simple y unificada para un subsistema complejo",
+        "Convertir una interfaz en otra",
+        "Agregar comportamiento dinámicamente",
+        "Copiar objetos"
+      ],
+      "answer": 0,
+      "explanation": "Una fachada oculta los detalles de varias clases detrás de unos pocos métodos de alto nivel."
+    },
+    {
+      "id": 2,
+      "question": "¿Una fachada impide que los clientes usen directamente las clases del subsistema?",
+      "options": [
+        "Sí, siempre",
+        "No, es una comodidad; los clientes avanzados aún pueden usar el subsistema",
+        "Solo en Spring",
+        "Solo con clases privadas"
+      ],
+      "answer": 1,
+      "explanation": "La fachada agrega un camino simple; no elimina el detallado (a menos que decidas restringirlo)."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué librería se llama literalmente fachada?",
+      "options": [
+        "SLF4J: Simple Logging Facade for Java",
+        "JUnit",
+        "Lombok",
+        "Jackson"
+      ],
+      "answer": 0,
+      "explanation": "Tu código registra logs con la API simple de SLF4J, y esta delega en Logback, Log4j2 o java.util.logging."
+    },
+    {
+      "id": 4,
+      "question": "¿Por qué JdbcTemplate se considera una fachada?",
+      "options": [
+        "Oculta conexiones, statements, result sets, traducción de excepciones y cierre de recursos detrás de métodos simples",
+        "Es un singleton",
+        "Convierte XML a JSON",
+        "Crea familias de bases de datos"
+      ],
+      "answer": 0,
+      "explanation": "jdbcTemplate.query(sql, mapper) reemplaza ~20 líneas de código repetitivo de JDBC."
+    },
+    {
+      "id": 5,
+      "question": "¿Cuál es la principal diferencia entre Facade y Adapter?",
+      "options": [
+        "Facade define una interfaz nueva y más simple para muchas clases; Adapter hace que una interfaz existente coincida con una esperada",
+        "Son lo mismo",
+        "Adapter envuelve muchas clases; Facade solo una",
+        "Facade cambia las clases del subsistema"
+      ],
+      "answer": 0,
+      "explanation": "Facade: 'que sea simple'. Adapter: 'que encaje'."
+    },
+    {
+      "id": 6,
+      "question": "¿Cuál es el principal riesgo de una fachada?",
+      "options": [
+        "Se convierte en un 'objeto dios' que sabe y hace demasiado",
+        "Es demasiado pequeña",
+        "No se puede probar",
+        "Cambia la interfaz del subsistema"
+      ],
+      "answer": 0,
+      "explanation": "Mantén las fachadas enfocadas (una por caso de uso o área) y las reglas de negocio en el dominio."
+    },
+    {
+      "id": 7,
+      "question": "¿Con qué principio ayuda una fachada?",
+      "options": [
+        "La ley de Demeter / bajo acoplamiento: los clientes hablan con un objeto en vez de con muchos",
+        "Solo sustitución de Liskov",
+        "Ninguno",
+        "El tipado estático"
+      ],
+      "answer": 0,
+      "explanation": "Los clientes dependen de menos clases, así los cambios dentro del subsistema afectan menos lugares."
+    },
+    {
+      "id": 8,
+      "question": "A nivel de arquitectura, ¿qué componente cumple el rol de fachada?",
+      "options": [
+        "Un API Gateway o un Backend for Frontend (BFF)",
+        "Un índice de base de datos",
+        "Una prueba de carga",
+        "Una rama de Git"
+      ],
+      "answer": 0,
+      "explanation": "La app móvil llama a un endpoint, y el BFF llama a varios microservicios y combina el resultado."
+    },
+    {
+      "id": 9,
+      "question": "¿Dónde conviene poner la lógica de compensación (p. ej. liberar stock si el pago falla)?",
+      "options": [
+        "En cada cliente",
+        "En la fachada (o servicio de aplicación) que orquesta los pasos",
+        "En la base de datos",
+        "En el front end"
+      ],
+      "answer": 1,
+      "explanation": "La fachada conoce el orden de los pasos, así que es el lugar natural para deshacerlos en un solo sitio."
+    },
+    {
+      "id": 10,
+      "question": "En una aplicación Spring, ¿qué suele actuar como fachada?",
+      "options": [
+        "Un @Service de aplicación que orquesta varios servicios de dominio y repositorios",
+        "Una @Entity",
+        "Un DTO",
+        "application.yml"
+      ],
+      "answer": 0,
+      "explanation": "El servicio de caso de uso es el punto de entrada simple que comparten controladores, jobs y listeners."
+    }
+  ]
+}

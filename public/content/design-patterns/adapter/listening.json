@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "ad-l1",
+      "textId": "adapter-m1",
+      "questions": [
+        {
+          "q": "What does the PayPal SDK expect?",
+          "options": [
+            "An order and Money",
+            "An email and a double",
+            "A JSON file",
+            "A token"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the speaker suggest?",
+          "options": [
+            "Changing the checkout",
+            "Wrapping the client in an adapter",
+            "Removing PayPal",
+            "Using a singleton"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ad-l2",
+      "textId": "adapter-m2",
+      "questions": [
+        {
+          "q": "What is wrong with the adapter?",
+          "options": [
+            "It is too slow",
+            "It rethrows the PayPal exception",
+            "It has no tests",
+            "It uses a double"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What should it do instead?",
+          "options": [
+            "Ignore the exception",
+            "Map it to our own payment exception",
+            "Log it and continue",
+            "Return null"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ad-l3",
+      "textId": "adapter-h1",
+      "questions": [
+        {
+          "q": "What technology did the old inventory system use?",
+          "options": [
+            "REST and JSON",
+            "XML over SOAP",
+            "Kafka",
+            "GraphQL"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they define first?",
+          "options": [
+            "A new database",
+            "Their own port, an interface",
+            "A REST API",
+            "A cache"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What will happen when the old system is replaced?",
+          "options": [
+            "They will rewrite the domain",
+            "They will write a new adapter",
+            "Nothing will work",
+            "They will remove the port"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

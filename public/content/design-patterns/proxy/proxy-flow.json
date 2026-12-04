@@ -1,0 +1,75 @@
+{
+  "title": "What @Transactional really does on every call",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "InvoiceController",
+      "sub": "calls invoiceService.issue()"
+    },
+    {
+      "id": "proxy",
+      "label": "Spring proxy",
+      "sub": "generated at startup (CGLIB)"
+    },
+    {
+      "id": "tx",
+      "label": "TransactionManager",
+      "sub": "JDBC / JPA"
+    },
+    {
+      "id": "real",
+      "label": "RealInvoiceService",
+      "sub": "your code"
+    },
+    {
+      "id": "db",
+      "label": "Database",
+      "sub": "PostgreSQL"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "proxy",
+      "label": "issue(order)",
+      "text": "The controller thinks it is calling your service. It is actually calling the proxy Spring injected."
+    },
+    {
+      "from": "proxy",
+      "to": "tx",
+      "label": "begin()",
+      "text": "BEFORE: the proxy opens a transaction (gets a connection, autocommit off)."
+    },
+    {
+      "from": "proxy",
+      "to": "real",
+      "label": "target.issue(order)",
+      "text": "It delegates to the real object, your method."
+    },
+    {
+      "from": "real",
+      "to": "db",
+      "label": "INSERT invoice + lines",
+      "text": "Your code saves the invoice and its lines, inside the open transaction."
+    },
+    {
+      "from": "real",
+      "to": "proxy",
+      "label": "invoice (or exception)",
+      "text": "Control returns to the proxy with a result… or with an exception."
+    },
+    {
+      "from": "proxy",
+      "to": "tx",
+      "label": "commit() / rollback()",
+      "text": "AFTER: success → commit. RuntimeException → rollback, so the invoice and its lines are saved together or not at all."
+    },
+    {
+      "from": "proxy",
+      "to": "client",
+      "label": "invoice",
+      "text": "The controller gets the invoice. ⚠ Remember: only calls that ENTER through the proxy get this behavior. this.issue() inside the class skips it."
+    }
+  ]
+}

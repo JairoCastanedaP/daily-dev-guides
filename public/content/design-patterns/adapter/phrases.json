@@ -1,0 +1,70 @@
+{
+  "title": "Talking about adapters",
+  "groups": [
+    {
+      "title": "Describing the problem",
+      "phrases": [
+        {
+          "en": "The SDK doesn't match our interface.",
+          "es": "El SDK no coincide con nuestra interfaz.",
+          "audio": "audio/the-sdk-doesn-t-match-our-interface-6c7bdd.mp3"
+        },
+        {
+          "en": "We can't change the third-party code.",
+          "es": "No podemos cambiar el código de terceros.",
+          "audio": "audio/we-can-t-change-the-third-party-code-291427.mp3"
+        },
+        {
+          "en": "Their API uses different names and different types.",
+          "es": "Su API usa nombres distintos y tipos distintos.",
+          "audio": "audio/their-api-uses-different-names-and-different-types-d45030.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Proposing the adapter",
+      "phrases": [
+        {
+          "en": "Let's wrap the client in an adapter.",
+          "es": "Envolvamos el cliente en un adapter.",
+          "audio": "audio/let-s-wrap-the-client-in-an-adapter-004bf1.mp3"
+        },
+        {
+          "en": "The adapter translates the request and the response.",
+          "es": "El adapter traduce la petición y la respuesta.",
+          "audio": "audio/the-adapter-translates-the-request-and-the-respons-74e070.mp3"
+        },
+        {
+          "en": "No PayPal types should leak into the domain.",
+          "es": "Ningún tipo de PayPal debería filtrarse al dominio.",
+          "audio": "audio/no-paypal-types-should-leak-into-the-domain-bfd3b7.mp3"
+        },
+        {
+          "en": "We also map their exceptions to ours.",
+          "es": "También mapeamos sus excepciones a las nuestras.",
+          "audio": "audio/we-also-map-their-exceptions-to-ours-a76776.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Keeping it clean",
+      "phrases": [
+        {
+          "en": "The adapter shouldn't contain business rules.",
+          "es": "El adapter no debería contener reglas de negocio.",
+          "audio": "audio/the-adapter-shouldn-t-contain-business-rules-3c5867.mp3"
+        },
+        {
+          "en": "If we change providers, we only write a new adapter.",
+          "es": "Si cambiamos de proveedor, solo escribimos un adapter nuevo.",
+          "audio": "audio/if-we-change-providers-we-only-write-a-new-adapter-b40c0f.mp3"
+        },
+        {
+          "en": "In hexagonal terms, this is a driven adapter.",
+          "es": "En términos hexagonales, esto es un driven adapter.",
+          "audio": "audio/in-hexagonal-terms-this-is-a-driven-adapter-941919.mp3"
+        }
+      ]
+    }
+  ]
+}

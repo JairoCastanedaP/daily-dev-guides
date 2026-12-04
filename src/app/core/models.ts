@@ -105,6 +105,8 @@ export interface UmlRelation {
   to: string;
   type: UmlRelationType;
   label?: string;
+  /** Shifts the line sideways (px), to draw two relations between the same classes. */
+  offset?: number;
 }
 
 export interface UmlStep {

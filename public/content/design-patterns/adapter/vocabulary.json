@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "adapter",
+      "back": "A class that converts one interface into another",
+      "example": "PayPalAdapter makes the SDK look like our gateway."
+    },
+    {
+      "front": "adaptee",
+      "back": "The existing class with the incompatible interface",
+      "example": "The PayPal SDK is the adaptee."
+    },
+    {
+      "front": "target interface",
+      "back": "The interface the client expects",
+      "example": "PaymentGateway is the target interface."
+    },
+    {
+      "front": "incompatible",
+      "back": "Not able to work together as they are",
+      "example": "The two APIs are incompatible."
+    },
+    {
+      "front": "to wrap",
+      "back": "To put an object inside another one that controls access to it",
+      "example": "The adapter wraps the SDK client."
+    },
+    {
+      "front": "third-party",
+      "back": "Made by another company, not by your team",
+      "example": "We can't change third-party code."
+    },
+    {
+      "front": "legacy code",
+      "back": "Old code that is still used but hard to change",
+      "example": "The adapter isolates the legacy code."
+    },
+    {
+      "front": "to map",
+      "back": "To convert values from one format to another",
+      "example": "We map \"COMPLETED\" to APPROVED."
+    }
+  ]
+}

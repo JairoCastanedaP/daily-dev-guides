@@ -1,0 +1,65 @@
+{
+  "title": "Translating a payment, in and out",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "CheckoutService",
+      "sub": "speaks PaymentGateway"
+    },
+    {
+      "id": "adapter",
+      "label": "PayPalAdapter",
+      "sub": "the translator"
+    },
+    {
+      "id": "sdk",
+      "label": "PayPalClient",
+      "sub": "third-party SDK"
+    },
+    {
+      "id": "api",
+      "label": "PayPal API",
+      "sub": "api.paypal.com"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "adapter",
+      "label": "charge(order)",
+      "text": "The client calls OUR interface with OUR types: an Order with a Money total."
+    },
+    {
+      "from": "adapter",
+      "to": "sdk",
+      "label": "makePayment(\"ana@mail.com\", 37.5)",
+      "text": "The adapter translates: order → customer email, Money in COP → double in USD. This mapping is its only job."
+    },
+    {
+      "from": "sdk",
+      "to": "api",
+      "label": "POST /v2/payments",
+      "text": "The SDK does its usual work with PayPal's servers."
+    },
+    {
+      "from": "api",
+      "to": "sdk",
+      "label": "201 {\"status\":\"COMPLETED\"}",
+      "text": "PayPal answers in its own format…"
+    },
+    {
+      "from": "sdk",
+      "to": "adapter",
+      "label": "PayPalResponse(\"COMPLETED\")",
+      "text": "…and the SDK returns its own response type, with a String status."
+    },
+    {
+      "from": "adapter",
+      "to": "client",
+      "label": "PaymentResult.APPROVED",
+      "text": "The adapter translates back: \"COMPLETED\" → APPROVED, PayPal exceptions → our PaymentException. No PayPal type leaks out.",
+      "code": "private PaymentResult toResult(PayPalResponse r) {\n    return switch (r.status()) {\n        case \"COMPLETED\" -> PaymentResult.APPROVED;\n        case \"PENDING\"   -> PaymentResult.PENDING;\n        default          -> PaymentResult.DECLINED;\n    };\n}"
+    }
+  ]
+}

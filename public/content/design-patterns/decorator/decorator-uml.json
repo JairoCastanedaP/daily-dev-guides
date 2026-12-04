@@ -1,0 +1,171 @@
+{
+  "title": "Decorator: wrap the same interface to add behavior in layers",
+  "width": 700,
+  "build": true,
+  "classes": [
+    {
+      "id": "client",
+      "name": "ConversionService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ convert(money, to)"
+      ]
+    },
+    {
+      "id": "iface",
+      "name": "RateProvider",
+      "kind": "interface",
+      "x": 300,
+      "y": 20,
+      "methods": [
+        "+ rate(from, to): BigDecimal"
+      ]
+    },
+    {
+      "id": "http",
+      "name": "HttpRateProvider",
+      "x": 20,
+      "y": 170,
+      "methods": [
+        "+ rate(from, to)"
+      ]
+    },
+    {
+      "id": "base",
+      "name": "RateProviderDecorator",
+      "kind": "abstract",
+      "x": 330,
+      "y": 160,
+      "fields": [
+        "# wrapped: RateProvider"
+      ],
+      "methods": [
+        "+ rate(from, to)"
+      ]
+    },
+    {
+      "id": "log",
+      "name": "LoggingRateProvider",
+      "x": 20,
+      "y": 320,
+      "methods": [
+        "+ rate(from, to)"
+      ]
+    },
+    {
+      "id": "cache",
+      "name": "CachingRateProvider",
+      "x": 228,
+      "y": 320,
+      "fields": [
+        "- cache: Map"
+      ],
+      "methods": [
+        "+ rate(from, to)"
+      ]
+    },
+    {
+      "id": "retry",
+      "name": "RetryingRateProvider",
+      "x": 436,
+      "y": 320,
+      "fields": [
+        "- maxAttempts: int"
+      ],
+      "methods": [
+        "+ rate(from, to)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "client",
+      "to": "iface",
+      "type": "association"
+    },
+    {
+      "from": "http",
+      "to": "iface",
+      "type": "implements"
+    },
+    {
+      "from": "base",
+      "to": "iface",
+      "type": "implements",
+      "offset": -14
+    },
+    {
+      "from": "base",
+      "to": "iface",
+      "type": "has",
+      "label": "wraps",
+      "offset": 14
+    },
+    {
+      "from": "log",
+      "to": "base",
+      "type": "extends"
+    },
+    {
+      "from": "cache",
+      "to": "base",
+      "type": "extends"
+    },
+    {
+      "from": "retry",
+      "to": "base",
+      "type": "extends"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "client",
+        "iface"
+      ],
+      "links": [
+        "client>iface"
+      ],
+      "text": "The COMPONENT interface: the client asks for an exchange rate. It will never know how many layers are behind it."
+    },
+    {
+      "focus": [
+        "http"
+      ],
+      "links": [
+        "http>iface"
+      ],
+      "text": "The CONCRETE COMPONENT does the real work: an HTTP call to the exchange-rate API. Nothing else."
+    },
+    {
+      "focus": [
+        "base"
+      ],
+      "links": [
+        "base>iface"
+      ],
+      "text": "The trick: a DECORATOR implements the same interface (is-a RateProvider) AND holds another RateProvider (has-a). So it can stand in for it and delegate to it.",
+      "code": "public abstract class RateProviderDecorator implements RateProvider {\n    protected final RateProvider wrapped;\n\n    protected RateProviderDecorator(RateProvider wrapped) {\n        this.wrapped = wrapped;\n    }\n}"
+    },
+    {
+      "focus": [
+        "log",
+        "cache",
+        "retry"
+      ],
+      "links": [
+        "log>base",
+        "cache>base",
+        "retry>base"
+      ],
+      "text": "Each CONCRETE DECORATOR adds ONE behavior before and/or after calling wrapped.rate(): logging, caching, retries.",
+      "code": "public BigDecimal rate(String from, String to) {\n    return cache.computeIfAbsent(from + to,\n            key -> wrapped.rate(from, to));   // ← delegate only on a miss\n}"
+    },
+    {
+      "text": "Stack them like Russian dolls, in any order and any combination. 3 decorators replace 7 subclasses (LoggingCachingRetrying…).",
+      "code": "RateProvider rates =\n        new LoggingRateProvider(\n            new CachingRateProvider(\n                new RetryingRateProvider(\n                    new HttpRateProvider(restClient))));"
+    }
+  ]
+}

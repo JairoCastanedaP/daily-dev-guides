@@ -1,0 +1,87 @@
+{
+  "title": "Una llamada atraviesa cada capa, y regresa",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "ConversionService",
+      "sub": "cliente"
+    },
+    {
+      "id": "log",
+      "label": "LoggingRateProvider",
+      "sub": "capa externa"
+    },
+    {
+      "id": "cache",
+      "label": "CachingRateProvider",
+      "sub": "recuerda resultados"
+    },
+    {
+      "id": "retry",
+      "label": "RetryingRateProvider",
+      "sub": "hasta 3 intentos"
+    },
+    {
+      "id": "http",
+      "label": "HttpRateProvider",
+      "sub": "el trabajo real"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "log",
+      "label": "rate(\"USD\", \"COP\")",
+      "text": "El cliente llama a lo que cree que es 'un RateProvider'. Es el decorador externo: registra el inicio y arranca un cronómetro."
+    },
+    {
+      "from": "log",
+      "to": "cache",
+      "label": "wrapped.rate(…)",
+      "text": "Delega en la capa que envuelve: la caché. Primera llamada del día → no está en caché (miss)."
+    },
+    {
+      "from": "cache",
+      "to": "retry",
+      "label": "wrapped.rate(…)",
+      "text": "En un miss, la caché delega en la siguiente capa: el decorador de reintentos."
+    },
+    {
+      "from": "retry",
+      "to": "http",
+      "label": "intento 1 → timeout",
+      "text": "La llamada HTTP real hace timeout. El decorador de reintentos atrapa la excepción…"
+    },
+    {
+      "from": "retry",
+      "to": "http",
+      "label": "intento 2 ✓",
+      "text": "…espera un poco y lo intenta de nuevo. Esta vez funciona."
+    },
+    {
+      "from": "http",
+      "to": "retry",
+      "label": "3950.25",
+      "text": "El resultado empieza su camino de vuelta por las mismas capas."
+    },
+    {
+      "from": "retry",
+      "to": "cache",
+      "label": "3950.25",
+      "text": "La caché lo guarda. La siguiente llamada USD→COP se detendrá aquí y nunca llegará a la API."
+    },
+    {
+      "from": "cache",
+      "to": "log",
+      "label": "3950.25",
+      "text": "La capa de logs escribe el resultado y el tiempo transcurrido…"
+    },
+    {
+      "from": "log",
+      "to": "client",
+      "label": "3950.25",
+      "text": "…y el cliente recibe un número simple. Logs, caché y reintentos ocurrieron sin que el cliente ni la clase HTTP lo supieran."
+    }
+  ]
+}

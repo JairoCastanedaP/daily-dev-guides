@@ -1,0 +1,87 @@
+{
+  "title": "One call in, four subsystems orchestrated",
+  "nodeWidth": 132,
+  "nodes": [
+    {
+      "id": "client",
+      "label": "OrderController",
+      "sub": "client",
+      "x": 300,
+      "y": 45
+    },
+    {
+      "id": "facade",
+      "label": "CheckoutFacade",
+      "sub": "the facade",
+      "x": 300,
+      "y": 150
+    },
+    {
+      "id": "inventory",
+      "label": "Inventory",
+      "sub": "reserve()",
+      "x": 78,
+      "y": 280
+    },
+    {
+      "id": "payment",
+      "label": "Payment",
+      "sub": "charge()",
+      "x": 226,
+      "y": 280
+    },
+    {
+      "id": "shipping",
+      "label": "Shipping",
+      "sub": "schedule()",
+      "x": 374,
+      "y": 280
+    },
+    {
+      "id": "notification",
+      "label": "Notification",
+      "sub": "sendConfirmation()",
+      "x": 522,
+      "y": 280
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "facade",
+      "label": "placeOrder(cart, customer)",
+      "text": "The controller makes ONE call. It doesn't know how many services take part."
+    },
+    {
+      "from": "facade",
+      "to": "inventory",
+      "label": "reserve(items)",
+      "text": "Step 1: reserve the stock, so nobody else buys the last unit while we charge."
+    },
+    {
+      "from": "facade",
+      "to": "payment",
+      "label": "charge(customer, total)",
+      "text": "Step 2: charge the customer. If this fails, the facade calls inventory.release(): the compensation logic also lives here, in one place.",
+      "code": "try {\n    payment = payments.charge(customer, cart.total());\n} catch (PaymentException e) {\n    inventory.release(cart.items());   // undo step 1\n    throw e;\n}"
+    },
+    {
+      "from": "facade",
+      "to": "shipping",
+      "label": "schedule(order)",
+      "text": "Step 3: schedule the delivery."
+    },
+    {
+      "from": "facade",
+      "to": "notification",
+      "label": "sendConfirmation(order)",
+      "text": "Step 4: send the confirmation email."
+    },
+    {
+      "from": "facade",
+      "to": "client",
+      "label": "Confirmation #1042",
+      "text": "The client receives a simple result. The orchestration, the order of the steps and the error handling are hidden behind the facade."
+    }
+  ]
+}

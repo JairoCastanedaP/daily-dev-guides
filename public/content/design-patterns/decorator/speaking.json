@@ -1,0 +1,31 @@
+{
+  "medium": [
+    {
+      "id": "decorator-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "The exchange rate client is getting complicated: it has retries, a cache and a lot of logging mixed with the HTTP call. Instead of one big class, let's split it into decorators. Each one adds one behavior and delegates the rest.",
+      "es": "El cliente de tasas de cambio se está complicando: tiene reintentos, una caché y muchos logs mezclados con la llamada HTTP. En lugar de una clase grande, dividámosla en decoradores. Cada uno agrega un comportamiento y delega el resto.",
+      "audio": "audio/the-exchange-rate-client-is-getting-complicated-it-0fe980.mp3"
+    },
+    {
+      "id": "decorator-m2",
+      "sub": 2,
+      "en": "Be careful with the order of the decorators. If the retry layer is outside the cache, we retry even when the value was cached. I think the cache should be outside, so a cached value never reaches the retry logic.",
+      "es": "Cuidado con el orden de los decoradores. Si la capa de reintentos está afuera de la caché, reintentamos incluso cuando el valor estaba en caché. Creo que la caché debería ir afuera, para que un valor en caché nunca llegue a la lógica de reintentos.",
+      "audio": "audio/be-careful-with-the-order-of-the-decorators-if-the-3ba58e.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "decorator-h1",
+      "title": "Decorators instead of a god class",
+      "titleEs": "Decoradores en lugar de una clase dios",
+      "en": "Our exchange rate client started as a simple class with one HTTP call. Over time, people added things: a retry loop, a cache, metrics, logging, a fallback to yesterday's rate. The class grew to six hundred lines, and every change broke something else.\n\nWe refactored it with the decorator pattern. Now the HTTP provider only makes the call. Around it, we have small classes that implement the same interface: one for retries, one for the cache, one for metrics and one for logging. Each one is about thirty lines long and has its own unit test.\n\nWe build the whole stack in one configuration class, so it's easy to see the order. The service that uses the rates didn't change at all, because it still receives a rate provider. It simply doesn't know how many layers are behind it.",
+      "es": "Nuestro cliente de tasas de cambio empezó como una clase simple con una llamada HTTP. Con el tiempo, la gente agregó cosas: un ciclo de reintentos, una caché, métricas, logs, un respaldo con la tasa de ayer. La clase creció hasta seiscientas líneas, y cada cambio rompía algo más.\n\nLa refactorizamos con el patrón decorator. Ahora el proveedor HTTP solo hace la llamada. A su alrededor tenemos clases pequeñas que implementan la misma interfaz: una para los reintentos, una para la caché, una para las métricas y una para los logs. Cada una tiene unas treinta líneas y su propia prueba unitaria.\n\nArmamos toda la pila en una clase de configuración, así es fácil ver el orden. El servicio que usa las tasas no cambió en absoluto, porque sigue recibiendo un proveedor de tasas. Simplemente no sabe cuántas capas hay detrás.",
+      "audio": "audio/our-exchange-rate-client-started-as-a-simple-class-6f8afd.mp3"
+    }
+  ]
+}

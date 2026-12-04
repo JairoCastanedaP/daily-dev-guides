@@ -118,6 +118,15 @@ export class UmlDiagramWidget {
       const by = b.y + b.h / 2;
       const p1 = this.exit(a, bx - ax, by - ay);
       const p2 = this.exit(b, ax - bx, ay - by);
+      if (rel.offset) {
+        const len = Math.hypot(bx - ax, by - ay) || 1;
+        const ox = (-(by - ay) / len) * rel.offset;
+        const oy = ((bx - ax) / len) * rel.offset;
+        p1.x += ox;
+        p1.y += oy;
+        p2.x += ox;
+        p2.y += oy;
+      }
       const diamond = rel.type === 'has' ? 'url(#uml-diamond)' : rel.type === 'composes' ? 'url(#uml-diamond-fill)' : null;
       const triangle = rel.type === 'extends' || rel.type === 'implements';
       return [

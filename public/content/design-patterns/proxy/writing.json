@@ -1,0 +1,112 @@
+{
+  "fix": [
+    {
+      "id": "px-f1",
+      "wrong": "Spring inject a proxy, not our class.",
+      "correct": [
+        "Spring injects a proxy, not our class."
+      ],
+      "explanation": "'Spring' is third person singular: injects.",
+      "explanationEs": "'Spring' es tercera persona del singular: injects.",
+      "sub": 0
+    },
+    {
+      "id": "px-f2",
+      "wrong": "If a runtime exception escape, it rolls back.",
+      "correct": [
+        "If a runtime exception escapes, it rolls back."
+      ],
+      "explanation": "'A runtime exception' is singular: escapes.",
+      "explanationEs": "'A runtime exception' es singular: escapes.",
+      "sub": 0
+    },
+    {
+      "id": "px-f3",
+      "wrong": "This call doesn't goes through the proxy.",
+      "correct": [
+        "This call doesn't go through the proxy."
+      ],
+      "explanation": "After 'doesn't', the verb has no -s: go.",
+      "explanationEs": "Después de 'doesn't' el verbo no lleva -s: go.",
+      "sub": 1
+    },
+    {
+      "id": "px-f4",
+      "wrong": "The method is private, so Spring can't to intercept it.",
+      "correct": [
+        "The method is private, so Spring can't intercept it."
+      ],
+      "explanation": "After 'can't', use the verb without 'to'.",
+      "explanationEs": "Después de 'can't' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "px-f5",
+      "wrong": "Hibernate use virtual proxies for lazy loading.",
+      "correct": [
+        "Hibernate uses virtual proxies for lazy loading."
+      ],
+      "explanation": "'Hibernate' is third person singular: uses.",
+      "explanationEs": "'Hibernate' es tercera persona del singular: uses.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "px-g1",
+      "title": "Explain a @Transactional bug",
+      "titleEs": "Explica un bug de @Transactional",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "A teammate asks in the chat: \"I put @Transactional on a private method called from the same class, and the rollback doesn't work. Why?\" Write a clear, friendly answer with the fix.",
+      "situationEs": "Un compañero pregunta en el chat: \"Puse @Transactional en un método privado llamado desde la misma clase, y el rollback no funciona. ¿Por qué?\" Escribe una respuesta clara y amable con la solución.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain the proxy",
+          "labelEs": "Explica el proxy",
+          "keywords": [
+            "proxy"
+          ]
+        },
+        {
+          "label": "Explain self-invocation",
+          "labelEs": "Explica la autoinvocación",
+          "keywords": [
+            "this",
+            "same class",
+            "self-invocation"
+          ]
+        },
+        {
+          "label": "Explain the private method problem",
+          "labelEs": "Explica el problema del método privado",
+          "keywords": [
+            "private",
+            "public"
+          ]
+        },
+        {
+          "label": "Give the fix",
+          "labelEs": "Da la solución",
+          "keywords": [
+            "move",
+            "another service",
+            "separate",
+            "public"
+          ]
+        },
+        {
+          "label": "Suggest a test",
+          "labelEs": "Sugiere una prueba",
+          "keywords": [
+            "test"
+          ]
+        }
+      ],
+      "model": "Good question! @Transactional works through a proxy that Spring puts around your bean. The proxy opens and closes the transaction, but only for calls that come from outside and go through it.\n\nYou have two problems: the method is private, so the proxy can't intercept it, and you call it with this from the same class, so the call never reaches the proxy anyway.\n\nThe fix is to make it public and move it to another service, then inject that service. I'd also add an integration test that throws an exception and checks that nothing was saved."
+    }
+  ]
+}

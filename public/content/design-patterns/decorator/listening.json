@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "dc-l1",
+      "textId": "decorator-m1",
+      "questions": [
+        {
+          "q": "What is mixed with the HTTP call?",
+          "options": [
+            "Only logging",
+            "Retries, a cache and logging",
+            "A database",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does each decorator do?",
+          "options": [
+            "Everything",
+            "Adds one behavior and delegates the rest",
+            "Replaces the HTTP call",
+            "Stores the logs"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dc-l2",
+      "textId": "decorator-m2",
+      "questions": [
+        {
+          "q": "What problem does the speaker see?",
+          "options": [
+            "The cache is too small",
+            "Retrying even when the value was cached",
+            "No logs",
+            "Slow tests"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where should the cache be?",
+          "options": [
+            "Inside the retry layer",
+            "Outside, before the retry logic",
+            "In the database",
+            "Nowhere"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dc-l3",
+      "textId": "decorator-h1",
+      "questions": [
+        {
+          "q": "How long did the class become?",
+          "options": [
+            "Sixty lines",
+            "Two hundred lines",
+            "Six hundred lines",
+            "Six thousand lines"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "How long is each decorator now?",
+          "options": [
+            "About thirty lines",
+            "About three hundred lines",
+            "One line",
+            "Six hundred lines"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Why didn't the service change?",
+          "options": [
+            "It was deleted",
+            "It still receives a rate provider",
+            "It uses inheritance",
+            "It has no tests"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Proxy",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Proxy?",
+      "options": [
+        "Ofrecer un sustituto de otro objeto para controlar el acceso a él",
+        "Convertir interfaces",
+        "Crear familias de objetos",
+        "Construir árboles de objetos"
+      ],
+      "answer": 0,
+      "explanation": "El proxy tiene la misma interfaz que el objeto real y decide qué ocurre antes, después o en lugar de la llamada real."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué hace Spring cuando un bean tiene un método @Transactional?",
+      "options": [
+        "Modifica directamente el bytecode de tu clase",
+        "Crea un proxy alrededor del bean e inyecta el proxy en su lugar",
+        "Copia el bean",
+        "Nada hasta que hay errores en ejecución"
+      ],
+      "answer": 1,
+      "explanation": "El proxy abre la transacción, llama a tu método y hace commit o rollback."
+    },
+    {
+      "id": 3,
+      "question": "¿Por qué @Transactional no funciona cuando llamas al método con this.method() desde la misma clase?",
+      "options": [
+        "Porque la llamada no pasa por el proxy: 'this' es el objeto real",
+        "Porque el método debe ser estático",
+        "Por un bug de Spring",
+        "Funciona bien"
+      ],
+      "answer": 0,
+      "explanation": "Es el problema de la autoinvocación. Mueve el método a otro bean o reestructura la llamada."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué tipo de proxy retrasa la creación de un objeto costoso hasta que realmente se necesita?",
+      "options": [
+        "Proxy virtual",
+        "Proxy remoto",
+        "Proxy de protección",
+        "Proxy de logs"
+      ],
+      "answer": 0,
+      "explanation": "Las asociaciones perezosas de Hibernate son proxies virtuales: los datos se cargan en el primer acceso."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué es una LazyInitializationException en Hibernate?",
+      "options": [
+        "Un proxy virtual intentó cargar sus datos después de cerrar la sesión/transacción",
+        "Un error de sintaxis",
+        "Un índice faltante",
+        "Un error de configuración de Spring"
+      ],
+      "answer": 0,
+      "explanation": "El proxy necesita una sesión abierta para consultar la base de datos; fuera de la transacción no puede."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué anotación crea un proxy de protección?",
+      "options": [
+        "@PreAuthorize",
+        "@Entity",
+        "@Value",
+        "@Configuration"
+      ],
+      "answer": 0,
+      "explanation": "El proxy verifica los permisos del usuario antes de dejar que la llamada llegue a tu método."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué es un cliente Feign desde el punto de vista de Proxy?",
+      "options": [
+        "Un proxy remoto: una interfaz local cuyas llamadas se convierten en peticiones HTTP",
+        "Un proxy virtual",
+        "Un driver de base de datos",
+        "Un decorator"
+      ],
+      "answer": 0,
+      "explanation": "Llamas a un método Java; el proxy generado envía la petición por la red y procesa la respuesta."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué diferencia hay entre un proxy dinámico del JDK y un proxy CGLIB?",
+      "options": [
+        "Los proxies del JDK implementan interfaces; CGLIB crea una subclase, así que las clases y métodos final no se pueden interceptar",
+        "No hay ninguna",
+        "CGLIB solo funciona con interfaces",
+        "Los proxies del JDK se escriben a mano"
+      ],
+      "answer": 0,
+      "explanation": "Spring Boot usa CGLIB por defecto. Por eso @Transactional en un método final o privado no tiene efecto."
+    },
+    {
+      "id": 9,
+      "question": "Proxy y Decorator tienen la misma estructura. ¿Cuál es la diferencia?",
+      "options": [
+        "La intención: Proxy controla el acceso/ciclo de vida; Decorator agrega características",
+        "Proxy cambia la interfaz",
+        "Decorator no puede delegar",
+        "No hay ninguna diferencia"
+      ],
+      "answer": 0,
+      "explanation": "Un proxy a menudo gestiona la vida del objeto real (creación perezosa, ubicación remota); los decoradores suelen apilarse por el cliente."
+    },
+    {
+      "id": 10,
+      "question": "¿Por qué @Transactional en un método privado no hace nada en Spring?",
+      "options": [
+        "Los proxies solo pueden interceptar llamadas a métodos públicos (no final) que vienen de afuera",
+        "Los métodos privados son más rápidos",
+        "Es un error de compilación",
+        "Spring ignora todas las anotaciones en campos privados"
+      ],
+      "answer": 0,
+      "explanation": "Una subclase o un proxy basado en interfaces no puede sobrescribir un método privado, así que no hay nada que interceptar."
+    }
+  ]
+}

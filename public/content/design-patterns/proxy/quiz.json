@@ -1,0 +1,125 @@
+{
+  "title": "Proxy",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Proxy pattern?",
+      "options": [
+        "Provide a stand-in for another object to control access to it",
+        "Convert interfaces",
+        "Create families of objects",
+        "Build trees of objects"
+      ],
+      "answer": 0,
+      "explanation": "The proxy has the same interface as the real object and decides what happens before, after or instead of the real call."
+    },
+    {
+      "id": 2,
+      "question": "What does Spring do when a bean has a @Transactional method?",
+      "options": [
+        "It modifies your class's bytecode directly",
+        "It creates a proxy around the bean and injects the proxy instead",
+        "It copies the bean",
+        "Nothing until runtime errors"
+      ],
+      "answer": 1,
+      "explanation": "The proxy opens the transaction, calls your method and commits or rolls back."
+    },
+    {
+      "id": 3,
+      "question": "Why doesn't @Transactional work when you call the method with this.method() from the same class?",
+      "options": [
+        "Because the call doesn't go through the proxy: 'this' is the real object",
+        "Because the method must be static",
+        "Because of a Spring bug",
+        "It works fine"
+      ],
+      "answer": 0,
+      "explanation": "This is the self-invocation problem. Move the method to another bean or restructure the call."
+    },
+    {
+      "id": 4,
+      "question": "Which type of proxy delays creating an expensive object until it's really needed?",
+      "options": [
+        "Virtual proxy",
+        "Remote proxy",
+        "Protection proxy",
+        "Logging proxy"
+      ],
+      "answer": 0,
+      "explanation": "Hibernate's lazy-loaded associations are virtual proxies: the data is loaded on first access."
+    },
+    {
+      "id": 5,
+      "question": "What is a LazyInitializationException in Hibernate?",
+      "options": [
+        "A virtual proxy tried to load its data after the session/transaction was closed",
+        "A syntax error",
+        "A missing index",
+        "A Spring configuration error"
+      ],
+      "answer": 0,
+      "explanation": "The proxy needs an open session to query the database; outside the transaction it can't."
+    },
+    {
+      "id": 6,
+      "question": "Which annotation creates a protection proxy?",
+      "options": [
+        "@PreAuthorize",
+        "@Entity",
+        "@Value",
+        "@Configuration"
+      ],
+      "answer": 0,
+      "explanation": "The proxy checks the user's permissions before letting the call reach your method."
+    },
+    {
+      "id": 7,
+      "question": "What is a Feign client from the Proxy point of view?",
+      "options": [
+        "A remote proxy: a local interface whose calls become HTTP requests",
+        "A virtual proxy",
+        "A database driver",
+        "A decorator"
+      ],
+      "answer": 0,
+      "explanation": "You call a Java method; the generated proxy sends the request over the network and parses the response."
+    },
+    {
+      "id": 8,
+      "question": "What is the difference between a JDK dynamic proxy and a CGLIB proxy?",
+      "options": [
+        "JDK proxies implement interfaces; CGLIB creates a subclass, so final classes and methods can't be proxied",
+        "There is none",
+        "CGLIB only works with interfaces",
+        "JDK proxies are written by hand"
+      ],
+      "answer": 0,
+      "explanation": "Spring Boot uses CGLIB by default. That's why @Transactional on a final or private method has no effect."
+    },
+    {
+      "id": 9,
+      "question": "Proxy and Decorator have the same structure. What is the difference?",
+      "options": [
+        "The intent: Proxy controls access/lifecycle; Decorator adds features",
+        "Proxy changes the interface",
+        "Decorator can't delegate",
+        "There is no difference at all"
+      ],
+      "answer": 0,
+      "explanation": "A proxy often manages the real object's life (lazy creation, remote location); decorators are usually stacked by the client."
+    },
+    {
+      "id": 10,
+      "question": "Why does @Transactional on a private method do nothing in Spring?",
+      "options": [
+        "Proxies can only intercept calls to public (non-final) methods that come from outside",
+        "Private methods are faster",
+        "It's a compilation error",
+        "Spring ignores all annotations on private fields"
+      ],
+      "answer": 0,
+      "explanation": "A subclass or an interface-based proxy can't override a private method, so there is nothing to intercept."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "medium": [
+    {
+      "id": "proxy-m1",
+      "sub": 0,
+      "en": "When we add the transactional annotation, Spring doesn't change our class. It creates a proxy around it and injects the proxy instead. The proxy opens the transaction, calls our method, and then commits or rolls back.",
+      "es": "Cuando agregamos la anotación transaccional, Spring no cambia nuestra clase. Crea un proxy a su alrededor e inyecta el proxy en su lugar. El proxy abre la transacción, llama a nuestro método y luego hace commit o rollback.",
+      "audio": "audio/when-we-add-the-transactional-annotation-spring-do-eb5cf8.mp3"
+    },
+    {
+      "id": "proxy-m2",
+      "sub": 1,
+      "en": "I found why the rollback isn't working. The save method calls the transactional method with this, so the call never goes through the proxy. It's a self-invocation. Let's move that method to a separate service.",
+      "es": "Encontré por qué no funciona el rollback. El método save llama al método transaccional con this, así que la llamada nunca pasa por el proxy. Es una autoinvocación. Movamos ese método a un servicio separado.",
+      "audio": "audio/i-found-why-the-rollback-isn-t-working-the-save-me-ed0311.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "proxy-h1",
+      "title": "The transaction that never started",
+      "titleEs": "La transacción que nunca empezó",
+      "en": "Last sprint we had a nasty bug. Sometimes an invoice was saved without its lines. It made no sense, because the method that saved both was annotated as transactional, so it should be all or nothing.\n\nAfter a long debugging session, we found the cause. Another method in the same class called it with this. In Spring, the transaction is managed by a proxy that wraps the bean, and a call through this goes directly to the real object. The proxy never saw the call, so there was no transaction at all.\n\nWe fixed it by moving the transactional method to its own service, so the call comes from outside and goes through the proxy. We also added an integration test that forces an exception and checks that nothing is saved. Now everybody on the team knows the rule: annotations like transactional only work on calls that enter through the proxy.",
+      "es": "El sprint pasado tuvimos un bug feo. A veces una factura se guardaba sin sus líneas. No tenía sentido, porque el método que guardaba ambas estaba anotado como transaccional, así que debía ser todo o nada.\n\nDespués de una larga sesión de depuración, encontramos la causa. Otro método de la misma clase lo llamaba con this. En Spring, la transacción la maneja un proxy que envuelve al bean, y una llamada con this va directamente al objeto real. El proxy nunca vio la llamada, así que no hubo ninguna transacción.\n\nLo arreglamos moviendo el método transaccional a su propio servicio, para que la llamada venga de afuera y pase por el proxy. También agregamos una prueba de integración que fuerza una excepción y verifica que no se guarda nada. Ahora todo el equipo conoce la regla: anotaciones como transactional solo funcionan en llamadas que entran por el proxy.",
+      "audio": "audio/last-sprint-we-had-a-nasty-bug-sometimes-an-invoic-c98653.mp3"
+    }
+  ]
+}

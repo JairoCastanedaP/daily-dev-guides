@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "facade-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "Right now the controller, the batch job and the admin tool all repeat the same checkout steps: reserve the stock, charge the customer, schedule the delivery and send the email. Let's hide those steps behind one checkout facade.",
+      "es": "Ahora mismo el controlador, el proceso batch y la herramienta de administración repiten los mismos pasos del checkout: reservar el stock, cobrar al cliente, programar la entrega y enviar el correo. Ocultemos esos pasos detrás de una fachada de checkout.",
+      "audio": "audio/right-now-the-controller-the-batch-job-and-the-adm-623dbb.mp3"
+    },
+    {
+      "id": "facade-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "The facade is growing fast. It already has twenty methods for orders, refunds and reports. I think we should split it by use case, so it doesn't become a god object. And the discount rules should go back to the domain.",
+      "es": "La fachada está creciendo rápido. Ya tiene veinte métodos para pedidos, reembolsos y reportes. Creo que deberíamos dividirla por caso de uso, para que no se convierta en un objeto dios. Y las reglas de descuento deberían volver al dominio.",
+      "audio": "audio/the-facade-is-growing-fast-it-already-has-twenty-m-cd767d.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "facade-h1",
+      "title": "A facade for the mobile app",
+      "titleEs": "Una fachada para la app móvil",
+      "en": "When we launched the mobile app, the home screen made seven calls to different microservices: the profile, the cart, the recommendations, the orders and so on. On a slow mobile network, the screen took almost five seconds to load.\n\nWe solved it with a backend for frontend, which is basically a facade at the architecture level. The app now makes one call. The facade calls the seven services in parallel, combines the results and returns exactly the data the screen needs.\n\nThe load time dropped to under one second. The microservices didn't change, and the web team can still call them directly. The only thing we have to watch is that the facade doesn't start collecting business rules. Its job is to orchestrate and to simplify, nothing more.",
+      "es": "Cuando lanzamos la app móvil, la pantalla de inicio hacía siete llamadas a distintos microservicios: el perfil, el carrito, las recomendaciones, los pedidos y demás. En una red móvil lenta, la pantalla tardaba casi cinco segundos en cargar.\n\nLo resolvimos con un backend for frontend, que básicamente es una fachada a nivel de arquitectura. La app ahora hace una sola llamada. La fachada llama a los siete servicios en paralelo, combina los resultados y devuelve exactamente los datos que necesita la pantalla.\n\nEl tiempo de carga bajó a menos de un segundo. Los microservicios no cambiaron, y el equipo web todavía puede llamarlos directamente. Lo único que debemos vigilar es que la fachada no empiece a acumular reglas de negocio. Su trabajo es orquestar y simplificar, nada más.",
+      "audio": "audio/when-we-launched-the-mobile-app-the-home-screen-ma-97ac66.mp3"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "composite-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "A bundle can contain products and even other bundles, but the cart doesn't care. It just calls price on every item. A product returns its own price, and a bundle asks its children and adds up the results.",
+      "es": "Un combo puede contener productos e incluso otros combos, pero al carrito no le importa. Solo llama a price en cada ítem. Un producto devuelve su propio precio, y un combo les pregunta a sus hijos y suma los resultados.",
+      "audio": "audio/a-bundle-can-contain-products-and-even-other-bundl-05a00a.mp3"
+    },
+    {
+      "id": "composite-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "I see a lot of instanceof checks for bundles in the cart and in the shipping code. That usually means the interface is missing something. If we add weight to the catalog item interface, every bundle can calculate it recursively.",
+      "es": "Veo muchas verificaciones instanceof para combos en el carrito y en el código de envíos. Eso suele significar que a la interfaz le falta algo. Si agregamos el peso a la interfaz de ítem de catálogo, cada combo puede calcularlo recursivamente.",
+      "audio": "audio/i-see-a-lot-of-instanceof-checks-for-bundles-in-th-ad7c20.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "composite-h1",
+      "title": "Modeling product bundles",
+      "titleEs": "Modelar combos de productos",
+      "en": "When marketing asked for product bundles, our first version was a special bundle class with a list of products. It worked until they asked for a bundle inside another bundle, like a home office kit that includes an accessories pack. Suddenly every part of the code had special cases.\n\nWe redesigned it with the composite pattern. Now there is one interface, catalog item, with methods like price, weight and name. A product implements it directly. A bundle implements it too, but it also holds a list of catalog items, so it can contain products or other bundles at any depth.\n\nThe operations are recursive: a bundle asks its children and combines the answers. The cart, the shipping calculator and the invoices treat everything the same way. The only rule we had to add is a validation, so a bundle can never contain itself.",
+      "es": "Cuando marketing pidió combos de productos, nuestra primera versión fue una clase especial de combo con una lista de productos. Funcionó hasta que pidieron un combo dentro de otro combo, como un kit de home office que incluye un pack de accesorios. De repente, cada parte del código tenía casos especiales.\n\nLo rediseñamos con el patrón composite. Ahora hay una interfaz, catalog item, con métodos como price, weight y name. Un producto la implementa directamente. Un combo también la implementa, pero además contiene una lista de catalog items, así que puede contener productos u otros combos a cualquier profundidad.\n\nLas operaciones son recursivas: un combo les pregunta a sus hijos y combina las respuestas. El carrito, la calculadora de envíos y las facturas tratan todo de la misma forma. La única regla que tuvimos que agregar es una validación, para que un combo nunca pueda contenerse a sí mismo.",
+      "audio": "audio/when-marketing-asked-for-product-bundles-our-first-c727a3.mp3"
+    }
+  ]
+}

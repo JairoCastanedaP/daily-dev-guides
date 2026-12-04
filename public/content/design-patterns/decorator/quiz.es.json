@@ -1,0 +1,125 @@
+{
+  "title": "Decorator",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Decorator?",
+      "options": [
+        "Agregar responsabilidades adicionales a un objeto dinámicamente, manteniendo la misma interfaz",
+        "Convertir una interfaz en otra",
+        "Simplificar un subsistema",
+        "Crear familias de objetos"
+      ],
+      "answer": 0,
+      "explanation": "Un decorator envuelve un objeto, agrega comportamiento antes/después de delegar y para el cliente se ve exactamente igual que el original."
+    },
+    {
+      "id": 2,
+      "question": "¿Por qué un decorator implementa la misma interfaz que el objeto que envuelve?",
+      "options": [
+        "Para poder reemplazarlo de forma transparente y ser envuelto por otros decoradores",
+        "Porque Java lo exige",
+        "Para hacerlo singleton",
+        "Para evitar constructores"
+      ],
+      "answer": 0,
+      "explanation": "Misma interfaz (es un) + una referencia a una instancia envuelta (tiene un) = capas que se pueden apilar en cualquier orden."
+    },
+    {
+      "id": 3,
+      "question": "Necesitas logs, caché y reintentos en todas las combinaciones. ¿Por qué Decorator es mejor que la herencia aquí?",
+      "options": [
+        "La herencia necesitaría una subclase por cada combinación (explosión de clases)",
+        "La herencia es más lenta",
+        "Los decoradores usan menos memoria",
+        "La herencia está obsoleta"
+      ],
+      "answer": 0,
+      "explanation": "3 comportamientos → 7 subclases combinadas con herencia, pero solo 3 decoradores pequeños que compones."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué ejemplo clásico del JDK usa Decorator?",
+      "options": [
+        "new BufferedReader(new InputStreamReader(new FileInputStream(file)))",
+        "Math.sqrt()",
+        "String.format()",
+        "List.of()"
+      ],
+      "answer": 0,
+      "explanation": "Los streams de java.io son decoradores: el buffer, la conversión de datos o la compresión son capas alrededor de otro stream."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué devuelve Collections.unmodifiableList(list)?",
+      "options": [
+        "Una copia de la lista",
+        "Un decorator que delega las lecturas y lanza excepción en las escrituras",
+        "Un ArrayList nuevo",
+        "Una lista singleton"
+      ],
+      "answer": 1,
+      "explanation": "Envuelve la lista original. Los cambios en el original se ven a través del envoltorio."
+    },
+    {
+      "id": 6,
+      "question": "¿Importa el orden de los decoradores?",
+      "options": [
+        "No, nunca",
+        "Sí: p. ej. Caching(Retrying(x)) cachea después de los reintentos, Retrying(Caching(x)) reintenta alrededor de la caché",
+        "Solo en Spring",
+        "Solo para logs"
+      ],
+      "answer": 1,
+      "explanation": "Cada capa ve la llamada antes que las capas internas. Un log fuera de la caché registra todas las llamadas; dentro, solo los misses."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál es la principal diferencia entre Decorator y Proxy?",
+      "options": [
+        "Tienen estructuras distintas",
+        "Misma estructura, intención distinta: Decorator agrega comportamiento (a menudo apilado por el cliente); Proxy controla el acceso (a menudo creado por un framework)",
+        "Proxy cambia la interfaz",
+        "Decorator solo funciona con clases abstractas"
+      ],
+      "answer": 1,
+      "explanation": "Estructuralmente se ven iguales. La pregunta es: ¿'agregar una característica' o 'controlar el acceso/ciclo de vida'?"
+    },
+    {
+      "id": 8,
+      "question": "¿Cuál es una desventaja de muchos decoradores?",
+      "options": [
+        "No se pueden probar",
+        "La depuración y las trazas pasan por muchas capas pequeñas, y la configuración puede ser difícil de leer",
+        "Rompen la interfaz",
+        "Requieren métodos estáticos"
+      ],
+      "answer": 1,
+      "explanation": "Mantén cada decorador pequeño y arma la pila en un solo lugar (una clase @Configuration)."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué característica de Spring/servlets sigue la idea de Decorator?",
+      "options": [
+        "HttpServletRequestWrapper y TransactionAwareDataSourceProxy de Spring",
+        "@PathVariable",
+        "@Value",
+        "SpringApplication.run"
+      ],
+      "answer": 0,
+      "explanation": "Los envoltorios alrededor de la petición o del DataSource agregan comportamiento manteniendo la misma interfaz."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué principio SOLID favorece más Decorator?",
+      "options": [
+        "Abierto/cerrado y responsabilidad única",
+        "Solo Liskov",
+        "Ninguno",
+        "Solo segregación de interfaces"
+      ],
+      "answer": 0,
+      "explanation": "Agregas comportamiento sin editar la clase original (OCP), y cada decorador tiene una sola tarea (SRP)."
+    }
+  ]
+}

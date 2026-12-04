@@ -1,0 +1,70 @@
+{
+  "title": "Talking about proxies",
+  "groups": [
+    {
+      "title": "Explaining it",
+      "phrases": [
+        {
+          "en": "Spring injects a proxy, not our class.",
+          "es": "Spring inyecta un proxy, no nuestra clase.",
+          "audio": "audio/spring-injects-a-proxy-not-our-class-79dae9.mp3"
+        },
+        {
+          "en": "The proxy opens the transaction before calling our method.",
+          "es": "El proxy abre la transacción antes de llamar a nuestro método.",
+          "audio": "audio/the-proxy-opens-the-transaction-before-calling-our-88bbb0.mp3"
+        },
+        {
+          "en": "If a runtime exception escapes, it rolls back.",
+          "es": "Si escapa una excepción en tiempo de ejecución, hace rollback.",
+          "audio": "audio/if-a-runtime-exception-escapes-it-rolls-back-6650ee.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Debugging proxy problems",
+      "phrases": [
+        {
+          "en": "This call doesn't go through the proxy.",
+          "es": "Esta llamada no pasa por el proxy.",
+          "audio": "audio/this-call-doesn-t-go-through-the-proxy-02bcd4.mp3"
+        },
+        {
+          "en": "It's a self-invocation, so the transaction never starts.",
+          "es": "Es una autoinvocación, así que la transacción nunca empieza.",
+          "audio": "audio/it-s-a-self-invocation-so-the-transaction-never-st-93ccea.mp3"
+        },
+        {
+          "en": "The method is private, so Spring can't intercept it.",
+          "es": "El método es privado, así que Spring no puede interceptarlo.",
+          "audio": "audio/the-method-is-private-so-spring-can-t-intercept-it-386004.mp3"
+        },
+        {
+          "en": "The lazy collection was loaded after the session was closed.",
+          "es": "La colección perezosa se cargó después de cerrar la sesión.",
+          "audio": "audio/the-lazy-collection-was-loaded-after-the-session-w-85440b.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Types of proxies",
+      "phrases": [
+        {
+          "en": "Hibernate uses virtual proxies for lazy loading.",
+          "es": "Hibernate usa proxies virtuales para la carga perezosa.",
+          "audio": "audio/hibernate-uses-virtual-proxies-for-lazy-loading-3a78be.mp3"
+        },
+        {
+          "en": "The Feign client is a remote proxy.",
+          "es": "El cliente Feign es un proxy remoto.",
+          "audio": "audio/the-feign-client-is-a-remote-proxy-7fe10d.mp3"
+        },
+        {
+          "en": "PreAuthorize adds a security check before the call.",
+          "es": "PreAuthorize agrega una verificación de seguridad antes de la llamada.",
+          "audio": "audio/preauthorize-adds-a-security-check-before-the-call-c1b26b.mp3"
+        }
+      ]
+    }
+  ]
+}

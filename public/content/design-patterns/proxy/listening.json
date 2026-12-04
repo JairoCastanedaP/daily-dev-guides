@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "px-l1",
+      "textId": "proxy-m1",
+      "questions": [
+        {
+          "q": "What does Spring inject?",
+          "options": [
+            "Our class",
+            "A proxy around our class",
+            "A copy",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the proxy do after calling the method?",
+          "options": [
+            "Deletes the bean",
+            "Commits or rolls back",
+            "Logs out",
+            "Restarts the server"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "px-l2",
+      "textId": "proxy-m2",
+      "questions": [
+        {
+          "q": "Why isn't the rollback working?",
+          "options": [
+            "The database is down",
+            "The call uses this and skips the proxy",
+            "The annotation is misspelled",
+            "The exception is checked"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the proposed fix?",
+          "options": [
+            "Remove the annotation",
+            "Move the method to a separate service",
+            "Use a static method",
+            "Restart Spring"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "px-l3",
+      "textId": "proxy-h1",
+      "questions": [
+        {
+          "q": "What was the bug?",
+          "options": [
+            "Invoices were duplicated",
+            "An invoice was saved without its lines",
+            "The API was slow",
+            "Users couldn't log in"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why was there no transaction?",
+          "options": [
+            "The database didn't support it",
+            "The call through this went directly to the real object",
+            "The method was static",
+            "Spring was not running"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the new integration test do?",
+          "options": [
+            "Measures speed",
+            "Forces an exception and checks that nothing is saved",
+            "Calls the proxy twice",
+            "Deletes data"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

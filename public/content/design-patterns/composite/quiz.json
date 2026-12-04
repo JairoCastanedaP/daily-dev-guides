@@ -1,0 +1,125 @@
+{
+  "title": "Composite",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Composite pattern?",
+      "options": [
+        "Compose objects into tree structures and let clients treat single objects and groups uniformly",
+        "Create one instance only",
+        "Convert interfaces",
+        "Notify observers"
+      ],
+      "answer": 0,
+      "explanation": "A bundle and a product answer the same price() call, so the client doesn't need special cases."
+    },
+    {
+      "id": 2,
+      "question": "In the example, which class is the 'leaf'?",
+      "options": [
+        "Product",
+        "Bundle",
+        "CatalogItem",
+        "CartService"
+      ],
+      "answer": 0,
+      "explanation": "A leaf has no children. Bundle is the composite, CatalogItem the component interface."
+    },
+    {
+      "id": 3,
+      "question": "What makes a Bundle able to contain other bundles?",
+      "options": [
+        "Its children are of type CatalogItem, the same interface it implements",
+        "It extends Product",
+        "It uses reflection",
+        "It is a singleton"
+      ],
+      "answer": 0,
+      "explanation": "Implementing AND containing the component interface is the heart of the pattern."
+    },
+    {
+      "id": 4,
+      "question": "How do operations usually work in a composite?",
+      "options": [
+        "Recursively: the composite calls the same operation on its children and combines the results",
+        "With a big switch on the type",
+        "Only on the root",
+        "With static methods"
+      ],
+      "answer": 0,
+      "explanation": "price(), weight() or count() of a bundle = combine the same operation of every child."
+    },
+    {
+      "id": 5,
+      "question": "Which client code shows that the pattern is NOT applied well?",
+      "options": [
+        "if (item instanceof Bundle b) { … } else { … } everywhere",
+        "item.price()",
+        "items.stream().map(CatalogItem::price)",
+        "bundle.add(product)"
+      ],
+      "answer": 0,
+      "explanation": "The goal is uniform treatment. Type checks in the client mean the interface is missing an operation."
+    },
+    {
+      "id": 6,
+      "question": "Where should add(item) and remove(item) be declared?",
+      "options": [
+        "Only in the composite (safety), or in the component (transparency) with leaves throwing exceptions; both are valid trade-offs",
+        "Only in the leaf",
+        "In the client",
+        "Nowhere"
+      ],
+      "answer": 0,
+      "explanation": "Putting them only in the composite is safer and more common in modern Java."
+    },
+    {
+      "id": 7,
+      "question": "Which is a typical use of Composite?",
+      "options": [
+        "File systems, menus, org charts, product bundles, UI component trees",
+        "Database connections",
+        "Singleton configuration",
+        "HTTP retries"
+      ],
+      "answer": 0,
+      "explanation": "Any part-whole hierarchy where a group should behave like a single element."
+    },
+    {
+      "id": 8,
+      "question": "Which Spring class is a composite?",
+      "options": [
+        "CompositeCacheManager (a CacheManager made of other CacheManagers)",
+        "RestClient",
+        "JdbcTemplate",
+        "@Value"
+      ],
+      "answer": 0,
+      "explanation": "Also CompositePropertySource and the health contributors of Actuator."
+    },
+    {
+      "id": 9,
+      "question": "What is a risk of very deep or cyclic trees?",
+      "options": [
+        "StackOverflowError or infinite loops in recursive operations",
+        "They are always faster",
+        "They can't be serialized",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Validate that a bundle can't contain itself (directly or indirectly) when you add children."
+    },
+    {
+      "id": 10,
+      "question": "What is the difference between Composite and Decorator?",
+      "options": [
+        "A composite has many children and combines their results; a decorator wraps one object and adds behavior",
+        "They are identical",
+        "Decorator builds trees",
+        "Composite changes the interface"
+      ],
+      "answer": 0,
+      "explanation": "Both implement and hold the same interface, but for different purposes: trees vs. layers."
+    }
+  ]
+}

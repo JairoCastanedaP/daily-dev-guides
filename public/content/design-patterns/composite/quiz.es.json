@@ -1,0 +1,125 @@
+{
+  "title": "Composite",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Composite?",
+      "options": [
+        "Componer objetos en estructuras de árbol y dejar que los clientes traten objetos individuales y grupos de la misma forma",
+        "Crear una sola instancia",
+        "Convertir interfaces",
+        "Notificar observadores"
+      ],
+      "answer": 0,
+      "explanation": "Un combo y un producto responden a la misma llamada price(), así el cliente no necesita casos especiales."
+    },
+    {
+      "id": 2,
+      "question": "En el ejemplo, ¿qué clase es la 'hoja'?",
+      "options": [
+        "Product",
+        "Bundle",
+        "CatalogItem",
+        "CartService"
+      ],
+      "answer": 0,
+      "explanation": "Una hoja no tiene hijos. Bundle es el compuesto, CatalogItem la interfaz componente."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué permite que un Bundle contenga otros bundles?",
+      "options": [
+        "Sus hijos son del tipo CatalogItem, la misma interfaz que implementa",
+        "Extiende Product",
+        "Usa reflexión",
+        "Es un singleton"
+      ],
+      "answer": 0,
+      "explanation": "Implementar Y contener la interfaz componente es el corazón del patrón."
+    },
+    {
+      "id": 4,
+      "question": "¿Cómo suelen funcionar las operaciones en un compuesto?",
+      "options": [
+        "Recursivamente: el compuesto llama a la misma operación en sus hijos y combina los resultados",
+        "Con un gran switch sobre el tipo",
+        "Solo en la raíz",
+        "Con métodos estáticos"
+      ],
+      "answer": 0,
+      "explanation": "price(), weight() o count() de un combo = combinar la misma operación de cada hijo."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué código cliente muestra que el patrón NO está bien aplicado?",
+      "options": [
+        "if (item instanceof Bundle b) { … } else { … } en todas partes",
+        "item.price()",
+        "items.stream().map(CatalogItem::price)",
+        "bundle.add(product)"
+      ],
+      "answer": 0,
+      "explanation": "El objetivo es un trato uniforme. Las verificaciones de tipo en el cliente indican que a la interfaz le falta una operación."
+    },
+    {
+      "id": 6,
+      "question": "¿Dónde deberían declararse add(item) y remove(item)?",
+      "options": [
+        "Solo en el compuesto (seguridad), o en el componente (transparencia) con hojas que lanzan excepciones; ambos son compromisos válidos",
+        "Solo en la hoja",
+        "En el cliente",
+        "En ningún lado"
+      ],
+      "answer": 0,
+      "explanation": "Ponerlos solo en el compuesto es más seguro y más común en Java moderno."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál es un uso típico de Composite?",
+      "options": [
+        "Sistemas de archivos, menús, organigramas, combos de productos, árboles de componentes UI",
+        "Conexiones a base de datos",
+        "Configuración singleton",
+        "Reintentos HTTP"
+      ],
+      "answer": 0,
+      "explanation": "Cualquier jerarquía parte-todo donde un grupo debe comportarse como un elemento individual."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué clase de Spring es un compuesto?",
+      "options": [
+        "CompositeCacheManager (un CacheManager hecho de otros CacheManager)",
+        "RestClient",
+        "JdbcTemplate",
+        "@Value"
+      ],
+      "answer": 0,
+      "explanation": "También CompositePropertySource y los health contributors de Actuator."
+    },
+    {
+      "id": 9,
+      "question": "¿Cuál es un riesgo de los árboles muy profundos o cíclicos?",
+      "options": [
+        "StackOverflowError o ciclos infinitos en las operaciones recursivas",
+        "Siempre son más rápidos",
+        "No se pueden serializar",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "Valida que un combo no pueda contenerse a sí mismo (directa o indirectamente) al agregar hijos."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es la diferencia entre Composite y Decorator?",
+      "options": [
+        "Un compuesto tiene muchos hijos y combina sus resultados; un decorador envuelve un objeto y agrega comportamiento",
+        "Son idénticos",
+        "Decorator construye árboles",
+        "Composite cambia la interfaz"
+      ],
+      "answer": 0,
+      "explanation": "Ambos implementan y contienen la misma interfaz, pero para fines distintos: árboles vs. capas."
+    }
+  ]
+}

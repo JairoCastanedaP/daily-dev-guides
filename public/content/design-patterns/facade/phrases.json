@@ -1,0 +1,70 @@
+{
+  "title": "Talking about facades",
+  "groups": [
+    {
+      "title": "Describing the problem",
+      "phrases": [
+        {
+          "en": "Every client repeats the same five calls.",
+          "es": "Cada cliente repite las mismas cinco llamadas.",
+          "audio": "audio/every-client-repeats-the-same-five-calls-21c32f.mp3"
+        },
+        {
+          "en": "The controller knows too much about the subsystem.",
+          "es": "El controlador sabe demasiado del subsistema.",
+          "audio": "audio/the-controller-knows-too-much-about-the-subsystem-02b6fc.mp3"
+        },
+        {
+          "en": "If we change the order of the steps, we have to update three places.",
+          "es": "Si cambiamos el orden de los pasos, tenemos que actualizar tres lugares.",
+          "audio": "audio/if-we-change-the-order-of-the-steps-we-have-to-upd-baca70.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Proposing the facade",
+      "phrases": [
+        {
+          "en": "Let's hide the checkout steps behind one facade.",
+          "es": "Ocultemos los pasos del checkout detrás de una fachada.",
+          "audio": "audio/let-s-hide-the-checkout-steps-behind-one-facade-4c75a5.mp3"
+        },
+        {
+          "en": "The facade orchestrates inventory, payments and shipping.",
+          "es": "La fachada orquesta inventario, pagos y envíos.",
+          "audio": "audio/the-facade-orchestrates-inventory-payments-and-shi-96445e.mp3"
+        },
+        {
+          "en": "The compensation logic lives in one place.",
+          "es": "La lógica de compensación vive en un solo lugar.",
+          "audio": "audio/the-compensation-logic-lives-in-one-place-7650b8.mp3"
+        },
+        {
+          "en": "SLF4J and JdbcTemplate are facades too.",
+          "es": "SLF4J y JdbcTemplate también son fachadas.",
+          "audio": "audio/slf4j-and-jdbctemplate-are-facades-too-21787c.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Keeping it healthy",
+      "phrases": [
+        {
+          "en": "The facade shouldn't become a god object.",
+          "es": "La fachada no debería convertirse en un objeto dios.",
+          "audio": "audio/the-facade-shouldn-t-become-a-god-object-a1ae51.mp3"
+        },
+        {
+          "en": "Business rules stay in the domain, not in the facade.",
+          "es": "Las reglas de negocio se quedan en el dominio, no en la fachada.",
+          "audio": "audio/business-rules-stay-in-the-domain-not-in-the-facad-3556e6.mp3"
+        },
+        {
+          "en": "Advanced clients can still use the services directly.",
+          "es": "Los clientes avanzados aún pueden usar los servicios directamente.",
+          "audio": "audio/advanced-clients-can-still-use-the-services-direct-e0c628.mp3"
+        }
+      ]
+    }
+  ]
+}

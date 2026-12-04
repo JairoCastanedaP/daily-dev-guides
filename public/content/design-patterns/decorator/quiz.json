@@ -1,0 +1,125 @@
+{
+  "title": "Decorator",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Decorator pattern?",
+      "options": [
+        "Attach additional responsibilities to an object dynamically, keeping the same interface",
+        "Convert one interface into another",
+        "Simplify a subsystem",
+        "Create families of objects"
+      ],
+      "answer": 0,
+      "explanation": "A decorator wraps an object, adds behavior before/after delegating, and looks exactly like the original to the client."
+    },
+    {
+      "id": 2,
+      "question": "Why does a decorator implement the same interface as the object it wraps?",
+      "options": [
+        "So it can replace it transparently and be wrapped by other decorators",
+        "Because Java requires it",
+        "To make it a singleton",
+        "To avoid constructors"
+      ],
+      "answer": 0,
+      "explanation": "Same interface (is-a) + a reference to a wrapped instance (has-a) = layers that can be stacked in any order."
+    },
+    {
+      "id": 3,
+      "question": "You need logging, caching and retries in every combination. Why is Decorator better than inheritance here?",
+      "options": [
+        "Inheritance would need a subclass for every combination (class explosion)",
+        "Inheritance is slower",
+        "Decorators use less memory",
+        "Inheritance is deprecated"
+      ],
+      "answer": 0,
+      "explanation": "3 behaviors → 7 combined subclasses with inheritance, but only 3 small decorators that you compose."
+    },
+    {
+      "id": 4,
+      "question": "Which classic JDK example uses Decorator?",
+      "options": [
+        "new BufferedReader(new InputStreamReader(new FileInputStream(file)))",
+        "Math.sqrt()",
+        "String.format()",
+        "List.of()"
+      ],
+      "answer": 0,
+      "explanation": "java.io streams are decorators: buffering, data conversion or compression are layers around another stream."
+    },
+    {
+      "id": 5,
+      "question": "What does Collections.unmodifiableList(list) return?",
+      "options": [
+        "A copy of the list",
+        "A decorator that delegates reads and throws on writes",
+        "A new ArrayList",
+        "A singleton list"
+      ],
+      "answer": 1,
+      "explanation": "It wraps the original list. Changes to the original are visible through the wrapper."
+    },
+    {
+      "id": 6,
+      "question": "Does the order of the decorators matter?",
+      "options": [
+        "No, never",
+        "Yes: e.g. Caching(Retrying(x)) caches after retries, Retrying(Caching(x)) retries around the cache",
+        "Only in Spring",
+        "Only for logging"
+      ],
+      "answer": 1,
+      "explanation": "Each layer sees the call before the inner layers. Logging outside the cache logs every call; inside it logs only misses."
+    },
+    {
+      "id": 7,
+      "question": "What is the main difference between Decorator and Proxy?",
+      "options": [
+        "They have different structures",
+        "Same structure, different intent: Decorator adds behavior (often stacked by the client); Proxy controls access (often created by a framework)",
+        "Proxy changes the interface",
+        "Decorator only works with abstract classes"
+      ],
+      "answer": 1,
+      "explanation": "Structurally they look the same. The question is: 'add a feature' or 'control access/lifecycle'?"
+    },
+    {
+      "id": 8,
+      "question": "What is a disadvantage of many decorators?",
+      "options": [
+        "They can't be tested",
+        "Debugging and stack traces go through many small layers, and the configuration can be hard to read",
+        "They break the interface",
+        "They require static methods"
+      ],
+      "answer": 1,
+      "explanation": "Keep each decorator tiny and build the stack in one place (a @Configuration class)."
+    },
+    {
+      "id": 9,
+      "question": "Which Spring/servlet feature follows the Decorator idea?",
+      "options": [
+        "HttpServletRequestWrapper and Spring's TransactionAwareDataSourceProxy",
+        "@PathVariable",
+        "@Value",
+        "SpringApplication.run"
+      ],
+      "answer": 0,
+      "explanation": "Wrappers around the request or the DataSource add behavior while keeping the same interface."
+    },
+    {
+      "id": 10,
+      "question": "Which SOLID principle does Decorator support the most?",
+      "options": [
+        "Open/Closed and Single Responsibility",
+        "Only Liskov",
+        "None",
+        "Interface Segregation only"
+      ],
+      "answer": 0,
+      "explanation": "You add behavior without editing the original class (OCP), and each decorator has one job (SRP)."
+    }
+  ]
+}

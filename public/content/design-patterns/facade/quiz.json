@@ -1,0 +1,125 @@
+{
+  "title": "Facade",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Facade pattern?",
+      "options": [
+        "Provide a simple, unified interface to a complex subsystem",
+        "Convert an interface into another",
+        "Add behavior dynamically",
+        "Copy objects"
+      ],
+      "answer": 0,
+      "explanation": "A facade hides the details of several classes behind a few high-level methods."
+    },
+    {
+      "id": 2,
+      "question": "Does a facade prevent clients from using the subsystem classes directly?",
+      "options": [
+        "Yes, always",
+        "No, it's a convenience; advanced clients can still use the subsystem",
+        "Only in Spring",
+        "Only with private classes"
+      ],
+      "answer": 1,
+      "explanation": "The facade adds a simple path; it doesn't remove the detailed one (unless you decide to restrict it)."
+    },
+    {
+      "id": 3,
+      "question": "Which library is literally called a facade?",
+      "options": [
+        "SLF4J: Simple Logging Facade for Java",
+        "JUnit",
+        "Lombok",
+        "Jackson"
+      ],
+      "answer": 0,
+      "explanation": "Your code logs through SLF4J's simple API, and it delegates to Logback, Log4j2 or java.util.logging."
+    },
+    {
+      "id": 4,
+      "question": "Why is JdbcTemplate considered a facade?",
+      "options": [
+        "It hides connections, statements, result sets, exception translation and resource closing behind simple methods",
+        "It is a singleton",
+        "It converts XML to JSON",
+        "It creates families of databases"
+      ],
+      "answer": 0,
+      "explanation": "jdbcTemplate.query(sql, mapper) replaces ~20 lines of raw JDBC boilerplate."
+    },
+    {
+      "id": 5,
+      "question": "What is the main difference between Facade and Adapter?",
+      "options": [
+        "Facade defines a new simpler interface for many classes; Adapter makes one existing interface match an expected one",
+        "They are the same",
+        "Adapter wraps many classes; Facade only one",
+        "Facade changes the subsystem classes"
+      ],
+      "answer": 0,
+      "explanation": "Facade: 'make it simple'. Adapter: 'make it fit'."
+    },
+    {
+      "id": 6,
+      "question": "What is the main risk of a facade?",
+      "options": [
+        "It becomes a 'god object' that knows and does too much",
+        "It is too small",
+        "It can't be tested",
+        "It changes the interface of the subsystem"
+      ],
+      "answer": 0,
+      "explanation": "Keep facades focused (one per use case or area) and keep business rules in the domain."
+    },
+    {
+      "id": 7,
+      "question": "Which principle does a facade help with?",
+      "options": [
+        "The Law of Demeter / loose coupling: clients talk to one object instead of many",
+        "Liskov substitution only",
+        "None",
+        "Static typing"
+      ],
+      "answer": 0,
+      "explanation": "Clients depend on fewer classes, so changes inside the subsystem affect fewer places."
+    },
+    {
+      "id": 8,
+      "question": "At the architecture level, which component plays the role of a facade?",
+      "options": [
+        "An API Gateway or a Backend for Frontend (BFF)",
+        "A database index",
+        "A load test",
+        "A Git branch"
+      ],
+      "answer": 0,
+      "explanation": "The mobile app calls one endpoint, and the BFF calls several microservices and combines the result."
+    },
+    {
+      "id": 9,
+      "question": "Where is the compensation logic (e.g. releasing stock if the payment fails) best placed?",
+      "options": [
+        "In every client",
+        "In the facade (or the application service) that orchestrates the steps",
+        "In the database",
+        "In the front end"
+      ],
+      "answer": 1,
+      "explanation": "The facade knows the order of the steps, so it's the natural place to undo them in one place."
+    },
+    {
+      "id": 10,
+      "question": "In a Spring application, what often acts as a facade?",
+      "options": [
+        "An application @Service that orchestrates several domain services and repositories",
+        "A @Entity",
+        "A DTO",
+        "application.yml"
+      ],
+      "answer": 0,
+      "explanation": "The use-case service is the simple entry point that controllers, jobs and listeners share."
+    }
+  ]
+}

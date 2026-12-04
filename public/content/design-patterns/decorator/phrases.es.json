@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de decoradores",
+  "groups": [
+    {
+      "title": "Explicarlo",
+      "phrases": [
+        {
+          "en": "The decorator has the same interface as the object it wraps.",
+          "es": "El decorador tiene la misma interfaz que el objeto que envuelve.",
+          "audio": "audio/the-decorator-has-the-same-interface-as-the-object-97c5f8.mp3"
+        },
+        {
+          "en": "It adds one behavior and delegates the rest.",
+          "es": "Agrega un comportamiento y delega el resto.",
+          "audio": "audio/it-adds-one-behavior-and-delegates-the-rest-d349f5.mp3"
+        },
+        {
+          "en": "The client doesn't know how many layers there are.",
+          "es": "El cliente no sabe cuántas capas hay.",
+          "audio": "audio/the-client-doesn-t-know-how-many-layers-there-are-f65d04.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Proponerlo",
+      "phrases": [
+        {
+          "en": "Instead of another subclass, let's add a decorator.",
+          "es": "En lugar de otra subclase, agreguemos un decorador.",
+          "audio": "audio/instead-of-another-subclass-let-s-add-a-decorator-4f41cb.mp3"
+        },
+        {
+          "en": "We can stack logging, caching and retries.",
+          "es": "Podemos apilar logs, caché y reintentos.",
+          "audio": "audio/we-can-stack-logging-caching-and-retries-d349d0.mp3"
+        },
+        {
+          "en": "The HTTP client stays simple and easy to test.",
+          "es": "El cliente HTTP se mantiene simple y fácil de probar.",
+          "audio": "audio/the-http-client-stays-simple-and-easy-to-test-695ae3.mp3"
+        },
+        {
+          "en": "Java I/O streams work exactly like this.",
+          "es": "Los streams de Java I/O funcionan exactamente así.",
+          "audio": "audio/java-i-o-streams-work-exactly-like-this-49b81e.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Cuidar los detalles",
+      "phrases": [
+        {
+          "en": "The order of the decorators matters.",
+          "es": "El orden de los decoradores importa.",
+          "audio": "audio/the-order-of-the-decorators-matters-620cee.mp3"
+        },
+        {
+          "en": "Should the log be outside or inside the cache?",
+          "es": "¿El log debería ir afuera o adentro de la caché?",
+          "audio": "audio/should-the-log-be-outside-or-inside-the-cache-862d74.mp3"
+        },
+        {
+          "en": "Let's build the stack in one configuration class.",
+          "es": "Armemos la pila en una sola clase de configuración.",
+          "audio": "audio/let-s-build-the-stack-in-one-configuration-class-361698.mp3"
+        }
+      ]
+    }
+  ]
+}

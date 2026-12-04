@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "proxy",
+      "back": "Un objeto que sustituye a otro y controla el acceso a él",
+      "example": "Spring injects a proxy, not your class."
+    },
+    {
+      "front": "stand-in",
+      "back": "Algo que ocupa el lugar de otra cosa",
+      "example": "The proxy is a stand-in for the real service."
+    },
+    {
+      "front": "to intercept",
+      "back": "Atrapar una llamada antes de que llegue a su destino",
+      "example": "The proxy intercepts every public call."
+    },
+    {
+      "front": "lazy loading",
+      "back": "Cargar datos solo cuando se usan por primera vez",
+      "example": "Hibernate uses proxies for lazy loading."
+    },
+    {
+      "front": "self-invocation",
+      "back": "Una clase que llama a su propio método con this",
+      "example": "Self-invocation skips the transaction."
+    },
+    {
+      "front": "to roll back",
+      "back": "Deshacer todos los cambios de una transacción",
+      "example": "The proxy rolls back on a RuntimeException."
+    },
+    {
+      "front": "remote",
+      "back": "Ubicado en otra máquina o servicio",
+      "example": "A Feign client is a remote proxy."
+    },
+    {
+      "front": "access control",
+      "back": "Decidir quién puede hacer qué",
+      "example": "@PreAuthorize adds access control."
+    }
+  ]
+}

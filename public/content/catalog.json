@@ -423,56 +423,91 @@
           "id": "adapter",
           "title": "Adapter",
           "summary": "Make incompatible interfaces work together.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Adapter",
             "summary": "Haz que interfaces incompatibles trabajen juntas."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "decorator",
           "title": "Decorator",
           "summary": "Add behavior to an object without changing its class.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Decorator",
             "summary": "Agrega comportamiento a un objeto sin cambiar su clase."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "facade",
           "title": "Facade",
           "summary": "A simple entry point to a complex subsystem.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Facade",
             "summary": "Un punto de entrada simple a un subsistema complejo."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "proxy",
           "title": "Proxy",
           "summary": "A stand-in object; the magic behind @Transactional.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Proxy",
             "summary": "Un objeto sustituto; la magia detrás de @Transactional."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "composite",
           "title": "Composite",
           "summary": "Treat single objects and groups the same way.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Composite",
             "summary": "Trata igual a objetos individuales y a grupos."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "strategy",

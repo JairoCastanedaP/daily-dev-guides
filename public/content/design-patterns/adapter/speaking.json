@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "adapter-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "The PayPal SDK doesn't match our payment gateway interface. It expects an email and a double, and it returns a string status. Instead of changing our checkout, let's wrap the client in an adapter that translates both ways.",
+      "es": "El SDK de PayPal no coincide con nuestra interfaz de pasarela de pagos. Espera un email y un double, y devuelve un estado en texto. En lugar de cambiar nuestro checkout, envolvamos el cliente en un adapter que traduzca en ambos sentidos.",
+      "audio": "audio/the-paypal-sdk-doesn-t-match-our-payment-gateway-i-62f39b.mp3"
+    },
+    {
+      "id": "adapter-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "I left one comment on the adapter. It catches the PayPal exception and throws it again, so the service still depends on PayPal. Could we map it to our own payment exception? The adapter should only translate, not leak.",
+      "es": "Dejé un comentario en el adapter. Atrapa la excepción de PayPal y la vuelve a lanzar, así que el servicio sigue dependiendo de PayPal. ¿Podríamos mapearla a nuestra propia excepción de pago? El adapter solo debería traducir, no filtrar.",
+      "audio": "audio/i-left-one-comment-on-the-adapter-it-catches-the-p-bbd4b3.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "adapter-h1",
+      "title": "Integrating a legacy system",
+      "titleEs": "Integrar un sistema legado",
+      "en": "Last year we had to integrate our new order service with the company's old inventory system. It was written fifteen years ago, it used XML over SOAP, and its methods had names like get stock level by product code. Nobody wanted that style inside our clean domain.\n\nSo we defined our own port, an interface called inventory checker, with one simple method that receives a product ID and returns the available quantity. Then we wrote an adapter that implements that interface and calls the old SOAP client. It translates our IDs into their product codes, and their error codes into our exceptions.\n\nThe result is that the domain doesn't know the legacy system exists. When the company finally replaces it with a REST API, we'll write a new adapter, and the business code won't change at all.",
+      "es": "El año pasado tuvimos que integrar nuestro nuevo servicio de pedidos con el sistema de inventario antiguo de la empresa. Estaba escrito hace quince años, usaba XML sobre SOAP, y sus métodos tenían nombres como get stock level by product code. Nadie quería ese estilo dentro de nuestro dominio limpio.\n\nAsí que definimos nuestro propio puerto, una interfaz llamada inventory checker, con un método simple que recibe un ID de producto y devuelve la cantidad disponible. Luego escribimos un adapter que implementa esa interfaz y llama al cliente SOAP antiguo. Traduce nuestros IDs a sus códigos de producto, y sus códigos de error a nuestras excepciones.\n\nEl resultado es que el dominio no sabe que el sistema legado existe. Cuando la empresa por fin lo reemplace con una API REST, escribiremos un adapter nuevo, y el código de negocio no cambiará en absoluto.",
+      "audio": "audio/last-year-we-had-to-integrate-our-new-order-servic-c25707.mp3"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "tree",
+      "back": "A structure with a root, branches and leaves",
+      "example": "The bundles form a tree."
+    },
+    {
+      "front": "leaf",
+      "back": "An element of a tree with no children",
+      "example": "A product is a leaf."
+    },
+    {
+      "front": "composite",
+      "back": "An element that contains other elements",
+      "example": "A bundle is a composite."
+    },
+    {
+      "front": "child",
+      "back": "An element directly contained by another one",
+      "example": "The laptop is a child of the bundle."
+    },
+    {
+      "front": "recursive",
+      "back": "Calling itself on smaller parts of the problem",
+      "example": "price() is recursive."
+    },
+    {
+      "front": "part-whole hierarchy",
+      "back": "A structure where groups are made of parts",
+      "example": "Menus are a part-whole hierarchy."
+    },
+    {
+      "front": "uniformly",
+      "back": "In the same way for every case",
+      "example": "The cart treats all items uniformly."
+    },
+    {
+      "front": "to nest",
+      "back": "To put one thing inside another of the same kind",
+      "example": "You can nest bundles."
+    }
+  ]
+}

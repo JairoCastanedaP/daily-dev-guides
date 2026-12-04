@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "dc-f1",
+      "wrong": "The decorator has the same interface than the object it wraps.",
+      "correct": [
+        "The decorator has the same interface as the object it wraps."
+      ],
+      "explanation": "The structure is 'the same … as', not 'than'.",
+      "explanationEs": "La estructura es 'the same … as', no 'than'.",
+      "sub": 0
+    },
+    {
+      "id": "dc-f2",
+      "wrong": "It adds one behavior and delegate the rest.",
+      "correct": [
+        "It adds one behavior and delegates the rest."
+      ],
+      "explanation": "Both verbs share the subject 'it': adds … and delegates.",
+      "explanationEs": "Ambos verbos comparten el sujeto 'it': adds … and delegates.",
+      "sub": 0
+    },
+    {
+      "id": "dc-f3",
+      "wrong": "Instead of create another subclass, let's add a decorator.",
+      "correct": [
+        "Instead of creating another subclass, let's add a decorator."
+      ],
+      "explanation": "After 'instead of', use the -ing form.",
+      "explanationEs": "Después de 'instead of' se usa la forma -ing.",
+      "sub": 1
+    },
+    {
+      "id": "dc-f4",
+      "wrong": "The order of the decorators are important.",
+      "correct": [
+        "The order of the decorators is important."
+      ],
+      "explanation": "The subject is 'the order' (singular): is.",
+      "explanationEs": "El sujeto es 'the order' (singular): is.",
+      "sub": 2
+    },
+    {
+      "id": "dc-f5",
+      "wrong": "The client doesn't know how many layers there is.",
+      "correct": [
+        "The client doesn't know how many layers there are."
+      ],
+      "explanation": "'Layers' is plural: there are.",
+      "explanationEs": "'Layers' es plural: there are.",
+      "sub": 0
+    }
+  ],
+  "guided": [
+    {
+      "id": "dc-g1",
+      "title": "Explain a refactor in a PR description",
+      "titleEs": "Explica un refactor en la descripción de un PR",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "You refactored a 500-line NotificationClient into an EmailSender plus three decorators: retries, rate limiting and metrics. Write the pull request description explaining what changed, why, and how the stack is built.",
+      "situationEs": "Refactorizaste un NotificationClient de 500 líneas en un EmailSender más tres decoradores: reintentos, límite de frecuencia y métricas. Escribe la descripción del pull request explicando qué cambió, por qué y cómo se arma la pila.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "Say what the PR does",
+          "labelEs": "Di qué hace el PR",
+          "keywords": [
+            "this pull request",
+            "this pr",
+            "refactor"
+          ]
+        },
+        {
+          "label": "Explain why",
+          "labelEs": "Explica por qué",
+          "keywords": [
+            "because",
+            "lines",
+            "hard to",
+            "so that"
+          ]
+        },
+        {
+          "label": "Name the decorators",
+          "labelEs": "Nombra los decoradores",
+          "keywords": [
+            "decorator"
+          ]
+        },
+        {
+          "label": "Mention the same interface",
+          "labelEs": "Menciona la misma interfaz",
+          "keywords": [
+            "same interface",
+            "interface"
+          ]
+        },
+        {
+          "label": "Explain the order",
+          "labelEs": "Explica el orden",
+          "keywords": [
+            "order",
+            "configuration",
+            "outside",
+            "inside"
+          ]
+        }
+      ],
+      "model": "This pull request refactors NotificationClient, which had grown to 500 lines and mixed sending emails with retries, rate limiting and metrics.\n\nNow EmailSender only sends the email. Three decorators implement the same NotificationSender interface and wrap it: RetryingSender, RateLimitedSender and MetricsSender. Each one has its own unit test.\n\nThe stack is built in NotificationConfig. The order matters: metrics is the outer layer, so it measures everything, and retries are the inner layer, closest to the real call. No callers had to change."
+    }
+  ]
+}

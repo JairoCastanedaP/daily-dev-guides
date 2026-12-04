@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Inter, system-ui, sans-serif">
+  <title>Adapter: the PayPal plug does not fit our PaymentGateway socket until an adapter is placed in between</title>
+  <style>
+    .label { fill: #e4e7ee; font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .mono { fill: #c9d1e3; font-size: 11px; font-family: 'JetBrains Mono', monospace; text-anchor: middle; }
+    .small { fill: #98a1b3; font-size: 11.5px; text-anchor: middle; }
+    .plug { animation: plug 7s ease-in-out infinite; }
+    .adapter { animation: adapter 7s ease-in-out infinite; }
+    .nofit { animation: nofit 7s ease-in-out infinite; }
+    .spark { opacity: 0; animation: spark 7s ease-in-out infinite; }
+    @keyframes plug { 0%, 12% { transform: translateX(0); } 20%, 28% { transform: translateX(-150px); } 34% { transform: translateX(0); } 50%, 100% { transform: translateX(-62px); } }
+    @keyframes adapter { 0%, 36% { opacity: 0; transform: translateY(-60px); } 44%, 100% { opacity: 1; transform: none; } }
+    @keyframes nofit { 0%, 18% { opacity: 0; } 22%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
+    @keyframes spark { 0%, 56% { opacity: 0; } 62%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .plug { animation: none; transform: translateX(-62px); } .adapter, .spark { animation: none; opacity: 1; transform: none; } .nofit { display: none; } }
+  </style>
+  <rect width="640" height="360" rx="16" fill="#151b27"/>
+  <text x="320" y="38" fill="#e4e7ee" font-size="17" font-weight="800" text-anchor="middle">It doesn't fit… until you add an adapter</text>
+  <!-- socket: our interface -->
+  <rect x="40" y="110" width="150" height="150" rx="18" fill="#1d2433" stroke="#3fb950" stroke-width="2.5"/>
+  <rect x="78" y="160" width="20" height="20" rx="3" fill="#0d1117"/><rect x="132" y="160" width="20" height="20" rx="3" fill="#0d1117"/><rect x="105" y="205" width="20" height="20" rx="3" fill="#0d1117"/>
+  <text x="115" y="285" class="label">«interface»</text>
+  <text x="115" y="302" class="label" fill="#7ee787">PaymentGateway</text>
+  <text x="115" y="320" class="mono">charge(order)</text>
+  <text x="115" y="100" class="small">what our code expects</text>
+  <!-- adapter -->
+  <g class="adapter">
+    <rect x="232" y="130" width="120" height="110" rx="14" fill="#4f7df3"/>
+    <rect x="212" y="160" width="20" height="14" rx="2" fill="#9db8ff"/><rect x="212" y="200" width="20" height="14" rx="2" fill="#9db8ff"/>
+    <circle cx="330" cy="167" r="8" fill="#0d1117"/><circle cx="330" cy="207" r="8" fill="#0d1117"/>
+    <text x="285" y="180" class="label" fill="#fff">PayPal</text>
+    <text x="285" y="197" class="label" fill="#fff">Adapter</text>
+    <text x="285" y="262" class="mono">translates both ways</text>
+  </g>
+  <!-- plug: the adaptee -->
+  <g class="plug">
+    <rect x="436" y="130" width="150" height="110" rx="14" fill="#1d2433" stroke="#f778ba" stroke-width="2.5"/>
+    <rect x="404" y="162" width="32" height="10" rx="5" fill="#c9d1e3"/><rect x="404" y="202" width="32" height="10" rx="5" fill="#c9d1e3"/>
+    <text x="511" y="180" class="label" fill="#ff9bce">PayPalClient</text>
+    <text x="511" y="198" class="mono">makePayment(</text>
+    <text x="511" y="213" class="mono">email, double)</text>
+    <path d="M586,185 C620,185 620,300 560,300" stroke="#f778ba" stroke-width="5" fill="none"/>
+  </g>
+  <text x="511" y="100" class="small">third-party SDK (can't change it)</text>
+  <g class="nofit"><text x="320" y="300" text-anchor="middle" fill="#ff8f88" font-size="14" font-weight="800">✗ round pins, square holes: doesn't fit</text></g>
+  <g class="spark">
+    <text x="115" y="150" text-anchor="middle" font-size="26">⚡</text>
+    <text x="320" y="300" text-anchor="middle" fill="#7ee787" font-size="14" font-weight="800">✓ PaymentResult.APPROVED</text>
+  </g>
+</svg>

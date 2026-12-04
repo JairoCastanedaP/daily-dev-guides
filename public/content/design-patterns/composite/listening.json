@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "cp-l1",
+      "textId": "composite-m1",
+      "questions": [
+        {
+          "q": "What can a bundle contain?",
+          "options": [
+            "Only products",
+            "Products and other bundles",
+            "Only bundles",
+            "Customers"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does a bundle do when asked for its price?",
+          "options": [
+            "Returns zero",
+            "Asks its children and adds up the results",
+            "Calls the database",
+            "Throws an exception"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "cp-l2",
+      "textId": "composite-m2",
+      "questions": [
+        {
+          "q": "What does the speaker see in the code?",
+          "options": [
+            "Many instanceof checks",
+            "Too many tests",
+            "No interfaces",
+            "Static methods"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What should be added to the interface?",
+          "options": [
+            "The color",
+            "The weight",
+            "The customer",
+            "The tax"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "cp-l3",
+      "textId": "composite-h1",
+      "questions": [
+        {
+          "q": "What broke the first version?",
+          "options": [
+            "A new database",
+            "A bundle inside another bundle",
+            "A new currency",
+            "A discount"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which parts treat everything the same way now?",
+          "options": [
+            "Only the cart",
+            "The cart, the shipping calculator and the invoices",
+            "The database",
+            "The front end"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What rule did they add?",
+          "options": [
+            "A maximum price",
+            "A bundle can never contain itself",
+            "Only two levels",
+            "No discounts"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

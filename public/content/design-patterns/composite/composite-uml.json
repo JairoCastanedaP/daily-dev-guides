@@ -1,0 +1,126 @@
+{
+  "title": "Composite: products and bundles share one interface",
+  "width": 640,
+  "build": true,
+  "classes": [
+    {
+      "id": "client",
+      "name": "CartService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ total(cart)"
+      ]
+    },
+    {
+      "id": "item",
+      "name": "CatalogItem",
+      "kind": "interface",
+      "x": 250,
+      "y": 20,
+      "methods": [
+        "+ name(): String",
+        "+ price(): Money"
+      ]
+    },
+    {
+      "id": "product",
+      "name": "Product",
+      "x": 60,
+      "y": 190,
+      "fields": [
+        "- price: Money"
+      ],
+      "methods": [
+        "+ price(): Money"
+      ]
+    },
+    {
+      "id": "bundle",
+      "name": "Bundle",
+      "x": 360,
+      "y": 170,
+      "fields": [
+        "- children: List<CatalogItem>",
+        "- discount: Percent"
+      ],
+      "methods": [
+        "+ add(item)",
+        "+ price(): Money"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "client",
+      "to": "item",
+      "type": "association"
+    },
+    {
+      "from": "product",
+      "to": "item",
+      "type": "implements"
+    },
+    {
+      "from": "bundle",
+      "to": "item",
+      "type": "implements",
+      "offset": -14
+    },
+    {
+      "from": "bundle",
+      "to": "item",
+      "type": "has",
+      "label": "children 0..*",
+      "offset": 14
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "item"
+      ],
+      "text": "The COMPONENT: one interface for everything you can put in a cart. It has the operations that make sense for single items AND groups."
+    },
+    {
+      "focus": [
+        "product"
+      ],
+      "links": [
+        "product>item"
+      ],
+      "text": "A LEAF: a simple product with its own price. It has no children.",
+      "code": "public record Product(String name, Money price) implements CatalogItem { }"
+    },
+    {
+      "focus": [
+        "bundle"
+      ],
+      "links": [
+        "bundle>item"
+      ],
+      "text": "The COMPOSITE: a bundle is ALSO a CatalogItem… and it CONTAINS CatalogItems. So a bundle can contain products and other bundles."
+    },
+    {
+      "focus": [
+        "bundle"
+      ],
+      "links": [
+        "bundle>item"
+      ],
+      "text": "Its operations are recursive: price() asks every child for its price and adds them up, then applies the bundle discount.",
+      "code": "public Money price() {\n    Money sum = children.stream()\n            .map(CatalogItem::price)      // a child may be another bundle!\n            .reduce(Money.ZERO, Money::plus);\n    return sum.minus(discount.of(sum));\n}"
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>item"
+      ],
+      "text": "The client treats a single product and a whole tree of bundles the SAME way. No instanceof, no special cases.",
+      "code": "Money total = cart.items().stream()\n        .map(CatalogItem::price)\n        .reduce(Money.ZERO, Money::plus);"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "title": "Proxy: a stand-in that controls access to the real object",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "client",
+      "name": "InvoiceController",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ issue(request)"
+      ]
+    },
+    {
+      "id": "subject",
+      "name": "InvoiceService",
+      "kind": "interface",
+      "x": 280,
+      "y": 20,
+      "methods": [
+        "+ issue(order): Invoice"
+      ]
+    },
+    {
+      "id": "real",
+      "name": "RealInvoiceService",
+      "x": 20,
+      "y": 185,
+      "methods": [
+        "+ issue(order)"
+      ]
+    },
+    {
+      "id": "proxy",
+      "name": "InvoiceServiceProxy",
+      "x": 280,
+      "y": 170,
+      "fields": [
+        "- target: InvoiceService",
+        "- tx: TransactionManager"
+      ],
+      "methods": [
+        "+ issue(order)"
+      ]
+    },
+    {
+      "id": "tx",
+      "name": "TransactionManager",
+      "x": 520,
+      "y": 185,
+      "methods": [
+        "+ begin()",
+        "+ commit()",
+        "+ rollback()"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "client",
+      "to": "subject",
+      "type": "association"
+    },
+    {
+      "from": "real",
+      "to": "subject",
+      "type": "implements"
+    },
+    {
+      "from": "proxy",
+      "to": "subject",
+      "type": "implements"
+    },
+    {
+      "from": "proxy",
+      "to": "real",
+      "type": "association",
+      "label": "target"
+    },
+    {
+      "from": "proxy",
+      "to": "tx",
+      "type": "uses"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "client",
+        "subject"
+      ],
+      "links": [
+        "client>subject"
+      ],
+      "text": "The SUBJECT interface: the controller asks for an InvoiceService. It doesn't know which object it really gets."
+    },
+    {
+      "focus": [
+        "real"
+      ],
+      "links": [
+        "real>subject"
+      ],
+      "text": "The REAL SUBJECT: your class, with pure business logic. No transactions, no security checks, no caching code."
+    },
+    {
+      "focus": [
+        "proxy"
+      ],
+      "links": [
+        "proxy>subject",
+        "proxy>real"
+      ],
+      "text": "The PROXY implements the same interface and holds the real object. Every call goes through it first: it decides what happens before and after."
+    },
+    {
+      "focus": [
+        "proxy",
+        "tx"
+      ],
+      "links": [
+        "proxy>tx",
+        "proxy>real"
+      ],
+      "text": "Here it controls the transaction: begin → call the target → commit, or rollback if a RuntimeException escapes.",
+      "code": "public Invoice issue(Order order) {\n    tx.begin();\n    try {\n        Invoice invoice = target.issue(order);\n        tx.commit();\n        return invoice;\n    } catch (RuntimeException e) {\n        tx.rollback();\n        throw e;\n    }\n}"
+    },
+    {
+      "focus": [
+        "client",
+        "proxy"
+      ],
+      "links": [
+        "client>subject"
+      ],
+      "text": "In Spring you never write this class: @Transactional makes the container generate the proxy and inject IT into the controller.",
+      "code": "@Service\nclass RealInvoiceService implements InvoiceService {\n    @Transactional\n    public Invoice issue(Order order) { … }\n}\n\n// injected object: RealInvoiceService$$SpringCGLIB$$0  ← the proxy"
+    }
+  ]
+}

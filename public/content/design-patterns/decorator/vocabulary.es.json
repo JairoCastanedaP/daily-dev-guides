@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "decorator",
+      "back": "Un objeto que envuelve a otro para agregar comportamiento",
+      "example": "The caching decorator wraps the HTTP client."
+    },
+    {
+      "front": "to delegate",
+      "back": "Pasar el trabajo a otro objeto",
+      "example": "Each decorator delegates to the wrapped provider."
+    },
+    {
+      "front": "layer",
+      "back": "Un nivel en una pila de envoltorios",
+      "example": "Logging is the outer layer."
+    },
+    {
+      "front": "cross-cutting concern",
+      "back": "Una necesidad que aparece en todas partes: logs, caché, seguridad, reintentos",
+      "example": "Retries are a cross-cutting concern."
+    },
+    {
+      "front": "class explosion",
+      "back": "Demasiadas subclases creadas para cubrir cada combinación",
+      "example": "Decorators avoid a class explosion."
+    },
+    {
+      "front": "to stack",
+      "back": "Poner cosas una encima de otra",
+      "example": "We stack three decorators."
+    },
+    {
+      "front": "cache miss",
+      "back": "Cuando el valor pedido no está en la caché",
+      "example": "On a cache miss, we call the API."
+    },
+    {
+      "front": "transparent",
+      "back": "Invisible para el cliente; funciona igual",
+      "example": "The cache is transparent to the service."
+    }
+  ]
+}

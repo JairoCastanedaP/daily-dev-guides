@@ -1,0 +1,87 @@
+{
+  "title": "A call travels through every layer, and back",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "ConversionService",
+      "sub": "client"
+    },
+    {
+      "id": "log",
+      "label": "LoggingRateProvider",
+      "sub": "outer layer"
+    },
+    {
+      "id": "cache",
+      "label": "CachingRateProvider",
+      "sub": "remembers results"
+    },
+    {
+      "id": "retry",
+      "label": "RetryingRateProvider",
+      "sub": "up to 3 attempts"
+    },
+    {
+      "id": "http",
+      "label": "HttpRateProvider",
+      "sub": "the real work"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "log",
+      "label": "rate(\"USD\", \"COP\")",
+      "text": "The client calls what it thinks is 'a RateProvider'. It's the outer decorator: it logs the start and starts a timer."
+    },
+    {
+      "from": "log",
+      "to": "cache",
+      "label": "wrapped.rate(…)",
+      "text": "It delegates to the layer it wraps: the cache. First call of the day → cache miss."
+    },
+    {
+      "from": "cache",
+      "to": "retry",
+      "label": "wrapped.rate(…)",
+      "text": "On a miss, the cache delegates to the next layer: the retry decorator."
+    },
+    {
+      "from": "retry",
+      "to": "http",
+      "label": "attempt 1 → timeout",
+      "text": "The real HTTP call times out. The retry decorator catches the exception…"
+    },
+    {
+      "from": "retry",
+      "to": "http",
+      "label": "attempt 2 ✓",
+      "text": "…waits a little and tries again. This time it works."
+    },
+    {
+      "from": "http",
+      "to": "retry",
+      "label": "3950.25",
+      "text": "The result starts its way back up through the same layers."
+    },
+    {
+      "from": "retry",
+      "to": "cache",
+      "label": "3950.25",
+      "text": "The cache stores it. The next call with USD→COP will stop here and never reach the API."
+    },
+    {
+      "from": "cache",
+      "to": "log",
+      "label": "3950.25",
+      "text": "The logging layer writes the result and the elapsed time…"
+    },
+    {
+      "from": "log",
+      "to": "client",
+      "label": "3950.25",
+      "text": "…and the client gets a plain number. Logging, caching and retries happened without the client or the HTTP class knowing."
+    }
+  ]
+}

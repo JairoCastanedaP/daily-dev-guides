@@ -1,0 +1,120 @@
+{
+  "fix": [
+    {
+      "id": "fc-f1",
+      "wrong": "Every client repeat the same five calls.",
+      "correct": [
+        "Every client repeats the same five calls."
+      ],
+      "explanation": "'Every' takes a singular verb: repeats.",
+      "explanationEs": "'Every' lleva verbo en singular: repeats.",
+      "sub": 0
+    },
+    {
+      "id": "fc-f2",
+      "wrong": "The controller knows too much things about the subsystem.",
+      "correct": [
+        "The controller knows too much about the subsystem.",
+        "The controller knows too many things about the subsystem."
+      ],
+      "explanation": "'Things' is countable: too many things (or just 'too much').",
+      "explanationEs": "'Things' es contable: too many things (o solo 'too much').",
+      "sub": 0
+    },
+    {
+      "id": "fc-f3",
+      "wrong": "Let's hide the checkout steps behind of one facade.",
+      "correct": [
+        "Let's hide the checkout steps behind one facade."
+      ],
+      "explanation": "'Behind' is a preposition by itself; don't add 'of'.",
+      "explanationEs": "'Behind' es una preposición por sí sola; no se agrega 'of'.",
+      "sub": 1
+    },
+    {
+      "id": "fc-f4",
+      "wrong": "The facade shouldn't to become a god object.",
+      "correct": [
+        "The facade shouldn't become a god object."
+      ],
+      "explanation": "After 'shouldn't', use the verb without 'to'.",
+      "explanationEs": "Después de 'shouldn't' el verbo va sin 'to'.",
+      "sub": 2
+    },
+    {
+      "id": "fc-f5",
+      "wrong": "Business rules stays in the domain.",
+      "correct": [
+        "Business rules stay in the domain."
+      ],
+      "explanation": "'Business rules' is plural: stay.",
+      "explanationEs": "'Business rules' es plural: stay.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "fc-g1",
+      "title": "Propose a facade",
+      "titleEs": "Propón una fachada",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Three different classes (a REST controller, a Kafka listener and a nightly job) all create invoices by calling TaxService, InvoiceRepository, PdfGenerator and EmailService in the same order. Last week one of them forgot the email step. Write a short proposal.",
+      "situationEs": "Tres clases distintas (un controlador REST, un listener de Kafka y un job nocturno) crean facturas llamando a TaxService, InvoiceRepository, PdfGenerator y EmailService en el mismo orden. La semana pasada una de ellas olvidó el paso del correo. Escribe una propuesta corta.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the duplication",
+          "labelEs": "Describe la duplicación",
+          "keywords": [
+            "three",
+            "repeat",
+            "same order",
+            "duplicated"
+          ]
+        },
+        {
+          "label": "Mention the bug",
+          "labelEs": "Menciona el bug",
+          "keywords": [
+            "forgot",
+            "last week",
+            "bug",
+            "missing"
+          ]
+        },
+        {
+          "label": "Propose a facade",
+          "labelEs": "Propón una fachada",
+          "keywords": [
+            "facade"
+          ]
+        },
+        {
+          "label": "Name the single method",
+          "labelEs": "Nombra el método único",
+          "keywords": [
+            "one method",
+            "single",
+            "issue",
+            "create"
+          ]
+        },
+        {
+          "label": "Keep it focused",
+          "labelEs": "Mantenla enfocada",
+          "keywords": [
+            "god object",
+            "focused",
+            "only",
+            "domain"
+          ]
+        }
+      ],
+      "model": "Today three classes create invoices: the REST controller, the Kafka listener and the nightly job. All of them repeat the same four calls in the same order, and last week the job forgot to send the email.\n\nI propose an InvoicingFacade with a single method, issueInvoice(order). It would call the tax service, save the invoice, generate the PDF and send the email, in one place. The three clients would only call that method.\n\nThe facade should stay focused on invoicing; the tax rules remain in the domain."
+    }
+  ]
+}

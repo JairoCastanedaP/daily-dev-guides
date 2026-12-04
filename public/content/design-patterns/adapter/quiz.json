@@ -1,0 +1,125 @@
+{
+  "title": "Adapter",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Adapter pattern?",
+      "options": [
+        "Convert the interface of a class into another interface that clients expect",
+        "Add behavior to an object dynamically",
+        "Create families of objects",
+        "Control access to an object"
+      ],
+      "answer": 0,
+      "explanation": "An adapter lets classes with incompatible interfaces work together, like a travel plug adapter."
+    },
+    {
+      "id": 2,
+      "question": "In the PayPal example, which class is the 'adaptee'?",
+      "options": [
+        "PaymentGateway",
+        "PayPalAdapter",
+        "PayPalClient",
+        "CheckoutService"
+      ],
+      "answer": 2,
+      "explanation": "The adaptee is the existing class with the incompatible interface: the third-party SDK."
+    },
+    {
+      "id": 3,
+      "question": "When do you typically need an adapter?",
+      "options": [
+        "When you can't (or don't want to) change a class whose interface doesn't match yours",
+        "When you need only one instance",
+        "When a class has too many constructors",
+        "When you want to copy objects"
+      ],
+      "answer": 0,
+      "explanation": "Third-party SDKs, legacy code and external APIs are the classic cases."
+    },
+    {
+      "id": 4,
+      "question": "What is the difference between an object adapter and a class adapter?",
+      "options": [
+        "There is none",
+        "Object adapter wraps the adaptee (composition); class adapter extends it (inheritance)",
+        "Class adapters are only for interfaces",
+        "Object adapters need reflection"
+      ],
+      "answer": 1,
+      "explanation": "In Java the object adapter is preferred: it works with final classes and can adapt any subclass of the adaptee."
+    },
+    {
+      "id": 5,
+      "question": "Which JDK method is an adapter?",
+      "options": [
+        "Arrays.asList(array)",
+        "Math.abs()",
+        "System.gc()",
+        "Thread.start()"
+      ],
+      "answer": 0,
+      "explanation": "It makes an array look like a List. InputStreamReader is another one: it adapts a byte stream to a character Reader."
+    },
+    {
+      "id": 6,
+      "question": "What should an adapter NOT do?",
+      "options": [
+        "Translate types",
+        "Contain business rules",
+        "Map exceptions",
+        "Rename methods"
+      ],
+      "answer": 1,
+      "explanation": "An adapter only translates. Business decisions belong to the domain, not to the integration code."
+    },
+    {
+      "id": 7,
+      "question": "Why is it important to map the adaptee's exceptions inside the adapter?",
+      "options": [
+        "For performance",
+        "So third-party types don't leak into the business code",
+        "Because Java requires it",
+        "It isn't important"
+      ],
+      "answer": 1,
+      "explanation": "If PayPalException reaches the service, the service depends on PayPal again and the adapter loses its value."
+    },
+    {
+      "id": 8,
+      "question": "In hexagonal architecture, what is a 'driven adapter'?",
+      "options": [
+        "A class that implements a port by calling a database, an API or a queue",
+        "A REST controller",
+        "A domain entity",
+        "A Spring profile"
+      ],
+      "answer": 0,
+      "explanation": "It's exactly this pattern: the port is the target interface, the technology is the adaptee."
+    },
+    {
+      "id": 9,
+      "question": "What is the difference between Adapter and Facade?",
+      "options": [
+        "Adapter makes an existing interface match an expected one; Facade defines a new, simpler interface for a subsystem",
+        "They are the same",
+        "Facade is only for databases",
+        "Adapter always wraps several classes"
+      ],
+      "answer": 0,
+      "explanation": "Adapter: 'make it fit'. Facade: 'make it simple'."
+    },
+    {
+      "id": 10,
+      "question": "Which Spring component is an adapter?",
+      "options": [
+        "HandlerAdapter in Spring MVC",
+        "@Value",
+        "@Profile",
+        "ApplicationRunner"
+      ],
+      "answer": 0,
+      "explanation": "The DispatcherServlet calls very different handlers (annotated controllers, functional endpoints…) through HandlerAdapters."
+    }
+  ]
+}

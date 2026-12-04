@@ -1,0 +1,75 @@
+{
+  "title": "Lo que @Transactional realmente hace en cada llamada",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "InvoiceController",
+      "sub": "llama a invoiceService.issue()"
+    },
+    {
+      "id": "proxy",
+      "label": "Spring proxy",
+      "sub": "generado al arrancar (CGLIB)"
+    },
+    {
+      "id": "tx",
+      "label": "TransactionManager",
+      "sub": "JDBC / JPA"
+    },
+    {
+      "id": "real",
+      "label": "RealInvoiceService",
+      "sub": "tu código"
+    },
+    {
+      "id": "db",
+      "label": "Base de datos",
+      "sub": "PostgreSQL"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "proxy",
+      "label": "issue(order)",
+      "text": "El controlador cree que llama a tu servicio. En realidad llama al proxy que Spring inyectó."
+    },
+    {
+      "from": "proxy",
+      "to": "tx",
+      "label": "begin()",
+      "text": "ANTES: el proxy abre una transacción (obtiene una conexión, autocommit desactivado)."
+    },
+    {
+      "from": "proxy",
+      "to": "real",
+      "label": "target.issue(order)",
+      "text": "Delega al objeto real, tu método."
+    },
+    {
+      "from": "real",
+      "to": "db",
+      "label": "INSERT invoice + lines",
+      "text": "Tu código guarda la factura y sus líneas, dentro de la transacción abierta."
+    },
+    {
+      "from": "real",
+      "to": "proxy",
+      "label": "invoice (o excepción)",
+      "text": "El control vuelve al proxy con un resultado… o con una excepción."
+    },
+    {
+      "from": "proxy",
+      "to": "tx",
+      "label": "commit() / rollback()",
+      "text": "DESPUÉS: éxito → commit. RuntimeException → rollback, así la factura y sus líneas se guardan juntas o no se guardan."
+    },
+    {
+      "from": "proxy",
+      "to": "client",
+      "label": "invoice",
+      "text": "El controlador recibe la factura. ⚠ Recuerda: solo las llamadas que ENTRAN por el proxy tienen este comportamiento. this.issue() dentro de la clase se lo salta."
+    }
+  ]
+}

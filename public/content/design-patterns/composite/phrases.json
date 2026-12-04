@@ -1,0 +1,70 @@
+{
+  "title": "Talking about trees",
+  "groups": [
+    {
+      "title": "Describing the structure",
+      "phrases": [
+        {
+          "en": "A bundle can contain products and other bundles.",
+          "es": "Un combo puede contener productos y otros combos.",
+          "audio": "audio/a-bundle-can-contain-products-and-other-bundles-01539f.mp3"
+        },
+        {
+          "en": "Products are the leaves of the tree.",
+          "es": "Los productos son las hojas del árbol.",
+          "audio": "audio/products-are-the-leaves-of-the-tree-5f677f.mp3"
+        },
+        {
+          "en": "Both implement the same interface.",
+          "es": "Ambos implementan la misma interfaz.",
+          "audio": "audio/both-implement-the-same-interface-ea42ae.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Explaining the behavior",
+      "phrases": [
+        {
+          "en": "The price is calculated recursively.",
+          "es": "El precio se calcula de forma recursiva.",
+          "audio": "audio/the-price-is-calculated-recursively-f9514a.mp3"
+        },
+        {
+          "en": "Each bundle asks its children and adds up the results.",
+          "es": "Cada combo les pregunta a sus hijos y suma los resultados.",
+          "audio": "audio/each-bundle-asks-its-children-and-adds-up-the-resu-03a040.mp3"
+        },
+        {
+          "en": "The cart treats a product and a bundle the same way.",
+          "es": "El carrito trata un producto y un combo de la misma forma.",
+          "audio": "audio/the-cart-treats-a-product-and-a-bundle-the-same-wa-2b42f9.mp3"
+        },
+        {
+          "en": "We don't need any instanceof checks.",
+          "es": "No necesitamos ninguna verificación con instanceof.",
+          "audio": "audio/we-don-t-need-any-instanceof-checks-2cb83a.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Edge cases",
+      "phrases": [
+        {
+          "en": "We should prevent a bundle from containing itself.",
+          "es": "Deberíamos impedir que un combo se contenga a sí mismo.",
+          "audio": "audio/we-should-prevent-a-bundle-from-containing-itself-ff8947.mp3"
+        },
+        {
+          "en": "Very deep trees could cause a stack overflow.",
+          "es": "Los árboles muy profundos podrían causar un desbordamiento de pila.",
+          "audio": "audio/very-deep-trees-could-cause-a-stack-overflow-9d1aff.mp3"
+        },
+        {
+          "en": "Where should the discount be applied?",
+          "es": "¿Dónde se debería aplicar el descuento?",
+          "audio": "audio/where-should-the-discount-be-applied-2d114c.mp3"
+        }
+      ]
+    }
+  ]
+}

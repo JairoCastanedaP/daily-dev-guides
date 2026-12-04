@@ -1,0 +1,65 @@
+{
+  "title": "Traducir un pago, de ida y de vuelta",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "CheckoutService",
+      "sub": "habla PaymentGateway"
+    },
+    {
+      "id": "adapter",
+      "label": "PayPalAdapter",
+      "sub": "el traductor"
+    },
+    {
+      "id": "sdk",
+      "label": "PayPalClient",
+      "sub": "SDK de terceros"
+    },
+    {
+      "id": "api",
+      "label": "PayPal API",
+      "sub": "api.paypal.com"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "adapter",
+      "label": "charge(order)",
+      "text": "El cliente llama a NUESTRA interfaz con NUESTROS tipos: un Order con un total Money."
+    },
+    {
+      "from": "adapter",
+      "to": "sdk",
+      "label": "makePayment(\"ana@mail.com\", 37.5)",
+      "text": "El adapter traduce: pedido → email del cliente, Money en COP → double en USD. Ese mapeo es su único trabajo."
+    },
+    {
+      "from": "sdk",
+      "to": "api",
+      "label": "POST /v2/payments",
+      "text": "El SDK hace su trabajo habitual con los servidores de PayPal."
+    },
+    {
+      "from": "api",
+      "to": "sdk",
+      "label": "201 {\"status\":\"COMPLETED\"}",
+      "text": "PayPal responde en su propio formato…"
+    },
+    {
+      "from": "sdk",
+      "to": "adapter",
+      "label": "PayPalResponse(\"COMPLETED\")",
+      "text": "…y el SDK devuelve su propio tipo de respuesta, con un estado String."
+    },
+    {
+      "from": "adapter",
+      "to": "client",
+      "label": "PaymentResult.APPROVED",
+      "text": "El adapter traduce de vuelta: \"COMPLETED\" → APPROVED, excepciones de PayPal → nuestra PaymentException. Ningún tipo de PayPal se filtra.",
+      "code": "private PaymentResult toResult(PayPalResponse r) {\n    return switch (r.status()) {\n        case \"COMPLETED\" -> PaymentResult.APPROVED;\n        case \"PENDING\"   -> PaymentResult.PENDING;\n        default          -> PaymentResult.DECLINED;\n    };\n}"
+    }
+  ]
+}
