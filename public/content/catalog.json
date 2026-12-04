@@ -1288,6 +1288,204 @@
       ]
     },
     {
+      "id": "linux",
+      "title": "Linux",
+      "description": "The terminal, files, processes and servers: Linux for developers.",
+      "es": {
+        "title": "Linux",
+        "description": "La terminal, archivos, procesos y servidores: Linux para desarrolladores."
+      },
+      "topics": [
+        {
+          "id": "linux-basics",
+          "title": "Linux & the Shell",
+          "summary": "Kernel, distributions, the terminal and bash.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Linux y la shell",
+            "summary": "Kernel, distribuciones, la terminal y bash."
+          }
+        },
+        {
+          "id": "filesystem",
+          "title": "Filesystem & Navigation",
+          "summary": "The directory tree, paths, ls, cd and find.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Sistema de archivos y navegación",
+            "summary": "El árbol de directorios, rutas, ls, cd y find."
+          }
+        },
+        {
+          "id": "files-text",
+          "title": "Working with Files & Text",
+          "summary": "cat, less, grep, sed, pipes and redirection.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Trabajar con archivos y texto",
+            "summary": "cat, less, grep, sed, pipes y redirección."
+          }
+        },
+        {
+          "id": "permissions",
+          "title": "Users & Permissions",
+          "summary": "Owners, groups, chmod, chown and sudo.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Usuarios y permisos",
+            "summary": "Dueños, grupos, chmod, chown y sudo."
+          }
+        },
+        {
+          "id": "processes",
+          "title": "Processes & Services",
+          "summary": "ps, top, signals, systemd and journalctl.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Procesos y servicios",
+            "summary": "ps, top, señales, systemd y journalctl."
+          }
+        },
+        {
+          "id": "networking",
+          "title": "Networking Tools",
+          "summary": "ssh, curl, ports, DNS and firewalls.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Herramientas de red",
+            "summary": "ssh, curl, puertos, DNS y firewalls."
+          }
+        },
+        {
+          "id": "bash-scripting",
+          "title": "Bash Scripting",
+          "summary": "Variables, conditions, loops and safe scripts.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Scripts en Bash",
+            "summary": "Variables, condiciones, ciclos y scripts seguros."
+          }
+        },
+        {
+          "id": "linux-for-java",
+          "title": "Linux for Java Developers",
+          "summary": "Running and troubleshooting a JVM on a server.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Linux para desarrolladores Java",
+            "summary": "Ejecutar y diagnosticar una JVM en un servidor."
+          }
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "description": "Version control from the basics to a clean team workflow.",
+      "es": {
+        "title": "Git",
+        "description": "Control de versiones, de lo básico a un flujo de equipo ordenado."
+      },
+      "topics": [
+        {
+          "id": "how-git-works",
+          "title": "How Git Works",
+          "summary": "Snapshots, commits and the three areas.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Cómo funciona Git",
+            "summary": "Snapshots, commits y las tres áreas."
+          }
+        },
+        {
+          "id": "everyday-git",
+          "title": "Everyday Git",
+          "summary": "status, add, commit, log and diff.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Git del día a día",
+            "summary": "status, add, commit, log y diff."
+          }
+        },
+        {
+          "id": "branches-merging",
+          "title": "Branches & Merging",
+          "summary": "Creating branches, merging and resolving conflicts.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Ramas y merge",
+            "summary": "Crear ramas, hacer merge y resolver conflictos."
+          }
+        },
+        {
+          "id": "remotes",
+          "title": "Remotes & Pull Requests",
+          "summary": "clone, fetch, pull, push and pull requests.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Remotos y pull requests",
+            "summary": "clone, fetch, pull, push y pull requests."
+          }
+        },
+        {
+          "id": "rebase",
+          "title": "Rebase & Clean History",
+          "summary": "Rebase, interactive rebase and squash.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Rebase e historial limpio",
+            "summary": "Rebase, rebase interactivo y squash."
+          }
+        },
+        {
+          "id": "undoing",
+          "title": "Undoing Things",
+          "summary": "restore, reset, revert and reflog.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Deshacer cambios",
+            "summary": "restore, reset, revert y reflog."
+          }
+        },
+        {
+          "id": "git-branching",
+          "title": "Branching Strategies",
+          "summary": "GitFlow, GitHub Flow and trunk-based development.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Estrategias de ramas",
+            "summary": "GitFlow, GitHub Flow y trunk-based development."
+          }
+        },
+        {
+          "id": "git-advanced",
+          "title": "Advanced Git",
+          "summary": "stash, cherry-pick, bisect, tags and hooks.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Git avanzado",
+            "summary": "stash, cherry-pick, bisect, tags y hooks."
+          }
+        }
+      ]
+    },
+    {
       "id": "devops",
       "title": "DevOps & Tools",
       "description": "Everything between your code and production.",
@@ -1296,17 +1494,6 @@
         "description": "Todo lo que hay entre tu código y producción."
       },
       "topics": [
-        {
-          "id": "git-branching",
-          "title": "Git & Branching Strategies",
-          "summary": "Git internals, GitFlow and trunk-based development.",
-          "status": "soon",
-          "level": "basic",
-          "es": {
-            "title": "Git y estrategias de ramas",
-            "summary": "Git por dentro, GitFlow y trunk-based development."
-          }
-        },
         {
           "id": "maven-gradle",
           "title": "Maven & Gradle",

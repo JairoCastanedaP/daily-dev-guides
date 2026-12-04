@@ -8,6 +8,8 @@ export const SECTION_META: Record<string, { icon: string; color: string }> = {
   databases: { icon: '🗄️', color: '#e5534b' },
   testing: { icon: '🧪', color: '#56b6f0' },
   security: { icon: '🔐', color: '#d29922' },
+  linux: { icon: '🐧', color: '#c9d1d9' },
+  git: { icon: '🌿', color: '#f05133' },
   devops: { icon: '🚀', color: '#f778ba' },
   messaging: { icon: '📨', color: '#ff9f5a' },
   'system-design': { icon: '🗺️', color: '#7ee787' },
