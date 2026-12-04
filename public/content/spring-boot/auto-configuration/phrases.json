@@ -1,0 +1,70 @@
+{
+  "title": "Talking about auto-configuration",
+  "groups": [
+    {
+      "title": "Explaining Spring Boot",
+      "phrases": [
+        {
+          "en": "Spring Boot configures beans based on what's on the classpath.",
+          "es": "Spring Boot configura beans según lo que hay en el classpath.",
+          "audio": "audio/spring-boot-configures-beans-based-on-what-s-on-th-f49546.mp3"
+        },
+        {
+          "en": "We just add the starter, and Boot does the rest.",
+          "es": "Solo agregamos el starter y Boot hace el resto.",
+          "audio": "audio/we-just-add-the-starter-and-boot-does-the-rest-42d772.mp3"
+        },
+        {
+          "en": "If we define our own bean, the default one backs off.",
+          "es": "Si definimos nuestro propio bean, el de por defecto se retira.",
+          "audio": "audio/if-we-define-our-own-bean-the-default-one-backs-of-58c8e6.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Debugging startup",
+      "phrases": [
+        {
+          "en": "Let's run it with debug and check the conditions report.",
+          "es": "Arranquémoslo con debug y revisemos el reporte de condiciones.",
+          "audio": "audio/let-s-run-it-with-debug-and-check-the-conditions-r-42ec3e.mp3"
+        },
+        {
+          "en": "It's trying to configure a data source, but we don't have a database.",
+          "es": "Está intentando configurar un data source, pero no tenemos base de datos.",
+          "audio": "audio/it-s-trying-to-configure-a-data-source-but-we-don-c0d706.mp3"
+        },
+        {
+          "en": "We can exclude that auto-configuration.",
+          "es": "Podemos excluir esa auto-configuración.",
+          "audio": "audio/we-can-exclude-that-auto-configuration-54bca8.mp3"
+        },
+        {
+          "en": "The bean wasn't created because a condition didn't match.",
+          "es": "El bean no se creó porque una condición no se cumplió.",
+          "audio": "audio/the-bean-wasn-t-created-because-a-condition-didn-t-3839a7.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Shared starters",
+      "phrases": [
+        {
+          "en": "We could package our audit client as an internal starter.",
+          "es": "Podríamos empaquetar nuestro cliente de auditoría como un starter interno.",
+          "audio": "audio/we-could-package-our-audit-client-as-an-internal-s-ad867d.mp3"
+        },
+        {
+          "en": "Every service would get the same defaults.",
+          "es": "Cada servicio tendría los mismos valores por defecto.",
+          "audio": "audio/every-service-would-get-the-same-defaults-bf64e2.mp3"
+        },
+        {
+          "en": "Teams can still override it with their own bean.",
+          "es": "Los equipos aún pueden sobrescribirlo con su propio bean.",
+          "audio": "audio/teams-can-still-override-it-with-their-own-bean-a7036a.mp3"
+        }
+      ]
+    }
+  ]
+}

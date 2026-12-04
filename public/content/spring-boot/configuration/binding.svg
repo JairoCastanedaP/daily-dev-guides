@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Inter, system-ui, sans-serif">
+  <title>Properties from YAML and environment variables are bound and validated into a typed record</title>
+  <style>
+    .a { opacity: 0; animation: in .45s ease-out forwards; }
+    .w { stroke-dasharray: 140; stroke-dashoffset: 140; animation: draw .6s ease-out forwards; }
+    .m { font-size: 11px; font-family: 'JetBrains Mono', monospace; white-space: pre; }
+    .h { fill: #98a1b3; font-size: 10.5px; font-weight: 800; }
+    @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; opacity: 1; } .w { animation: none; stroke-dashoffset: 0; } }
+  </style>
+  <rect width="680" height="300" rx="16" fill="#151b27"/>
+  <text x="340" y="34" fill="#e4e7ee" font-size="17" font-weight="800" text-anchor="middle">From text to a typed, validated object</text>
+  <g class="a" style="animation-delay:.2s"><text x="24" y="70" class="h">application.yml</text>
+  <rect x="20" y="78" width="270" height="92" rx="9" fill="#1d2433" stroke="#56606f"/>
+  <text x="34" y="100" class="m" fill="#c9d1e3">app:</text>
+  <text x="34" y="118" class="m" fill="#c9d1e3">  rates:</text>
+  <text x="34" y="136" class="m" fill="#ffd27a">    base-url: https://rates.io</text>
+  <text x="34" y="154" class="m" fill="#ffd27a">    timeout: 2s</text></g>
+  <g class="a" style="animation-delay:.8s"><text x="24" y="200" class="h">ENVIRONMENT (secret)</text>
+  <rect x="20" y="208" width="270" height="40" rx="9" fill="#1d2433" stroke="#1a9d5b"/>
+  <text x="34" y="233" class="m" fill="#7ee2a8">APP_RATES_API_KEY=sk_live_…</text></g>
+  <path class="w" style="animation-delay:1.3s" d="M290 124 C330 124 330 150 380 150" fill="none" stroke="#ffd27a" stroke-width="2"/>
+  <path class="w" style="animation-delay:1.5s" d="M290 228 C330 228 330 186 380 186" fill="none" stroke="#3fb950" stroke-width="2"/>
+  <g class="a" style="animation-delay:1.9s"><rect x="380" y="92" width="280" height="140" rx="10" fill="#1d2433" stroke="#5aa2ff" stroke-width="1.8"/>
+  <text x="394" y="114" class="m" fill="#b9c6ff">@ConfigurationProperties("app.rates")</text>
+  <text x="394" y="132" class="m" fill="#b9c6ff">@Validated</text>
+  <text x="394" y="152" class="m" fill="#fff">record RatesProperties(</text>
+  <text x="394" y="170" class="m" fill="#ffd27a">  @NotNull URI baseUrl,</text>
+  <text x="394" y="188" class="m" fill="#ffd27a">  Duration timeout,</text>
+  <text x="394" y="206" class="m" fill="#7ee2a8">  @NotBlank String apiKey) { }</text></g>
+  <g class="a" style="animation-delay:2.6s"><rect x="470" y="244" width="110" height="24" rx="12" fill="#3fb950" fill-opacity=".18" stroke="#3fb950"/>
+  <text x="525" y="260" fill="#3fb950" font-size="11" font-weight="800" text-anchor="middle">✓ validated</text></g>
+  <text x="340" y="290" fill="#ffb86b" font-size="11.5" font-weight="700" text-anchor="middle" class="a" style="animation-delay:3s">base-url, baseUrl and BASEURL all bind to the same field (relaxed binding)</text>
+</svg>

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "property",
+      "back": "Un valor de configuración con nombre, como server.port",
+      "example": "Set the property in application.yml."
+    },
+    {
+      "front": "profile",
+      "back": "Un conjunto de configuración con nombre para un entorno",
+      "example": "The prod profile uses the real database."
+    },
+    {
+      "front": "precedence",
+      "back": "El orden que decide qué valor gana",
+      "example": "Environment variables have higher precedence."
+    },
+    {
+      "front": "to override",
+      "back": "Reemplazar un valor por uno nuevo",
+      "example": "The profile file overrides the port."
+    },
+    {
+      "front": "to bind",
+      "back": "Copiar valores de configuración en un objeto tipado",
+      "example": "Spring binds the properties to a record."
+    },
+    {
+      "front": "secret",
+      "back": "Un valor sensible como una contraseña o una llave de API",
+      "example": "Secrets never go in Git."
+    },
+    {
+      "front": "fail fast",
+      "back": "Detenerse de inmediato cuando algo está mal",
+      "example": "Validation makes the app fail fast."
+    },
+    {
+      "front": "environment",
+      "back": "Un lugar donde corre la app: dev, staging, prod",
+      "example": "Each environment has its own database."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Starting the app with SPRING_PROFILES_ACTIVE=prod",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "launch",
+      "label": "SPRING_PROFILES_ACTIVE=prod",
+      "sub": "set by the deployment"
+    },
+    {
+      "id": "base",
+      "label": "application.yml",
+      "sub": "shared defaults"
+    },
+    {
+      "id": "prof",
+      "label": "application-prod.yml",
+      "sub": "overrides for prod"
+    },
+    {
+      "id": "envs",
+      "label": "Environment variables",
+      "sub": "secrets, per environment"
+    },
+    {
+      "id": "bind",
+      "label": "@ConfigurationProperties",
+      "sub": "bind + validate"
+    },
+    {
+      "id": "beans",
+      "label": "@Profile(\"prod\") beans",
+      "sub": "only in prod"
+    }
+  ],
+  "steps": [
+    {
+      "from": "launch",
+      "to": "base",
+      "label": "load the base file",
+      "text": "The deployment sets one variable. Spring Boot first loads application.yml: the values every environment shares."
+    },
+    {
+      "from": "base",
+      "to": "prof",
+      "label": "overlay the profile file",
+      "text": "Then application-prod.yml. Only the keys it defines replace the base values; everything else is kept."
+    },
+    {
+      "from": "prof",
+      "to": "envs",
+      "label": "environment wins over files",
+      "text": "Environment variables are higher in the order. Secrets like DB passwords and API keys come from here (or a secret manager), never from the repo."
+    },
+    {
+      "from": "envs",
+      "to": "bind",
+      "label": "bind to typed records",
+      "text": "The merged values are bound to your @ConfigurationProperties records: '2s' becomes a Duration, the URL a URI, and @Validated checks the rules."
+    },
+    {
+      "from": "bind",
+      "to": "launch",
+      "label": "invalid? fail fast",
+      "text": "A missing API key or a bad URL stops the startup with a clear message. Much better than a NullPointerException on the first payment."
+    },
+    {
+      "from": "bind",
+      "to": "beans",
+      "label": "activate profile beans",
+      "text": "Beans marked @Profile(\"prod\") are created; @Profile(\"dev\") ones are skipped. For example: the real email sender in prod, a console logger in dev."
+    }
+  ]
+}

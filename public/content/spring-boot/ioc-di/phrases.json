@@ -1,0 +1,64 @@
+{
+  "title": "Talking about dependency injection",
+  "groups": [
+    {
+      "title": "Explaining IoC and DI",
+      "phrases": [
+        {
+          "en": "We don't create the service with new; Spring injects it.",
+          "es": "No creamos el servicio con new; Spring lo inyecta."
+        },
+        {
+          "en": "The container creates the beans and wires them together.",
+          "es": "El contenedor crea los beans y los conecta entre sí."
+        },
+        {
+          "en": "Each class only declares what it needs in its constructor.",
+          "es": "Cada clase solo declara lo que necesita en su constructor."
+        }
+      ]
+    },
+    {
+      "title": "Code review comments",
+      "phrases": [
+        {
+          "en": "Could we use constructor injection instead of field injection?",
+          "es": "¿Podríamos usar inyección por constructor en lugar de por campo?"
+        },
+        {
+          "en": "This field should be final.",
+          "es": "Este campo debería ser final."
+        },
+        {
+          "en": "This singleton keeps user data in a field, which isn't thread-safe.",
+          "es": "Este singleton guarda datos del usuario en un campo, lo cual no es seguro entre hilos."
+        },
+        {
+          "en": "Let's depend on the interface, not on the implementation.",
+          "es": "Dependamos de la interfaz, no de la implementación."
+        }
+      ]
+    },
+    {
+      "title": "Fixing startup errors",
+      "phrases": [
+        {
+          "en": "The app doesn't start because there are two payment gateway beans.",
+          "es": "La app no arranca porque hay dos beans de pasarela de pago."
+        },
+        {
+          "en": "Let's mark the Stripe gateway as primary.",
+          "es": "Marquemos la pasarela de Stripe como primaria."
+        },
+        {
+          "en": "The class is outside the scanned package, so Spring can't find it.",
+          "es": "La clase está fuera del paquete escaneado, así que Spring no la encuentra."
+        },
+        {
+          "en": "These two services depend on each other; we have a circular dependency.",
+          "es": "Estos dos servicios dependen el uno del otro; tenemos una dependencia circular."
+        }
+      ]
+    }
+  ]
+}

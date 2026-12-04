@@ -1,0 +1,74 @@
+{
+  "title": "From main() to \"Started in 2.1 seconds\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "main",
+      "label": "main()",
+      "sub": "SpringApplication.run(App.class)"
+    },
+    {
+      "id": "env",
+      "label": "Environment",
+      "sub": "properties + profiles"
+    },
+    {
+      "id": "user",
+      "label": "Your beans",
+      "sub": "component scan + @Bean"
+    },
+    {
+      "id": "imports",
+      "label": "AutoConfiguration.imports",
+      "sub": "~150 candidates"
+    },
+    {
+      "id": "cond",
+      "label": "@Conditional checks",
+      "sub": "class? bean? property?"
+    },
+    {
+      "id": "server",
+      "label": "Embedded Tomcat",
+      "sub": "port 8080"
+    }
+  ],
+  "steps": [
+    {
+      "from": "main",
+      "to": "env",
+      "label": "prepare the environment",
+      "text": "run() first builds the Environment: application.yml, profile files, environment variables and command-line arguments. Conditions will read it."
+    },
+    {
+      "from": "env",
+      "to": "user",
+      "label": "YOUR configuration first",
+      "text": "Component scan registers your classes and your @Bean methods. They are processed BEFORE auto-configuration, so Boot can see what you already defined."
+    },
+    {
+      "from": "user",
+      "to": "imports",
+      "label": "read the candidate list",
+      "text": "@EnableAutoConfiguration reads META-INF/spring/…AutoConfiguration.imports from every jar: a plain list of @AutoConfiguration classes."
+    },
+    {
+      "from": "imports",
+      "to": "cond",
+      "label": "evaluate each one",
+      "text": "Each candidate is guarded by conditions: @ConditionalOnClass (is the library there?), @ConditionalOnProperty (is it enabled?), @ConditionalOnMissingBean (did the user define one?)."
+    },
+    {
+      "from": "cond",
+      "to": "user",
+      "label": "you defined it? back off",
+      "text": "You declared your own ObjectMapper bean, so JacksonAutoConfiguration doesn't create one. Your beans always win: that's 'opinionated, but out of your way'."
+    },
+    {
+      "from": "cond",
+      "to": "server",
+      "label": "web app? start Tomcat",
+      "text": "spring-webmvc and Tomcat are on the classpath, so Boot creates the embedded server, the DispatcherServlet and Jackson converters. 'Started OrdersApplication in 2.1 seconds'."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "ioc-f1",
+      "wrong": "Spring inject the repository through the constructor.",
+      "correct": [
+        "Spring injects the repository through the constructor."
+      ],
+      "explanation": "'Spring' is third person singular: injects.",
+      "explanationEs": "'Spring' es tercera persona del singular: injects.",
+      "sub": 0
+    },
+    {
+      "id": "ioc-f2",
+      "wrong": "We doesn't create the service with new.",
+      "correct": [
+        "We don't create the service with new.",
+        "We do not create the service with new."
+      ],
+      "explanation": "With 'we', use don't, not doesn't.",
+      "explanationEs": "Con 'we' se usa don't, no doesn't.",
+      "sub": 0
+    },
+    {
+      "id": "ioc-f3",
+      "wrong": "This field should to be final.",
+      "correct": [
+        "This field should be final."
+      ],
+      "explanation": "After 'should', use the verb without 'to'.",
+      "explanationEs": "Después de 'should' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "ioc-f4",
+      "wrong": "The app don't start because there are two beans.",
+      "correct": [
+        "The app doesn't start because there are two beans.",
+        "The app does not start because there are two beans."
+      ],
+      "explanation": "'The app' is singular: doesn't.",
+      "explanationEs": "'The app' es singular: doesn't.",
+      "sub": 2
+    },
+    {
+      "id": "ioc-f5",
+      "wrong": "These two services depends on each other.",
+      "correct": [
+        "These two services depend on each other."
+      ],
+      "explanation": "'Services' is plural, so the verb has no -s: depend.",
+      "explanationEs": "'Services' es plural, así que el verbo no lleva -s: depend.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "ioc-g1",
+      "title": "Review a pull request",
+      "titleEs": "Revisa un pull request",
+      "sub": 1,
+      "situation": "A junior developer opened a pull request. The service uses @Autowired on private fields, creates its own RestClient with new inside a method, and stores the current customer id in a field. Write a friendly review comment with the three suggestions.",
+      "situationEs": "Un desarrollador junior abrió un pull request. El servicio usa @Autowired en campos privados, crea su propio RestClient con new dentro de un método y guarda el id del cliente actual en un campo. Escribe un comentario de revisión amable con las tres sugerencias.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Suggest constructor injection",
+          "labelEs": "Sugiere inyección por constructor",
+          "keywords": [
+            "constructor"
+          ]
+        },
+        {
+          "label": "Mention final fields or testing",
+          "labelEs": "Menciona campos final o pruebas",
+          "keywords": [
+            "final",
+            "test"
+          ]
+        },
+        {
+          "label": "Suggest a bean for the client",
+          "labelEs": "Sugiere un bean para el cliente",
+          "keywords": [
+            "bean",
+            "configuration",
+            "inject"
+          ]
+        },
+        {
+          "label": "Explain the shared state problem",
+          "labelEs": "Explica el problema del estado compartido",
+          "keywords": [
+            "singleton",
+            "shared",
+            "thread",
+            "stateless"
+          ]
+        },
+        {
+          "label": "Be friendly",
+          "labelEs": "Sé amable",
+          "keywords": [
+            "nice",
+            "great",
+            "thanks",
+            "good",
+            "could"
+          ]
+        }
+      ],
+      "model": "Thanks for the PR, the logic looks good! A few suggestions:\n\n1. Could we use constructor injection instead of @Autowired on fields? The fields can be final, and we can create the service in a unit test without Spring.\n2. Let's create the RestClient once, as a bean in a configuration class, with the base URL and timeouts, and inject it here.\n3. The service is a singleton, so it's shared by all requests. Storing the customer id in a field isn't thread-safe; let's pass it as a parameter instead.\n\nHappy to pair on it if you want!"
+    }
+  ]
+}

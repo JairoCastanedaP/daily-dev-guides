@@ -1,0 +1,60 @@
+{
+  "title": "Talking about configuration",
+  "groups": [
+    {
+      "title": "Explaining configuration",
+      "phrases": [
+        {
+          "en": "The same jar runs in every environment.",
+          "es": "El mismo jar corre en todos los entornos."
+        },
+        {
+          "en": "Only the configuration changes between dev and prod.",
+          "es": "Solo la configuración cambia entre dev y prod."
+        },
+        {
+          "en": "Environment variables override the values in the file.",
+          "es": "Las variables de entorno sobrescriben los valores del archivo."
+        }
+      ]
+    },
+    {
+      "title": "Secrets and safety",
+      "phrases": [
+        {
+          "en": "We should never commit passwords to the repository.",
+          "es": "Nunca deberíamos subir contraseñas al repositorio."
+        },
+        {
+          "en": "The API key comes from the secret manager.",
+          "es": "La llave de API viene del gestor de secretos."
+        },
+        {
+          "en": "Let's rotate that key, because it was in the logs.",
+          "es": "Rotemos esa llave, porque estuvo en los logs."
+        }
+      ]
+    },
+    {
+      "title": "Debugging configuration",
+      "phrases": [
+        {
+          "en": "Which profile is active in staging?",
+          "es": "¿Qué profile está activo en staging?"
+        },
+        {
+          "en": "The value in the file is being overridden by an environment variable.",
+          "es": "El valor del archivo está siendo sobrescrito por una variable de entorno."
+        },
+        {
+          "en": "The app didn't start because the base URL was missing.",
+          "es": "La app no arrancó porque faltaba la URL base."
+        },
+        {
+          "en": "Let's check the env endpoint to see where the value comes from.",
+          "es": "Revisemos el endpoint env para ver de dónde viene el valor."
+        }
+      ]
+    }
+  ]
+}

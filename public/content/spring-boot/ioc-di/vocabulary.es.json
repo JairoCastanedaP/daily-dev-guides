@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "bean",
+      "back": "Un objeto creado y gestionado por el contenedor de Spring",
+      "example": "The service is a singleton bean."
+    },
+    {
+      "front": "to inject",
+      "back": "Darle a un objeto desde afuera las dependencias que necesita",
+      "example": "Spring injects the repository through the constructor."
+    },
+    {
+      "front": "container",
+      "back": "La parte de Spring que crea, conecta y gestiona los beans",
+      "example": "The container calls the constructor for you."
+    },
+    {
+      "front": "dependency",
+      "back": "Algo que una clase necesita para hacer su trabajo",
+      "example": "The payment gateway is a dependency of the order service."
+    },
+    {
+      "front": "scope",
+      "back": "Cuántas instancias de un bean existen y cuánto viven",
+      "example": "The default scope is singleton."
+    },
+    {
+      "front": "stateless",
+      "back": "Que no guarda datos entre llamadas",
+      "example": "Keep your singletons stateless."
+    },
+    {
+      "front": "ambiguous",
+      "back": "Que tiene más de un significado u opción posible",
+      "example": "Two gateways make the injection ambiguous."
+    },
+    {
+      "front": "to wire",
+      "back": "Conectar objetos entre sí",
+      "example": "Spring wires the beans at startup."
+    }
+  ]
+}

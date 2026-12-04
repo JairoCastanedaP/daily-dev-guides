@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "cfg-l1",
+      "textId": "cfg-m1",
+      "questions": [
+        {
+          "q": "How many times do they build the jar?",
+          "options": [
+            "Once per environment",
+            "Once",
+            "Every day",
+            "Never"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where do the secrets come from?",
+          "options": [
+            "The main file",
+            "The profile files",
+            "Environment variables",
+            "The code"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "cfg-l2",
+      "textId": "cfg-m2",
+      "questions": [
+        {
+          "q": "What did the speaker change?",
+          "options": [
+            "The port",
+            "The timeout in the file",
+            "The database",
+            "The profile"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did nothing happen?",
+          "options": [
+            "The file was wrong",
+            "An environment variable overrides the value",
+            "The app was down",
+            "A cache"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "cfg-l3",
+      "textId": "cfg-h1",
+      "questions": [
+        {
+          "q": "What did they find in the configuration file?",
+          "options": [
+            "A bug",
+            "A real payment API key",
+            "A password for the laptop",
+            "An old profile"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the first thing they did?",
+          "options": [
+            "Deleted the repository",
+            "Rotated the key with the provider",
+            "Wrote a test",
+            "Called the police"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens now if the key is missing?",
+          "options": [
+            "The first payment fails",
+            "The app refuses to start with a clear message",
+            "A default key is used",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

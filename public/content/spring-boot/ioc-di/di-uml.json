@@ -1,0 +1,205 @@
+{
+  "title": "Dependency injection: classes depend on interfaces, the container connects them",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "ctrl",
+      "name": "OrderController",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "fields": [
+        "- service: OrderService"
+      ],
+      "methods": [
+        "+ create(request)"
+      ]
+    },
+    {
+      "id": "svc",
+      "name": "OrderService",
+      "kind": "interface",
+      "x": 300,
+      "y": 20,
+      "methods": [
+        "+ place(order): Order"
+      ]
+    },
+    {
+      "id": "impl",
+      "name": "DefaultOrderService",
+      "x": 300,
+      "y": 170,
+      "fields": [
+        "- repo: OrderRepository",
+        "- payments: PaymentGateway"
+      ],
+      "methods": [
+        "+ place(order)"
+      ]
+    },
+    {
+      "id": "ctx",
+      "name": "ApplicationContext",
+      "kind": "client",
+      "x": 530,
+      "y": 20,
+      "methods": [
+        "+ getBean(type)"
+      ]
+    },
+    {
+      "id": "repo",
+      "name": "OrderRepository",
+      "kind": "interface",
+      "x": 20,
+      "y": 340,
+      "methods": [
+        "+ save(order): Order"
+      ]
+    },
+    {
+      "id": "pay",
+      "name": "PaymentGateway",
+      "kind": "interface",
+      "x": 300,
+      "y": 340,
+      "methods": [
+        "+ charge(amount): Receipt"
+      ]
+    },
+    {
+      "id": "stripe",
+      "name": "StripeGateway",
+      "x": 230,
+      "y": 480,
+      "methods": [
+        "+ charge(amount)"
+      ]
+    },
+    {
+      "id": "paypal",
+      "name": "PaypalGateway",
+      "x": 420,
+      "y": 480,
+      "methods": [
+        "+ charge(amount)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "ctrl",
+      "to": "svc",
+      "type": "association",
+      "label": "injected"
+    },
+    {
+      "from": "impl",
+      "to": "svc",
+      "type": "implements"
+    },
+    {
+      "from": "ctx",
+      "to": "impl",
+      "type": "creates"
+    },
+    {
+      "from": "impl",
+      "to": "repo",
+      "type": "association"
+    },
+    {
+      "from": "impl",
+      "to": "pay",
+      "type": "association"
+    },
+    {
+      "from": "stripe",
+      "to": "pay",
+      "type": "implements"
+    },
+    {
+      "from": "paypal",
+      "to": "pay",
+      "type": "implements"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "ctrl",
+        "svc"
+      ],
+      "links": [
+        "ctrl>svc"
+      ],
+      "text": "The controller needs an OrderService. It asks for the INTERFACE in its constructor and never writes new.",
+      "code": "@RestController\nclass OrderController {\n    private final OrderService service;\n\n    OrderController(OrderService service) {   // injected\n        this.service = service;\n    }\n}"
+    },
+    {
+      "focus": [
+        "impl"
+      ],
+      "links": [
+        "impl>svc",
+        "impl>repo",
+        "impl>pay"
+      ],
+      "text": "The implementation is a @Service. Its own dependencies also arrive through the constructor: final fields, no @Autowired needed.",
+      "code": "@Service\nclass DefaultOrderService implements OrderService {\n    private final OrderRepository repo;\n    private final PaymentGateway payments;\n\n    DefaultOrderService(OrderRepository repo, PaymentGateway payments) {\n        this.repo = repo;\n        this.payments = payments;\n    }\n}"
+    },
+    {
+      "focus": [
+        "ctx",
+        "impl"
+      ],
+      "links": [
+        "ctx>impl"
+      ],
+      "text": "The CONTAINER (ApplicationContext) finds the @Service, sees what the constructor needs, creates those beans first, and then calls the constructor. That's Inversion of Control."
+    },
+    {
+      "focus": [
+        "repo"
+      ],
+      "links": [
+        "impl>repo"
+      ],
+      "text": "OrderRepository is a Spring Data interface: you never write its class. Spring generates one at startup and registers it as a bean."
+    },
+    {
+      "focus": [
+        "pay",
+        "stripe",
+        "paypal"
+      ],
+      "links": [
+        "stripe>pay",
+        "paypal>pay",
+        "impl>pay"
+      ],
+      "text": "⚠ Two beans implement PaymentGateway. Which one goes into the constructor? Spring can't guess: NoUniqueBeanDefinitionException at startup."
+    },
+    {
+      "focus": [
+        "stripe",
+        "impl"
+      ],
+      "links": [
+        "impl>pay"
+      ],
+      "text": "Fix it: mark the default with @Primary, or choose explicitly with @Qualifier at the injection point.",
+      "code": "@Component @Primary\nclass StripeGateway implements PaymentGateway { … }\n\n@Component(\"paypal\")\nclass PaypalGateway implements PaymentGateway { … }\n\n// somewhere else:\nRefundService(@Qualifier(\"paypal\") PaymentGateway gateway) { … }"
+    },
+    {
+      "focus": [
+        "impl"
+      ],
+      "links": [],
+      "text": "The payoff: in a unit test you don't need Spring at all. Pass fakes to the constructor and test the logic in milliseconds.",
+      "code": "var service = new DefaultOrderService(\n        new InMemoryOrderRepository(),\n        amount -> new Receipt(\"ok\"));\n\nassertThat(service.place(order).status()).isEqualTo(PAID);"
+    }
+  ]
+}

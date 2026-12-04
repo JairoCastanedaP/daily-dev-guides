@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "ac-m1",
+      "sub": 0,
+      "en": "Spring Boot looks at what's on the classpath and configures the beans for us. When we add the web starter, it creates an embedded Tomcat and the JSON converters. If we define our own bean, the default one backs off.",
+      "es": "Spring Boot mira lo que hay en el classpath y configura los beans por nosotros. Cuando agregamos el starter web, crea un Tomcat embebido y los conversores JSON. Si definimos nuestro propio bean, el de por defecto se retira.",
+      "audio": "audio/spring-boot-looks-at-what-s-on-the-classpath-and-c-f1d9ca.mp3"
+    },
+    {
+      "id": "ac-m2",
+      "sub": 1,
+      "en": "The batch module doesn't start. It's trying to configure a data source because the JPA jars are on the classpath, but this module doesn't use a database. Let's exclude the data source auto-configuration.",
+      "es": "El módulo batch no arranca. Está intentando configurar un data source porque los jars de JPA están en el classpath, pero este módulo no usa base de datos. Excluyamos la auto-configuración del data source.",
+      "audio": "audio/the-batch-module-doesn-t-start-it-s-trying-to-conf-105054.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "ac-h1",
+      "sub": [
+        0,
+        2
+      ],
+      "title": "Our first internal starter",
+      "titleEs": "Nuestro primer starter interno",
+      "en": "We have twelve microservices, and all of them send audit events to the same service. For a long time, every team copied the same configuration class: the client, the URL, the timeouts and the retry settings. Of course, after a few months, they were all slightly different.\n\nSo we built an internal starter. It contains the audit client, a properties class, and an auto-configuration that creates the client only if the service hasn't defined one. Now a team adds one dependency and one line in the configuration file, and it just works.\n\nThe best part is that it's still flexible. One team needed a different retry policy, so they declared their own bean, and our default backed off automatically. When we fix a bug in the starter, every service gets the fix with a version upgrade.",
+      "es": "Tenemos doce microservicios, y todos envían eventos de auditoría al mismo servicio. Durante mucho tiempo, cada equipo copió la misma clase de configuración: el cliente, la URL, los timeouts y los ajustes de reintentos. Por supuesto, después de unos meses, todas eran ligeramente distintas.\n\nAsí que construimos un starter interno. Contiene el cliente de auditoría, una clase de propiedades y una auto-configuración que crea el cliente solo si el servicio no ha definido uno. Ahora un equipo agrega una dependencia y una línea en el archivo de configuración, y simplemente funciona.\n\nLo mejor es que sigue siendo flexible. Un equipo necesitaba una política de reintentos distinta, así que declaró su propio bean, y nuestro valor por defecto se retiró automáticamente. Cuando arreglamos un bug en el starter, cada servicio recibe el arreglo con una actualización de versión.",
+      "audio": "audio/we-have-twelve-microservices-and-all-of-them-send-7c6b86.mp3"
+    }
+  ]
+}

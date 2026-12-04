@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "ac-f1",
+      "wrong": "Spring Boot configure the beans for us.",
+      "correct": [
+        "Spring Boot configures the beans for us."
+      ],
+      "explanation": "'Spring Boot' is third person singular: configures.",
+      "explanationEs": "'Spring Boot' es tercera persona del singular: configures.",
+      "sub": 0
+    },
+    {
+      "id": "ac-f2",
+      "wrong": "If we define our own bean, the default one back off.",
+      "correct": [
+        "If we define our own bean, the default one backs off."
+      ],
+      "explanation": "'The default one' is singular: backs off.",
+      "explanationEs": "'The default one' es singular: backs off.",
+      "sub": 0
+    },
+    {
+      "id": "ac-f3",
+      "wrong": "Let's to run it with debug.",
+      "correct": [
+        "Let's run it with debug."
+      ],
+      "explanation": "After 'let's', use the verb without 'to'.",
+      "explanationEs": "Después de 'let's' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "ac-f4",
+      "wrong": "The bean wasn't create because a condition didn't match.",
+      "correct": [
+        "The bean wasn't created because a condition didn't match."
+      ],
+      "explanation": "Passive voice: wasn't + past participle (created).",
+      "explanationEs": "Voz pasiva: wasn't + participio (created).",
+      "sub": 1
+    },
+    {
+      "id": "ac-f5",
+      "wrong": "Every service would gets the same defaults.",
+      "correct": [
+        "Every service would get the same defaults."
+      ],
+      "explanation": "After 'would', the verb has no -s: get.",
+      "explanationEs": "Después de 'would' el verbo no lleva -s: get.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "ac-g1",
+      "title": "Propose an internal starter",
+      "titleEs": "Propón un starter interno",
+      "sub": 2,
+      "situation": "Five services copy the same configuration for a notifications client. Write a short message to your tech lead proposing an internal starter: the problem, what it would contain, and how teams could still customize it.",
+      "situationEs": "Cinco servicios copian la misma configuración para un cliente de notificaciones. Escribe un mensaje corto a tu líder técnico proponiendo un starter interno: el problema, qué contendría y cómo los equipos aún podrían personalizarlo.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Describe the problem",
+          "labelEs": "Describe el problema",
+          "keywords": [
+            "copy",
+            "duplicate",
+            "same configuration",
+            "different"
+          ]
+        },
+        {
+          "label": "Mention auto-configuration",
+          "labelEs": "Menciona la auto-configuración",
+          "keywords": [
+            "auto-configuration",
+            "autoconfiguration"
+          ]
+        },
+        {
+          "label": "Mention properties",
+          "labelEs": "Menciona las propiedades",
+          "keywords": [
+            "properties",
+            "yml",
+            "configuration file"
+          ]
+        },
+        {
+          "label": "Explain how to override",
+          "labelEs": "Explica cómo sobrescribir",
+          "keywords": [
+            "override",
+            "own bean",
+            "back off",
+            "missing bean"
+          ]
+        },
+        {
+          "label": "Suggest a next step",
+          "labelEs": "Sugiere un siguiente paso",
+          "keywords": [
+            "could",
+            "propose",
+            "suggest",
+            "let me know"
+          ]
+        }
+      ],
+      "model": "Hi! Right now five services copy the same configuration for the notifications client, and they are already different: two of them have no timeouts.\n\nI'd like to propose an internal starter. It would contain the client, a properties class for the URL and timeouts, and an auto-configuration that creates the client only if the service hasn't defined its own bean. Teams would add one dependency and set the URL in application.yml.\n\nIf a team needs something special, they can still override it with their own bean. I could build a first version this sprint. Let me know what you think!"
+    }
+  ]
+}

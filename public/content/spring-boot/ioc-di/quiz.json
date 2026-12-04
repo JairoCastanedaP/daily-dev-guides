@@ -1,0 +1,126 @@
+{
+  "title": "IoC & Dependency Injection",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does Inversion of Control mean in Spring?",
+      "options": [
+        "The container creates and connects the objects, instead of the objects creating their dependencies",
+        "Methods are called in reverse order",
+        "The database controls the application",
+        "The client controls the server"
+      ],
+      "answer": 0,
+      "explanation": "Your classes declare what they need; the framework decides when to create things and what to pass in."
+    },
+    {
+      "id": 2,
+      "question": "Which type of injection is recommended?",
+      "options": [
+        "Field injection with @Autowired",
+        "Constructor injection",
+        "Setter injection for everything",
+        "Static fields"
+      ],
+      "answer": 1,
+      "explanation": "Constructor injection allows final fields, makes dependencies explicit and lets you create the object in a test without Spring."
+    },
+    {
+      "id": 3,
+      "question": "Is @Autowired required on a class with a single constructor?",
+      "options": [
+        "Yes, always",
+        "No, Spring uses the only constructor automatically",
+        "Only for interfaces",
+        "Only in tests"
+      ],
+      "answer": 1,
+      "explanation": "Since Spring 4.3, a single constructor is used for injection without any annotation."
+    },
+    {
+      "id": 4,
+      "question": "When do you use @Bean instead of @Component?",
+      "options": [
+        "When you need to configure an object from a class you can't annotate (a library) or that needs setup code",
+        "Never, they are the same",
+        "For controllers",
+        "Only for prototype beans"
+      ],
+      "answer": 0,
+      "explanation": "@Bean methods live in a @Configuration class and return the object, for example a RestClient or an ObjectMapper with custom settings."
+    },
+    {
+      "id": 5,
+      "question": "Two beans implement the same interface and you inject the interface. What happens?",
+      "options": [
+        "Spring picks one at random",
+        "NoUniqueBeanDefinitionException at startup, unless one is @Primary or you use @Qualifier",
+        "Both are injected",
+        "The first one alphabetically wins"
+      ],
+      "answer": 1,
+      "explanation": "Spring never guesses. You can also inject List<PaymentGateway> to receive all of them."
+    },
+    {
+      "id": 6,
+      "question": "What is the default scope of a Spring bean?",
+      "options": [
+        "prototype",
+        "request",
+        "singleton",
+        "session"
+      ],
+      "answer": 2,
+      "explanation": "One instance per container, shared by everyone. That's why beans should not keep per-user state in fields."
+    },
+    {
+      "id": 7,
+      "question": "Why is this singleton dangerous?",
+      "options": [
+        "It's too slow",
+        "It stores per-request data in a field, and all threads share the same instance",
+        "@Service can't have fields",
+        "The method should be static"
+      ],
+      "answer": 1,
+      "explanation": "Two requests at the same time overwrite currentUser. Keep it as a local variable or a method parameter.",
+      "code": "@Service\nclass CartService {\n    private String currentUser;   // ⚠\n\n    void add(String user, Item item) {\n        this.currentUser = user;\n        …\n    }\n}"
+    },
+    {
+      "id": 8,
+      "question": "What does Spring do when bean A needs B in its constructor and B needs A?",
+      "options": [
+        "It resolves it automatically",
+        "It fails at startup with a circular dependency error",
+        "It injects null",
+        "It creates two copies"
+      ],
+      "answer": 1,
+      "explanation": "Spring Boot forbids circular references by default. It's a design smell: extract the shared logic into a third bean."
+    },
+    {
+      "id": 9,
+      "question": "What is a bean definition?",
+      "options": [
+        "The recipe the container keeps to create a bean: class, scope, dependencies",
+        "A Java interface",
+        "An XML file only",
+        "The bean's JSON"
+      ],
+      "answer": 0,
+      "explanation": "Spring first collects all definitions, then creates the beans in dependency order."
+    },
+    {
+      "id": 10,
+      "question": "Your @Service class isn't found and you get 'No qualifying bean'. What is a common cause?",
+      "options": [
+        "The class is outside the package of the @SpringBootApplication class",
+        "The class has too many methods",
+        "The class is public",
+        "The class uses constructor injection"
+      ],
+      "answer": 0,
+      "explanation": "Component scanning starts at the main class's package and goes down. Put the main class at the root package."
+    }
+  ]
+}

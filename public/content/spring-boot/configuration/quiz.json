@@ -1,0 +1,125 @@
+{
+  "title": "Configuration & Profiles",
+  "questions": [
+    {
+      "id": 1,
+      "question": "application.yml says server.port: 8080 and the environment has SERVER_PORT=9000. Which port is used?",
+      "options": [
+        "8080",
+        "9000",
+        "Both",
+        "The app fails"
+      ],
+      "answer": 1,
+      "explanation": "Environment variables have higher precedence than files inside the jar, so ops can change values without rebuilding."
+    },
+    {
+      "id": 2,
+      "question": "Which file is loaded when the 'prod' profile is active?",
+      "options": [
+        "Only application-prod.yml",
+        "application.yml, and then application-prod.yml on top of it",
+        "Only application.yml",
+        "prod.properties"
+      ],
+      "answer": 1,
+      "explanation": "The profile file overrides only the keys it defines; the rest come from the base file."
+    },
+    {
+      "id": 3,
+      "question": "How do you activate a profile?",
+      "options": [
+        "SPRING_PROFILES_ACTIVE=prod or --spring.profiles.active=prod",
+        "Renaming the jar",
+        "With @Profile on the main method",
+        "Editing the pom.xml"
+      ],
+      "answer": 0,
+      "explanation": "Usually the deployment platform sets the variable; the same jar runs in every environment."
+    },
+    {
+      "id": 4,
+      "question": "Why prefer @ConfigurationProperties over many @Value fields?",
+      "options": [
+        "Type-safe grouping, validation, IDE autocompletion and easy testing",
+        "@Value doesn't work",
+        "It's faster at runtime",
+        "It encrypts the values"
+      ],
+      "answer": 0,
+      "explanation": "A record like RatesProperties(URI baseUrl, Duration timeout) documents the whole config block in one place."
+    },
+    {
+      "id": 5,
+      "question": "Where should a production database password live?",
+      "options": [
+        "In application-prod.yml in Git",
+        "In an environment variable or a secret manager",
+        "Hard-coded in a @Bean",
+        "In the README"
+      ],
+      "answer": 1,
+      "explanation": "Secrets never go in the repository. The YAML can reference them: password: ${DB_PASSWORD}."
+    },
+    {
+      "id": 6,
+      "question": "Which environment variable binds to app.rates.base-url?",
+      "options": [
+        "APP_RATES_BASEURL",
+        "app-rates-base-url",
+        "APP.RATES.BASE-URL",
+        "None, env vars can't do that"
+      ],
+      "answer": 0,
+      "explanation": "Relaxed binding: dots become underscores, dashes are removed, everything uppercase."
+    },
+    {
+      "id": 7,
+      "question": "What does @Validated on a @ConfigurationProperties class give you?",
+      "options": [
+        "The app fails at startup if a value breaks a rule (@NotNull, @Min…)",
+        "Encrypted properties",
+        "Hot reload",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Fail fast: a misconfiguration is caught at deploy time, not on the first request."
+    },
+    {
+      "id": 8,
+      "question": "What does @Profile(\"dev\") on a @Bean do?",
+      "options": [
+        "The bean exists only when the 'dev' profile is active",
+        "It logs in debug mode",
+        "It makes the bean faster",
+        "It renames the bean"
+      ],
+      "answer": 0,
+      "explanation": "Typical use: a fake email sender in dev, the real one in prod."
+    },
+    {
+      "id": 9,
+      "question": "What is a sign of profile abuse?",
+      "options": [
+        "if (env.acceptsProfiles(\"prod\")) checks scattered in business logic",
+        "Having a dev and a prod profile",
+        "Using environment variables",
+        "Using application.yml"
+      ],
+      "answer": 0,
+      "explanation": "Code should depend on configuration values or beans, not on the name of the environment."
+    },
+    {
+      "id": 10,
+      "question": "Your laptop needs a different DB URL. Where do you put it without touching the shared files?",
+      "options": [
+        "In a git-ignored file such as application-local.yml with the 'local' profile, or in env vars",
+        "In application.yml and commit it",
+        "In the Java code",
+        "It's impossible"
+      ],
+      "answer": 0,
+      "explanation": "Keep personal settings out of the repository so they don't leak to other developers or environments."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Arrancar la app con SPRING_PROFILES_ACTIVE=prod",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "launch",
+      "label": "SPRING_PROFILES_ACTIVE=prod",
+      "sub": "lo define el despliegue"
+    },
+    {
+      "id": "base",
+      "label": "application.yml",
+      "sub": "valores comunes"
+    },
+    {
+      "id": "prof",
+      "label": "application-prod.yml",
+      "sub": "sobrescrituras de prod"
+    },
+    {
+      "id": "envs",
+      "label": "Variables de entorno",
+      "sub": "secretos, por entorno"
+    },
+    {
+      "id": "bind",
+      "label": "@ConfigurationProperties",
+      "sub": "vincula + valida"
+    },
+    {
+      "id": "beans",
+      "label": "@Profile(\"prod\") beans",
+      "sub": "solo en prod"
+    }
+  ],
+  "steps": [
+    {
+      "from": "launch",
+      "to": "base",
+      "label": "carga el archivo base",
+      "text": "El despliegue define una variable. Spring Boot primero carga application.yml: los valores que comparten todos los entornos."
+    },
+    {
+      "from": "base",
+      "to": "prof",
+      "label": "superpone el archivo del profile",
+      "text": "Luego application-prod.yml. Solo las llaves que define reemplazan los valores base; todo lo demás se mantiene."
+    },
+    {
+      "from": "prof",
+      "to": "envs",
+      "label": "el entorno gana a los archivos",
+      "text": "Las variables de entorno están más arriba en el orden. Los secretos como contraseñas de BD y llaves de API vienen de aquí (o de un gestor de secretos), nunca del repo."
+    },
+    {
+      "from": "envs",
+      "to": "bind",
+      "label": "vincula a records tipados",
+      "text": "Los valores combinados se vinculan a tus records @ConfigurationProperties: '2s' se vuelve un Duration, la URL un URI, y @Validated verifica las reglas."
+    },
+    {
+      "from": "bind",
+      "to": "launch",
+      "label": "¿inválido? falla rápido",
+      "text": "Una llave de API faltante o una URL mala detiene el arranque con un mensaje claro. Mucho mejor que un NullPointerException en el primer pago."
+    },
+    {
+      "from": "bind",
+      "to": "beans",
+      "label": "activa beans del profile",
+      "text": "Se crean los beans marcados @Profile(\"prod\"); los @Profile(\"dev\") se omiten. Por ejemplo: el enviador de correo real en prod, un logger de consola en dev."
+    }
+  ]
+}

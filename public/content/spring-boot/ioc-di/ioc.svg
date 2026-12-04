@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" font-family="Inter, system-ui, sans-serif">
+  <title>Without IoC every class creates its dependencies with new; with IoC the Spring container creates the beans and injects them</title>
+  <defs>
+    <marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e5534b"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <style>
+    .l, .r, .note { opacity: 0; animation: in .45s ease-out forwards; }
+    .n { fill: #fff; font-size: 12.5px; font-weight: 800; }
+    .c { fill: #ffb3ad; font-size: 10px; font-family: 'JetBrains Mono', monospace; }
+    .new { fill: #e5534b; font-size: 11px; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+    .chip { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; font-family: 'JetBrains Mono', monospace; }
+    .inj { fill: #3fb950; font-size: 10.5px; font-weight: 700; }
+    .h { font-size: 14px; font-weight: 800; text-anchor: middle; }
+    .s { fill: #c9d1e3; font-size: 11.5px; text-anchor: middle; }
+    @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .l, .r, .note { animation: none; opacity: 1; } }
+  </style>
+  <rect width="680" height="400" rx="16" fill="#151b27"/>
+  <text x="340" y="34" fill="#e4e7ee" font-size="17" font-weight="800" text-anchor="middle">Who creates the objects?</text>
+  <text x="175" y="72" class="h" fill="#e5534b">Without IoC: you do</text>
+  <text x="513" y="72" class="h" fill="#3fb950">With IoC: the container does</text>
+  <rect x="360" y="82" width="306" height="240" rx="12" fill="none" stroke="#3a4560" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="372" y="102" fill="#98a1b3" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">ApplicationContext</text>
+  <g class="l" style="animation-delay:0.20s"><rect x="34" y="92" width="282" height="44" rx="8" fill="#1d2433" stroke="#e5534b" stroke-width="1.4"/><text x="46" y="110" class="n">OrderController</text><text x="46" y="127" class="c">service = new OrderService();</text></g><g class="l" style="animation-delay:0.40s"><line x1="175" y1="136" x2="175" y2="154" stroke="#e5534b" stroke-width="2" marker-end="url(#red)"/><text x="184" y="149" class="new">new</text></g><g class="l" style="animation-delay:0.55s"><rect x="34" y="158" width="282" height="44" rx="8" fill="#1d2433" stroke="#e5534b" stroke-width="1.4"/><text x="46" y="176" class="n">OrderService</text><text x="46" y="193" class="c">repo = new JdbcOrderRepository();</text></g><g class="l" style="animation-delay:0.75s"><line x1="175" y1="202" x2="175" y2="220" stroke="#e5534b" stroke-width="2" marker-end="url(#red)"/><text x="184" y="215" class="new">new</text></g><g class="l" style="animation-delay:0.90s"><rect x="34" y="224" width="282" height="44" rx="8" fill="#1d2433" stroke="#e5534b" stroke-width="1.4"/><text x="46" y="242" class="n">JdbcOrderRepository</text><text x="46" y="259" class="c">ds = new DataSource(url, user, pw);</text></g><g class="l" style="animation-delay:1.10s"><line x1="175" y1="268" x2="175" y2="286" stroke="#e5534b" stroke-width="2" marker-end="url(#red)"/><text x="184" y="281" class="new">new</text></g><g class="l" style="animation-delay:1.25s"><rect x="34" y="290" width="282" height="44" rx="8" fill="#1d2433" stroke="#e5534b" stroke-width="1.4"/><text x="46" y="308" class="n">DataSource</text><text x="46" y="325" class="c">url = &quot;jdbc:postgresql://prod…&quot;</text></g>
+  <g class="r" style="animation-delay:2.0s"><rect x="388" y="274" width="250" height="34" rx="17" fill="#173326" stroke="#1a9d5b" stroke-width="1.6"/><text x="513" y="295" class="chip">DataSource</text></g><g class="r" style="animation-delay:2.4s"><line x1="513" y1="274" x2="513" y2="254" stroke="#3fb950" stroke-width="2" marker-end="url(#green)"/><text x="522" y="268" class="inj">inject</text></g><g class="r" style="animation-delay:2.7s"><rect x="388" y="218" width="250" height="34" rx="17" fill="#173326" stroke="#1a9d5b" stroke-width="1.6"/><text x="513" y="239" class="chip">OrderRepository(DataSource)</text></g><g class="r" style="animation-delay:3.1s"><line x1="513" y1="218" x2="513" y2="198" stroke="#3fb950" stroke-width="2" marker-end="url(#green)"/><text x="522" y="212" class="inj">inject</text></g><g class="r" style="animation-delay:3.4s"><rect x="388" y="162" width="250" height="34" rx="17" fill="#173326" stroke="#1a9d5b" stroke-width="1.6"/><text x="513" y="183" class="chip">OrderService(OrderRepository)</text></g><g class="r" style="animation-delay:3.8s"><line x1="513" y1="162" x2="513" y2="142" stroke="#3fb950" stroke-width="2" marker-end="url(#green)"/><text x="522" y="156" class="inj">inject</text></g><g class="r" style="animation-delay:4.1s"><rect x="388" y="106" width="250" height="34" rx="17" fill="#173326" stroke="#1a9d5b" stroke-width="1.6"/><text x="513" y="127" class="chip">OrderController(OrderService)</text></g>
+  <g class="note" style="animation-delay:1.6s"><text x="175" y="352" class="s">Every class builds its own dependencies:</text>
+  <text x="175" y="370" class="s" style="fill:#ffb3ad">hard to test, hard to change</text></g>
+  <g class="note" style="animation-delay:4.6s"><text x="513" y="336" class="s">Classes only declare what they need;</text>
+  <text x="513" y="354" class="s">Spring creates them in order and</text>
+  <text x="513" y="372" class="s" style="fill:#7ee2a8">connects them through constructors</text></g>
+</svg>

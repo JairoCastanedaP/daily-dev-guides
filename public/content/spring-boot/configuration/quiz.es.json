@@ -1,0 +1,125 @@
+{
+  "title": "Configuración y profiles",
+  "questions": [
+    {
+      "id": 1,
+      "question": "application.yml dice server.port: 8080 y el entorno tiene SERVER_PORT=9000. ¿Qué puerto se usa?",
+      "options": [
+        "8080",
+        "9000",
+        "Ambos",
+        "La app falla"
+      ],
+      "answer": 1,
+      "explanation": "Las variables de entorno tienen más precedencia que los archivos dentro del jar, así operaciones puede cambiar valores sin recompilar."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué archivo se carga cuando el profile 'prod' está activo?",
+      "options": [
+        "Solo application-prod.yml",
+        "application.yml, y luego application-prod.yml encima",
+        "Solo application.yml",
+        "prod.properties"
+      ],
+      "answer": 1,
+      "explanation": "El archivo del profile sobrescribe solo las llaves que define; el resto viene del archivo base."
+    },
+    {
+      "id": 3,
+      "question": "¿Cómo activas un profile?",
+      "options": [
+        "SPRING_PROFILES_ACTIVE=prod o --spring.profiles.active=prod",
+        "Renombrando el jar",
+        "Con @Profile en el método main",
+        "Editando el pom.xml"
+      ],
+      "answer": 0,
+      "explanation": "Normalmente la plataforma de despliegue define la variable; el mismo jar corre en todos los entornos."
+    },
+    {
+      "id": 4,
+      "question": "¿Por qué preferir @ConfigurationProperties en lugar de muchos campos @Value?",
+      "options": [
+        "Agrupación tipada, validación, autocompletado en el IDE y pruebas fáciles",
+        "@Value no funciona",
+        "Es más rápido en ejecución",
+        "Cifra los valores"
+      ],
+      "answer": 0,
+      "explanation": "Un record como RatesProperties(URI baseUrl, Duration timeout) documenta todo el bloque de configuración en un lugar."
+    },
+    {
+      "id": 5,
+      "question": "¿Dónde debería vivir la contraseña de la base de datos de producción?",
+      "options": [
+        "En application-prod.yml en Git",
+        "En una variable de entorno o un gestor de secretos",
+        "Escrita en un @Bean",
+        "En el README"
+      ],
+      "answer": 1,
+      "explanation": "Los secretos nunca van en el repositorio. El YAML puede referenciarlos: password: ${DB_PASSWORD}."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué variable de entorno se vincula a app.rates.base-url?",
+      "options": [
+        "APP_RATES_BASEURL",
+        "app-rates-base-url",
+        "APP.RATES.BASE-URL",
+        "Ninguna, las variables de entorno no pueden"
+      ],
+      "answer": 0,
+      "explanation": "Relaxed binding: los puntos se vuelven guiones bajos, los guiones se eliminan, todo en mayúsculas."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué te da @Validated en una clase @ConfigurationProperties?",
+      "options": [
+        "La app falla al arrancar si un valor rompe una regla (@NotNull, @Min…)",
+        "Propiedades cifradas",
+        "Recarga en caliente",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "Falla rápido: un error de configuración se detecta al desplegar, no en la primera petición."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué hace @Profile(\"dev\") en un @Bean?",
+      "options": [
+        "El bean existe solo cuando el profile 'dev' está activo",
+        "Registra en modo debug",
+        "Hace el bean más rápido",
+        "Renombra el bean"
+      ],
+      "answer": 0,
+      "explanation": "Uso típico: un enviador de correo falso en dev y el real en prod."
+    },
+    {
+      "id": 9,
+      "question": "¿Cuál es una señal de abuso de profiles?",
+      "options": [
+        "Chequeos if (env.acceptsProfiles(\"prod\")) dispersos en la lógica de negocio",
+        "Tener un profile dev y uno prod",
+        "Usar variables de entorno",
+        "Usar application.yml"
+      ],
+      "answer": 0,
+      "explanation": "El código debe depender de valores de configuración o de beans, no del nombre del entorno."
+    },
+    {
+      "id": 10,
+      "question": "Tu portátil necesita una URL de BD distinta. ¿Dónde la pones sin tocar los archivos compartidos?",
+      "options": [
+        "En un archivo ignorado por git como application-local.yml con el profile 'local', o en variables de entorno",
+        "En application.yml y hacer commit",
+        "En el código Java",
+        "Es imposible"
+      ],
+      "answer": 0,
+      "explanation": "Mantén los ajustes personales fuera del repositorio para que no se filtren a otros desarrolladores o entornos."
+    }
+  ]
+}

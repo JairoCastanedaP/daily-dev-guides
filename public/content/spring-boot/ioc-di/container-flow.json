@@ -1,0 +1,74 @@
+{
+  "title": "What the container does when the app starts",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "main",
+      "label": "SpringApplication.run()",
+      "sub": "your main method"
+    },
+    {
+      "id": "scan",
+      "label": "Component scan",
+      "sub": "@Component, @Service, @Bean…"
+    },
+    {
+      "id": "defs",
+      "label": "Bean definitions",
+      "sub": "the recipes"
+    },
+    {
+      "id": "factory",
+      "label": "Bean factory",
+      "sub": "creates + injects"
+    },
+    {
+      "id": "post",
+      "label": "BeanPostProcessors",
+      "sub": "wrap with proxies"
+    },
+    {
+      "id": "ready",
+      "label": "Context ready",
+      "sub": "beans in use"
+    }
+  ],
+  "steps": [
+    {
+      "from": "main",
+      "to": "scan",
+      "label": "scan the base package",
+      "text": "The app starts and Spring scans your package (and its subpackages) looking for classes annotated with @Component, @Service, @Repository, @Controller and @Configuration."
+    },
+    {
+      "from": "scan",
+      "to": "defs",
+      "label": "register recipes",
+      "text": "It doesn't create objects yet. It registers a BEAN DEFINITION for each one: the class, its scope, its dependencies. @Bean methods add definitions too."
+    },
+    {
+      "from": "defs",
+      "to": "factory",
+      "label": "create in dependency order",
+      "text": "Now it builds the singletons. To create OrderService it first needs OrderRepository, so it creates that one first. For each bean: constructor with its dependencies, then @PostConstruct methods."
+    },
+    {
+      "from": "factory",
+      "to": "post",
+      "label": "maybe wrap it",
+      "text": "Post-processors inspect every bean. If it has @Transactional, @Async or @Cacheable, they return a PROXY instead of the bean. The proxy is what gets injected."
+    },
+    {
+      "from": "post",
+      "to": "ready",
+      "label": "all singletons ready",
+      "text": "The context is refreshed, the web server starts and your beans serve requests. If anything failed (missing bean, circular dependency), the app fails HERE, at startup, not at 3 a.m."
+    },
+    {
+      "from": "ready",
+      "to": "main",
+      "label": "shutdown → @PreDestroy",
+      "text": "On shutdown the container calls @PreDestroy methods and closes resources such as connection pools. The container owns the whole life cycle."
+    }
+  ]
+}

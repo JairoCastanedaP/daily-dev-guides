@@ -1,0 +1,74 @@
+{
+  "title": "Lo que hace el contenedor cuando arranca la app",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "main",
+      "label": "SpringApplication.run()",
+      "sub": "tu método main"
+    },
+    {
+      "id": "scan",
+      "label": "Escaneo de componentes",
+      "sub": "@Component, @Service, @Bean…"
+    },
+    {
+      "id": "defs",
+      "label": "Definiciones de beans",
+      "sub": "las recetas"
+    },
+    {
+      "id": "factory",
+      "label": "Fábrica de beans",
+      "sub": "crea + inyecta"
+    },
+    {
+      "id": "post",
+      "label": "BeanPostProcessors",
+      "sub": "envuelven con proxies"
+    },
+    {
+      "id": "ready",
+      "label": "Contexto listo",
+      "sub": "beans en uso"
+    }
+  ],
+  "steps": [
+    {
+      "from": "main",
+      "to": "scan",
+      "label": "escanea el paquete base",
+      "text": "La app arranca y Spring escanea tu paquete (y sus subpaquetes) buscando clases anotadas con @Component, @Service, @Repository, @Controller y @Configuration."
+    },
+    {
+      "from": "scan",
+      "to": "defs",
+      "label": "registra recetas",
+      "text": "Todavía no crea objetos. Registra una DEFINICIÓN DE BEAN para cada uno: la clase, su scope, sus dependencias. Los métodos @Bean también agregan definiciones."
+    },
+    {
+      "from": "defs",
+      "to": "factory",
+      "label": "crea en orden de dependencias",
+      "text": "Ahora construye los singletons. Para crear OrderService primero necesita OrderRepository, así que crea ese primero. Para cada bean: constructor con sus dependencias y luego los métodos @PostConstruct."
+    },
+    {
+      "from": "factory",
+      "to": "post",
+      "label": "tal vez lo envuelve",
+      "text": "Los post-procesadores inspeccionan cada bean. Si tiene @Transactional, @Async o @Cacheable, devuelven un PROXY en lugar del bean. El proxy es lo que se inyecta."
+    },
+    {
+      "from": "post",
+      "to": "ready",
+      "label": "todos los singletons listos",
+      "text": "El contexto se refresca, el servidor web arranca y tus beans atienden peticiones. Si algo falló (bean faltante, dependencia circular), la app falla AQUÍ, al arrancar, no a las 3 a. m."
+    },
+    {
+      "from": "ready",
+      "to": "main",
+      "label": "apagado → @PreDestroy",
+      "text": "Al apagarse, el contenedor llama a los métodos @PreDestroy y cierra recursos como los pools de conexiones. El contenedor es dueño de todo el ciclo de vida."
+    }
+  ]
+}

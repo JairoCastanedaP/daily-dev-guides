@@ -1,0 +1,152 @@
+{
+  "title": "Anatomía de una auto-configuración (tu propio starter)",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "imports",
+      "name": "AutoConfiguration.imports",
+      "kind": "client",
+      "x": 20,
+      "y": 330,
+      "fields": [
+        "com.acme.AuditAutoConfiguration"
+      ]
+    },
+    {
+      "id": "auto",
+      "name": "AuditAutoConfiguration",
+      "x": 20,
+      "y": 170,
+      "methods": [
+        "+ auditClient(props): AuditClient"
+      ]
+    },
+    {
+      "id": "props",
+      "name": "AuditProperties",
+      "x": 520,
+      "y": 170,
+      "fields": [
+        "- url: URI",
+        "- enabled: boolean"
+      ]
+    },
+    {
+      "id": "impl",
+      "name": "HttpAuditClient",
+      "x": 300,
+      "y": 170,
+      "fields": [
+        "- props: AuditProperties"
+      ],
+      "methods": [
+        "+ record(event)"
+      ]
+    },
+    {
+      "id": "svc",
+      "name": "AuditClient",
+      "kind": "interface",
+      "x": 300,
+      "y": 20,
+      "methods": [
+        "+ record(event)"
+      ]
+    },
+    {
+      "id": "app",
+      "name": "CheckoutService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "fields": [
+        "- audit: AuditClient"
+      ],
+      "methods": [
+        "+ checkout()"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "imports",
+      "to": "auto",
+      "type": "uses",
+      "label": "lista"
+    },
+    {
+      "from": "auto",
+      "to": "impl",
+      "type": "creates"
+    },
+    {
+      "from": "impl",
+      "to": "svc",
+      "type": "implements"
+    },
+    {
+      "from": "impl",
+      "to": "props",
+      "type": "association"
+    },
+    {
+      "from": "app",
+      "to": "svc",
+      "type": "association",
+      "label": "inyectado"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "imports"
+      ],
+      "links": [],
+      "text": "Un jar starter incluye un archivo de texto en META-INF/spring/ que lista sus clases de auto-configuración. Así Boot las descubre: sin escaneo de componentes.",
+      "code": "# META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports\ncom.acme.audit.AuditAutoConfiguration"
+    },
+    {
+      "focus": [
+        "auto"
+      ],
+      "links": [
+        "imports>auto"
+      ],
+      "text": "La auto-configuración es una clase de configuración normal, protegida por condiciones. Solo aplica si la librería está presente y la función habilitada.",
+      "code": "@AutoConfiguration\n@ConditionalOnClass(RestClient.class)\n@ConditionalOnProperty(prefix = \"acme.audit\", name = \"enabled\", matchIfMissing = true)\n@EnableConfigurationProperties(AuditProperties.class)\npublic class AuditAutoConfiguration { … }"
+    },
+    {
+      "focus": [
+        "props"
+      ],
+      "links": [],
+      "text": "Sus ajustes vienen de application.yml mediante una clase de propiedades tipada. El usuario configura el starter sin escribir Java.",
+      "code": "@ConfigurationProperties(\"acme.audit\")\npublic record AuditProperties(URI url, boolean enabled) { }\n\n# application.yml\nacme.audit.url: https://audit.acme.com"
+    },
+    {
+      "focus": [
+        "auto",
+        "impl",
+        "svc"
+      ],
+      "links": [
+        "auto>impl",
+        "impl>svc",
+        "impl>props"
+      ],
+      "text": "Crea el bean por defecto SOLO SI el usuario no definió uno: @ConditionalOnMissingBean. Esta es la clave de 'valores por defecto razonables que puedes sobrescribir'.",
+      "code": "@Bean\n@ConditionalOnMissingBean\nAuditClient auditClient(AuditProperties props, RestClient.Builder builder) {\n    return new HttpAuditClient(props, builder);\n}"
+    },
+    {
+      "focus": [
+        "app",
+        "svc"
+      ],
+      "links": [
+        "app>svc"
+      ],
+      "text": "La aplicación solo agrega la dependencia e inyecta AuditClient. Si necesita algo distinto, declara su propio bean AuditClient y el de por defecto se retira."
+    }
+  ]
+}

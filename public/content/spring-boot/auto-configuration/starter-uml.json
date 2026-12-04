@@ -1,0 +1,152 @@
+{
+  "title": "Anatomy of an auto-configuration (your own starter)",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "imports",
+      "name": "AutoConfiguration.imports",
+      "kind": "client",
+      "x": 20,
+      "y": 330,
+      "fields": [
+        "com.acme.AuditAutoConfiguration"
+      ]
+    },
+    {
+      "id": "auto",
+      "name": "AuditAutoConfiguration",
+      "x": 20,
+      "y": 170,
+      "methods": [
+        "+ auditClient(props): AuditClient"
+      ]
+    },
+    {
+      "id": "props",
+      "name": "AuditProperties",
+      "x": 520,
+      "y": 170,
+      "fields": [
+        "- url: URI",
+        "- enabled: boolean"
+      ]
+    },
+    {
+      "id": "impl",
+      "name": "HttpAuditClient",
+      "x": 300,
+      "y": 170,
+      "fields": [
+        "- props: AuditProperties"
+      ],
+      "methods": [
+        "+ record(event)"
+      ]
+    },
+    {
+      "id": "svc",
+      "name": "AuditClient",
+      "kind": "interface",
+      "x": 300,
+      "y": 20,
+      "methods": [
+        "+ record(event)"
+      ]
+    },
+    {
+      "id": "app",
+      "name": "CheckoutService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "fields": [
+        "- audit: AuditClient"
+      ],
+      "methods": [
+        "+ checkout()"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "imports",
+      "to": "auto",
+      "type": "uses",
+      "label": "lists"
+    },
+    {
+      "from": "auto",
+      "to": "impl",
+      "type": "creates"
+    },
+    {
+      "from": "impl",
+      "to": "svc",
+      "type": "implements"
+    },
+    {
+      "from": "impl",
+      "to": "props",
+      "type": "association"
+    },
+    {
+      "from": "app",
+      "to": "svc",
+      "type": "association",
+      "label": "injected"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "imports"
+      ],
+      "links": [],
+      "text": "A starter jar ships a text file in META-INF/spring/ that lists its auto-configuration classes. That's how Boot discovers them: no component scan needed.",
+      "code": "# META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports\ncom.acme.audit.AuditAutoConfiguration"
+    },
+    {
+      "focus": [
+        "auto"
+      ],
+      "links": [
+        "imports>auto"
+      ],
+      "text": "The auto-configuration is a normal configuration class, guarded by conditions. It only applies if the library is present and the feature is enabled.",
+      "code": "@AutoConfiguration\n@ConditionalOnClass(RestClient.class)\n@ConditionalOnProperty(prefix = \"acme.audit\", name = \"enabled\", matchIfMissing = true)\n@EnableConfigurationProperties(AuditProperties.class)\npublic class AuditAutoConfiguration { … }"
+    },
+    {
+      "focus": [
+        "props"
+      ],
+      "links": [],
+      "text": "Its settings come from application.yml through a typed properties class. The user configures the starter without writing Java.",
+      "code": "@ConfigurationProperties(\"acme.audit\")\npublic record AuditProperties(URI url, boolean enabled) { }\n\n# application.yml\nacme.audit.url: https://audit.acme.com"
+    },
+    {
+      "focus": [
+        "auto",
+        "impl",
+        "svc"
+      ],
+      "links": [
+        "auto>impl",
+        "impl>svc",
+        "impl>props"
+      ],
+      "text": "It creates the default bean ONLY IF the user hasn't defined one: @ConditionalOnMissingBean. This is the key to 'sensible defaults you can override'.",
+      "code": "@Bean\n@ConditionalOnMissingBean\nAuditClient auditClient(AuditProperties props, RestClient.Builder builder) {\n    return new HttpAuditClient(props, builder);\n}"
+    },
+    {
+      "focus": [
+        "app",
+        "svc"
+      ],
+      "links": [
+        "app>svc"
+      ],
+      "text": "The application just adds the dependency and injects AuditClient. If it needs something different, it declares its own AuditClient bean and the default backs off."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "fix": [
+    {
+      "id": "cfg-f1",
+      "wrong": "The same jar run in every environment.",
+      "correct": [
+        "The same jar runs in every environment."
+      ],
+      "explanation": "'The same jar' is singular: runs.",
+      "explanationEs": "'The same jar' es singular: runs.",
+      "sub": 0
+    },
+    {
+      "id": "cfg-f2",
+      "wrong": "Environment variables overrides the values in the file.",
+      "correct": [
+        "Environment variables override the values in the file."
+      ],
+      "explanation": "'Environment variables' is plural: override.",
+      "explanationEs": "'Environment variables' es plural: override.",
+      "sub": 0
+    },
+    {
+      "id": "cfg-f3",
+      "wrong": "We should never to commit passwords.",
+      "correct": [
+        "We should never commit passwords."
+      ],
+      "explanation": "After 'should', use the verb without 'to'.",
+      "explanationEs": "Después de 'should' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "cfg-f4",
+      "wrong": "Which profile is active in staging.",
+      "correct": [
+        "Which profile is active in staging?"
+      ],
+      "explanation": "A question ends with a question mark.",
+      "explanationEs": "Una pregunta termina con signo de interrogación.",
+      "sub": 2
+    },
+    {
+      "id": "cfg-f5",
+      "wrong": "The app didn't started because the URL was missing.",
+      "correct": [
+        "The app didn't start because the URL was missing."
+      ],
+      "explanation": "After 'didn't', use the base form: start.",
+      "explanationEs": "Después de 'didn't' se usa la forma base: start.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "cfg-g1",
+      "title": "Report a leaked secret",
+      "titleEs": "Reporta un secreto filtrado",
+      "sub": 1,
+      "situation": "You found a database password in application-prod.yml in the repository. Write a short message to your team: what you found, why it's a problem, what you already did and what you propose.",
+      "situationEs": "Encontraste una contraseña de base de datos en application-prod.yml en el repositorio. Escribe un mensaje corto a tu equipo: qué encontraste, por qué es un problema, qué ya hiciste y qué propones.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Say what you found",
+          "labelEs": "Di qué encontraste",
+          "keywords": [
+            "password",
+            "found"
+          ]
+        },
+        {
+          "label": "Explain the risk",
+          "labelEs": "Explica el riesgo",
+          "keywords": [
+            "anyone",
+            "access",
+            "risk",
+            "leak",
+            "compromised"
+          ]
+        },
+        {
+          "label": "Mention rotation",
+          "labelEs": "Menciona la rotación",
+          "keywords": [
+            "rotate",
+            "rotated",
+            "change the password",
+            "changed"
+          ]
+        },
+        {
+          "label": "Propose env vars or a secret manager",
+          "labelEs": "Propón variables de entorno o un gestor de secretos",
+          "keywords": [
+            "environment variable",
+            "secret manager",
+            "vault"
+          ]
+        },
+        {
+          "label": "Suggest prevention",
+          "labelEs": "Sugiere prevención",
+          "keywords": [
+            "scanner",
+            "pipeline",
+            "review",
+            "check"
+          ]
+        }
+      ],
+      "model": "Hi team, I found the production database password in application-prod.yml. It has been in the repository for months, so anyone with access to the code could read it, and we have to assume it's compromised.\n\nI already asked the DBA to rotate the password. I also opened a pull request that replaces the value with ${DB_PASSWORD}, which comes from the secret manager in production.\n\nTo prevent this, I propose adding a secret scanner to the pipeline so a pull request with a password fails the build. Happy to discuss it in the stand-up."
+    }
+  ]
+}

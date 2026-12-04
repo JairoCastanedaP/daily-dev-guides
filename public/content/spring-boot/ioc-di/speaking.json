@@ -1,0 +1,29 @@
+{
+  "medium": [
+    {
+      "id": "ioc-m1",
+      "sub": 0,
+      "en": "In Spring, our classes don't create their dependencies. The order service just asks for a repository and a payment gateway in its constructor, and the container creates them and passes them in. That's what we call inversion of control.",
+      "es": "En Spring, nuestras clases no crean sus dependencias. El servicio de órdenes solo pide un repositorio y una pasarela de pago en su constructor, y el contenedor los crea y se los pasa. Eso es lo que llamamos inversión de control."
+    },
+    {
+      "id": "ioc-m2",
+      "sub": 2,
+      "en": "The app doesn't start because Spring found two beans that implement the payment gateway, and it doesn't know which one to inject. I marked the Stripe one as primary, and the refund service uses a qualifier to get PayPal.",
+      "es": "La app no arranca porque Spring encontró dos beans que implementan la pasarela de pago, y no sabe cuál inyectar. Marqué el de Stripe como primario, y el servicio de reembolsos usa un qualifier para obtener PayPal."
+    }
+  ],
+  "hard": [
+    {
+      "id": "ioc-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The shopping cart that mixed users",
+      "titleEs": "El carrito que mezclaba usuarios",
+      "en": "A few months ago, some customers saw products from other people's carts. It only happened under heavy load, so it was very hard to reproduce.\n\nThe cause was a single line. The cart service was a normal Spring bean, which means a singleton: one instance shared by every request. Someone had stored the current user in a field of that service. When two requests arrived at the same time, the second one overwrote the field, and the first request continued with the wrong user.\n\nWe fixed it by passing the user as a method parameter, so each request has its own value. Then we reviewed every service and found two more fields like that. Now our code review checklist has a simple rule: singleton beans must be stateless, and their fields should be final dependencies, never data about the current request.",
+      "es": "Hace unos meses, algunos clientes vieron productos de los carritos de otras personas. Solo pasaba con mucha carga, así que era muy difícil de reproducir.\n\nLa causa era una sola línea. El servicio del carrito era un bean normal de Spring, es decir, un singleton: una instancia compartida por todas las peticiones. Alguien había guardado el usuario actual en un campo de ese servicio. Cuando llegaban dos peticiones al mismo tiempo, la segunda sobrescribía el campo, y la primera petición continuaba con el usuario equivocado.\n\nLo arreglamos pasando el usuario como parámetro del método, para que cada petición tenga su propio valor. Luego revisamos todos los servicios y encontramos dos campos más así. Ahora nuestra lista de code review tiene una regla simple: los beans singleton deben ser sin estado, y sus campos deben ser dependencias final, nunca datos de la petición actual."
+    }
+  ]
+}

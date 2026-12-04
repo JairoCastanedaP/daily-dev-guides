@@ -1,0 +1,29 @@
+{
+  "medium": [
+    {
+      "id": "cfg-m1",
+      "sub": 0,
+      "en": "We build the jar once and run the same jar in every environment. Only the configuration changes. The shared values are in the main file, each profile overrides a few of them, and the secrets come from environment variables.",
+      "es": "Construimos el jar una vez y corremos el mismo jar en todos los entornos. Solo cambia la configuración. Los valores compartidos están en el archivo principal, cada profile sobrescribe algunos, y los secretos vienen de variables de entorno."
+    },
+    {
+      "id": "cfg-m2",
+      "sub": 2,
+      "en": "I changed the timeout in the file, but nothing happened. It turns out the value is being overridden by an environment variable in the deployment. The environment always wins over the files inside the jar.",
+      "es": "Cambié el timeout en el archivo, pero no pasó nada. Resulta que el valor está siendo sobrescrito por una variable de entorno en el despliegue. El entorno siempre gana sobre los archivos dentro del jar."
+    }
+  ],
+  "hard": [
+    {
+      "id": "cfg-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The key in the repository",
+      "titleEs": "La llave en el repositorio",
+      "en": "During a security review, we found a real payment API key in the production configuration file. It had been in the repository for two years, so anyone with access to the code could see it.\n\nFirst, we rotated the key with the provider, because we had to assume it was compromised. Then we removed it from the file and replaced it with a placeholder that reads an environment variable. In production, the value now comes from the cloud secret manager.\n\nWe also made two changes to prevent it from happening again. We added a secret scanner to the pipeline, so a pull request with a key fails the build. And we moved the payment settings to a validated properties record, so if the key is missing, the app refuses to start with a clear message instead of failing on the first payment.",
+      "es": "Durante una revisión de seguridad, encontramos una llave real de la API de pagos en el archivo de configuración de producción. Había estado en el repositorio dos años, así que cualquiera con acceso al código podía verla.\n\nPrimero, rotamos la llave con el proveedor, porque teníamos que asumir que estaba comprometida. Luego la quitamos del archivo y la reemplazamos con un marcador que lee una variable de entorno. En producción, el valor ahora viene del gestor de secretos de la nube.\n\nTambién hicimos dos cambios para evitar que vuelva a pasar. Agregamos un escáner de secretos al pipeline, así un pull request con una llave hace fallar el build. Y movimos los ajustes de pagos a un record de propiedades validado, así si falta la llave, la app se niega a arrancar con un mensaje claro en lugar de fallar en el primer pago."
+    }
+  ]
+}

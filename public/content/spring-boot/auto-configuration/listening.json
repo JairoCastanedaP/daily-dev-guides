@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "ac-l1",
+      "textId": "ac-m1",
+      "questions": [
+        {
+          "q": "What does Spring Boot look at to configure beans?",
+          "options": [
+            "The database",
+            "The classpath",
+            "The internet",
+            "The README"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens if we define our own bean?",
+          "options": [
+            "The app fails",
+            "Boot's default backs off",
+            "Both are used",
+            "Boot deletes ours"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ac-l2",
+      "textId": "ac-m2",
+      "questions": [
+        {
+          "q": "Which module doesn't start?",
+          "options": [
+            "The web module",
+            "The batch module",
+            "The security module",
+            "The test module"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the proposed fix?",
+          "options": [
+            "Add a database",
+            "Exclude the data source auto-configuration",
+            "Remove Spring Boot",
+            "Restart"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ac-l3",
+      "textId": "ac-h1",
+      "questions": [
+        {
+          "q": "What problem did the twelve services have?",
+          "options": [
+            "They were too slow",
+            "Each team copied a slightly different configuration",
+            "They had no audit",
+            "They used different languages"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When does the starter create the client?",
+          "options": [
+            "Always",
+            "Only if the service hasn't defined one",
+            "Only in tests",
+            "Only on Mondays"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did the team with a different retry policy do?",
+          "options": [
+            "Forked the starter",
+            "Declared its own bean",
+            "Stopped using audit",
+            "Changed the database"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

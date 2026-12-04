@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "ioc-l1",
+      "textId": "ioc-m1",
+      "questions": [
+        {
+          "q": "What does the order service ask for in its constructor?",
+          "options": [
+            "A database URL",
+            "A repository and a payment gateway",
+            "A user",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Who creates the dependencies?",
+          "options": [
+            "The order service",
+            "The developer in the main method",
+            "The container",
+            "The controller"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "ioc-l2",
+      "textId": "ioc-m2",
+      "questions": [
+        {
+          "q": "Why doesn't the app start?",
+          "options": [
+            "The database is down",
+            "There are two payment gateway beans",
+            "A port is busy",
+            "A test failed"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How does the refund service get PayPal?",
+          "options": [
+            "With a qualifier",
+            "With new",
+            "With @Primary",
+            "With a setter"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "ioc-l3",
+      "textId": "ioc-h1",
+      "questions": [
+        {
+          "q": "What did some customers see?",
+          "options": [
+            "Wrong prices",
+            "Products from other people's carts",
+            "An error page",
+            "Empty carts"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where was the current user stored?",
+          "options": [
+            "In the database",
+            "In a field of a singleton service",
+            "In a cookie",
+            "In a local variable"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the new code review rule?",
+          "options": [
+            "Use static methods",
+            "Singleton beans must be stateless",
+            "Always use prototype scope",
+            "Never use services"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

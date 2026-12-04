@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "property",
+      "back": "A named configuration value, like server.port",
+      "example": "Set the property in application.yml."
+    },
+    {
+      "front": "profile",
+      "back": "A named set of configuration for one environment",
+      "example": "The prod profile uses the real database."
+    },
+    {
+      "front": "precedence",
+      "back": "The order that decides which value wins",
+      "example": "Environment variables have higher precedence."
+    },
+    {
+      "front": "to override",
+      "back": "To replace a value with a new one",
+      "example": "The profile file overrides the port."
+    },
+    {
+      "front": "to bind",
+      "back": "To copy configuration values into a typed object",
+      "example": "Spring binds the properties to a record."
+    },
+    {
+      "front": "secret",
+      "back": "A sensitive value such as a password or an API key",
+      "example": "Secrets never go in Git."
+    },
+    {
+      "front": "fail fast",
+      "back": "To stop immediately when something is wrong",
+      "example": "Validation makes the app fail fast."
+    },
+    {
+      "front": "environment",
+      "back": "A place where the app runs: dev, staging, prod",
+      "example": "Each environment has its own database."
+    }
+  ]
+}

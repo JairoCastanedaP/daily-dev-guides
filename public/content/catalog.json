@@ -632,34 +632,55 @@
           "id": "ioc-di",
           "title": "IoC & Dependency Injection",
           "summary": "Beans, @Component, @Bean, scopes and @Qualifier.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "IoC e inyección de dependencias",
             "summary": "Beans, @Component, @Bean, scopes y @Qualifier."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "auto-configuration",
           "title": "Auto-configuration & Starters",
           "summary": "What really happens when the app starts.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Auto-configuración y starters",
             "summary": "Qué pasa realmente cuando arranca la app."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "configuration",
           "title": "Configuration & Profiles",
           "summary": "application.yml, profiles and @ConfigurationProperties.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Configuración y profiles",
             "summary": "application.yml, profiles y @ConfigurationProperties."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "spring-data-jpa",

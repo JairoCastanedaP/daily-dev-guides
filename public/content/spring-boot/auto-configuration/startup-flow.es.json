@@ -1,0 +1,74 @@
+{
+  "title": "De main() a \"Started in 2.1 seconds\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "main",
+      "label": "main()",
+      "sub": "SpringApplication.run(App.class)"
+    },
+    {
+      "id": "env",
+      "label": "Environment",
+      "sub": "propiedades + profiles"
+    },
+    {
+      "id": "user",
+      "label": "Tus beans",
+      "sub": "escaneo + @Bean"
+    },
+    {
+      "id": "imports",
+      "label": "AutoConfiguration.imports",
+      "sub": "~150 candidatas"
+    },
+    {
+      "id": "cond",
+      "label": "Chequeos @Conditional",
+      "sub": "¿clase? ¿bean? ¿propiedad?"
+    },
+    {
+      "id": "server",
+      "label": "Tomcat embebido",
+      "sub": "puerto 8080"
+    }
+  ],
+  "steps": [
+    {
+      "from": "main",
+      "to": "env",
+      "label": "prepara el entorno",
+      "text": "run() primero construye el Environment: application.yml, archivos de profile, variables de entorno y argumentos de línea de comandos. Las condiciones lo leerán."
+    },
+    {
+      "from": "env",
+      "to": "user",
+      "label": "TU configuración primero",
+      "text": "El escaneo registra tus clases y tus métodos @Bean. Se procesan ANTES que la auto-configuración, para que Boot pueda ver lo que ya definiste."
+    },
+    {
+      "from": "user",
+      "to": "imports",
+      "label": "lee la lista de candidatas",
+      "text": "@EnableAutoConfiguration lee META-INF/spring/…AutoConfiguration.imports de cada jar: una lista simple de clases @AutoConfiguration."
+    },
+    {
+      "from": "imports",
+      "to": "cond",
+      "label": "evalúa cada una",
+      "text": "Cada candidata está protegida por condiciones: @ConditionalOnClass (¿está la librería?), @ConditionalOnProperty (¿está habilitada?), @ConditionalOnMissingBean (¿el usuario definió uno?)."
+    },
+    {
+      "from": "cond",
+      "to": "user",
+      "label": "¿lo definiste? se retira",
+      "text": "Declaraste tu propio bean ObjectMapper, así que JacksonAutoConfiguration no crea uno. Tus beans siempre ganan: eso es 'con opinión, pero sin estorbar'."
+    },
+    {
+      "from": "cond",
+      "to": "server",
+      "label": "¿app web? arranca Tomcat",
+      "text": "spring-webmvc y Tomcat están en el classpath, así que Boot crea el servidor embebido, el DispatcherServlet y los conversores de Jackson. 'Started OrdersApplication in 2.1 seconds'."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "title": "IoC e inyección de dependencias",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué significa Inversión de Control en Spring?",
+      "options": [
+        "El contenedor crea y conecta los objetos, en lugar de que los objetos creen sus dependencias",
+        "Los métodos se llaman en orden inverso",
+        "La base de datos controla la aplicación",
+        "El cliente controla el servidor"
+      ],
+      "answer": 0,
+      "explanation": "Tus clases declaran lo que necesitan; el framework decide cuándo crear las cosas y qué pasarles."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué tipo de inyección se recomienda?",
+      "options": [
+        "Inyección por campo con @Autowired",
+        "Inyección por constructor",
+        "Inyección por setter para todo",
+        "Campos estáticos"
+      ],
+      "answer": 1,
+      "explanation": "La inyección por constructor permite campos final, hace explícitas las dependencias y permite crear el objeto en una prueba sin Spring."
+    },
+    {
+      "id": 3,
+      "question": "¿Se requiere @Autowired en una clase con un solo constructor?",
+      "options": [
+        "Sí, siempre",
+        "No, Spring usa el único constructor automáticamente",
+        "Solo para interfaces",
+        "Solo en pruebas"
+      ],
+      "answer": 1,
+      "explanation": "Desde Spring 4.3, un único constructor se usa para la inyección sin ninguna anotación."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuándo usas @Bean en lugar de @Component?",
+      "options": [
+        "Cuando necesitas configurar un objeto de una clase que no puedes anotar (una librería) o que necesita código de configuración",
+        "Nunca, son lo mismo",
+        "Para controladores",
+        "Solo para beans prototype"
+      ],
+      "answer": 0,
+      "explanation": "Los métodos @Bean viven en una clase @Configuration y devuelven el objeto, por ejemplo un RestClient o un ObjectMapper con ajustes propios."
+    },
+    {
+      "id": 5,
+      "question": "Dos beans implementan la misma interfaz e inyectas la interfaz. ¿Qué pasa?",
+      "options": [
+        "Spring elige uno al azar",
+        "NoUniqueBeanDefinitionException al arrancar, a menos que uno sea @Primary o uses @Qualifier",
+        "Se inyectan ambos",
+        "Gana el primero alfabéticamente"
+      ],
+      "answer": 1,
+      "explanation": "Spring nunca adivina. También puedes inyectar List<PaymentGateway> para recibirlos todos."
+    },
+    {
+      "id": 6,
+      "question": "¿Cuál es el scope por defecto de un bean de Spring?",
+      "options": [
+        "prototype",
+        "request",
+        "singleton",
+        "session"
+      ],
+      "answer": 2,
+      "explanation": "Una instancia por contenedor, compartida por todos. Por eso los beans no deben guardar estado por usuario en campos."
+    },
+    {
+      "id": 7,
+      "question": "¿Por qué es peligroso este singleton?",
+      "options": [
+        "Es demasiado lento",
+        "Guarda datos de cada petición en un campo, y todos los hilos comparten la misma instancia",
+        "@Service no puede tener campos",
+        "El método debería ser estático"
+      ],
+      "answer": 1,
+      "explanation": "Dos peticiones al mismo tiempo sobrescriben currentUser. Mantenlo como variable local o parámetro del método.",
+      "code": "@Service\nclass CartService {\n    private String currentUser;   // ⚠\n\n    void add(String user, Item item) {\n        this.currentUser = user;\n        …\n    }\n}"
+    },
+    {
+      "id": 8,
+      "question": "¿Qué hace Spring cuando el bean A necesita a B en su constructor y B necesita a A?",
+      "options": [
+        "Lo resuelve automáticamente",
+        "Falla al arrancar con un error de dependencia circular",
+        "Inyecta null",
+        "Crea dos copias"
+      ],
+      "answer": 1,
+      "explanation": "Spring Boot prohíbe las referencias circulares por defecto. Es un mal olor de diseño: extrae la lógica compartida a un tercer bean."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué es una definición de bean?",
+      "options": [
+        "La receta que guarda el contenedor para crear un bean: clase, scope, dependencias",
+        "Una interfaz Java",
+        "Solo un archivo XML",
+        "El JSON del bean"
+      ],
+      "answer": 0,
+      "explanation": "Spring primero recolecta todas las definiciones y luego crea los beans en orden de dependencias."
+    },
+    {
+      "id": 10,
+      "question": "Tu clase @Service no se encuentra y obtienes 'No qualifying bean'. ¿Cuál es una causa común?",
+      "options": [
+        "La clase está fuera del paquete de la clase @SpringBootApplication",
+        "La clase tiene demasiados métodos",
+        "La clase es pública",
+        "La clase usa inyección por constructor"
+      ],
+      "answer": 0,
+      "explanation": "El escaneo de componentes empieza en el paquete de la clase main y baja. Pon la clase main en el paquete raíz."
+    }
+  ]
+}

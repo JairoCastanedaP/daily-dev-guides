@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "starter",
+      "back": "A dependency that brings a ready-to-use set of libraries",
+      "example": "Add the web starter to build a REST API."
+    },
+    {
+      "front": "classpath",
+      "back": "The set of classes and jars available to the application",
+      "example": "The driver is on the classpath."
+    },
+    {
+      "front": "to back off",
+      "back": "To step aside and let something else take its place",
+      "example": "The default mapper backs off when you define yours."
+    },
+    {
+      "front": "condition",
+      "back": "A rule that must be true for something to happen",
+      "example": "Each auto-configuration has conditions."
+    },
+    {
+      "front": "opinionated",
+      "back": "Having strong default choices",
+      "example": "Spring Boot is opinionated but flexible."
+    },
+    {
+      "front": "embedded server",
+      "back": "A web server that runs inside your application",
+      "example": "Boot starts an embedded Tomcat."
+    },
+    {
+      "front": "to exclude",
+      "back": "To leave something out on purpose",
+      "example": "We exclude the DataSource auto-configuration."
+    },
+    {
+      "front": "boilerplate",
+      "back": "Repetitive code that you need but adds no value",
+      "example": "Auto-configuration removes boilerplate."
+    }
+  ]
+}

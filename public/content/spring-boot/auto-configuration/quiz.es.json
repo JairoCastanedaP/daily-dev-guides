@@ -1,0 +1,125 @@
+{
+  "title": "Auto-configuración y starters",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué combina @SpringBootApplication?",
+      "options": [
+        "@SpringBootConfiguration, @EnableAutoConfiguration y @ComponentScan",
+        "@Service, @Repository y @Controller",
+        "@Entity y @Table",
+        "@Transactional y @Async"
+      ],
+      "answer": 0,
+      "explanation": "Una clase de configuración + auto-configuración + escaneo de su paquete y subpaquetes."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué es un starter?",
+      "options": [
+        "Una dependencia que trae un conjunto coherente de librerías con versiones compatibles (y su auto-configuración)",
+        "Un método main",
+        "Un script que arranca la app",
+        "Una imagen Docker"
+      ],
+      "answer": 0,
+      "explanation": "spring-boot-starter-web trae Spring MVC, Tomcat embebido, Jackson y validación en una línea."
+    },
+    {
+      "id": 3,
+      "question": "¿Cómo sabe Spring Boot qué auto-configuraciones existen?",
+      "options": [
+        "Lee los archivos META-INF/spring/…AutoConfiguration.imports de los jars",
+        "Escanea todo el classpath con component scan",
+        "Están escritas en la clase main",
+        "Las descarga de internet"
+      ],
+      "answer": 0,
+      "explanation": "Cada jar lista sus propias clases de auto-configuración; luego Boot evalúa sus condiciones."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué hace @ConditionalOnMissingBean?",
+      "options": [
+        "Crea el bean solo si la aplicación no definió uno de ese tipo",
+        "Elimina un bean",
+        "Lanza un error si falta el bean",
+        "Crea el bean de forma perezosa"
+      ],
+      "answer": 0,
+      "explanation": "Por eso definir tu propio ObjectMapper o DataSource reemplaza el de Boot."
+    },
+    {
+      "id": 5,
+      "question": "¿Por qué agregar el driver de PostgreSQL hace que Boot cree un DataSource?",
+      "options": [
+        "@ConditionalOnClass: las clases requeridas ahora están en el classpath",
+        "Por una propiedad del driver",
+        "Es aleatorio",
+        "El driver llama a Spring"
+      ],
+      "answer": 0,
+      "explanation": "Detectar clases en el classpath es el principal disparador de la auto-configuración. Luego lee las propiedades spring.datasource.*."
+    },
+    {
+      "id": 6,
+      "question": "¿Cómo puedes ver por qué una auto-configuración se aplicó o no?",
+      "options": [
+        "Arrancar con --debug y leer el CONDITIONS EVALUATION REPORT",
+        "Leer el pom.xml",
+        "Es imposible",
+        "Reiniciar el computador"
+      ],
+      "answer": 0,
+      "explanation": "El reporte lista las coincidencias positivas y negativas con el motivo. El endpoint /actuator/conditions de Actuator también lo muestra."
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo desactivas una auto-configuración específica?",
+      "options": [
+        "@SpringBootApplication(exclude = DataSourceAutoConfiguration.class) o spring.autoconfigure.exclude",
+        "Borrar el jar de la caché de Maven",
+        "Anotarla con @Deprecated",
+        "No se puede"
+      ],
+      "answer": 0,
+      "explanation": "Útil en un módulo que tiene los jars de JPA pero no tiene base de datos."
+    },
+    {
+      "id": 8,
+      "question": "¿Por qué no escribes versiones de las dependencias de Spring en un proyecto Boot?",
+      "options": [
+        "El parent/BOM de Spring Boot gestiona un conjunto probado de versiones compatibles",
+        "Maven las adivina",
+        "Las versiones son opcionales en Java",
+        "Siempre son las más recientes"
+      ],
+      "answer": 0,
+      "explanation": "Actualizar Spring Boot actualiza juntas todas las librerías gestionadas."
+    },
+    {
+      "id": 9,
+      "question": "¿Cuándo se procesan tus propios beans respecto a la auto-configuración?",
+      "options": [
+        "Antes, para que la auto-configuración pueda detectarlos y retirarse",
+        "Después, para reemplazar los beans de Boot",
+        "Al mismo tiempo, aleatoriamente",
+        "Nunca se procesan"
+      ],
+      "answer": 0,
+      "explanation": "Las auto-configuraciones se difieren hasta que la configuración del usuario se registró."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué significa 'valores por defecto con opinión' en Spring Boot?",
+      "options": [
+        "Boot elige valores razonables por ti, pero cada uno se puede cambiar con propiedades o tus propios beans",
+        "No puedes cambiar nada",
+        "Boot te hace preguntas al arrancar",
+        "Solo se soporta una base de datos"
+      ],
+      "answer": 0,
+      "explanation": "Convención sobre configuración, sin encerrarte."
+    }
+  ]
+}
