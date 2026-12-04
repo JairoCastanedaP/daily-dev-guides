@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "entity",
+      "back": "Una clase mapeada a una tabla de la base de datos",
+      "example": "Order is an entity mapped to the orders table."
+    },
+    {
+      "front": "repository",
+      "back": "Un objeto que guarda y carga entidades",
+      "example": "The repository has a findByStatus method."
+    },
+    {
+      "front": "derived query",
+      "back": "Una consulta generada a partir del nombre de un método",
+      "example": "findByEmail is a derived query."
+    },
+    {
+      "front": "to persist",
+      "back": "Guardar un objeto en la base de datos",
+      "example": "Hibernate persists the order at commit."
+    },
+    {
+      "front": "managed",
+      "back": "Rastreado por el contexto de persistencia",
+      "example": "Changes to a managed entity are saved automatically."
+    },
+    {
+      "front": "dirty checking",
+      "back": "Detectar qué campos cambiaron para actualizar solo esos",
+      "example": "Dirty checking sends the UPDATE for us."
+    },
+    {
+      "front": "to paginate",
+      "back": "Dividir los resultados en páginas",
+      "example": "We paginate the orders, twenty per page."
+    },
+    {
+      "front": "migration",
+      "back": "Un script versionado que cambia el esquema de la base de datos",
+      "example": "Add a column with a Flyway migration."
+    }
+  ]
+}

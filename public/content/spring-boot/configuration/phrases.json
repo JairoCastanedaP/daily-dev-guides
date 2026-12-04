@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "The same jar runs in every environment.",
-          "es": "El mismo jar corre en todos los entornos."
+          "es": "El mismo jar corre en todos los entornos.",
+          "audio": "audio/the-same-jar-runs-in-every-environment-a1ea66.mp3"
         },
         {
           "en": "Only the configuration changes between dev and prod.",
-          "es": "Solo la configuración cambia entre dev y prod."
+          "es": "Solo la configuración cambia entre dev y prod.",
+          "audio": "audio/only-the-configuration-changes-between-dev-and-pro-2b6540.mp3"
         },
         {
           "en": "Environment variables override the values in the file.",
-          "es": "Las variables de entorno sobrescriben los valores del archivo."
+          "es": "Las variables de entorno sobrescriben los valores del archivo.",
+          "audio": "audio/environment-variables-override-the-values-in-the-f-bcdd5d.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "We should never commit passwords to the repository.",
-          "es": "Nunca deberíamos subir contraseñas al repositorio."
+          "es": "Nunca deberíamos subir contraseñas al repositorio.",
+          "audio": "audio/we-should-never-commit-passwords-to-the-repository-07528f.mp3"
         },
         {
           "en": "The API key comes from the secret manager.",
-          "es": "La llave de API viene del gestor de secretos."
+          "es": "La llave de API viene del gestor de secretos.",
+          "audio": "audio/the-api-key-comes-from-the-secret-manager-33fd97.mp3"
         },
         {
           "en": "Let's rotate that key, because it was in the logs.",
-          "es": "Rotemos esa llave, porque estuvo en los logs."
+          "es": "Rotemos esa llave, porque estuvo en los logs.",
+          "audio": "audio/let-s-rotate-that-key-because-it-was-in-the-logs-ed2abf.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "Which profile is active in staging?",
-          "es": "¿Qué profile está activo en staging?"
+          "es": "¿Qué profile está activo en staging?",
+          "audio": "audio/which-profile-is-active-in-staging-a03a9e.mp3"
         },
         {
           "en": "The value in the file is being overridden by an environment variable.",
-          "es": "El valor del archivo está siendo sobrescrito por una variable de entorno."
+          "es": "El valor del archivo está siendo sobrescrito por una variable de entorno.",
+          "audio": "audio/the-value-in-the-file-is-being-overridden-by-an-en-f5a37f.mp3"
         },
         {
           "en": "The app didn't start because the base URL was missing.",
-          "es": "La app no arrancó porque faltaba la URL base."
+          "es": "La app no arrancó porque faltaba la URL base.",
+          "audio": "audio/the-app-didn-t-start-because-the-base-url-was-miss-37c70e.mp3"
         },
         {
           "en": "Let's check the env endpoint to see where the value comes from.",
-          "es": "Revisemos el endpoint env para ver de dónde viene el valor."
+          "es": "Revisemos el endpoint env para ver de dónde viene el valor.",
+          "audio": "audio/let-s-check-the-env-endpoint-to-see-where-the-valu-05cf88.mp3"
         }
       ]
     }

@@ -1,0 +1,69 @@
+{
+  "title": "Dentro de un método @Transactional: el contexto de persistencia",
+  "nodes": [
+    {
+      "id": "svc",
+      "label": "OrderService",
+      "sub": "@Transactional"
+    },
+    {
+      "id": "repo",
+      "label": "OrderRepository",
+      "sub": "proxy de Spring Data"
+    },
+    {
+      "id": "pc",
+      "label": "Contexto de persistencia",
+      "sub": "caché de primer nivel"
+    },
+    {
+      "id": "db",
+      "label": "Base de datos",
+      "sub": "PostgreSQL"
+    }
+  ],
+  "steps": [
+    {
+      "from": "svc",
+      "to": "repo",
+      "label": "findById(42)",
+      "text": "El servicio pide la orden 42."
+    },
+    {
+      "from": "repo",
+      "to": "pc",
+      "label": "¿está la 42?",
+      "text": "Hibernate primero busca en el contexto de persistencia: un mapa de las entidades ya cargadas en ESTA transacción. Todavía no."
+    },
+    {
+      "from": "pc",
+      "to": "db",
+      "label": "select … where id = 42",
+      "text": "Así que ejecuta el SELECT. La entidad ahora está GESTIONADA (managed): Hibernate la guarda y recuerda una copia de sus valores."
+    },
+    {
+      "from": "svc",
+      "to": "pc",
+      "label": "findById(42) otra vez",
+      "text": "Pedirla de nuevo en la misma transacción devuelve el MISMO objeto desde la caché. Nada de SQL."
+    },
+    {
+      "from": "svc",
+      "to": "pc",
+      "label": "order.setStatus(PAID)",
+      "text": "El servicio cambia un campo… y nunca llama a save(). ¿Es un bug? No: la entidad está gestionada."
+    },
+    {
+      "from": "pc",
+      "to": "db",
+      "label": "update orders set status = …",
+      "text": "DIRTY CHECKING: al hacer commit, Hibernate compara cada entidad gestionada con su copia y envía un UPDATE solo de lo que cambió."
+    },
+    {
+      "from": "db",
+      "to": "svc",
+      "label": "commit → detached",
+      "text": "Después del commit el contexto se cierra. La entidad queda DESCONECTADA (detached): los cambios ya no se rastrean y las relaciones perezosas ya no pueden cargarse."
+    }
+  ]
+}

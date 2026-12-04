@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "rel-f1",
+      "wrong": "Many orders belongs to one customer.",
+      "correct": [
+        "Many orders belong to one customer."
+      ],
+      "explanation": "'Many orders' is plural: belong.",
+      "explanationEs": "'Many orders' es plural: belong.",
+      "sub": 0
+    },
+    {
+      "id": "rel-f2",
+      "wrong": "The lines are save together with the order.",
+      "correct": [
+        "The lines are saved together with the order."
+      ],
+      "explanation": "Passive voice: are + past participle (saved).",
+      "explanationEs": "Voz pasiva: are + participio (saved).",
+      "sub": 0
+    },
+    {
+      "id": "rel-f3",
+      "wrong": "Each customer are loaded in a separate query.",
+      "correct": [
+        "Each customer is loaded in a separate query."
+      ],
+      "explanation": "'Each' takes a singular verb: is.",
+      "explanationEs": "'Each' lleva verbo en singular: is.",
+      "sub": 1
+    },
+    {
+      "id": "rel-f4",
+      "wrong": "Let's fetching the customers with a join.",
+      "correct": [
+        "Let's fetch the customers with a join."
+      ],
+      "explanation": "After 'let's', use the base form: fetch.",
+      "explanationEs": "Después de 'let's' se usa la forma base: fetch.",
+      "sub": 2
+    },
+    {
+      "id": "rel-f5",
+      "wrong": "We shouldn't to make it eager everywhere.",
+      "correct": [
+        "We shouldn't make it eager everywhere."
+      ],
+      "explanation": "After 'shouldn't', use the verb without 'to'.",
+      "explanationEs": "Después de 'shouldn't' el verbo va sin 'to'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "rel-g1",
+      "title": "Explain an N+1 fix in a PR",
+      "titleEs": "Explica un arreglo de N+1 en un PR",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "You fixed a slow invoices page. Write the description of your pull request: what the problem was, how you found it, how you fixed it, and how you made sure it won't come back.",
+      "situationEs": "Arreglaste una página de facturas lenta. Escribe la descripción de tu pull request: cuál era el problema, cómo lo encontraste, cómo lo arreglaste y cómo te aseguraste de que no vuelva.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Name the N+1 problem",
+          "labelEs": "Nombra el problema N+1",
+          "keywords": [
+            "n+1",
+            "n + 1"
+          ]
+        },
+        {
+          "label": "Give numbers",
+          "labelEs": "Da números",
+          "keywords": [
+            "queries",
+            "seconds",
+            "ms",
+            "milliseconds"
+          ]
+        },
+        {
+          "label": "Explain how you found it",
+          "labelEs": "Explica cómo lo encontraste",
+          "keywords": [
+            "log",
+            "logging",
+            "found"
+          ]
+        },
+        {
+          "label": "Describe the fix",
+          "labelEs": "Describe el arreglo",
+          "keywords": [
+            "join fetch",
+            "entity graph",
+            "join",
+            "dto"
+          ]
+        },
+        {
+          "label": "Mention a test",
+          "labelEs": "Menciona una prueba",
+          "keywords": [
+            "test"
+          ]
+        }
+      ],
+      "model": "This PR fixes the slow invoices page.\n\nProblem: the page had an N+1 problem. It loaded 50 invoices with one query and then ran one extra query for each customer, so 51 queries and about 3 seconds per page.\n\nHow I found it: I turned on SQL logging locally and counted the queries.\n\nFix: a new repository method with a join fetch on the customer, and a small DTO for the page. Now it's one query and around 80 ms.\n\nI also added a test that fails if the page runs more than 2 queries."
+    }
+  ]
+}

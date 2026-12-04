@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "atomic",
+      "back": "Todo o nada: ocurren todos los cambios o ninguno",
+      "example": "Placing an order must be atomic."
+    },
+    {
+      "front": "to commit",
+      "back": "Hacer permanentes los cambios de una transacción",
+      "example": "The proxy commits when the method returns."
+    },
+    {
+      "front": "to roll back",
+      "back": "Deshacer todos los cambios de una transacción",
+      "example": "A runtime exception rolls the transaction back."
+    },
+    {
+      "front": "propagation",
+      "back": "Lo que pasa cuando un método transaccional llama a otro",
+      "example": "The default propagation is REQUIRED."
+    },
+    {
+      "front": "isolation",
+      "back": "Cuánto pueden ver entre sí las transacciones concurrentes",
+      "example": "The isolation level is read committed."
+    },
+    {
+      "front": "to suspend",
+      "back": "Pausar algo para continuarlo después",
+      "example": "REQUIRES_NEW suspends the outer transaction."
+    },
+    {
+      "front": "to swallow an exception",
+      "back": "Atraparla y no hacer nada útil con ella",
+      "example": "Don't swallow exceptions inside a transaction."
+    },
+    {
+      "front": "lock",
+      "back": "Una marca que impide que otros cambien los mismos datos",
+      "example": "Long transactions hold locks for too long."
+    }
+  ]
+}

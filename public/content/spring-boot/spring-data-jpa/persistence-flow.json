@@ -1,0 +1,69 @@
+{
+  "title": "Inside one @Transactional method: the persistence context",
+  "nodes": [
+    {
+      "id": "svc",
+      "label": "OrderService",
+      "sub": "@Transactional"
+    },
+    {
+      "id": "repo",
+      "label": "OrderRepository",
+      "sub": "Spring Data proxy"
+    },
+    {
+      "id": "pc",
+      "label": "Persistence context",
+      "sub": "first-level cache"
+    },
+    {
+      "id": "db",
+      "label": "Database",
+      "sub": "PostgreSQL"
+    }
+  ],
+  "steps": [
+    {
+      "from": "svc",
+      "to": "repo",
+      "label": "findById(42)",
+      "text": "The service asks for order 42."
+    },
+    {
+      "from": "repo",
+      "to": "pc",
+      "label": "is 42 here?",
+      "text": "Hibernate first looks in the persistence context: a map of the entities already loaded in THIS transaction. Not yet."
+    },
+    {
+      "from": "pc",
+      "to": "db",
+      "label": "select … where id = 42",
+      "text": "So it runs the SELECT. The entity is now MANAGED: Hibernate keeps it and remembers a snapshot of its values."
+    },
+    {
+      "from": "svc",
+      "to": "pc",
+      "label": "findById(42) again",
+      "text": "Asking again in the same transaction returns the SAME object from the cache. No SQL at all."
+    },
+    {
+      "from": "svc",
+      "to": "pc",
+      "label": "order.setStatus(PAID)",
+      "text": "The service changes a field… and never calls save(). Is that a bug? No: the entity is managed."
+    },
+    {
+      "from": "pc",
+      "to": "db",
+      "label": "update orders set status = …",
+      "text": "DIRTY CHECKING: at commit, Hibernate compares each managed entity with its snapshot and sends an UPDATE only for what changed."
+    },
+    {
+      "from": "db",
+      "to": "svc",
+      "label": "commit → detached",
+      "text": "After the commit the context closes. The entity becomes DETACHED: changes are no longer tracked, and lazy relations can't load anymore."
+    }
+  ]
+}

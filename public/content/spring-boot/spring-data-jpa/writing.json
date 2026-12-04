@@ -1,0 +1,114 @@
+{
+  "fix": [
+    {
+      "id": "jpa-f1",
+      "wrong": "Spring Data generate the implementation.",
+      "correct": [
+        "Spring Data generates the implementation."
+      ],
+      "explanation": "'Spring Data' is third person singular: generates.",
+      "explanationEs": "'Spring Data' es tercera persona del singular: generates.",
+      "sub": 0
+    },
+    {
+      "id": "jpa-f2",
+      "wrong": "The query is derive from the method name.",
+      "correct": [
+        "The query is derived from the method name."
+      ],
+      "explanation": "Passive voice: is + past participle (derived).",
+      "explanationEs": "Voz pasiva: is + participio (derived).",
+      "sub": 0
+    },
+    {
+      "id": "jpa-f3",
+      "wrong": "We don't need to calling save.",
+      "correct": [
+        "We don't need to call save."
+      ],
+      "explanation": "After 'need to', use the base form: call.",
+      "explanationEs": "Después de 'need to' se usa la forma base: call.",
+      "sub": 1
+    },
+    {
+      "id": "jpa-f4",
+      "wrong": "Hibernate send the update when the transaction commits.",
+      "correct": [
+        "Hibernate sends the update when the transaction commits."
+      ],
+      "explanation": "'Hibernate' is third person singular: sends.",
+      "explanationEs": "'Hibernate' es tercera persona del singular: sends.",
+      "sub": 1
+    },
+    {
+      "id": "jpa-f5",
+      "wrong": "This load the whole table into memory.",
+      "correct": [
+        "This loads the whole table into memory."
+      ],
+      "explanation": "'This' is singular: loads.",
+      "explanationEs": "'This' es singular: loads.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "jpa-g1",
+      "title": "Review a findAll()",
+      "titleEs": "Revisa un findAll()",
+      "sub": 2,
+      "situation": "In a pull request, a service calls orderRepository.findAll(), filters the orders of one customer with a stream, and returns the entities from the controller. Write a review comment with your suggestions.",
+      "situationEs": "En un pull request, un servicio llama a orderRepository.findAll(), filtra las órdenes de un cliente con un stream y devuelve las entidades desde el controlador. Escribe un comentario de revisión con tus sugerencias.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain the memory problem",
+          "labelEs": "Explica el problema de memoria",
+          "keywords": [
+            "whole table",
+            "all the orders",
+            "memory"
+          ]
+        },
+        {
+          "label": "Suggest a query in the database",
+          "labelEs": "Sugiere una consulta en la base de datos",
+          "keywords": [
+            "findBy",
+            "query",
+            "database"
+          ]
+        },
+        {
+          "label": "Suggest pagination",
+          "labelEs": "Sugiere paginación",
+          "keywords": [
+            "page",
+            "paginate",
+            "pageable"
+          ]
+        },
+        {
+          "label": "Suggest a DTO",
+          "labelEs": "Sugiere un DTO",
+          "keywords": [
+            "dto",
+            "record",
+            "projection"
+          ]
+        },
+        {
+          "label": "Be polite",
+          "labelEs": "Sé cortés",
+          "keywords": [
+            "could",
+            "let's",
+            "suggest",
+            "thanks"
+          ]
+        }
+      ],
+      "model": "Thanks for this! One concern: findAll() loads the whole orders table into memory and then filters it in Java. It works with test data, but in production we have millions of rows.\n\nCould we add a derived query like findByCustomerId(Long id, Pageable pageable)? The database does the filtering and returns one page at a time.\n\nAlso, let's map the entities to a DTO record before returning them from the controller, so we don't expose the database model or trigger lazy loading."
+    }
+  ]
+}

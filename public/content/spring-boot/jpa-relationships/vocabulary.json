@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "owning side",
+      "back": "The side of a relationship that writes the foreign key",
+      "example": "Order.customer is the owning side."
+    },
+    {
+      "front": "foreign key",
+      "back": "A column that points to the primary key of another table",
+      "example": "customer_id is a foreign key."
+    },
+    {
+      "front": "lazy",
+      "back": "Loaded only when it is first used",
+      "example": "Make the relationship lazy."
+    },
+    {
+      "front": "eager",
+      "back": "Loaded immediately, together with the owner",
+      "example": "Eager loading fetches data you may not need."
+    },
+    {
+      "front": "cascade",
+      "back": "Applying an operation to related entities too",
+      "example": "Saving the order cascades to its lines."
+    },
+    {
+      "front": "orphan",
+      "back": "A child that has lost its parent",
+      "example": "orphanRemoval deletes orphan lines."
+    },
+    {
+      "front": "join table",
+      "back": "An extra table that links two tables in a many-to-many relationship",
+      "example": "category_product is a join table."
+    },
+    {
+      "front": "round trip",
+      "back": "One request to the database and its response",
+      "example": "N+1 means a hundred round trips."
+    }
+  ]
+}

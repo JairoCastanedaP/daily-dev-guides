@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de acceso a datos",
+  "groups": [
+    {
+      "title": "Explicar repositorios",
+      "phrases": [
+        {
+          "en": "We only write the interface; Spring Data generates the implementation.",
+          "es": "Solo escribimos la interfaz; Spring Data genera la implementación.",
+          "audio": "audio/we-only-write-the-interface-spring-data-generates-9f0a8a.mp3"
+        },
+        {
+          "en": "The query is derived from the method name.",
+          "es": "La consulta se deriva del nombre del método.",
+          "audio": "audio/the-query-is-derived-from-the-method-name-6a2ab8.mp3"
+        },
+        {
+          "en": "For more complex queries, we use the Query annotation.",
+          "es": "Para consultas más complejas, usamos la anotación Query.",
+          "audio": "audio/for-more-complex-queries-we-use-the-query-annotati-739db5.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Cómo se comporta JPA",
+      "phrases": [
+        {
+          "en": "We don't need to call save, because the entity is managed.",
+          "es": "No necesitamos llamar a save, porque la entidad está gestionada.",
+          "audio": "audio/we-don-t-need-to-call-save-because-the-entity-is-m-8c9c34.mp3"
+        },
+        {
+          "en": "Hibernate sends the update when the transaction commits.",
+          "es": "Hibernate envía el update cuando la transacción hace commit.",
+          "audio": "audio/hibernate-sends-the-update-when-the-transaction-co-f4a7a2.mp3"
+        },
+        {
+          "en": "The second call comes from the first-level cache.",
+          "es": "La segunda llamada viene de la caché de primer nivel.",
+          "audio": "audio/the-second-call-comes-from-the-first-level-cache-7bc0df.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Revisar código de datos",
+      "phrases": [
+        {
+          "en": "This loads the whole table into memory; let's paginate it.",
+          "es": "Esto carga toda la tabla en memoria; paginémosla.",
+          "audio": "audio/this-loads-the-whole-table-into-memory-let-s-pagin-8f9039.mp3"
+        },
+        {
+          "en": "Let's return a DTO instead of the entity.",
+          "es": "Devolvamos un DTO en lugar de la entidad.",
+          "audio": "audio/let-s-return-a-dto-instead-of-the-entity-ae8e66.mp3"
+        },
+        {
+          "en": "Please add a Flyway migration for the new column.",
+          "es": "Por favor agrega una migración de Flyway para la nueva columna.",
+          "audio": "audio/please-add-a-flyway-migration-for-the-new-column-78380e.mp3"
+        },
+        {
+          "en": "A projection would be enough for this screen.",
+          "es": "Una proyección sería suficiente para esta pantalla.",
+          "audio": "audio/a-projection-would-be-enough-for-this-screen-798835.mp3"
+        }
+      ]
+    }
+  ]
+}

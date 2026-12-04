@@ -1,0 +1,126 @@
+{
+  "title": "@Transactional in Depth",
+  "questions": [
+    {
+      "id": 1,
+      "question": "By default, which exceptions make Spring roll back?",
+      "options": [
+        "Unchecked exceptions (RuntimeException) and Errors",
+        "All exceptions",
+        "Only checked exceptions",
+        "None, you must call rollback()"
+      ],
+      "answer": 0,
+      "explanation": "Checked exceptions commit unless you add rollbackFor = Exception.class."
+    },
+    {
+      "id": 2,
+      "question": "A method catches the exception and only logs it. What happens to the transaction?",
+      "options": [
+        "It commits, because no exception reaches the proxy",
+        "It rolls back",
+        "It stays open",
+        "Spring retries it"
+      ],
+      "answer": 0,
+      "explanation": "The proxy only sees what escapes the method. Re-throw, or don't catch it there."
+    },
+    {
+      "id": 3,
+      "question": "What does propagation REQUIRED do?",
+      "options": [
+        "Joins the current transaction, or starts one if there is none",
+        "Always starts a new transaction",
+        "Fails if there is a transaction",
+        "Runs without a transaction"
+      ],
+      "answer": 0,
+      "explanation": "It's the default: nested service calls share one transaction and roll back together."
+    },
+    {
+      "id": 4,
+      "question": "When is REQUIRES_NEW a good choice?",
+      "options": [
+        "For work that must be saved even if the outer transaction fails, like an audit log",
+        "For every method, to be safe",
+        "To make queries faster",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation": "It suspends the outer transaction and uses a second connection, so use it sparingly."
+    },
+    {
+      "id": 5,
+      "question": "What does readOnly = true do?",
+      "options": [
+        "Hints that no writes happen: Hibernate skips dirty checking and flushes, and drivers can optimize",
+        "Makes the database read-only for everyone",
+        "Caches the result",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Use it on query methods. Some setups also route read-only transactions to a replica."
+    },
+    {
+      "id": 6,
+      "question": "Why does @Transactional have no effect here?",
+      "options": [
+        "register() calls this.save(), so the call never goes through the proxy",
+        "The method name is wrong",
+        "Users can't be saved in transactions",
+        "@Service doesn't support transactions"
+      ],
+      "answer": 0,
+      "explanation": "Self-invocation skips the proxy. Put @Transactional on the public entry method or move save() to another bean.",
+      "code": "@Service\nclass UserService {\n    public void register(User u) {\n        save(u);              // this.save(u)\n        sendWelcomeEmail(u);\n    }\n\n    @Transactional\n    public void save(User u) { … }\n}"
+    },
+    {
+      "id": 7,
+      "question": "Where should @Transactional usually go?",
+      "options": [
+        "On service methods that represent one use case",
+        "On controllers",
+        "On every repository method",
+        "On entities"
+      ],
+      "answer": 0,
+      "explanation": "The service is the unit of work. Repositories are already transactional for single calls."
+    },
+    {
+      "id": 8,
+      "question": "What is a 'non-repeatable read'?",
+      "options": [
+        "Reading the same row twice in one transaction and getting different values because another transaction committed in between",
+        "A query that fails",
+        "A row that can't be read",
+        "A cache miss"
+      ],
+      "answer": 0,
+      "explanation": "READ COMMITTED (the default in PostgreSQL/Oracle) allows it; REPEATABLE READ prevents it."
+    },
+    {
+      "id": 9,
+      "question": "Why is calling an external HTTP API inside a long @Transactional method risky?",
+      "options": [
+        "It holds a database connection and locks while waiting, and the HTTP call can't be rolled back",
+        "HTTP is not allowed in Spring",
+        "It's always faster",
+        "There is no risk"
+      ],
+      "answer": 0,
+      "explanation": "Keep transactions short. Call external systems before, or after commit (for example with @TransactionalEventListener)."
+    },
+    {
+      "id": 10,
+      "question": "What does @TransactionalEventListener(phase = AFTER_COMMIT) give you?",
+      "options": [
+        "The listener runs only if the transaction committed, e.g. to send the confirmation email",
+        "It runs before the transaction",
+        "It retries the transaction",
+        "It disables transactions"
+      ],
+      "answer": 0,
+      "explanation": "No more 'email sent for an order that was rolled back'."
+    }
+  ]
+}

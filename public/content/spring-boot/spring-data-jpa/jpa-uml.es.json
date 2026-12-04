@@ -1,0 +1,158 @@
+{
+  "title": "Spring Data JPA: tú escribes una interfaz, Spring escribe la clase",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "svc",
+      "name": "OrderService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "fields": [
+        "- orders: OrderRepository"
+      ],
+      "methods": [
+        "+ recent(customerId)"
+      ]
+    },
+    {
+      "id": "repo",
+      "name": "OrderRepository",
+      "kind": "interface",
+      "x": 300,
+      "y": 20,
+      "methods": [
+        "+ findByStatus(status): List<Order>",
+        "+ findByCustomerId(id): List<Order>"
+      ]
+    },
+    {
+      "id": "entity",
+      "name": "Order",
+      "x": 556,
+      "y": 170,
+      "fields": [
+        "- id: Long",
+        "- status: Status",
+        "- total: BigDecimal",
+        "- createdAt: Instant"
+      ]
+    },
+    {
+      "id": "jpa",
+      "name": "JpaRepository<T, ID>",
+      "kind": "interface",
+      "x": 300,
+      "y": 170,
+      "methods": [
+        "+ save(entity): T",
+        "+ findById(id): Optional<T>",
+        "+ findAll(pageable): Page<T>",
+        "+ deleteById(id)"
+      ]
+    },
+    {
+      "id": "simple",
+      "name": "SimpleJpaRepository",
+      "x": 300,
+      "y": 340,
+      "fields": [
+        "- em: EntityManager"
+      ]
+    },
+    {
+      "id": "em",
+      "name": "EntityManager",
+      "kind": "interface",
+      "x": 20,
+      "y": 330,
+      "methods": [
+        "+ persist(entity)",
+        "+ find(type, id)",
+        "+ createQuery(jpql)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "repo",
+      "to": "entity",
+      "type": "association",
+      "label": "T = Order"
+    },
+    {
+      "from": "repo",
+      "to": "jpa",
+      "type": "extends"
+    },
+    {
+      "from": "simple",
+      "to": "jpa",
+      "type": "implements"
+    },
+    {
+      "from": "simple",
+      "to": "em",
+      "type": "uses"
+    },
+    {
+      "from": "svc",
+      "to": "repo",
+      "type": "association",
+      "label": "inyectado"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "entity"
+      ],
+      "links": [],
+      "text": "La ENTIDAD: una clase mapeada a una tabla. Cada instancia es una fila; el @Id es la llave primaria.",
+      "code": "@Entity\n@Table(name = \"orders\")\nclass Order {\n    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @Enumerated(EnumType.STRING)\n    private Status status;\n\n    private BigDecimal total;\n    private Instant createdAt;\n\n    protected Order() { }          // JPA needs a no-args constructor\n}"
+    },
+    {
+      "focus": [
+        "repo",
+        "entity"
+      ],
+      "links": [
+        "repo>entity"
+      ],
+      "text": "El REPOSITORIO: solo una interfaz. Declaras métodos de consulta por su NOMBRE; no hay clase que escribir.",
+      "code": "interface OrderRepository extends JpaRepository<Order, Long> {\n    List<Order> findByStatus(Status status);\n    List<Order> findByCustomerId(Long customerId);\n}"
+    },
+    {
+      "focus": [
+        "jpa"
+      ],
+      "links": [
+        "repo>jpa"
+      ],
+      "text": "Al extender JpaRepository<Order, Long> heredas CRUD, paginación y ordenamiento: save, findById, findAll(Pageable), deleteById, count…"
+    },
+    {
+      "focus": [
+        "simple",
+        "em"
+      ],
+      "links": [
+        "simple>jpa",
+        "simple>em"
+      ],
+      "text": "Al arrancar, Spring Data crea un PROXY para tu interfaz. Las llamadas CRUD van a SimpleJpaRepository, que usa el EntityManager de JPA."
+    },
+    {
+      "focus": [
+        "svc",
+        "repo"
+      ],
+      "links": [
+        "svc>repo"
+      ],
+      "text": "El servicio inyecta la interfaz como cualquier otro bean. Para consultas complejas usa @Query con JPQL; para pantallas de solo lectura, proyecciones.",
+      "code": "@Query(\"\"\"\n    select o from Order o\n    where o.customer.id = :customerId and o.createdAt > :from\n    order by o.createdAt desc\"\"\")\nList<Order> recent(Long customerId, Instant from);"
+    }
+  ]
+}

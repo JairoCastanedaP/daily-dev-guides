@@ -1,0 +1,35 @@
+{
+  "medium": [
+    {
+      "id": "tx-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "Placing an order has to be all or nothing. The order, the lines and the stock update run in one transaction. If the payment fails, everything is rolled back, except the audit log, which runs in its own transaction.",
+      "es": "Registrar una orden tiene que ser todo o nada. La orden, las líneas y la actualización del inventario corren en una transacción. Si el pago falla, todo se revierte, excepto el log de auditoría, que corre en su propia transacción.",
+      "audio": "audio/placing-an-order-has-to-be-all-or-nothing-the-orde-ed347d.mp3"
+    },
+    {
+      "id": "tx-m2",
+      "sub": 2,
+      "en": "Let's not send the confirmation email inside the transaction. If the commit fails, the customer gets an email for an order that doesn't exist. We can publish an event and send the email after the commit.",
+      "es": "No enviemos el correo de confirmación dentro de la transacción. Si el commit falla, el cliente recibe un correo de una orden que no existe. Podemos publicar un evento y enviar el correo después del commit.",
+      "audio": "audio/let-s-not-send-the-confirmation-email-inside-the-t-18227b.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "tx-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The orders that were half saved",
+      "titleEs": "Las órdenes guardadas a medias",
+      "en": "Finance found something strange: some orders had a payment but no stock reservation. The method that did both was marked as transactional, so in theory this was impossible.\n\nWhen we read the code carefully, we found two problems. First, the stock call was wrapped in a try and catch block that only logged the error, so the exception never reached the proxy and the transaction committed anyway. Second, the method also called the payment provider over HTTP, which can't be rolled back. When the stock failed, the charge had already happened.\n\nWe changed the design. The transaction now only touches our database and is very short. The exception is no longer swallowed. The payment is requested after the commit, through an event, and if it fails, a compensating step cancels the reservation. Since then, finance hasn't found a single half-saved order.",
+      "es": "Finanzas encontró algo extraño: algunas órdenes tenían un pago pero no una reserva de inventario. El método que hacía ambas cosas estaba marcado como transaccional, así que en teoría esto era imposible.\n\nCuando leímos el código con cuidado, encontramos dos problemas. Primero, la llamada al inventario estaba envuelta en un bloque try y catch que solo registraba el error, así que la excepción nunca llegaba al proxy y la transacción hacía commit de todos modos. Segundo, el método también llamaba al proveedor de pagos por HTTP, lo cual no se puede revertir. Cuando fallaba el inventario, el cobro ya se había hecho.\n\nCambiamos el diseño. La transacción ahora solo toca nuestra base de datos y es muy corta. La excepción ya no se ignora. El pago se solicita después del commit, mediante un evento, y si falla, un paso de compensación cancela la reserva. Desde entonces, finanzas no ha encontrado ni una orden guardada a medias.",
+      "audio": "audio/finance-found-something-strange-some-orders-had-a-1c0a81.mp3"
+    }
+  ]
+}

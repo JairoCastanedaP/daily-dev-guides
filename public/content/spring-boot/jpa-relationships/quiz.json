@@ -1,0 +1,125 @@
+{
+  "title": "JPA Relationships & N+1",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which side of a bidirectional @OneToMany/@ManyToOne is the owning side?",
+      "options": [
+        "The @ManyToOne side, which has the foreign key",
+        "The @OneToMany side",
+        "Both",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanation": "Only the owning side is used to write the FK. The mappedBy side is ignored when saving."
+    },
+    {
+      "id": 2,
+      "question": "What does mappedBy = \"customer\" mean?",
+      "options": [
+        "This collection mirrors the 'customer' field on the other entity; it doesn't own the relationship",
+        "Create a new column called customer",
+        "The relationship is eager",
+        "Delete the customer in cascade"
+      ],
+      "answer": 0,
+      "explanation": "Without mappedBy, JPA would think there are two relationships and create an extra join table."
+    },
+    {
+      "id": 3,
+      "question": "What is the N+1 problem?",
+      "options": [
+        "1 query loads a list and then 1 extra query runs for each element to load a lazy relation",
+        "A missing index",
+        "N+1 threads in the pool",
+        "A pagination bug"
+      ],
+      "answer": 0,
+      "explanation": "100 orders → 101 queries. It is invisible in the Java code; you see it in the SQL log."
+    },
+    {
+      "id": 4,
+      "question": "Which of these fixes the N+1 problem for one use case?",
+      "options": [
+        "A JOIN FETCH query or @EntityGraph",
+        "Changing every relation to EAGER",
+        "Adding more RAM",
+        "Calling findAll twice"
+      ],
+      "answer": 0,
+      "explanation": "EAGER loads the relation everywhere (even when you don't need it) and can still produce N+1 with findAll."
+    },
+    {
+      "id": 5,
+      "question": "What is the default fetch type of @ManyToOne?",
+      "options": [
+        "LAZY",
+        "EAGER",
+        "NONE",
+        "BATCH"
+      ],
+      "answer": 1,
+      "explanation": "That's why you should set fetch = FetchType.LAZY explicitly on every @ManyToOne and @OneToOne."
+    },
+    {
+      "id": 6,
+      "question": "You read order.getCustomer().getName() in a controller after the transaction ended. What happens?",
+      "options": [
+        "LazyInitializationException (with open-in-view disabled)",
+        "It returns null",
+        "It works and is free",
+        "The order is deleted"
+      ],
+      "answer": 0,
+      "explanation": "Load what you need inside the transaction (fetch join, DTO projection) and return DTOs."
+    },
+    {
+      "id": 7,
+      "question": "What does orphanRemoval = true do on Order.lines?",
+      "options": [
+        "Deletes a line from the database when it's removed from the list",
+        "Deletes the order when it has no lines",
+        "Prevents null lines",
+        "Loads lines eagerly"
+      ],
+      "answer": 0,
+      "explanation": "Ideal for composition: a line without its order makes no sense."
+    },
+    {
+      "id": 8,
+      "question": "Where should you NOT use cascade = REMOVE?",
+      "options": [
+        "From OrderLine to Product",
+        "From Order to OrderLine",
+        "From Invoice to InvoiceLine",
+        "From Post to its Comments"
+      ],
+      "answer": 0,
+      "explanation": "Products are shared and live independently. Cascade only from a parent to children it owns."
+    },
+    {
+      "id": 9,
+      "question": "Why use Set instead of List for @ManyToMany?",
+      "options": [
+        "Hibernate handles removals from a List badly (delete all + reinsert); a Set avoids duplicates and that cost",
+        "List is not allowed",
+        "Set is ordered",
+        "No reason"
+      ],
+      "answer": 0,
+      "explanation": "And if the link table needs extra columns, turn it into its own entity."
+    },
+    {
+      "id": 10,
+      "question": "How can you detect N+1 problems early?",
+      "options": [
+        "Log the SQL in dev and assert the number of queries in tests",
+        "Read the Java code carefully",
+        "Wait for production",
+        "Use bigger servers"
+      ],
+      "answer": 0,
+      "explanation": "Tools like Hibernate statistics or datasource-proxy can fail a test when a query count is exceeded."
+    }
+  ]
+}

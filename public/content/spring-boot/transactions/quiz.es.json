@@ -1,0 +1,126 @@
+{
+  "title": "@Transactional a fondo",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Por defecto, ¿qué excepciones hacen que Spring haga rollback?",
+      "options": [
+        "Excepciones unchecked (RuntimeException) y Errors",
+        "Todas las excepciones",
+        "Solo excepciones checked",
+        "Ninguna, debes llamar a rollback()"
+      ],
+      "answer": 0,
+      "explanation": "Las excepciones checked hacen commit a menos que agregues rollbackFor = Exception.class."
+    },
+    {
+      "id": 2,
+      "question": "Un método atrapa la excepción y solo la registra en el log. ¿Qué pasa con la transacción?",
+      "options": [
+        "Hace commit, porque ninguna excepción llega al proxy",
+        "Hace rollback",
+        "Queda abierta",
+        "Spring la reintenta"
+      ],
+      "answer": 0,
+      "explanation": "El proxy solo ve lo que sale del método. Relánzala, o no la atrapes ahí."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué hace la propagación REQUIRED?",
+      "options": [
+        "Se une a la transacción actual, o inicia una si no hay",
+        "Siempre inicia una nueva transacción",
+        "Falla si hay una transacción",
+        "Corre sin transacción"
+      ],
+      "answer": 0,
+      "explanation": "Es el valor por defecto: las llamadas anidadas entre servicios comparten una transacción y se revierten juntas."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuándo es buena opción REQUIRES_NEW?",
+      "options": [
+        "Para trabajo que debe guardarse aunque falle la transacción externa, como un log de auditoría",
+        "Para todos los métodos, por seguridad",
+        "Para hacer las consultas más rápidas",
+        "Nunca"
+      ],
+      "answer": 0,
+      "explanation": "Suspende la transacción externa y usa una segunda conexión, así que úsala con moderación."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué hace readOnly = true?",
+      "options": [
+        "Indica que no hay escrituras: Hibernate omite el dirty checking y los flush, y los drivers pueden optimizar",
+        "Hace la base de datos de solo lectura para todos",
+        "Guarda el resultado en caché",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "Úsalo en métodos de consulta. Algunas configuraciones también envían las transacciones de solo lectura a una réplica."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué @Transactional no tiene efecto aquí?",
+      "options": [
+        "register() llama a this.save(), así que la llamada nunca pasa por el proxy",
+        "El nombre del método está mal",
+        "Los usuarios no se pueden guardar en transacciones",
+        "@Service no soporta transacciones"
+      ],
+      "answer": 0,
+      "explanation": "La autoinvocación se salta el proxy. Pon @Transactional en el método público de entrada o mueve save() a otro bean.",
+      "code": "@Service\nclass UserService {\n    public void register(User u) {\n        save(u);              // this.save(u)\n        sendWelcomeEmail(u);\n    }\n\n    @Transactional\n    public void save(User u) { … }\n}"
+    },
+    {
+      "id": 7,
+      "question": "¿Dónde debería ir normalmente @Transactional?",
+      "options": [
+        "En los métodos de servicio que representan un caso de uso",
+        "En los controladores",
+        "En cada método del repositorio",
+        "En las entidades"
+      ],
+      "answer": 0,
+      "explanation": "El servicio es la unidad de trabajo. Los repositorios ya son transaccionales para llamadas sueltas."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué es una 'lectura no repetible'?",
+      "options": [
+        "Leer la misma fila dos veces en una transacción y obtener valores distintos porque otra transacción hizo commit en medio",
+        "Una consulta que falla",
+        "Una fila que no se puede leer",
+        "Un fallo de caché"
+      ],
+      "answer": 0,
+      "explanation": "READ COMMITTED (por defecto en PostgreSQL/Oracle) la permite; REPEATABLE READ la previene."
+    },
+    {
+      "id": 9,
+      "question": "¿Por qué es riesgoso llamar a una API HTTP externa dentro de un método @Transactional largo?",
+      "options": [
+        "Mantiene una conexión y bloqueos de la base de datos mientras espera, y la llamada HTTP no se puede revertir",
+        "HTTP no está permitido en Spring",
+        "Siempre es más rápido",
+        "No hay riesgo"
+      ],
+      "answer": 0,
+      "explanation": "Mantén las transacciones cortas. Llama a sistemas externos antes, o después del commit (por ejemplo con @TransactionalEventListener)."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué te da @TransactionalEventListener(phase = AFTER_COMMIT)?",
+      "options": [
+        "El listener corre solo si la transacción hizo commit, por ejemplo para enviar el correo de confirmación",
+        "Corre antes de la transacción",
+        "Reintenta la transacción",
+        "Desactiva las transacciones"
+      ],
+      "answer": 0,
+      "explanation": "Se acabó el 'correo enviado por una orden que se revirtió'."
+    }
+  ]
+}

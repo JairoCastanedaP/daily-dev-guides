@@ -1,0 +1,29 @@
+{
+  "medium": [
+    {
+      "id": "jpa-m1",
+      "sub": 0,
+      "en": "With Spring Data, we only write the repository interface. Spring generates the implementation when the app starts. Simple queries come from the method name, and for more complex ones we write a query in JPQL.",
+      "es": "Con Spring Data, solo escribimos la interfaz del repositorio. Spring genera la implementación cuando la app arranca. Las consultas simples salen del nombre del método, y para las más complejas escribimos una consulta en JPQL.",
+      "audio": "audio/with-spring-data-we-only-write-the-repository-inte-38b386.mp3"
+    },
+    {
+      "id": "jpa-m2",
+      "sub": 1,
+      "en": "You don't need to call save here. The order was loaded inside the transaction, so it's managed. When the transaction commits, Hibernate checks what changed and sends the update automatically.",
+      "es": "No necesitas llamar a save aquí. La orden se cargó dentro de la transacción, así que está gestionada. Cuando la transacción hace commit, Hibernate revisa qué cambió y envía el update automáticamente.",
+      "audio": "audio/you-don-t-need-to-call-save-here-the-order-was-loa-2e4a2b.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "jpa-h1",
+      "sub": 2,
+      "title": "The report that ate the memory",
+      "titleEs": "El reporte que se comió la memoria",
+      "en": "Our monthly sales report worked perfectly for two years. Then one morning, the service crashed with an out of memory error, right when the finance team needed the numbers.\n\nThe code looked innocent. It called find all on the orders repository and then filtered the results in Java. When we started, there were a few thousand orders. Now there were four million, and every single one was loaded as a full entity, with all its fields, into memory.\n\nWe changed three things. First, the filter moved into the query, so the database does the work. Second, we used a projection with only the five columns the report needs, instead of full entities. Third, we process the results page by page. The report now runs in eight seconds and uses a small, stable amount of memory.",
+      "es": "Nuestro reporte mensual de ventas funcionó perfecto durante dos años. Luego una mañana, el servicio se cayó con un error de memoria insuficiente, justo cuando el equipo de finanzas necesitaba los números.\n\nEl código parecía inocente. Llamaba a find all en el repositorio de órdenes y luego filtraba los resultados en Java. Cuando empezamos, había unos pocos miles de órdenes. Ahora había cuatro millones, y cada una se cargaba como una entidad completa, con todos sus campos, en memoria.\n\nCambiamos tres cosas. Primero, el filtro pasó a la consulta, para que la base de datos haga el trabajo. Segundo, usamos una proyección con solo las cinco columnas que el reporte necesita, en lugar de entidades completas. Tercero, procesamos los resultados página por página. El reporte ahora corre en ocho segundos y usa una cantidad de memoria pequeña y estable.",
+      "audio": "audio/our-monthly-sales-report-worked-perfectly-for-two-e19b83.mp3"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "owning side",
+      "back": "El lado de una relación que escribe la llave foránea",
+      "example": "Order.customer is the owning side."
+    },
+    {
+      "front": "foreign key",
+      "back": "Una columna que apunta a la llave primaria de otra tabla",
+      "example": "customer_id is a foreign key."
+    },
+    {
+      "front": "lazy",
+      "back": "Que se carga solo cuando se usa por primera vez",
+      "example": "Make the relationship lazy."
+    },
+    {
+      "front": "eager",
+      "back": "Que se carga de inmediato, junto con su dueño",
+      "example": "Eager loading fetches data you may not need."
+    },
+    {
+      "front": "cascade",
+      "back": "Aplicar una operación también a las entidades relacionadas",
+      "example": "Saving the order cascades to its lines."
+    },
+    {
+      "front": "orphan",
+      "back": "Un hijo que perdió a su padre",
+      "example": "orphanRemoval deletes orphan lines."
+    },
+    {
+      "front": "join table",
+      "back": "Una tabla extra que une dos tablas en una relación muchos a muchos",
+      "example": "category_product is a join table."
+    },
+    {
+      "front": "round trip",
+      "back": "Una petición a la base de datos y su respuesta",
+      "example": "N+1 means a hundred round trips."
+    }
+  ]
+}

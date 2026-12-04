@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" font-family="Inter, system-ui, sans-serif">
+  <title>The N+1 problem: one query for 100 orders plus one query per customer, 101 queries; with JOIN FETCH it is a single query</title>
+  <style>
+    .b, .r, .g, .a { opacity: 0; animation: in .3s ease-out forwards; }
+    .m { font-size: 10.5px; font-family: 'JetBrains Mono', monospace; white-space: pre; }
+    .b { fill: #5aa2ff; } .r { fill: #ff9b94; } .g { fill: #7ee2a8; }
+    .c { fill: #c9d1e3; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; white-space: pre; }
+    .h { font-size: 14px; font-weight: 800; text-anchor: middle; }
+    @keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .b, .r, .g, .a { animation: none; opacity: 1; } }
+  </style>
+  <rect width="680" height="380" rx="16" fill="#151b27"/>
+  <text x="340" y="30" fill="#e4e7ee" font-size="16" font-weight="800" text-anchor="middle">Show 100 orders with their customer's name</text>
+  <rect x="20" y="46" width="312" height="300" rx="12" fill="#1d2433" stroke="#e5534b" stroke-width="1.5"/>
+  <rect x="348" y="46" width="312" height="300" rx="12" fill="#1d2433" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="176" y="68" class="h" fill="#ff9b94">Lazy + a loop: N+1</text>
+  <text x="504" y="68" class="h" fill="#7ee2a8">JOIN FETCH</text>
+  <text x="36" y="90" class="c">for (Order o : repo.findAll())</text>
+  <text x="36" y="106" class="c">  o.getCustomer().getName();</text>
+  <text x="372" y="90" class="c">@Query("select o from Order o</text>
+  <text x="372" y="106" class="c">        join fetch o.customer")</text>
+  <text x="36" y="132" class="m b" style="animation-delay:.6s">select * from orders</text><text x="36" y="156" class="m r" style="animation-delay:1.0s">select * from customer where id = 7</text><text x="36" y="178" class="m r" style="animation-delay:1.3s">select * from customer where id = 3</text><text x="36" y="200" class="m r" style="animation-delay:1.6s">select * from customer where id = 12</text><text x="36" y="222" class="m r" style="animation-delay:1.9s">select * from customer where id = 9</text><text x="36" y="244" class="m r" style="animation-delay:2.2s">select * from customer where id = 41</text><text x="36" y="266" class="m r" style="animation-delay:2.6s">… 95 more</text>
+  <text x="372" y="132" class="m g" style="animation-delay:3.2s">select o.*, c.*</text><text x="372" y="150" class="m g" style="animation-delay:3.3s">from orders o</text><text x="372" y="168" class="m g" style="animation-delay:3.4s">join customer c</text><text x="372" y="186" class="m g" style="animation-delay:3.5s">  on c.id = o.customer_id</text>
+  <g class="a" style="animation-delay:2.9s"><rect x="56" y="300" width="240" height="32" rx="16" fill="#e5534b" fill-opacity=".2" stroke="#e5534b"/>
+  <text x="176" y="321" fill="#ff9b94" font-size="13" font-weight="800" text-anchor="middle">101 queries · 1.8 s</text></g>
+  <g class="a" style="animation-delay:3.7s"><rect x="384" y="300" width="240" height="32" rx="16" fill="#3fb950" fill-opacity=".2" stroke="#3fb950"/>
+  <text x="504" y="321" fill="#7ee2a8" font-size="13" font-weight="800" text-anchor="middle">1 query · 25 ms</text></g>
+  <text x="340" y="368" fill="#ffb86b" font-size="12" font-weight="700" text-anchor="middle" class="a" style="animation-delay:4.1s">Turn on SQL logging in dev: N+1 is invisible in the Java code</text>
+</svg>

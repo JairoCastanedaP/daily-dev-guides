@@ -1,0 +1,86 @@
+{
+  "title": "Una orden, dos proxies, dos transacciones",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "ctrl",
+      "label": "OrderController",
+      "sub": "sin transacción"
+    },
+    {
+      "id": "proxy",
+      "label": "Proxy de OrderService",
+      "sub": "@Transactional"
+    },
+    {
+      "id": "tm",
+      "label": "TransactionManager",
+      "sub": "JpaTransactionManager"
+    },
+    {
+      "id": "svc",
+      "label": "OrderService",
+      "sub": "tu código"
+    },
+    {
+      "id": "audit",
+      "label": "Proxy de AuditService",
+      "sub": "REQUIRES_NEW"
+    },
+    {
+      "id": "db",
+      "label": "Base de datos",
+      "sub": "PostgreSQL"
+    }
+  ],
+  "steps": [
+    {
+      "from": "ctrl",
+      "to": "proxy",
+      "label": "placeOrder(cmd)",
+      "text": "El controlador llama al servicio. En realidad llama al PROXY que Spring inyectó."
+    },
+    {
+      "from": "proxy",
+      "to": "tm",
+      "label": "REQUIRED: begin TX 1",
+      "text": "Propagación REQUIRED (por defecto): ¿ya hay una transacción? No, así que el gestor abre TX 1 y asocia una conexión a este hilo."
+    },
+    {
+      "from": "proxy",
+      "to": "svc",
+      "label": "llama a tu método",
+      "text": "El proxy delega a tu código."
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "INSERT order (TX 1)",
+      "text": "La orden se inserta dentro de TX 1. Todavía no es visible para otras transacciones."
+    },
+    {
+      "from": "svc",
+      "to": "audit",
+      "label": "audit.log(\"ORDER_PLACED\")",
+      "text": "El servicio llama a otro bean, así que la llamada pasa por OTRO proxy, configurado con REQUIRES_NEW."
+    },
+    {
+      "from": "audit",
+      "to": "tm",
+      "label": "suspende TX 1 → TX 2 → commit",
+      "text": "TX 1 se suspende, TX 2 empieza en una segunda conexión, la fila de auditoría se inserta y TX 2 hace COMMIT. Luego TX 1 se reanuda."
+    },
+    {
+      "from": "svc",
+      "to": "proxy",
+      "label": "PaymentDeclinedException",
+      "text": "El pago falla y una RuntimeException sale de tu método…"
+    },
+    {
+      "from": "proxy",
+      "to": "tm",
+      "label": "rollback TX 1",
+      "text": "…así que el proxy revierte TX 1: la orden desaparece. La fila de auditoría se queda, porque TX 2 ya tenía commit. Justo por eso los logs de auditoría usan REQUIRES_NEW."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Spring Data JPA",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué relación hay entre JPA y Hibernate?",
+      "options": [
+        "JPA es la especificación (API); Hibernate es la implementación más usada",
+        "Son competidores",
+        "Hibernate es una base de datos",
+        "JPA es parte de Spring"
+      ],
+      "answer": 0,
+      "explanation": "Spring Data JPA va encima: genera repositorios que usan la API de JPA, y Hibernate hace el trabajo real."
+    },
+    {
+      "id": 2,
+      "question": "¿Quién escribe la clase que implementa OrderRepository?",
+      "options": [
+        "Tú",
+        "Spring Data, al arrancar, como un proxy",
+        "La base de datos",
+        "Maven"
+      ],
+      "answer": 1,
+      "explanation": "Las llamadas CRUD van a SimpleJpaRepository; las consultas derivadas se construyen a partir de los nombres de los métodos."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué SQL genera findByEmailAndActiveTrue(String email)?",
+      "options": [
+        "where email = ? and active = true",
+        "where email = ? or active = true",
+        "No compila",
+        "selecciona todas las filas"
+      ],
+      "answer": 0,
+      "explanation": "Palabras clave como And, Or, True, Between, Like, OrderBy se leen del nombre."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuándo falla una consulta derivada mal escrita (findByStatsu)?",
+      "options": [
+        "Al arrancar: la app no inicia",
+        "Solo cuando se llama",
+        "Nunca, devuelve vacío",
+        "Al compilar"
+      ],
+      "answer": 0,
+      "explanation": "Spring Data valida los nombres de las propiedades cuando crea el repositorio."
+    },
+    {
+      "id": 5,
+      "question": "En un método @Transactional cargas una entidad y llamas a order.setStatus(PAID) sin save(). ¿Qué pasa?",
+      "options": [
+        "No se guarda nada",
+        "El dirty checking envía un UPDATE al hacer commit",
+        "Se lanza una excepción",
+        "Se inserta una fila nueva"
+      ],
+      "answer": 1,
+      "explanation": "Las entidades gestionadas se rastrean; los cambios se envían automáticamente cuando la transacción hace commit."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué es el contexto de persistencia?",
+      "options": [
+        "El conjunto de entidades gestionadas en la transacción actual (una caché de primer nivel)",
+        "El archivo application.yml",
+        "El esquema de la base de datos",
+        "Una caché de Redis"
+      ],
+      "answer": 0,
+      "explanation": "Cargar el mismo id dos veces en una transacción devuelve el mismo objeto y ejecuta SQL una vez."
+    },
+    {
+      "id": 7,
+      "question": "¿Por qué el esquema de producción debe manejarse con Flyway/Liquibase en lugar de ddl-auto=update?",
+      "options": [
+        "Las migraciones se versionan, revisan y son repetibles; ddl-auto no puede renombrar ni borrar con seguridad",
+        "ddl-auto es más lento",
+        "JPA requiere Flyway",
+        "No hay diferencia"
+      ],
+      "answer": 0,
+      "explanation": "En producción usa ddl-auto=validate (o none) y scripts de migración versionados."
+    },
+    {
+      "id": 8,
+      "question": "¿Cómo devuelves una página de 20 órdenes ordenadas por fecha?",
+      "options": [
+        "findAll(PageRequest.of(0, 20, Sort.by(\"createdAt\").descending()))",
+        "findAll() y subList(0, 20)",
+        "Un ciclo for",
+        "No es posible"
+      ],
+      "answer": 0,
+      "explanation": "La base de datos hace la paginación (LIMIT/OFFSET). findAll() + subList carga toda la tabla en memoria."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué es una proyección en Spring Data?",
+      "options": [
+        "Una consulta que devuelve solo algunas columnas en una interfaz o un record",
+        "Una vista de la base de datos",
+        "Un respaldo",
+        "Un tipo de índice"
+      ],
+      "answer": 0,
+      "explanation": "Ideal para pantallas de solo lectura: menos datos, sin dirty checking."
+    },
+    {
+      "id": 10,
+      "question": "¿Por qué no deberías devolver entidades directamente desde los controladores REST?",
+      "options": [
+        "Exponen el modelo de la base de datos, pueden disparar carga perezosa y recursión infinita en el JSON",
+        "Las entidades no se pueden serializar",
+        "Es más lento compilar",
+        "Spring lo prohíbe"
+      ],
+      "answer": 0,
+      "explanation": "Mapea las entidades a DTOs (records) en la capa de servicio."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" font-family="Inter, system-ui, sans-serif">
+  <title>La llave foránea customer_id vive en la tabla orders, así que Order.customer es el lado dueño; Customer.orders con mappedBy es solo un espejo de lectura</title>
+  <defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  <marker id="y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb86b"/></marker></defs>
+  <style>
+    .a { opacity: 0; animation: in .45s ease-out forwards; }
+    .w { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw .7s ease-out forwards; }
+    .m { font-size: 10.5px; font-family: 'JetBrains Mono', monospace; white-space: pre; }
+    .k { fill: #98a1b3; font-size: 9.5px; font-weight: 700; }
+    .tn { fill: #fff; font-size: 12px; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+    .bd { font-size: 10px; font-weight: 800; text-anchor: middle; }
+    @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; opacity: 1; } .w { animation: none; stroke-dashoffset: 0; } }
+  </style>
+  <rect width="680" height="380" rx="16" fill="#151b27"/>
+  <text x="340" y="30" fill="#e4e7ee" font-size="16" font-weight="800" text-anchor="middle">Dos campos Java, una llave foránea</text>
+  <g class="a" style="animation-delay:.2s"><rect x="24" y="48" width="300" height="118" rx="10" fill="#1d2433" stroke="#56606f" stroke-dasharray="5 4"/>
+  <text x="38" y="70" class="m" fill="#c9d1e3">@Entity class Customer {</text><text x="38" y="86" class="m" fill="#c9d1e3">  Long id;  String name;</text><text x="38" y="102" class="m" fill="#c9d1e3">  @OneToMany(mappedBy = &quot;customer&quot;)</text><text x="38" y="118" class="m" fill="#c9d1e3">  List&lt;Order&gt; orders;</text><text x="38" y="134" class="m" fill="#c9d1e3">}</text>
+  <rect x="210" y="40" width="104" height="18" rx="9" fill="#2a3346"/><text x="262" y="53" class="bd" fill="#c9d1e3">LADO INVERSO</text></g>
+  <g class="a" style="animation-delay:.7s"><rect x="356" y="48" width="300" height="118" rx="10" fill="#1d2433" stroke="#3fb950" stroke-width="1.8"/>
+  <text x="370" y="70" class="m" fill="#c9d1e3">@Entity class Order {</text><text x="370" y="86" class="m" fill="#c9d1e3">  Long id;  BigDecimal total;</text><text x="370" y="102" class="m" fill="#7ee2a8">  @ManyToOne(fetch = LAZY)</text><text x="370" y="118" class="m" fill="#7ee2a8">  @JoinColumn(name = &quot;customer_id&quot;)</text><text x="370" y="134" class="m" fill="#7ee2a8">  Customer customer;</text>
+  <rect x="546" y="40" width="100" height="18" rx="9" fill="#173326" stroke="#3fb950"/><text x="596" y="53" class="bd" fill="#7ee2a8">LADO DUEÑO</text></g>
+  <g class="a" style="animation-delay:1.3s"><rect x="70" y="222" width="230" height="74" rx="8" fill="#1d2433" stroke="#56606f"/><rect x="70" y="222" width="230" height="26" rx="8" fill="#2a3346"/><text x="82" y="240" class="tn">customer</text><text x="82" y="265" class="m" fill="#e4e7ee">id</text><text x="288" y="265" class="k" style="text-anchor:end">PK</text><text x="82" y="289" class="m" fill="#e4e7ee">name</text><text x="288" y="289" class="k" style="text-anchor:end">VARCHAR</text></g>
+  <g class="a" style="animation-delay:1.6s"><rect x="400" y="222" width="230" height="98" rx="8" fill="#1d2433" stroke="#56606f"/><rect x="400" y="222" width="230" height="26" rx="8" fill="#2a3346"/><text x="412" y="240" class="tn">orders</text><text x="412" y="265" class="m" fill="#e4e7ee">id</text><text x="618" y="265" class="k" style="text-anchor:end">PK</text><text x="412" y="289" class="m" fill="#e4e7ee">total</text><text x="618" y="289" class="k" style="text-anchor:end">NUMERIC</text><text x="412" y="313" class="m" fill="#7ee2a8">customer_id</text><text x="618" y="313" class="k" style="text-anchor:end">FK</text></g>
+  <path class="w" style="animation-delay:2.1s" d="M470 160 C530 210 530 290 490 306" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#g)"/>
+  <text x="530" y="236" fill="#7ee2a8" font-size="10.5" font-weight="700" class="a" style="animation-delay:2.4s">escribe la FK</text>
+  <path class="w" style="animation-delay:2.8s" d="M400 318 C340 318 340 262 304 262" fill="none" stroke="#ffb86b" stroke-width="2" marker-end="url(#y)"/>
+  <line class="a" style="animation-delay:3.2s" x1="150" y1="168" x2="150" y2="218" stroke="#98a1b3" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <text x="160" y="198" fill="#98a1b3" font-size="10.5" font-weight="700" class="a" style="animation-delay:3.2s">mappedBy: espejo de solo lectura</text>
+  <text x="340" y="364" fill="#ffb86b" font-size="12" font-weight="700" text-anchor="middle" class="a" style="animation-delay:3.6s">Asigna order.setCustomer(c): solo agregar a customer.getOrders() no guarda nada</text>
+</svg>

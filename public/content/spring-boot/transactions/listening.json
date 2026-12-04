@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "tx-l1",
+      "textId": "tx-m1",
+      "questions": [
+        {
+          "q": "What runs in one transaction?",
+          "options": [
+            "Only the order",
+            "The order, the lines and the stock update",
+            "The email",
+            "The audit log"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is NOT rolled back?",
+          "options": [
+            "The lines",
+            "The stock update",
+            "The audit log",
+            "The order"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "tx-l2",
+      "textId": "tx-m2",
+      "questions": [
+        {
+          "q": "What shouldn't be done inside the transaction?",
+          "options": [
+            "Saving the order",
+            "Sending the confirmation email",
+            "Updating stock",
+            "Reading the customer"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When should the email be sent?",
+          "options": [
+            "Before the transaction",
+            "After the commit",
+            "Never",
+            "During the payment"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "tx-l3",
+      "textId": "tx-h1",
+      "questions": [
+        {
+          "q": "What did some orders have?",
+          "options": [
+            "Two payments",
+            "A payment but no stock reservation",
+            "No customer",
+            "A wrong price"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did the transaction commit anyway?",
+          "options": [
+            "The database was wrong",
+            "The exception was caught and only logged",
+            "The method was private",
+            "It was read-only"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When is the payment requested now?",
+          "options": [
+            "Before the transaction",
+            "After the commit, through an event",
+            "Inside the transaction",
+            "Every night"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

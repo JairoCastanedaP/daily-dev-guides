@@ -1,0 +1,60 @@
+{
+  "title": "Talking about relationships and N+1",
+  "groups": [
+    {
+      "title": "Explaining relationships",
+      "phrases": [
+        {
+          "en": "Many orders belong to one customer.",
+          "es": "Muchas órdenes pertenecen a un cliente."
+        },
+        {
+          "en": "The order side owns the relationship, because it has the foreign key.",
+          "es": "El lado de la orden es dueño de la relación, porque tiene la llave foránea."
+        },
+        {
+          "en": "The lines are saved and deleted together with the order.",
+          "es": "Las líneas se guardan y se borran junto con la orden."
+        }
+      ]
+    },
+    {
+      "title": "Finding N+1 problems",
+      "phrases": [
+        {
+          "en": "This page runs a hundred and one queries.",
+          "es": "Esta página ejecuta ciento una consultas."
+        },
+        {
+          "en": "Each customer is loaded in a separate query.",
+          "es": "Cada cliente se carga en una consulta separada."
+        },
+        {
+          "en": "Let's turn on SQL logging and count the queries.",
+          "es": "Activemos el log de SQL y contemos las consultas."
+        }
+      ]
+    },
+    {
+      "title": "Fixing them",
+      "phrases": [
+        {
+          "en": "Let's fetch the customers in the same query with a join.",
+          "es": "Traigamos los clientes en la misma consulta con un join."
+        },
+        {
+          "en": "We shouldn't make the relationship eager everywhere.",
+          "es": "No deberíamos hacer la relación eager en todas partes."
+        },
+        {
+          "en": "We can use an entity graph for this use case.",
+          "es": "Podemos usar un entity graph para este caso de uso."
+        },
+        {
+          "en": "I added a test that fails if the query count goes up.",
+          "es": "Agregué una prueba que falla si sube el número de consultas."
+        }
+      ]
+    }
+  ]
+}

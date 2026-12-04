@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "jpa-l1",
+      "textId": "jpa-m1",
+      "questions": [
+        {
+          "q": "What do they write with Spring Data?",
+          "options": [
+            "The implementation",
+            "Only the repository interface",
+            "The SQL for everything",
+            "The database"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where do simple queries come from?",
+          "options": [
+            "From the method name",
+            "From XML",
+            "From the database",
+            "From a wizard"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "jpa-l2",
+      "textId": "jpa-m2",
+      "questions": [
+        {
+          "q": "Why don't you need to call save?",
+          "options": [
+            "The method is static",
+            "The entity is managed",
+            "The database is in memory",
+            "It's a test"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When does Hibernate send the update?",
+          "options": [
+            "Immediately",
+            "When the transaction commits",
+            "Never",
+            "At night"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "jpa-l3",
+      "textId": "jpa-h1",
+      "questions": [
+        {
+          "q": "What error crashed the service?",
+          "options": [
+            "A timeout",
+            "Out of memory",
+            "A deadlock",
+            "A null pointer"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many orders were there?",
+          "options": [
+            "A few thousand",
+            "Four million",
+            "Forty",
+            "Eight"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which change was NOT made?",
+          "options": [
+            "Filter in the query",
+            "Use a projection",
+            "Process page by page",
+            "Buy a bigger server"
+          ],
+          "answer": 3
+        }
+      ]
+    }
+  ]
+}

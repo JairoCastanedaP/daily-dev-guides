@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "rel-l1",
+      "textId": "rel-m1",
+      "questions": [
+        {
+          "q": "Where is the foreign key?",
+          "options": [
+            "In the customers table",
+            "In the orders table",
+            "In a join table",
+            "There is none"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the list of orders in the customer?",
+          "options": [
+            "The owner",
+            "Just a mirror",
+            "A copy in another table",
+            "A cache"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "rel-l2",
+      "textId": "rel-m2",
+      "questions": [
+        {
+          "q": "How many queries does the page run?",
+          "options": [
+            "One",
+            "A hundred",
+            "A hundred and one",
+            "Two"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What is the proposed fix?",
+          "options": [
+            "Add an index",
+            "Fetch the customers with a join",
+            "Cache the page",
+            "Delete customers"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "rel-l3",
+      "textId": "rel-h1",
+      "questions": [
+        {
+          "q": "How long did the page take in production?",
+          "options": [
+            "Two seconds",
+            "Almost nine seconds",
+            "Two hundred milliseconds",
+            "One minute"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why didn't anyone notice in dev?",
+          "options": [
+            "They didn't test it",
+            "There were only five orders",
+            "Dev used another database",
+            "Logging was off in prod"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the new test check?",
+          "options": [
+            "The page color",
+            "The number of queries",
+            "The response JSON",
+            "Memory usage"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

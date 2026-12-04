@@ -1,0 +1,158 @@
+{
+  "title": "Spring Data JPA: you write an interface, Spring writes the class",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "svc",
+      "name": "OrderService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "fields": [
+        "- orders: OrderRepository"
+      ],
+      "methods": [
+        "+ recent(customerId)"
+      ]
+    },
+    {
+      "id": "repo",
+      "name": "OrderRepository",
+      "kind": "interface",
+      "x": 300,
+      "y": 20,
+      "methods": [
+        "+ findByStatus(status): List<Order>",
+        "+ findByCustomerId(id): List<Order>"
+      ]
+    },
+    {
+      "id": "entity",
+      "name": "Order",
+      "x": 556,
+      "y": 170,
+      "fields": [
+        "- id: Long",
+        "- status: Status",
+        "- total: BigDecimal",
+        "- createdAt: Instant"
+      ]
+    },
+    {
+      "id": "jpa",
+      "name": "JpaRepository<T, ID>",
+      "kind": "interface",
+      "x": 300,
+      "y": 170,
+      "methods": [
+        "+ save(entity): T",
+        "+ findById(id): Optional<T>",
+        "+ findAll(pageable): Page<T>",
+        "+ deleteById(id)"
+      ]
+    },
+    {
+      "id": "simple",
+      "name": "SimpleJpaRepository",
+      "x": 300,
+      "y": 340,
+      "fields": [
+        "- em: EntityManager"
+      ]
+    },
+    {
+      "id": "em",
+      "name": "EntityManager",
+      "kind": "interface",
+      "x": 20,
+      "y": 330,
+      "methods": [
+        "+ persist(entity)",
+        "+ find(type, id)",
+        "+ createQuery(jpql)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "repo",
+      "to": "entity",
+      "type": "association",
+      "label": "T = Order"
+    },
+    {
+      "from": "repo",
+      "to": "jpa",
+      "type": "extends"
+    },
+    {
+      "from": "simple",
+      "to": "jpa",
+      "type": "implements"
+    },
+    {
+      "from": "simple",
+      "to": "em",
+      "type": "uses"
+    },
+    {
+      "from": "svc",
+      "to": "repo",
+      "type": "association",
+      "label": "injected"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "entity"
+      ],
+      "links": [],
+      "text": "The ENTITY: a class mapped to a table. Each instance is one row; the @Id is the primary key.",
+      "code": "@Entity\n@Table(name = \"orders\")\nclass Order {\n    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @Enumerated(EnumType.STRING)\n    private Status status;\n\n    private BigDecimal total;\n    private Instant createdAt;\n\n    protected Order() { }          // JPA needs a no-args constructor\n}"
+    },
+    {
+      "focus": [
+        "repo",
+        "entity"
+      ],
+      "links": [
+        "repo>entity"
+      ],
+      "text": "The REPOSITORY: just an interface. You declare query methods by NAME; there is no class to write.",
+      "code": "interface OrderRepository extends JpaRepository<Order, Long> {\n    List<Order> findByStatus(Status status);\n    List<Order> findByCustomerId(Long customerId);\n}"
+    },
+    {
+      "focus": [
+        "jpa"
+      ],
+      "links": [
+        "repo>jpa"
+      ],
+      "text": "By extending JpaRepository<Order, Long> you inherit CRUD, paging and sorting: save, findById, findAll(Pageable), deleteById, count…"
+    },
+    {
+      "focus": [
+        "simple",
+        "em"
+      ],
+      "links": [
+        "simple>jpa",
+        "simple>em"
+      ],
+      "text": "At startup Spring Data creates a PROXY for your interface. CRUD calls go to SimpleJpaRepository, which uses JPA's EntityManager."
+    },
+    {
+      "focus": [
+        "svc",
+        "repo"
+      ],
+      "links": [
+        "svc>repo"
+      ],
+      "text": "The service injects the interface like any other bean. For complex queries use @Query with JPQL; for read-only screens, projections.",
+      "code": "@Query(\"\"\"\n    select o from Order o\n    where o.customer.id = :customerId and o.createdAt > :from\n    order by o.createdAt desc\"\"\")\nList<Order> recent(Long customerId, Instant from);"
+    }
+  ]
+}

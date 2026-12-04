@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "We don't create the service with new; Spring injects it.",
-          "es": "No creamos el servicio con new; Spring lo inyecta."
+          "es": "No creamos el servicio con new; Spring lo inyecta.",
+          "audio": "audio/we-don-t-create-the-service-with-new-spring-inject-f08910.mp3"
         },
         {
           "en": "The container creates the beans and wires them together.",
-          "es": "El contenedor crea los beans y los conecta entre sí."
+          "es": "El contenedor crea los beans y los conecta entre sí.",
+          "audio": "audio/the-container-creates-the-beans-and-wires-them-tog-10decd.mp3"
         },
         {
           "en": "Each class only declares what it needs in its constructor.",
-          "es": "Cada clase solo declara lo que necesita en su constructor."
+          "es": "Cada clase solo declara lo que necesita en su constructor.",
+          "audio": "audio/each-class-only-declares-what-it-needs-in-its-cons-c13a12.mp3"
         }
       ]
     },
@@ -23,19 +26,23 @@
       "phrases": [
         {
           "en": "Could we use constructor injection instead of field injection?",
-          "es": "¿Podríamos usar inyección por constructor en lugar de por campo?"
+          "es": "¿Podríamos usar inyección por constructor en lugar de por campo?",
+          "audio": "audio/could-we-use-constructor-injection-instead-of-fiel-64e52f.mp3"
         },
         {
           "en": "This field should be final.",
-          "es": "Este campo debería ser final."
+          "es": "Este campo debería ser final.",
+          "audio": "audio/this-field-should-be-final-845c5a.mp3"
         },
         {
           "en": "This singleton keeps user data in a field, which isn't thread-safe.",
-          "es": "Este singleton guarda datos del usuario en un campo, lo cual no es seguro entre hilos."
+          "es": "Este singleton guarda datos del usuario en un campo, lo cual no es seguro entre hilos.",
+          "audio": "audio/this-singleton-keeps-user-data-in-a-field-which-is-67482e.mp3"
         },
         {
           "en": "Let's depend on the interface, not on the implementation.",
-          "es": "Dependamos de la interfaz, no de la implementación."
+          "es": "Dependamos de la interfaz, no de la implementación.",
+          "audio": "audio/let-s-depend-on-the-interface-not-on-the-implement-de897f.mp3"
         }
       ]
     },
@@ -44,19 +51,23 @@
       "phrases": [
         {
           "en": "The app doesn't start because there are two payment gateway beans.",
-          "es": "La app no arranca porque hay dos beans de pasarela de pago."
+          "es": "La app no arranca porque hay dos beans de pasarela de pago.",
+          "audio": "audio/the-app-doesn-t-start-because-there-are-two-paymen-3f6dd8.mp3"
         },
         {
           "en": "Let's mark the Stripe gateway as primary.",
-          "es": "Marquemos la pasarela de Stripe como primaria."
+          "es": "Marquemos la pasarela de Stripe como primaria.",
+          "audio": "audio/let-s-mark-the-stripe-gateway-as-primary-1cf2f8.mp3"
         },
         {
           "en": "The class is outside the scanned package, so Spring can't find it.",
-          "es": "La clase está fuera del paquete escaneado, así que Spring no la encuentra."
+          "es": "La clase está fuera del paquete escaneado, así que Spring no la encuentra.",
+          "audio": "audio/the-class-is-outside-the-scanned-package-so-spring-c9a5c8.mp3"
         },
         {
           "en": "These two services depend on each other; we have a circular dependency.",
-          "es": "Estos dos servicios dependen el uno del otro; tenemos una dependencia circular."
+          "es": "Estos dos servicios dependen el uno del otro; tenemos una dependencia circular.",
+          "audio": "audio/these-two-services-depend-on-each-other-we-have-a-5e8a4a.mp3"
         }
       ]
     }

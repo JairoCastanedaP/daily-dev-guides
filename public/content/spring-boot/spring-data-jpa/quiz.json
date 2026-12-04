@@ -1,0 +1,125 @@
+{
+  "title": "Spring Data JPA",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the relationship between JPA and Hibernate?",
+      "options": [
+        "JPA is the specification (API); Hibernate is the most used implementation",
+        "They are competitors",
+        "Hibernate is a database",
+        "JPA is part of Spring"
+      ],
+      "answer": 0,
+      "explanation": "Spring Data JPA sits on top: it generates repositories that use the JPA API, and Hibernate does the actual work."
+    },
+    {
+      "id": 2,
+      "question": "Who writes the class that implements OrderRepository?",
+      "options": [
+        "You",
+        "Spring Data, at startup, as a proxy",
+        "The database",
+        "Maven"
+      ],
+      "answer": 1,
+      "explanation": "CRUD calls go to SimpleJpaRepository; derived queries are built from the method names."
+    },
+    {
+      "id": 3,
+      "question": "What SQL does findByEmailAndActiveTrue(String email) generate?",
+      "options": [
+        "where email = ? and active = true",
+        "where email = ? or active = true",
+        "It doesn't compile",
+        "select all rows"
+      ],
+      "answer": 0,
+      "explanation": "Keywords like And, Or, True, Between, Like, OrderBy are parsed from the name."
+    },
+    {
+      "id": 4,
+      "question": "When does a misspelled derived query (findByStatsu) fail?",
+      "options": [
+        "At startup: the app doesn't start",
+        "Only when it's called",
+        "Never, it returns empty",
+        "At compile time"
+      ],
+      "answer": 0,
+      "explanation": "Spring Data validates the property names when it creates the repository."
+    },
+    {
+      "id": 5,
+      "question": "In a @Transactional method you load an entity and call order.setStatus(PAID) without save(). What happens?",
+      "options": [
+        "Nothing is saved",
+        "Dirty checking sends an UPDATE at commit",
+        "An exception is thrown",
+        "A new row is inserted"
+      ],
+      "answer": 1,
+      "explanation": "Managed entities are tracked; changes are flushed automatically when the transaction commits."
+    },
+    {
+      "id": 6,
+      "question": "What is the persistence context?",
+      "options": [
+        "The set of managed entities in the current transaction (a first-level cache)",
+        "The application.yml file",
+        "The database schema",
+        "A Redis cache"
+      ],
+      "answer": 0,
+      "explanation": "Loading the same id twice in one transaction returns the same object and runs SQL once."
+    },
+    {
+      "id": 7,
+      "question": "Why should the production schema be managed with Flyway/Liquibase instead of ddl-auto=update?",
+      "options": [
+        "Migrations are versioned, reviewed and repeatable; ddl-auto can't rename or drop safely",
+        "ddl-auto is slower",
+        "Flyway is required by JPA",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "In production use ddl-auto=validate (or none) and versioned migration scripts."
+    },
+    {
+      "id": 8,
+      "question": "How do you return one page of 20 orders sorted by date?",
+      "options": [
+        "findAll(PageRequest.of(0, 20, Sort.by(\"createdAt\").descending()))",
+        "findAll() and subList(0, 20)",
+        "A for loop",
+        "It's not possible"
+      ],
+      "answer": 0,
+      "explanation": "The database does the paging (LIMIT/OFFSET). findAll() + subList loads the whole table into memory."
+    },
+    {
+      "id": 9,
+      "question": "What is a projection in Spring Data?",
+      "options": [
+        "A query that returns only some columns into an interface or a record",
+        "A database view",
+        "A backup",
+        "A type of index"
+      ],
+      "answer": 0,
+      "explanation": "Great for read-only screens: less data, no dirty checking."
+    },
+    {
+      "id": 10,
+      "question": "Why shouldn't you return entities directly from REST controllers?",
+      "options": [
+        "They expose the database model, can trigger lazy loading and infinite recursion in JSON",
+        "Entities can't be serialized",
+        "It's slower to compile",
+        "Spring forbids it"
+      ],
+      "answer": 0,
+      "explanation": "Map entities to DTOs (records) in the service layer."
+    }
+  ]
+}

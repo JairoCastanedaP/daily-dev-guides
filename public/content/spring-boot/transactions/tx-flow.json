@@ -1,0 +1,86 @@
+{
+  "title": "One order, two proxies, two transactions",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "ctrl",
+      "label": "OrderController",
+      "sub": "no transaction"
+    },
+    {
+      "id": "proxy",
+      "label": "OrderService proxy",
+      "sub": "@Transactional"
+    },
+    {
+      "id": "tm",
+      "label": "TransactionManager",
+      "sub": "JpaTransactionManager"
+    },
+    {
+      "id": "svc",
+      "label": "OrderService",
+      "sub": "your code"
+    },
+    {
+      "id": "audit",
+      "label": "AuditService proxy",
+      "sub": "REQUIRES_NEW"
+    },
+    {
+      "id": "db",
+      "label": "Database",
+      "sub": "PostgreSQL"
+    }
+  ],
+  "steps": [
+    {
+      "from": "ctrl",
+      "to": "proxy",
+      "label": "placeOrder(cmd)",
+      "text": "The controller calls the service. It really calls the PROXY that Spring injected."
+    },
+    {
+      "from": "proxy",
+      "to": "tm",
+      "label": "REQUIRED: begin TX 1",
+      "text": "Propagation REQUIRED (the default): is there a transaction already? No, so the manager opens TX 1 and binds a connection to this thread."
+    },
+    {
+      "from": "proxy",
+      "to": "svc",
+      "label": "call your method",
+      "text": "The proxy delegates to your code."
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "INSERT order (TX 1)",
+      "text": "The order is inserted inside TX 1. Nothing is visible to other transactions yet."
+    },
+    {
+      "from": "svc",
+      "to": "audit",
+      "label": "audit.log(\"ORDER_PLACED\")",
+      "text": "The service calls another bean, so the call goes through ANOTHER proxy, configured with REQUIRES_NEW."
+    },
+    {
+      "from": "audit",
+      "to": "tm",
+      "label": "suspend TX 1 → TX 2 → commit",
+      "text": "TX 1 is suspended, TX 2 starts on a second connection, the audit row is inserted and TX 2 COMMITS. Then TX 1 resumes."
+    },
+    {
+      "from": "svc",
+      "to": "proxy",
+      "label": "PaymentDeclinedException",
+      "text": "The payment fails and a RuntimeException escapes your method…"
+    },
+    {
+      "from": "proxy",
+      "to": "tm",
+      "label": "rollback TX 1",
+      "text": "…so the proxy rolls back TX 1: the order disappears. The audit row stays, because TX 2 was already committed. That's exactly why audit logs use REQUIRES_NEW."
+    }
+  ]
+}

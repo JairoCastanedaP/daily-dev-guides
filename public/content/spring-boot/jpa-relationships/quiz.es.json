@@ -1,0 +1,125 @@
+{
+  "title": "Relaciones JPA y N+1",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué lado de un @OneToMany/@ManyToOne bidireccional es el lado dueño?",
+      "options": [
+        "El lado @ManyToOne, que tiene la llave foránea",
+        "El lado @OneToMany",
+        "Ambos",
+        "Ninguno"
+      ],
+      "answer": 0,
+      "explanation": "Solo el lado dueño se usa para escribir la FK. El lado mappedBy se ignora al guardar."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué significa mappedBy = \"customer\"?",
+      "options": [
+        "Esta colección refleja el campo 'customer' de la otra entidad; no es dueña de la relación",
+        "Crear una columna nueva llamada customer",
+        "La relación es eager",
+        "Borrar el cliente en cascada"
+      ],
+      "answer": 0,
+      "explanation": "Sin mappedBy, JPA pensaría que hay dos relaciones y crearía una tabla intermedia extra."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué es el problema N+1?",
+      "options": [
+        "1 consulta carga una lista y luego se ejecuta 1 consulta extra por cada elemento para cargar una relación perezosa",
+        "Un índice faltante",
+        "N+1 hilos en el pool",
+        "Un bug de paginación"
+      ],
+      "answer": 0,
+      "explanation": "100 órdenes → 101 consultas. Es invisible en el código Java; lo ves en el log de SQL."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál de estas soluciona el problema N+1 para un caso de uso?",
+      "options": [
+        "Una consulta con JOIN FETCH o @EntityGraph",
+        "Cambiar todas las relaciones a EAGER",
+        "Agregar más RAM",
+        "Llamar a findAll dos veces"
+      ],
+      "answer": 0,
+      "explanation": "EAGER carga la relación en todas partes (aunque no la necesites) y aun así puede producir N+1 con findAll."
+    },
+    {
+      "id": 5,
+      "question": "¿Cuál es el tipo de fetch por defecto de @ManyToOne?",
+      "options": [
+        "LAZY",
+        "EAGER",
+        "NONE",
+        "BATCH"
+      ],
+      "answer": 1,
+      "explanation": "Por eso debes poner fetch = FetchType.LAZY explícitamente en cada @ManyToOne y @OneToOne."
+    },
+    {
+      "id": 6,
+      "question": "Lees order.getCustomer().getName() en un controlador después de que terminó la transacción. ¿Qué pasa?",
+      "options": [
+        "LazyInitializationException (con open-in-view desactivado)",
+        "Devuelve null",
+        "Funciona y es gratis",
+        "Se borra la orden"
+      ],
+      "answer": 0,
+      "explanation": "Carga lo que necesitas dentro de la transacción (fetch join, proyección a DTO) y devuelve DTOs."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué hace orphanRemoval = true en Order.lines?",
+      "options": [
+        "Borra una línea de la base de datos cuando se quita de la lista",
+        "Borra la orden cuando no tiene líneas",
+        "Evita líneas nulas",
+        "Carga las líneas de forma eager"
+      ],
+      "answer": 0,
+      "explanation": "Ideal para composición: una línea sin su orden no tiene sentido."
+    },
+    {
+      "id": 8,
+      "question": "¿Dónde NO deberías usar cascade = REMOVE?",
+      "options": [
+        "De OrderLine a Product",
+        "De Order a OrderLine",
+        "De Invoice a InvoiceLine",
+        "De Post a sus Comments"
+      ],
+      "answer": 0,
+      "explanation": "Los productos se comparten y viven de forma independiente. Usa cascade solo de un padre a los hijos que le pertenecen."
+    },
+    {
+      "id": 9,
+      "question": "¿Por qué usar Set en lugar de List para @ManyToMany?",
+      "options": [
+        "Hibernate maneja mal las eliminaciones de un List (borra todo + reinserta); un Set evita duplicados y ese costo",
+        "List no está permitido",
+        "Set está ordenado",
+        "Sin razón"
+      ],
+      "answer": 0,
+      "explanation": "Y si la tabla intermedia necesita columnas extra, conviértela en su propia entidad."
+    },
+    {
+      "id": 10,
+      "question": "¿Cómo puedes detectar problemas N+1 temprano?",
+      "options": [
+        "Registrar el SQL en dev y verificar el número de consultas en las pruebas",
+        "Leer el código Java con cuidado",
+        "Esperar a producción",
+        "Usar servidores más grandes"
+      ],
+      "answer": 0,
+      "explanation": "Herramientas como las estadísticas de Hibernate o datasource-proxy pueden hacer fallar una prueba cuando se supera un número de consultas."
+    }
+  ]
+}

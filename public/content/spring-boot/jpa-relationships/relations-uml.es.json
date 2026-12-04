@@ -1,0 +1,141 @@
+{
+  "title": "Un modelo típico: clientes, órdenes, líneas y productos",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "customer",
+      "name": "Customer",
+      "x": 20,
+      "y": 20,
+      "fields": [
+        "- id: Long",
+        "- orders: List<Order>"
+      ]
+    },
+    {
+      "id": "order",
+      "name": "Order",
+      "x": 290,
+      "y": 20,
+      "fields": [
+        "- customer: Customer",
+        "- lines: List<OrderLine>",
+        "- status: Status"
+      ]
+    },
+    {
+      "id": "line",
+      "name": "OrderLine",
+      "x": 290,
+      "y": 220,
+      "fields": [
+        "- order: Order",
+        "- product: Product",
+        "- quantity: int"
+      ]
+    },
+    {
+      "id": "product",
+      "name": "Product",
+      "x": 560,
+      "y": 220,
+      "fields": [
+        "- id: Long",
+        "- name: String",
+        "- price: BigDecimal"
+      ]
+    },
+    {
+      "id": "category",
+      "name": "Category",
+      "x": 540,
+      "y": 20,
+      "fields": [
+        "- name: String",
+        "- products: Set<Product>"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "order",
+      "to": "customer",
+      "type": "association",
+      "label": "N : 1"
+    },
+    {
+      "from": "order",
+      "to": "line",
+      "type": "composes",
+      "label": "1 : N"
+    },
+    {
+      "from": "line",
+      "to": "product",
+      "type": "association",
+      "label": "N : 1"
+    },
+    {
+      "from": "category",
+      "to": "product",
+      "type": "association",
+      "label": "N : M"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "order",
+        "customer"
+      ],
+      "links": [
+        "order>customer"
+      ],
+      "text": "@ManyToOne: muchas órdenes pertenecen a un cliente. Este lado tiene la llave foránea (customer_id), así que es el lado DUEÑO. Hazlo siempre LAZY.",
+      "code": "@ManyToOne(fetch = FetchType.LAZY, optional = false)\n@JoinColumn(name = \"customer_id\")\nprivate Customer customer;"
+    },
+    {
+      "focus": [
+        "customer"
+      ],
+      "links": [
+        "order>customer"
+      ],
+      "text": "La otra dirección es opcional. Si la agregas, usa mappedBy: es un espejo de Order.customer y no crea otra columna.",
+      "code": "@OneToMany(mappedBy = \"customer\")\nprivate List<Order> orders = new ArrayList<>();"
+    },
+    {
+      "focus": [
+        "order",
+        "line"
+      ],
+      "links": [
+        "order>line"
+      ],
+      "text": "Las líneas no existen sin su orden: COMPOSICIÓN. El cascade las guarda y borra con la orden; orphanRemoval borra una línea quitada de la lista.",
+      "code": "@OneToMany(mappedBy = \"order\", cascade = CascadeType.ALL, orphanRemoval = true)\nprivate List<OrderLine> lines = new ArrayList<>();\n\npublic void addLine(Product p, int qty) {       // keep both sides in sync\n    var line = new OrderLine(this, p, qty);\n    lines.add(line);\n}"
+    },
+    {
+      "focus": [
+        "line",
+        "product"
+      ],
+      "links": [
+        "line>product"
+      ],
+      "text": "Una línea apunta a un producto, pero los productos viven por su cuenta: aquí no hay cascade. Borrar una orden nunca debe borrar un producto."
+    },
+    {
+      "focus": [
+        "category",
+        "product"
+      ],
+      "links": [
+        "category>product"
+      ],
+      "text": "@ManyToMany crea una tabla intermedia (category_product). Usa un Set. Si el vínculo necesita columnas extra (posición, fecha), modélalo como su propia entidad.",
+      "code": "@ManyToMany\n@JoinTable(name = \"category_product\",\n    joinColumns = @JoinColumn(name = \"category_id\"),\n    inverseJoinColumns = @JoinColumn(name = \"product_id\"))\nprivate Set<Product> products = new HashSet<>();"
+    }
+  ]
+}

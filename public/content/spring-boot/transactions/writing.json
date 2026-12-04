@@ -1,0 +1,117 @@
+{
+  "fix": [
+    {
+      "id": "tx-f1",
+      "wrong": "If the payment fails, the whole transaction is roll back.",
+      "correct": [
+        "If the payment fails, the whole transaction is rolled back."
+      ],
+      "explanation": "Passive voice: is + past participle (rolled back).",
+      "explanationEs": "Voz pasiva: is + participio (rolled back).",
+      "sub": 0
+    },
+    {
+      "id": "tx-f2",
+      "wrong": "Both services shares the same transaction.",
+      "correct": [
+        "Both services share the same transaction."
+      ],
+      "explanation": "'Both services' is plural: share.",
+      "explanationEs": "'Both services' es plural: share.",
+      "sub": 0
+    },
+    {
+      "id": "tx-f3",
+      "wrong": "Checked exceptions doesn't trigger a rollback.",
+      "correct": [
+        "Checked exceptions don't trigger a rollback.",
+        "Checked exceptions do not trigger a rollback."
+      ],
+      "explanation": "With a plural subject, use don't.",
+      "explanationEs": "Con un sujeto plural se usa don't.",
+      "sub": 1
+    },
+    {
+      "id": "tx-f4",
+      "wrong": "The email should sent after the commit.",
+      "correct": [
+        "The email should be sent after the commit."
+      ],
+      "explanation": "Passive with a modal: should + be + past participle.",
+      "explanationEs": "Pasiva con modal: should + be + participio.",
+      "sub": 2
+    },
+    {
+      "id": "tx-f5",
+      "wrong": "Let's keeping the transaction short.",
+      "correct": [
+        "Let's keep the transaction short."
+      ],
+      "explanation": "After 'let's', use the base form: keep.",
+      "explanationEs": "Después de 'let's' se usa la forma base: keep.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "tx-g1",
+      "title": "Explain a rollback that never happened",
+      "titleEs": "Explica un rollback que nunca ocurrió",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "A teammate asks: \"My method is @Transactional, it catches a SQLException, logs it and continues, and half of the data is saved. Why?\" Write a helpful answer with the fix.",
+      "situationEs": "Un compañero pregunta: \"Mi método es @Transactional, atrapa una SQLException, la registra y continúa, y se guarda la mitad de los datos. ¿Por qué?\" Escribe una respuesta útil con la solución.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain the proxy",
+          "labelEs": "Explica el proxy",
+          "keywords": [
+            "proxy"
+          ]
+        },
+        {
+          "label": "Explain the caught exception",
+          "labelEs": "Explica la excepción atrapada",
+          "keywords": [
+            "catch",
+            "caught",
+            "swallow"
+          ]
+        },
+        {
+          "label": "Mention checked exceptions",
+          "labelEs": "Menciona las excepciones checked",
+          "keywords": [
+            "checked",
+            "rollbackFor",
+            "runtime"
+          ]
+        },
+        {
+          "label": "Give a fix",
+          "labelEs": "Da una solución",
+          "keywords": [
+            "rethrow",
+            "re-throw",
+            "throw",
+            "don't catch"
+          ]
+        },
+        {
+          "label": "Be helpful",
+          "labelEs": "Sé útil",
+          "keywords": [
+            "hope",
+            "happy",
+            "let me know",
+            "good question"
+          ]
+        }
+      ],
+      "model": "Good question! The transaction is managed by a proxy around your service. It only rolls back when an exception escapes the method, but you catch the SQLException and continue, so the proxy thinks everything went well and commits.\n\nAlso, by default Spring only rolls back on runtime exceptions, not on checked ones.\n\nThe fix: don't catch it there, or re-throw it as a runtime exception (for example a DataAccessException). If you really need checked exceptions, add rollbackFor = Exception.class. Happy to pair on it!"
+    }
+  ]
+}

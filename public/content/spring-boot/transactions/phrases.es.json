@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de transacciones",
+  "groups": [
+    {
+      "title": "Explicar transacciones",
+      "phrases": [
+        {
+          "en": "Placing an order is all or nothing.",
+          "es": "Registrar una orden es todo o nada.",
+          "audio": "audio/placing-an-order-is-all-or-nothing-78b947.mp3"
+        },
+        {
+          "en": "If the payment fails, the whole transaction is rolled back.",
+          "es": "Si el pago falla, toda la transacción se revierte.",
+          "audio": "audio/if-the-payment-fails-the-whole-transaction-is-roll-f6de23.mp3"
+        },
+        {
+          "en": "Both services share the same transaction.",
+          "es": "Ambos servicios comparten la misma transacción.",
+          "audio": "audio/both-services-share-the-same-transaction-a35c65.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Sorpresas con el rollback",
+      "phrases": [
+        {
+          "en": "The exception is caught inside, so the proxy never sees it.",
+          "es": "La excepción se atrapa adentro, así que el proxy nunca la ve.",
+          "audio": "audio/the-exception-is-caught-inside-so-the-proxy-never-f10802.mp3"
+        },
+        {
+          "en": "Checked exceptions don't trigger a rollback by default.",
+          "es": "Las excepciones checked no provocan rollback por defecto.",
+          "audio": "audio/checked-exceptions-don-t-trigger-a-rollback-by-def-fdcaa2.mp3"
+        },
+        {
+          "en": "The audit log needs its own transaction.",
+          "es": "El log de auditoría necesita su propia transacción.",
+          "audio": "audio/the-audit-log-needs-its-own-transaction-9c4a68.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Diseñarlas bien",
+      "phrases": [
+        {
+          "en": "Let's keep the transaction short.",
+          "es": "Mantengamos la transacción corta.",
+          "audio": "audio/let-s-keep-the-transaction-short-9c69f6.mp3"
+        },
+        {
+          "en": "We shouldn't call the payment API inside the transaction.",
+          "es": "No deberíamos llamar a la API de pagos dentro de la transacción.",
+          "audio": "audio/we-shouldn-t-call-the-payment-api-inside-the-trans-2beac7.mp3"
+        },
+        {
+          "en": "The email should be sent after the commit.",
+          "es": "El correo debería enviarse después del commit.",
+          "audio": "audio/the-email-should-be-sent-after-the-commit-3bdf99.mp3"
+        },
+        {
+          "en": "This method only reads, so let's mark it as read-only.",
+          "es": "Este método solo lee, así que marquémoslo como de solo lectura.",
+          "audio": "audio/this-method-only-reads-so-let-s-mark-it-as-read-on-48fa04.mp3"
+        }
+      ]
+    }
+  ]
+}

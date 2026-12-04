@@ -686,34 +686,55 @@
           "id": "spring-data-jpa",
           "title": "Spring Data JPA",
           "summary": "Entities, repositories and derived queries.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Spring Data JPA",
             "summary": "Entidades, repositorios y consultas derivadas."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "jpa-relationships",
           "title": "JPA Relationships & N+1",
           "summary": "OneToMany, ManyToOne, fetch types and the N+1 problem.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Relaciones JPA y N+1",
             "summary": "OneToMany, ManyToOne, tipos de fetch y el problema N+1."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "transactions",
           "title": "@Transactional in Depth",
           "summary": "Propagation, isolation, rollback rules and proxies.",
-          "status": "soon",
+          "status": "ready",
           "level": "advanced",
           "es": {
             "title": "@Transactional a fondo",
             "summary": "Propagación, aislamiento, reglas de rollback y proxies."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "aop",
