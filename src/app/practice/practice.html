@@ -36,24 +36,79 @@
     }
   </div>
 
-  <!-- Topic filter, grouped by section -->
-  <div class="chip-filter" role="group">
-    <button type="button" class="chip-btn" [class.on]="filter() === 'all'" (click)="selectTopic('all')">
-      {{ t.practiceAll }}
+  <!-- Topic filter: one box per section (same look as the sidebar); a topic opens its subtopics -->
+  <div class="topic-filter">
+    <button type="button" class="all-pill" [class.on]="filter() === 'all'" (click)="selectTopic('all')">
+      🌐 {{ t.practiceAll }}
     </button>
-  </div>
-  @for (group of groups(); track group.section.id) {
-    <div class="chip-group">
-      <span class="chip-group-label">{{ content.text(group.section, 'title') }}</span>
-      <div class="chip-filter" role="group">
-        @for (topic of group.topics; track topic.id) {
-          <button type="button" class="chip-btn" [class.on]="filter() === topic.id" (click)="selectTopic(topic.id)">
-            {{ content.text(topic, 'title') }}
+    <div class="topic-boxes">
+      @for (group of groups(); track group.section.id) {
+        @let m = meta(group.section.id);
+        @let open = openSections().has(group.section.id);
+        @let sel = selectedTitle();
+        @let hasSelected = sel?.section === group.section.id;
+        <div class="nav-group topic-box" [class.open]="open" [class.has-selected]="hasSelected" [style.--c]="m.color">
+          <button type="button" class="nav-section" [attr.aria-expanded]="open" (click)="toggleSection(group.section.id)">
+            <span class="nav-icon" aria-hidden="true">{{ m.icon }}</span>
+            <span class="nav-section-text">
+              <span class="nav-section-title">{{ content.text(group.section, 'title') }}</span>
+              <span class="nav-section-sub">
+                @if (hasSelected) {
+                  ● {{ sel?.title }}
+                } @else {
+                  {{ group.topics.length }} {{ group.topics.length === 1 ? t.topicWord : t.topicsWord }}
+                }
+              </span>
+            </span>
+            <span class="nav-chevron" aria-hidden="true">›</span>
           </button>
-        }
-      </div>
+
+          @if (open) {
+            <ul class="nav-track">
+              @for (topic of group.topics; track topic.id) {
+                @let subList = subtopics()[topic.id] ?? [];
+                @let isSel = filter() === topic.id;
+                <li class="is-ready">
+                  <span class="nav-node" aria-hidden="true"></span>
+                  <button
+                    type="button"
+                    class="topic-row"
+                    [class.active]="isSel"
+                    [attr.aria-expanded]="subList.length ? popover() === topic.id : null"
+                    (click)="selectTopic(topic.id)"
+                  >
+                    <span class="topic-row-title">{{ content.text(topic, 'title') }}</span>
+                    @if (subList.length) {
+                      <span class="sub-count" [class.on]="isSel && subs().length">
+                        {{ isSel && subs().length ? subs().length + '/' + subList.length : '☰ ' + subList.length }}
+                      </span>
+                    }
+                  </button>
+
+                  @if (popover() === topic.id) {
+                    <div class="sub-pop" role="dialog" [attr.aria-label]="t.subtopics">
+                      <p class="sub-pop-title">{{ t.subtopicsHint }}</p>
+                      <label class="sub-option all">
+                        <input type="checkbox" [checked]="!subs().length" (change)="clearSubs()" />
+                        <span>{{ t.allSubtopics }}</span>
+                      </label>
+                      @for (title of subList; track $index) {
+                        <label class="sub-option">
+                          <input type="checkbox" [checked]="subs().includes($index)" (change)="toggleSub($index)" />
+                          <span>{{ title }}</span>
+                        </label>
+                      }
+                      <button type="button" class="btn primary sub-done" (click)="popover.set(null)">{{ t.done2 }}</button>
+                    </div>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      }
     </div>
-  }
+  </div>
 
   @switch (tab()) {
     @case ('speaking') {

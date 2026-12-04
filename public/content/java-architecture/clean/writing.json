@@ -7,7 +7,8 @@
         "The entities are at the center of the circles."
       ],
       "explanation": "'The entities' is plural: are.",
-      "explanationEs": "'The entities' es plural: are."
+      "explanationEs": "'The entities' es plural: are.",
+      "sub": 0
     },
     {
       "id": "cl-f2",
@@ -17,7 +18,8 @@
         "The use case does not know anything about HTTP."
       ],
       "explanation": "'The use case' is third person singular: doesn't.",
-      "explanationEs": "'The use case' es tercera persona del singular: doesn't."
+      "explanationEs": "'The use case' es tercera persona del singular: doesn't.",
+      "sub": 1
     },
     {
       "id": "cl-f3",
@@ -26,7 +28,8 @@
         "If someone imports a Spring class in the use cases, the build fails."
       ],
       "explanation": "'Someone' takes a singular verb: imports.",
-      "explanationEs": "'Someone' lleva verbo en singular: imports."
+      "explanationEs": "'Someone' lleva verbo en singular: imports.",
+      "sub": 2
     },
     {
       "id": "cl-f4",
@@ -36,7 +39,8 @@
         "It is better to find the problem in the build."
       ],
       "explanation": "'Better' is already a comparative; don't add 'more'.",
-      "explanationEs": "'Better' ya es comparativo; no se le agrega 'more'."
+      "explanationEs": "'Better' ya es comparativo; no se le agrega 'more'.",
+      "sub": 2
     },
     {
       "id": "cl-f5",
@@ -45,7 +49,8 @@
         "The frameworks are details, so we can replace them."
       ],
       "explanation": "'The frameworks' is plural, so the pronoun is 'them'.",
-      "explanationEs": "'The frameworks' es plural, así que el pronombre es 'them'."
+      "explanationEs": "'The frameworks' es plural, así que el pronombre es 'them'.",
+      "sub": 0
     }
   ],
   "guided": [
@@ -106,7 +111,11 @@
           ]
         }
       ],
-      "model": "In our layered architecture, the business layer depends on the persistence layer, so the business rules know about the database. In clean architecture, the dependencies only point inward: the use cases define interfaces, and the database code implements them in an outer circle.\n\nThe main advantage is that the business rules are independent, so they are easier to test and we can replace the frameworks. On the other hand, it adds more classes and more mapping.\n\nI think we should keep layers for the small services and only use clean architecture for the billing service, which has the most complex rules."
+      "model": "In our layered architecture, the business layer depends on the persistence layer, so the business rules know about the database. In clean architecture, the dependencies only point inward: the use cases define interfaces, and the database code implements them in an outer circle.\n\nThe main advantage is that the business rules are independent, so they are easier to test and we can replace the frameworks. On the other hand, it adds more classes and more mapping.\n\nI think we should keep layers for the small services and only use clean architecture for the billing service, which has the most complex rules.",
+      "sub": [
+        0,
+        2
+      ]
     }
   ]
 }

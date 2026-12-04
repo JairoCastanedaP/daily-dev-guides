@@ -7,7 +7,8 @@
         "The endpoint returns a 500 error when the cart is empty."
       ],
       "explanation": "Third person singular in the present simple needs -s: returns.",
-      "explanationEs": "La tercera persona del singular en presente simple lleva -s: returns."
+      "explanationEs": "La tercera persona del singular en presente simple lleva -s: returns.",
+      "sub": 0
     },
     {
       "id": "bg-f2",
@@ -16,7 +17,8 @@
         "I can reproduce it every time on staging."
       ],
       "explanation": "'Every' goes with a singular noun: every time.",
-      "explanationEs": "'Every' va con un sustantivo en singular: every time."
+      "explanationEs": "'Every' va con un sustantivo en singular: every time.",
+      "sub": 2
     },
     {
       "id": "bg-f3",
@@ -26,7 +28,8 @@
         "The root cause was that the cache was not invalidated."
       ],
       "explanation": "The cache doesn't act; something acts on it, so use the passive: wasn't invalidated.",
-      "explanationEs": "El caché no hace la acción; la recibe, así que va en pasiva: wasn't invalidated."
+      "explanationEs": "El caché no hace la acción; la recibe, así que va en pasiva: wasn't invalidated.",
+      "sub": 4
     },
     {
       "id": "bg-f4",
@@ -36,7 +39,8 @@
         "We are adding a test so it doesn't happen again."
       ],
       "explanation": "After 'doesn't', the verb goes in the base form: happen.",
-      "explanationEs": "Después de 'doesn't' el verbo va en forma base: happen."
+      "explanationEs": "Después de 'doesn't' el verbo va en forma base: happen.",
+      "sub": 4
     },
     {
       "id": "bg-f5",
@@ -46,7 +50,8 @@
         "Users can't complete the payment."
       ],
       "explanation": "Modal verbs like 'can' are followed by the verb without 'to'.",
-      "explanationEs": "Los verbos modales como 'can' van seguidos del verbo sin 'to'."
+      "explanationEs": "Los verbos modales como 'can' van seguidos del verbo sin 'to'.",
+      "sub": 0
     },
     {
       "id": "bg-f6",
@@ -55,7 +60,8 @@
         "Since this morning the API has been failing."
       ],
       "explanation": "With 'since', use the present perfect continuous: has been failing.",
-      "explanationEs": "Con 'since' se usa el present perfect continuous: has been failing."
+      "explanationEs": "Con 'since' se usa el present perfect continuous: has been failing.",
+      "sub": 0
     }
   ],
   "guided": [
@@ -112,7 +118,12 @@
           ]
         }
       ],
-      "model": "Title: Blank page when uploading a large profile picture\n\nSteps to reproduce: log in, go to the profile page and upload a picture bigger than 5 MB.\n\nExpected behavior: the app should show a clear message, for example \"The file is too large. The maximum size is 5 MB.\"\n\nActual behavior: the app shows a blank page instead. I can reproduce it every time in the test environment."
+      "model": "Title: Blank page when uploading a large profile picture\n\nSteps to reproduce: log in, go to the profile page and upload a picture bigger than 5 MB.\n\nExpected behavior: the app should show a clear message, for example \"The file is too large. The maximum size is 5 MB.\"\n\nActual behavior: the app shows a blank page instead. I can reproduce it every time in the test environment.",
+      "sub": [
+        0,
+        1,
+        2
+      ]
     },
     {
       "id": "bg-g2",
@@ -169,7 +180,11 @@
           ]
         }
       ],
-      "model": "Hi Ana, here is a short summary of yesterday's incident. Between 2 pm and 3 pm the search was down, so users couldn't find any products.\n\nThe root cause was an expired SSL certificate on the search server. We renewed the certificate and the search is working again. To prevent this in the future, we added an alert that warns us 30 days before a certificate expires."
+      "model": "Hi Ana, here is a short summary of yesterday's incident. Between 2 pm and 3 pm the search was down, so users couldn't find any products.\n\nThe root cause was an expired SSL certificate on the search server. We renewed the certificate and the search is working again. To prevent this in the future, we added an alert that warns us 30 days before a certificate expires.",
+      "sub": [
+        0,
+        4
+      ]
     }
   ]
 }

@@ -8,7 +8,8 @@
         "The domain does not depend on any framework."
       ],
       "explanation": "'The domain' is third person singular: doesn't.",
-      "explanationEs": "'The domain' es tercera persona del singular: doesn't."
+      "explanationEs": "'The domain' es tercera persona del singular: doesn't.",
+      "sub": 0
     },
     {
       "id": "hx-f2",
@@ -17,7 +18,8 @@
         "We can test the business logic without starting Spring."
       ],
       "explanation": "After a preposition like 'without', use the -ing form: starting.",
-      "explanationEs": "Después de una preposición como 'without' se usa la forma -ing: starting."
+      "explanationEs": "Después de una preposición como 'without' se usa la forma -ing: starting.",
+      "sub": 1
     },
     {
       "id": "hx-f3",
@@ -27,7 +29,8 @@
         "All dependencies point inward."
       ],
       "explanation": "'Dependencies' is plural, so the verb has no -s: point.",
-      "explanationEs": "'Dependencies' es plural, así que el verbo no lleva -s: point."
+      "explanationEs": "'Dependencies' es plural, así que el verbo no lleva -s: point.",
+      "sub": 1
     },
     {
       "id": "hx-f4",
@@ -38,7 +41,8 @@
         "The adapter implements the port the core defines."
       ],
       "explanation": "Use 'that' or 'which' for things; 'who' is only for people.",
-      "explanationEs": "Para cosas se usa 'that' o 'which'; 'who' es solo para personas."
+      "explanationEs": "Para cosas se usa 'that' o 'which'; 'who' es solo para personas.",
+      "sub": 0
     },
     {
       "id": "hx-f5",
@@ -47,7 +51,8 @@
         "If we change the database, the domain stays the same."
       ],
       "explanation": "In conditional sentences, don't use 'will' after 'if'.",
-      "explanationEs": "En oraciones condicionales no se usa 'will' después de 'if'."
+      "explanationEs": "En oraciones condicionales no se usa 'will' después de 'if'.",
+      "sub": 1
     }
   ],
   "guided": [

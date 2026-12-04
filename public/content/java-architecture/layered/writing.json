@@ -7,7 +7,8 @@
         "The controller delegates the work to the service."
       ],
       "explanation": "'The controller' is third person singular: delegates.",
-      "explanationEs": "'The controller' es tercera persona del singular: delegates."
+      "explanationEs": "'The controller' es tercera persona del singular: delegates.",
+      "sub": 0
     },
     {
       "id": "la-f2",
@@ -16,7 +17,8 @@
         "Each layer only depends on the layer below it."
       ],
       "explanation": "In English you 'depend on' something, not 'of'.",
-      "explanationEs": "En inglés se dice 'depend on', no 'depend of'."
+      "explanationEs": "En inglés se dice 'depend on', no 'depend of'.",
+      "sub": 0
     },
     {
       "id": "la-f3",
@@ -25,7 +27,8 @@
         "The business rules live in the service layer."
       ],
       "explanation": "'The business rules' is plural, so the verb has no -s: live.",
-      "explanationEs": "'The business rules' es plural, así que el verbo no lleva -s: live."
+      "explanationEs": "'The business rules' es plural, así que el verbo no lleva -s: live.",
+      "sub": 0
     },
     {
       "id": "la-f4",
@@ -35,7 +38,8 @@
         "We shouldn't return the entity; we should return a DTO."
       ],
       "explanation": "After 'should', the verb goes without 'to'.",
-      "explanationEs": "Después de 'should' el verbo va sin 'to'."
+      "explanationEs": "Después de 'should' el verbo va sin 'to'.",
+      "sub": 1
     },
     {
       "id": "la-f5",
@@ -44,7 +48,8 @@
         "This service is too big to maintain."
       ],
       "explanation": "Use 'too' + adjective, without 'much': too big.",
-      "explanationEs": "Se usa 'too' + adjetivo, sin 'much': too big."
+      "explanationEs": "Se usa 'too' + adjetivo, sin 'much': too big.",
+      "sub": 1
     }
   ],
   "guided": [
@@ -102,7 +107,11 @@
           ]
         }
       ],
-      "model": "Welcome to the team! Our application has three layers. The presentation layer has the REST controllers: they read the request and return a response. The business layer has the services, where the business rules live. The persistence layer has the repositories, which talk to the database.\n\nOne important rule: a controller should never call a repository directly. Always go through the service. Also, never return entities to the client; map them to DTOs first."
+      "model": "Welcome to the team! Our application has three layers. The presentation layer has the REST controllers: they read the request and return a response. The business layer has the services, where the business rules live. The persistence layer has the repositories, which talk to the database.\n\nOne important rule: a controller should never call a repository directly. Always go through the service. Also, never return entities to the client; map them to DTOs first.",
+      "sub": [
+        0,
+        1
+      ]
     }
   ]
 }

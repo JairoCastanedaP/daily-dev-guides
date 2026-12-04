@@ -5,28 +5,12 @@ import { ContentService } from './core/content.service';
 import { LanguageService } from './core/language.service';
 import { Section, Topic } from './core/models';
 import { ProgressService } from './core/progress.service';
+import { sectionMeta } from './core/section-meta';
 
 type Theme = 'light' | 'dark';
 
 /** Circumference of the sidebar progress rings (r = 9). */
 const RING_LENGTH = 2 * Math.PI * 9;
-
-/** Icon and accent color of each section in the sidebar. */
-const SECTION_META: Record<string, { icon: string; color: string }> = {
-  'java-core': { icon: '☕', color: '#e8a33d' },
-  'design-patterns': { icon: '🧩', color: '#a371f7' },
-  'spring-boot': { icon: '🌱', color: '#3fb950' },
-  'rest-apis': { icon: '🔌', color: '#4f8cf7' },
-  'java-architecture': { icon: '🏛️', color: '#2fb6a4' },
-  databases: { icon: '🗄️', color: '#e5534b' },
-  testing: { icon: '🧪', color: '#56b6f0' },
-  security: { icon: '🔐', color: '#d29922' },
-  devops: { icon: '🚀', color: '#f778ba' },
-  messaging: { icon: '📨', color: '#ff9f5a' },
-  'system-design': { icon: '🗺️', color: '#7ee787' },
-  algorithms: { icon: '🧠', color: '#d2a8ff' },
-  'english-for-devs': { icon: '💬', color: '#79c0ff' },
-};
 
 @Component({
   selector: 'app-root',
@@ -79,7 +63,7 @@ export class App {
   }
 
   protected meta(section: Section): { icon: string; color: string } {
-    return SECTION_META[section.id] ?? { icon: '📘', color: '#4f7df3' };
+    return sectionMeta(section.id);
   }
 
   /** stroke-dasharray for a progress ring arc covering `part` of `total`. */

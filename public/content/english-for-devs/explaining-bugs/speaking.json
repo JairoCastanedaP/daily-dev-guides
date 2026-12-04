@@ -4,19 +4,29 @@
       "id": "bugs-m1",
       "en": "Since this morning, the payment endpoint returns a 500 error when the cart has an expired discount code. I can reproduce it every time on staging. It looks like the discount is null when the code expires, and we don't handle that case.",
       "es": "Desde esta mañana, el endpoint de pagos devuelve un error 500 cuando el carrito tiene un código de descuento vencido. Lo puedo reproducir siempre en staging. Parece que el descuento es null cuando el código vence, y no manejamos ese caso.",
-      "audio": "audio/since-this-morning-the-payment-endpoint-returns-a-8e1e5a.mp3"
+      "audio": "audio/since-this-morning-the-payment-endpoint-returns-a-8e1e5a.mp3",
+      "sub": [
+        0,
+        2,
+        3
+      ]
     },
     {
       "id": "bugs-m2",
       "en": "We found the root cause of the incident. The cache wasn't invalidated after the last update, so some customers saw old prices for about two hours. We cleared the cache manually, and now we're adding a test so that it doesn't happen again.",
       "es": "Encontramos la causa raíz del incidente. La caché no se invalidó después de la última actualización, así que algunos clientes vieron precios viejos durante unas dos horas. Limpiamos la caché manualmente y ahora estamos agregando una prueba para que no vuelva a pasar.",
-      "audio": "audio/we-found-the-root-cause-of-the-incident-the-cache-0283a7.mp3"
+      "audio": "audio/we-found-the-root-cause-of-the-incident-the-cache-0283a7.mp3",
+      "sub": 4
     },
     {
       "id": "bugs-m3",
       "en": "I can't reproduce the bug locally, but it happens in production about one in ten times. I suspect it's a timezone issue, because all the failed orders were created after midnight. I'm still looking into it, and I'll get back to you as soon as I know more.",
       "es": "No puedo reproducir el bug en local, pero en producción pasa más o menos una de cada diez veces. Sospecho que es un problema de zona horaria, porque todos los pedidos fallidos se crearon después de la medianoche. Todavía lo estoy investigando y te aviso apenas sepa más.",
-      "audio": "audio/i-can-t-reproduce-the-bug-locally-but-it-happens-i-297216.mp3"
+      "audio": "audio/i-can-t-reproduce-the-bug-locally-but-it-happens-i-297216.mp3",
+      "sub": [
+        2,
+        3
+      ]
     }
   ],
   "hard": [
@@ -26,7 +36,11 @@
       "titleEs": "Resumen de un incidente",
       "en": "Hi Laura, here is a short summary of this morning's incident. Between nine and eleven, customers with expired discount codes couldn't complete the payment. The payment endpoint returned a 500 error, and about forty orders failed.\n\nThe root cause was a missing null check. When a discount code expires, the discount is null, and the service threw a NullPointerException. This case wasn't covered by our tests, so it reached production with yesterday's release.\n\nWe decided not to roll back, because the release had other important fixes. Instead, I deployed a hotfix with a null check and a new test. The fix is in production now, and customers can pay again.",
       "es": "Hola Laura, este es un breve resumen del incidente de esta mañana. Entre las nueve y las once, los clientes con códigos de descuento vencidos no pudieron completar el pago. El endpoint de pagos devolvió un error 500 y fallaron unos cuarenta pedidos.\n\nLa causa raíz fue una validación de null que faltaba. Cuando un código de descuento vence, el descuento es null, y el servicio lanzó una NullPointerException. Este caso no estaba cubierto por nuestras pruebas, así que llegó a producción con el release de ayer.\n\nDecidimos no revertir, porque el release tenía otras correcciones importantes. En su lugar, desplegué un hotfix con la validación de null y una prueba nueva. La corrección ya está en producción y los clientes pueden pagar de nuevo.",
-      "audio": "audio/hi-laura-here-is-a-short-summary-of-this-morning-s-928af0.mp3"
+      "audio": "audio/hi-laura-here-is-a-short-summary-of-this-morning-s-928af0.mp3",
+      "sub": [
+        0,
+        4
+      ]
     },
     {
       "id": "bugs-h2",
@@ -34,7 +48,12 @@
       "titleEs": "Depurar un total incorrecto",
       "en": "I want to explain the bug we found in the report module. The total amount on the monthly report was wrong: it showed one hundred and twenty instead of one hundred. At first, we thought it was a problem with the database, but the data was correct.\n\nAfter debugging for a while, I realized that the report was counting cancelled orders twice. The query joined the orders table with the payments table, and cancelled orders had two payment rows: the original payment and the refund.\n\nTo fix it, I changed the query to group the payments by order. I also added a test with a cancelled order, so that we can catch this kind of regression in the future.",
       "es": "Quiero explicar el bug que encontramos en el módulo de reportes. El monto total del reporte mensual estaba mal: mostraba ciento veinte en lugar de cien. Al principio pensamos que era un problema de la base de datos, pero los datos estaban correctos.\n\nDespués de depurar un rato, me di cuenta de que el reporte contaba dos veces los pedidos cancelados. La consulta unía la tabla de pedidos con la de pagos, y los pedidos cancelados tenían dos filas de pago: el pago original y el reembolso.\n\nPara corregirlo, cambié la consulta para agrupar los pagos por pedido. También agregué una prueba con un pedido cancelado, para detectar este tipo de regresión en el futuro.",
-      "audio": "audio/i-want-to-explain-the-bug-we-found-in-the-report-m-de515a.mp3"
+      "audio": "audio/i-want-to-explain-the-bug-we-found-in-the-report-m-de515a.mp3",
+      "sub": [
+        0,
+        3,
+        4
+      ]
     }
   ]
 }

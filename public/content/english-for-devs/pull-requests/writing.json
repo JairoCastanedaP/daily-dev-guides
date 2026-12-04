@@ -7,7 +7,8 @@
         "This pull request adds validation for expired discount codes."
       ],
       "explanation": "'This pull request' is third person singular: adds.",
-      "explanationEs": "'This pull request' es tercera persona del singular: adds."
+      "explanationEs": "'This pull request' es tercera persona del singular: adds.",
+      "sub": 0
     },
     {
       "id": "pr-f2",
@@ -16,7 +17,8 @@
         "Could you take a look when you have a moment?"
       ],
       "explanation": "A request that starts with 'Could you' is a question, so it ends with a question mark.",
-      "explanationEs": "Una petición que empieza con 'Could you' es una pregunta, así que termina con signo de interrogación."
+      "explanationEs": "Una petición que empieza con 'Could you' es una pregunta, así que termina con signo de interrogación.",
+      "sub": 2
     },
     {
       "id": "pr-f3",
@@ -26,7 +28,8 @@
         "I have addressed all the comments."
       ],
       "explanation": "After 'all the', a countable noun goes in plural: comments.",
-      "explanationEs": "Después de 'all the' un sustantivo contable va en plural: comments."
+      "explanationEs": "Después de 'all the' un sustantivo contable va en plural: comments.",
+      "sub": 3
     },
     {
       "id": "pr-f4",
@@ -36,7 +39,8 @@
         "I'd prefer to handle the new class in a separate pull request."
       ],
       "explanation": "Use 'another' (one more) with a singular noun, not 'other'.",
-      "explanationEs": "Con un sustantivo singular se usa 'another' (uno más), no 'other'."
+      "explanationEs": "Con un sustantivo singular se usa 'another' (uno más), no 'other'.",
+      "sub": 3
     },
     {
       "id": "pr-f5",
@@ -45,7 +49,8 @@
         "There are no breaking changes in the API."
       ],
       "explanation": "'Changes' is plural, so use 'there are'.",
-      "explanationEs": "'Changes' es plural, así que se usa 'there are'."
+      "explanationEs": "'Changes' es plural, así que se usa 'there are'.",
+      "sub": 0
     },
     {
       "id": "pr-f6",
@@ -54,7 +59,8 @@
         "Please pay special attention to the migration script."
       ],
       "explanation": "The expression is 'pay attention to', not 'in'.",
-      "explanationEs": "La expresión es 'pay attention to', no 'in'."
+      "explanationEs": "La expresión es 'pay attention to', no 'in'.",
+      "sub": 2
     }
   ],
   "guided": [
@@ -112,7 +118,11 @@
           ]
         }
       ],
-      "model": "This pull request adds pagination to the GET /products endpoint. The endpoint returned all the products at once, and it was getting slow, so now clients can use the page and size parameters. The default size is 20.\n\nI added two integration tests for the first and the last page. There are no breaking changes: clients that don't send the parameters get the first page.\n\nTo test it, call GET /products?page=1&size=5 and check that you get five products."
+      "model": "This pull request adds pagination to the GET /products endpoint. The endpoint returned all the products at once, and it was getting slow, so now clients can use the page and size parameters. The default size is 20.\n\nI added two integration tests for the first and the last page. There are no breaking changes: clients that don't send the parameters get the first page.\n\nTo test it, call GET /products?page=1&size=5 and check that you get five products.",
+      "sub": [
+        0,
+        1
+      ]
     },
     {
       "id": "pr-g2",
@@ -158,7 +168,8 @@
           ]
         }
       ],
-      "model": "Thanks for the review! I've renamed the two variables and added a test for the null input.\n\nAbout splitting the class, I agree it's too big, but I'd prefer to do it in a follow-up pull request, so that this one stays small and easy to review. I've created a ticket for it. Is that OK with you?"
+      "model": "Thanks for the review! I've renamed the two variables and added a test for the null input.\n\nAbout splitting the class, I agree it's too big, but I'd prefer to do it in a follow-up pull request, so that this one stays small and easy to review. I've created a ticket for it. Is that OK with you?",
+      "sub": 3
     }
   ]
 }

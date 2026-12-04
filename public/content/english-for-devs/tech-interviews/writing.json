@@ -7,7 +7,8 @@
         "I have six years of experience working with Java."
       ],
       "explanation": "You work 'with' a technology (with Java, with Spring Boot).",
-      "explanationEs": "Se trabaja 'with' una tecnología (with Java, with Spring Boot)."
+      "explanationEs": "Se trabaja 'with' una tecnología (with Java, with Spring Boot).",
+      "sub": 1
     },
     {
       "id": "in-f2",
@@ -18,7 +19,8 @@
         "I've been working for a fintech company since 2022."
       ],
       "explanation": "With 'since', use the present perfect continuous. You work 'at' or 'for' a company.",
-      "explanationEs": "Con 'since' se usa el present perfect continuous. Se trabaja 'at' o 'for' una empresa."
+      "explanationEs": "Con 'since' se usa el present perfect continuous. Se trabaja 'at' o 'for' una empresa.",
+      "sub": 0
     },
     {
       "id": "in-f3",
@@ -28,7 +30,8 @@
         "I'm looking for a role with more ownership of the architecture, and that's why I applied."
       ],
       "explanation": "'For that' is a literal translation of 'por eso'. In English, say 'that's why'.",
-      "explanationEs": "'For that' es una traducción literal de 'por eso'. En inglés se dice 'that's why'."
+      "explanationEs": "'For that' es una traducción literal de 'por eso'. En inglés se dice 'that's why'.",
+      "sub": 0
     },
     {
       "id": "in-f4",
@@ -37,7 +40,8 @@
         "My biggest achievement was leading the migration to hexagonal architecture."
       ],
       "explanation": "After 'was', use the -ing form to talk about an activity as a noun: leading.",
-      "explanationEs": "Después de 'was' se usa la forma -ing para hablar de una actividad como sustantivo: leading."
+      "explanationEs": "Después de 'was' se usa la forma -ing para hablar de una actividad como sustantivo: leading.",
+      "sub": 1
     },
     {
       "id": "in-f5",
@@ -46,7 +50,8 @@
         "In my last job I was responsible for the payment service."
       ],
       "explanation": "The correct preposition is 'responsible for'.",
-      "explanationEs": "La preposición correcta es 'responsible for'."
+      "explanationEs": "La preposición correcta es 'responsible for'.",
+      "sub": 1
     },
     {
       "id": "in-f6",
@@ -55,7 +60,8 @@
         "Kafka was better for us because it keeps the history."
       ],
       "explanation": "'Better' is already a comparative; don't add 'more'.",
-      "explanationEs": "'Better' ya es comparativo; no se le agrega 'more'."
+      "explanationEs": "'Better' ya es comparativo; no se le agrega 'more'.",
+      "sub": 1
     }
   ],
   "guided": [
@@ -115,7 +121,11 @@
           ]
         }
       ],
-      "model": "I'm a backend developer with five years of experience, mainly with Java and Spring Boot. Currently, I work at a bank, where I build REST APIs for the mobile app.\n\nBefore that, I worked for two years at a software consultancy. My biggest achievement there was reducing the response time of a report service from ten seconds to one second, by adding indexes and a cache.\n\nNow I'm looking for a role in a product company, where I can work with microservices and grow as an engineer. That's why this position caught my attention."
+      "model": "I'm a backend developer with five years of experience, mainly with Java and Spring Boot. Currently, I work at a bank, where I build REST APIs for the mobile app.\n\nBefore that, I worked for two years at a software consultancy. My biggest achievement there was reducing the response time of a report service from ten seconds to one second, by adding indexes and a cache.\n\nNow I'm looking for a role in a product company, where I can work with microservices and grow as an engineer. That's why this position caught my attention.",
+      "sub": [
+        0,
+        1
+      ]
     },
     {
       "id": "in-g2",
@@ -166,7 +176,8 @@
           ]
         }
       ],
-      "model": "In my last job, we had a bug in production: some payments were charged twice, and customers were complaining.\n\nMy task was to find the root cause and fix it quickly.\n\nI analyzed the logs and found that the client retried the request after a timeout, and our service didn't detect duplicates. I added an idempotency key to the payment request and a unique constraint in the database.\n\nAs a result, duplicated payments dropped to zero, and the complaints were reduced by 90 percent in the next month."
+      "model": "In my last job, we had a bug in production: some payments were charged twice, and customers were complaining.\n\nMy task was to find the root cause and fix it quickly.\n\nI analyzed the logs and found that the client retried the request after a timeout, and our service didn't detect duplicates. I added an idempotency key to the payment request and a unique constraint in the database.\n\nAs a result, duplicated payments dropped to zero, and the complaints were reduced by 90 percent in the next month.",
+      "sub": 1
     }
   ]
 }

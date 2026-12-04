@@ -1,5 +1,7 @@
 import { Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { LanguageService } from '../../core/language.service';
+import { AudioPlayer } from '../audio/audio-player';
+import { splitWords } from '../audio/word-timing';
 import { GameOver } from '../games/game-over';
 import { playPhrase, sample, shuffle, stopPhrase } from '../games/game-utils';
 import { PracticeProgressService } from '../practice-progress.service';
@@ -22,7 +24,7 @@ interface HeardRound {
  */
 @Component({
   selector: 'app-listening',
-  imports: [GameOver],
+  imports: [GameOver, AudioPlayer],
   template: `
     @let t = i18n.t();
     @let es = i18n.lang() === 'es';
@@ -71,11 +73,7 @@ interface HeardRound {
             <button class="btn game-back" type="button" (click)="stop(); mode.set('list')">{{ t.wBack }}</button>
             <h3 class="speak-title">{{ it.title || t.lShortText + ' ' + shortIndex(it) }}</h3>
             <p class="muted small">{{ t.lCompHint }}</p>
-            <div class="actions">
-              <button class="btn primary" type="button" (click)="play(it.en, it.audioUrl)">▶ {{ t.lPlay }}</button>
-              <button class="btn" type="button" (click)="play(it.en, it.audioUrl, true)">🐢 {{ t.lSlow }}</button>
-              <button class="btn" type="button" (click)="stop()">⏹</button>
-            </div>
+            <app-audio-player [src]="it.audioUrl" [text]="it.en" (word)="spoken.set($event)" />
 
             <ol class="listen-questions">
               @for (q of it.questions; track $index; let qi = $index) {
@@ -113,8 +111,12 @@ interface HeardRound {
               </button>
               @if (showText()) {
                 <div class="speak-text long">
-                  @for (para of it.en.split('\\n\\n'); track $index) {
-                    <p lang="en">{{ para }}</p>
+                  @for (para of transcript(); track $index) {
+                    <p lang="en">
+                      @for (w of para; track w.i) {
+                        <span [class.w-now]="w.i === spoken()">{{ w.text }}</span>{{ ' ' }}
+                      }
+                    </p>
                   }
                 </div>
                 <div class="situation">
@@ -207,6 +209,13 @@ export class ListeningPractice {
   protected readonly answers = signal<(number | null)[]>([]);
   protected readonly submitted = signal(false);
   protected readonly showText = signal(false);
+  /** Word the player is saying (highlighted in the transcript). */
+  protected readonly spoken = signal(-1);
+  protected readonly transcript = computed(() => {
+    const paras: { text: string; i: number }[][] = [];
+    splitWords(this.item()?.en ?? '').forEach((w, i) => (paras[w.para] ??= []).push({ text: w.text, i }));
+    return paras;
+  });
   protected readonly score = computed(() => {
     const qs = this.item()?.questions ?? [];
     return this.answers().filter((a, i) => a === qs[i]?.answer).length;

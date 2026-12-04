@@ -1,3 +1,6 @@
+/** Index (or indexes) of the topic's phrase groups an item belongs to. Without it: the whole topic. */
+export type Subtopic = number | number[];
+
 /** A phrase ready to be practiced, with its topic and resolved audio URL. */
 export interface PracticePhrase {
   topicId: string;
@@ -9,6 +12,8 @@ export interface PracticePhrase {
   audioUrl?: string;
   /** Title of longer texts (hard level). */
   title?: string;
+  /** Subtopic: index of the topic's phrase group it belongs to. */
+  sub?: Subtopic;
 }
 
 export type SpeakingLevel = 'easy' | 'medium' | 'hard';
@@ -26,6 +31,8 @@ export interface SpeakingText {
   title?: string;
   titleEs?: string;
   audio?: string;
+  /** Subtopic (index of the phrase group). */
+  sub?: Subtopic;
 }
 
 /** A vocabulary card (from the topics' vocabulary.json), used by the games. */
@@ -52,6 +59,8 @@ export interface FixItem {
   correct: string[];
   explanation: string;
   explanationEs?: string;
+  /** Subtopic (index of the phrase group). */
+  sub?: Subtopic;
 }
 
 export interface ChecklistItem {
@@ -71,6 +80,8 @@ export interface GuidedPrompt {
   minWords: number;
   checklist: ChecklistItem[];
   model: string;
+  /** Subtopic (index of the phrase group). */
+  sub?: Subtopic;
 }
 
 export interface WritingBook {
@@ -103,6 +114,8 @@ export interface ListeningItem {
   id: string;
   textId: string;
   questions: ListeningQuestion[];
+  /** Subtopic; defaults to the subtopic of its text. */
+  sub?: Subtopic;
 }
 
 export interface ListeningBook {
@@ -119,4 +132,5 @@ export interface PracticeListening {
   es: string;
   audioUrl?: string;
   questions: ListeningQuestion[];
+  sub?: Subtopic;
 }

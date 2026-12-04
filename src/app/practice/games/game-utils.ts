@@ -1,4 +1,5 @@
 /** Small helpers shared by the English games. */
+import { pauseAllPlayers, registerShortAudio } from '../audio/audio-player';
 
 export function shuffle<T>(items: readonly T[]): T[] {
   const out = [...items];
@@ -31,6 +32,7 @@ let player: HTMLAudioElement | null = null;
 /** Plays a phrase: its MP3 if available, otherwise the browser voice. */
 export function playPhrase(text: string, audioUrl?: string, slow = false): void {
   stopPhrase();
+  pauseAllPlayers();
   if (audioUrl) {
     player = new Audio(audioUrl);
     player.playbackRate = slow ? 0.75 : 1;
@@ -54,3 +56,5 @@ function speak(text: string, slow: boolean): void {
   u.rate = slow ? 0.7 : 0.95;
   speechSynthesis.speak(u);
 }
+
+registerShortAudio(stopPhrase);

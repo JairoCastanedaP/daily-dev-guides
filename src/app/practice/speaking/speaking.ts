@@ -1,5 +1,7 @@
 import { Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { LanguageService, TextKey } from '../../core/language.service';
+import { AudioPlayer, pauseAllPlayers } from '../audio/audio-player';
+import { splitWords } from '../audio/word-timing';
 import { PracticeProgressService } from '../practice-progress.service';
 import { PracticePhrase, SpeakingLevel } from '../practice.models';
 import { AudioRecorder, Recording } from '../recorder';
@@ -20,6 +22,7 @@ const MAX_SECONDS: Record<SpeakingLevel, number> = { easy: 15, medium: 45, hard:
  */
 @Component({
   selector: 'app-speaking',
+  imports: [AudioPlayer],
   templateUrl: './speaking.html',
 })
 export class SpeakingTrainer {
@@ -45,6 +48,8 @@ export class SpeakingTrainer {
   protected readonly myRecording = signal<Recording | null>(null);
   protected readonly micError = signal<TextKey | null>(null);
   protected readonly showMeaning = signal(false);
+  /** Index of the word the model audio is saying (-1: none). */
+  protected readonly spoken = signal(-1);
   protected readonly difficulty = signal<SpeakingLevel>(this.loadLevel());
   protected readonly levels: SpeakingLevel[] = ['easy', 'medium', 'hard'];
   /** Best score per phrase (keyed by the English text), saved in the browser. */
@@ -88,7 +93,6 @@ export class SpeakingTrainer {
   });
 
   private readonly recorder = new AudioRecorder();
-  private player: HTMLAudioElement | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
 
   constructor() {
@@ -114,15 +118,15 @@ export class SpeakingTrainer {
     });
   }
 
-  /** Paragraphs of the current text (with word results after an attempt). */
+  /** Paragraphs of the current text, word by word (with results after an attempt). */
   protected readonly paragraphs = computed(() => {
     const result = this.result();
-    if (result) {
-      const paras: { text: string; status: string }[][] = [];
-      for (const w of result.words) (paras[w.para] ??= []).push(w);
-      return paras;
-    }
-    return (this.current()?.en ?? '').split(/\n\s*\n/).map((p) => [{ text: p, status: '' }]);
+    const words: { text: string; para: number; status: string }[] = result
+      ? result.words
+      : splitWords(this.current()?.en ?? '').map((w) => ({ ...w, status: '' }));
+    const paras: { text: string; status: string; i: number }[][] = [];
+    words.forEach((w, i) => (paras[w.para] ??= []).push({ text: w.text, status: w.status, i }));
+    return paras;
   });
 
   /** Spanish meaning split into paragraphs (long texts). */
@@ -189,26 +193,6 @@ export class SpeakingTrainer {
     }
   }
 
-  protected playModel(): void {
-    const phrase = this.current();
-    if (!phrase) return;
-    this.stopPlayback();
-    if (phrase.audioUrl) {
-      this.player = new Audio(phrase.audioUrl);
-      this.player.play().catch(() => this.speakFallback(phrase.en));
-    } else {
-      this.speakFallback(phrase.en);
-    }
-  }
-
-  protected playMine(): void {
-    const recording = this.myRecording();
-    if (!recording) return;
-    this.stopPlayback();
-    this.player = new Audio(recording.url);
-    this.player.play().catch(() => undefined);
-  }
-
   protected next(): void {
     this.go(this.index() + 1);
   }
@@ -262,17 +246,8 @@ export class SpeakingTrainer {
     this.myRecording.set(null);
   }
 
-  private speakFallback(text: string): void {
-    if (!('speechSynthesis' in window)) return;
-    speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    speechSynthesis.speak(utterance);
-  }
-
   private stopPlayback(): void {
-    this.player?.pause();
-    this.player = null;
+    pauseAllPlayers();
     if ('speechSynthesis' in window) speechSynthesis.cancel();
   }
 

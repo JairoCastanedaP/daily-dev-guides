@@ -4,13 +4,15 @@
       "id": "layered-m1",
       "en": "Our order API uses a layered architecture. The controller receives the HTTP request and delegates the work to the service. The service applies the business rules, and the repository saves the order in the database.",
       "es": "Nuestra API de pedidos usa una arquitectura en capas. El controlador recibe la petición HTTP y delega el trabajo al servicio. El servicio aplica las reglas de negocio y el repositorio guarda el pedido en la base de datos.",
-      "audio": "audio/our-order-api-uses-a-layered-architecture-the-cont-622ba7.mp3"
+      "audio": "audio/our-order-api-uses-a-layered-architecture-the-cont-622ba7.mp3",
+      "sub": 0
     },
     {
       "id": "layered-m2",
       "en": "I noticed that this controller calls the repository directly. It works, but it skips the business layer, so the validation never runs. Could we move this call to the order service?",
       "es": "Noté que este controlador llama directamente al repositorio. Funciona, pero se salta la capa de negocio, así que la validación nunca se ejecuta. ¿Podríamos mover esta llamada al servicio de pedidos?",
-      "audio": "audio/i-noticed-that-this-controller-calls-the-repositor-e3b0f4.mp3"
+      "audio": "audio/i-noticed-that-this-controller-calls-the-repositor-e3b0f4.mp3",
+      "sub": 1
     }
   ],
   "hard": [

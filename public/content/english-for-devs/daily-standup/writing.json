@@ -7,7 +7,8 @@
         "Yesterday I finished the validation for the orders endpoint."
       ],
       "explanation": "'Yesterday' is a finished time, so use the past simple: finished.",
-      "explanationEs": "'Yesterday' es un tiempo terminado, así que va en pasado simple: finished."
+      "explanationEs": "'Yesterday' es un tiempo terminado, así que va en pasado simple: finished.",
+      "sub": 1
     },
     {
       "id": "su-f2",
@@ -17,7 +18,8 @@
         "Today I am going to work on the error handling."
       ],
       "explanation": "The future with 'going to' needs the verb 'to be': I'm going to.",
-      "explanationEs": "El futuro con 'going to' necesita el verbo 'to be': I'm going to."
+      "explanationEs": "El futuro con 'going to' necesita el verbo 'to be': I'm going to.",
+      "sub": 2
     },
     {
       "id": "su-f3",
@@ -26,7 +28,8 @@
         "I don't have any blockers, but I might need help with the tests later."
       ],
       "explanation": "Use 'any' in negative sentences and 'might' for a possibility in the future.",
-      "explanationEs": "Usa 'any' en frases negativas y 'might' para una posibilidad futura."
+      "explanationEs": "Usa 'any' en frases negativas y 'might' para una posibilidad futura.",
+      "sub": 3
     },
     {
       "id": "su-f4",
@@ -36,7 +39,8 @@
         "I have been working on this ticket since Monday."
       ],
       "explanation": "With 'since' + a starting point, use the present perfect continuous, not the present.",
-      "explanationEs": "Con 'since' + un punto de inicio se usa el present perfect continuous, no el presente."
+      "explanationEs": "Con 'since' + un punto de inicio se usa el present perfect continuous, no el presente.",
+      "sub": 1
     },
     {
       "id": "su-f5",
@@ -45,7 +49,8 @@
         "Could we sync up after this meeting to discuss the error codes?"
       ],
       "explanation": "To express a purpose, use 'to' + verb, not 'for' + verb.",
-      "explanationEs": "Para expresar un propósito se usa 'to' + verbo, no 'for' + verbo."
+      "explanationEs": "Para expresar un propósito se usa 'to' + verbo, no 'for' + verbo.",
+      "sub": 4
     },
     {
       "id": "su-f6",
@@ -54,7 +59,8 @@
         "Laura already left some comments, so I'm going to address them this morning."
       ],
       "explanation": "'Comments' is plural, so the pronoun must be 'them'.",
-      "explanationEs": "'Comments' es plural, así que el pronombre debe ser 'them'."
+      "explanationEs": "'Comments' es plural, así que el pronombre debe ser 'them'.",
+      "sub": 2
     }
   ],
   "guided": [
@@ -118,7 +124,12 @@
           ]
         }
       ],
-      "model": "Good morning, everyone. Yesterday I fixed the bug in the login, so users can sign in again with their email. Today I'm going to start the password reset feature.\n\nI have one blocker: I don't have access to the email service yet, so I can't test the reset emails. Carlos, could you give me access after the meeting? Thanks!"
+      "model": "Good morning, everyone. Yesterday I fixed the bug in the login, so users can sign in again with their email. Today I'm going to start the password reset feature.\n\nI have one blocker: I don't have access to the email service yet, so I can't test the reset emails. Carlos, could you give me access after the meeting? Thanks!",
+      "sub": [
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "su-g2",
@@ -166,7 +177,12 @@
           ]
         }
       ],
-      "model": "Hi team, I can't join the stand-up today because I have a doctor's appointment, so here is my update.\n\nYesterday I finished the integration tests for the orders service, and they are all passing. Today I'm going to review the two pull requests that are waiting for me. No blockers on my side. I'll be back online at eleven."
+      "model": "Hi team, I can't join the stand-up today because I have a doctor's appointment, so here is my update.\n\nYesterday I finished the integration tests for the orders service, and they are all passing. Today I'm going to review the two pull requests that are waiting for me. No blockers on my side. I'll be back online at eleven.",
+      "sub": [
+        1,
+        2,
+        3
+      ]
     }
   ]
 }

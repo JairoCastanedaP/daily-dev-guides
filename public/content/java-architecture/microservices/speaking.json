@@ -4,13 +4,15 @@
       "id": "microservices-m1",
       "en": "Our platform has five microservices. Each one owns its own database and can be deployed independently. The clients never call the services directly; they go through the API gateway.",
       "es": "Nuestra plataforma tiene cinco microservicios. Cada uno es dueño de su propia base de datos y se puede desplegar de forma independiente. Los clientes nunca llaman a los servicios directamente; pasan por el API gateway.",
-      "audio": "audio/our-platform-has-five-microservices-each-one-owns-b49cac.mp3"
+      "audio": "audio/our-platform-has-five-microservices-each-one-owns-b49cac.mp3",
+      "sub": 0
     },
     {
       "id": "microservices-m2",
       "en": "When a customer places an order, we can't use one database transaction, because the data lives in three services. So we use a saga. If the payment fails, the order service cancels the order and the inventory service releases the stock.",
       "es": "Cuando un cliente hace un pedido, no podemos usar una sola transacción de base de datos, porque los datos viven en tres servicios. Por eso usamos una saga. Si el pago falla, el servicio de pedidos cancela el pedido y el servicio de inventario libera el stock.",
-      "audio": "audio/when-a-customer-places-an-order-we-can-t-use-one-d-d6da23.mp3"
+      "audio": "audio/when-a-customer-places-an-order-we-can-t-use-one-d-d6da23.mp3",
+      "sub": 2
     }
   ],
   "hard": [
@@ -20,7 +22,8 @@
       "es": "Déjenme describir nuestra infraestructura de producción. Todo el tráfico llega a un balanceador de carga F5, que distribuye las peticiones entre dos nodos de WebLogic. Cada microservicio corre en su propio servidor administrado, en su propio puerto, así que podemos reiniciar un servicio sin afectar a los demás.\n\nLos servicios comparten un servidor de base de datos Oracle, pero cada uno tiene su propio esquema, y ningún servicio lee las tablas de otro. Cuando un servicio necesita datos de otro, llama a su API REST o escucha sus eventos.\n\nEste diseño nos da alta disponibilidad: si un nodo se cae, el balanceador envía todo el tráfico al otro nodo. El precio es la complejidad. Necesitamos buen monitoreo, IDs de correlación en los logs y circuit breakers, porque un servicio lento puede afectar a todo el sistema.",
       "title": "Our production infrastructure",
       "titleEs": "Nuestra infraestructura de producción",
-      "audio": "audio/let-me-describe-our-production-infrastructure-all-8ca1cf.mp3"
+      "audio": "audio/let-me-describe-our-production-infrastructure-all-8ca1cf.mp3",
+      "sub": 1
     }
   ]
 }

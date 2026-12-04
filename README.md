@@ -124,7 +124,28 @@ Any topic (not only the English section) can feed English Practice. Declare the 
 }
 ```
 
-The practice page groups the topic filter by section, so new topics appear automatically.
+The practice page shows the topic filter as one box per section (same look as the sidebar), so new topics appear automatically.
+
+### Subtopics
+
+The **phrase groups** of a topic are its subtopics. Clicking a selected topic opens a small box to tick one or more
+subtopics (`?topic=daily-standup&sub=1,2`). Tag the rest of the material with the index of its group (0-based) in the
+optional `sub` field, a number or a list:
+
+```json
+{ "id": "standup-m3", "en": "Before we finish…", "sub": 4 }
+{ "id": "su-g1", "title": "Your stand-up update", "sub": [1, 2, 3] }
+```
+
+Speaking texts and writing exercises (`fix` and `guided`) accept `sub`; a listening item uses the `sub` of its text.
+Items without `sub` (and the vocabulary) belong to the whole topic and show with any subtopic.
+
+### Audio player
+
+Speaking (model and your recording) and listening comprehension use a playback bar: play/pause, restart, ±5 s, stop,
+seek and speed (1×, 0.75×, 1.25×). While the model plays, the word being spoken gets a soft underline. The word
+timings are estimated in the browser (`src/app/practice/audio/word-timing.ts`): the MP3 is decoded, its pauses are
+detected and anchored to the punctuation of the text, and the words in between are spread by syllables.
 
 ## Content structure
 

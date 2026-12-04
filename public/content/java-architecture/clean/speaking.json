@@ -4,13 +4,15 @@
       "id": "clean-m1",
       "en": "Clean architecture organizes the code in circles. The entities are at the center, then the use cases, then the interface adapters, and finally the frameworks. The most important rule is that dependencies only point inward.",
       "es": "La clean architecture organiza el código en círculos. Las entidades están en el centro, luego los casos de uso, luego los adaptadores de interfaz y, por último, los frameworks. La regla más importante es que las dependencias solo apuntan hacia adentro.",
-      "audio": "audio/clean-architecture-organizes-the-code-in-circles-t-e81e40.mp3"
+      "audio": "audio/clean-architecture-organizes-the-code-in-circles-t-e81e40.mp3",
+      "sub": 0
     },
     {
       "id": "clean-m2",
       "en": "To protect the dependency rule, we added an ArchUnit test. If someone imports a Spring class inside the use cases package, the build fails. It's much better than finding the problem in a code review.",
       "es": "Para proteger la regla de dependencias, agregamos una prueba de ArchUnit. Si alguien importa una clase de Spring dentro del paquete de casos de uso, el build falla. Es mucho mejor que encontrar el problema en un code review.",
-      "audio": "audio/to-protect-the-dependency-rule-we-added-an-archuni-3e2590.mp3"
+      "audio": "audio/to-protect-the-dependency-rule-we-added-an-archuni-3e2590.mp3",
+      "sub": 2
     }
   ],
   "hard": [
@@ -20,7 +22,8 @@
       "es": "Déjenme mostrarles cómo viaja una petición en nuestra clean architecture.\n\nPrimero, el controlador recibe la petición HTTP y la convierte en un modelo de petición simple. Luego llama a la frontera de entrada, que es una interfaz. El interactor implementa esa frontera y ejecuta el caso de uso. Usa las entidades para las reglas de negocio y una interfaz gateway para guardar los datos.\n\nCuando termina el trabajo, el interactor envía un modelo de respuesta a la frontera de salida. El presentador la implementa y da formato a los datos para la vista. Fíjense que el interactor nunca sabe nada de HTTP ni de la base de datos. Ese es el punto: los frameworks son detalles y podemos reemplazarlos sin tocar las reglas de negocio.",
       "title": "A request through the circles",
       "titleEs": "Una petición a través de los círculos",
-      "audio": "audio/let-me-walk-you-through-how-a-request-travels-in-o-3f6046.mp3"
+      "audio": "audio/let-me-walk-you-through-how-a-request-travels-in-o-3f6046.mp3",
+      "sub": 1
     }
   ]
 }

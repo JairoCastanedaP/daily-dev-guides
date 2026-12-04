@@ -7,7 +7,8 @@
         "Could we extract this logic into a separate method?"
       ],
       "explanation": "After 'could', the verb goes without 'to'.",
-      "explanationEs": "Después de 'could' el verbo va sin 'to'."
+      "explanationEs": "Después de 'could' el verbo va sin 'to'.",
+      "sub": 2
     },
     {
       "id": "cr-f2",
@@ -16,7 +17,8 @@
         "This logic is repeated in three places."
       ],
       "explanation": "After a number bigger than one, the noun is plural: places.",
-      "explanationEs": "Después de un número mayor que uno el sustantivo va en plural: places."
+      "explanationEs": "Después de un número mayor que uno el sustantivo va en plural: places.",
+      "sub": 2
     },
     {
       "id": "cr-f3",
@@ -25,7 +27,8 @@
         "I think this query might be open to SQL injection, because it concatenates user input."
       ],
       "explanation": "'It' is third person singular: concatenates.",
-      "explanationEs": "'It' es tercera persona del singular: concatenates."
+      "explanationEs": "'It' es tercera persona del singular: concatenates.",
+      "sub": 3
     },
     {
       "id": "cr-f4",
@@ -34,7 +37,8 @@
         "Why did you choose a list here?"
       ],
       "explanation": "Questions in the past simple need 'did', and then the base form: did you choose.",
-      "explanationEs": "Las preguntas en pasado simple necesitan 'did' y luego la forma base: did you choose."
+      "explanationEs": "Las preguntas en pasado simple necesitan 'did' y luego la forma base: did you choose.",
+      "sub": 1
     },
     {
       "id": "cr-f5",
@@ -43,7 +47,8 @@
         "A set would be faster than a list."
       ],
       "explanation": "Short adjectives make the comparative with -er: faster.",
-      "explanationEs": "Los adjetivos cortos forman el comparativo con -er: faster."
+      "explanationEs": "Los adjetivos cortos forman el comparativo con -er: faster.",
+      "sub": 1
     },
     {
       "id": "cr-f6",
@@ -52,7 +57,8 @@
         "Once that's fixed, I'm happy to approve it."
       ],
       "explanation": "The structure is 'happy to' + verb.",
-      "explanationEs": "La estructura es 'happy to' + verbo."
+      "explanationEs": "La estructura es 'happy to' + verbo.",
+      "sub": 3
     }
   ],
   "guided": [
@@ -117,7 +123,12 @@
           ]
         }
       ],
-      "model": "Nice work on this pull request! The code is well organized and the tests are really clear.\n\nOne blocking issue: the password is written in the log message in the login service. That's a security risk, so could we remove it or mask it?\n\nA minor suggestion, non-blocking: doStuff() doesn't explain what the method does. What about validateAndSaveOrder()? It's your call.\n\nOnce the log is fixed, I'm happy to approve it."
+      "model": "Nice work on this pull request! The code is well organized and the tests are really clear.\n\nOne blocking issue: the password is written in the log message in the login service. That's a security risk, so could we remove it or mask it?\n\nA minor suggestion, non-blocking: doStuff() doesn't explain what the method does. What about validateAndSaveOrder()? It's your call.\n\nOnce the log is fixed, I'm happy to approve it.",
+      "sub": [
+        0,
+        3,
+        4
+      ]
     }
   ]
 }

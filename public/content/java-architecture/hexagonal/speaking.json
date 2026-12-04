@@ -4,13 +4,15 @@
       "id": "hexagonal-m1",
       "en": "In hexagonal architecture, the domain is at the center. It defines ports, which are just interfaces. The adapters, like the REST controller or the JPA repository, live outside and implement or use those ports.",
       "es": "En la arquitectura hexagonal, el dominio está en el centro. Define puertos, que son solo interfaces. Los adaptadores, como el controlador REST o el repositorio JPA, viven afuera e implementan o usan esos puertos.",
-      "audio": "audio/in-hexagonal-architecture-the-domain-is-at-the-cen-cdea90.mp3"
+      "audio": "audio/in-hexagonal-architecture-the-domain-is-at-the-cen-cdea90.mp3",
+      "sub": 0
     },
     {
       "id": "hexagonal-m2",
       "en": "The biggest win for us was testing. We can test the whole use case with a fake repository in memory, without starting Spring or a database. Our unit tests now run in less than two seconds.",
       "es": "La mayor ganancia para nosotros fueron las pruebas. Podemos probar todo el caso de uso con un repositorio falso en memoria, sin levantar Spring ni una base de datos. Nuestras pruebas unitarias ahora corren en menos de dos segundos.",
-      "audio": "audio/the-biggest-win-for-us-was-testing-we-can-test-the-712b3a.mp3"
+      "audio": "audio/the-biggest-win-for-us-was-testing-we-can-test-the-712b3a.mp3",
+      "sub": 1
     }
   ],
   "hard": [

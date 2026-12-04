@@ -80,7 +80,7 @@
       @for (para of paragraphs(); track $index) {
         <p>
           @for (w of para; track $index) {
-            <span [class]="w.status ? 'w ' + w.status : ''">{{ w.text }}</span>{{ ' ' }}
+            <span [class]="(w.status ? 'w ' + w.status : '') + (w.i === spoken() ? ' w-now' : '')">{{ w.text }}</span>{{ ' ' }}
           }
         </p>
       }
@@ -105,9 +105,20 @@
       }
     }
 
+    <!-- Model audio: playback bar + word highlight -->
+    <div class="ap-row">
+      <span class="ap-tag">🔊 {{ t.apModel }}</span>
+      <app-audio-player [src]="phrase.audioUrl" [text]="phrase.en" [label]="t.apModel" (word)="spoken.set($event)" />
+    </div>
+    @if (myRecording(); as rec) {
+      <div class="ap-row">
+        <span class="ap-tag">🗣 {{ t.apYou }}</span>
+        <app-audio-player [src]="rec.url" [highlight]="false" [label]="t.apYou" />
+      </div>
+    }
+
     <!-- Controls -->
     <div class="speak-controls">
-      <button class="btn" type="button" (click)="playModel()">🔊 {{ t.listenModel }}</button>
 
       <button
         type="button"
@@ -121,9 +132,6 @@
         <span class="mic-label">{{ mode() === 'recording' ? t.stop : t.record }}</span>
       </button>
 
-      @if (myRecording()) {
-        <button class="btn" type="button" (click)="playMine()">{{ t.playMine }}</button>
-      }
     </div>
 
     @switch (mode()) {
@@ -179,8 +187,6 @@
         </div>
       </div>
       <div class="speak-controls">
-        <button class="btn" type="button" (click)="playModel()">{{ t.playModel }}</button>
-        <button class="btn" type="button" (click)="playMine()">{{ t.playMine }}</button>
         <button class="btn" type="button" (click)="retry()">{{ t.tryAgain2 }}</button>
       </div>
     }

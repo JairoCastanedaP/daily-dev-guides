@@ -4,19 +4,25 @@
       "id": "review-m1",
       "en": "Nice work on this pull request! The tests are really easy to read. I only have one suggestion: could we extract this logic into a separate method? It's repeated in three places, and a good name would explain the intent.",
       "es": "¡Buen trabajo en este pull request! Las pruebas son muy fáciles de leer. Solo tengo una sugerencia: ¿podríamos extraer esta lógica a un método aparte? Se repite en tres lugares, y un buen nombre explicaría la intención.",
-      "audio": "audio/nice-work-on-this-pull-request-the-tests-are-reall-148bd6.mp3"
+      "audio": "audio/nice-work-on-this-pull-request-the-tests-are-reall-148bd6.mp3",
+      "sub": [
+        0,
+        2
+      ]
     },
     {
       "id": "review-m2",
       "en": "I think this query might be open to SQL injection, because it concatenates user input. Could we use a bind parameter instead? This one is blocking for me, but everything else looks good.",
       "es": "Creo que esta consulta podría ser vulnerable a SQL injection, porque concatena datos del usuario. ¿Podríamos usar un parámetro en su lugar? Este punto es bloqueante para mí, pero todo lo demás se ve bien.",
-      "audio": "audio/i-think-this-query-might-be-open-to-sql-injection-047346.mp3"
+      "audio": "audio/i-think-this-query-might-be-open-to-sql-injection-047346.mp3",
+      "sub": 3
     },
     {
       "id": "review-m3",
       "en": "Good point, I didn't think about the empty list. You're right, it would throw an exception. I've added a guard and a test for that case. Could you take another look when you have a moment?",
       "es": "Buen punto, no había pensado en la lista vacía. Tienes razón, lanzaría una excepción. Ya agregué una validación y una prueba para ese caso. ¿Podrías revisarlo de nuevo cuando tengas un momento?",
-      "audio": "audio/good-point-i-didn-t-think-about-the-empty-list-you-dc6bf2.mp3"
+      "audio": "audio/good-point-i-didn-t-think-about-the-empty-list-you-dc6bf2.mp3",
+      "sub": 5
     }
   ],
   "hard": [
@@ -26,7 +32,12 @@
       "titleEs": "Revisar el código de un compañero",
       "en": "Hi Luis, thanks for this pull request. I really like how you split the service into small methods, and the tests are very clear. I left a few comments, but most of them are small.\n\nFirst, a question: why did you choose a list here? We only check if the ID exists, so a set would be faster. If you need to keep the order, a linked hash set would work too. It's your call.\n\nSecond, one blocking issue: the query in the repository concatenates user input, so it's open to SQL injection. Could we use a named parameter instead? Once that's fixed, I'm happy to approve it.",
       "es": "Hola Luis, gracias por este pull request. Me gusta mucho cómo dividiste el servicio en métodos pequeños, y las pruebas son muy claras. Dejé algunos comentarios, pero la mayoría son pequeños.\n\nPrimero, una pregunta: ¿por qué elegiste una lista aquí? Solo verificamos si el ID existe, así que un set sería más rápido. Si necesitas mantener el orden, un linked hash set también funcionaría. Tú decides.\n\nSegundo, un problema bloqueante: la consulta del repositorio concatena datos del usuario, así que es vulnerable a SQL injection. ¿Podríamos usar un parámetro con nombre en su lugar? Cuando eso esté corregido, lo apruebo con gusto.",
-      "audio": "audio/hi-luis-thanks-for-this-pull-request-i-really-like-becae6.mp3"
+      "audio": "audio/hi-luis-thanks-for-this-pull-request-i-really-like-becae6.mp3",
+      "sub": [
+        0,
+        1,
+        3
+      ]
     },
     {
       "id": "review-h2",
@@ -34,7 +45,8 @@
       "titleEs": "Responder al feedback con cortesía",
       "en": "Thanks for the feedback, everyone. I've gone through all the comments, and I want to give a quick summary. I agreed with most of them, so I've already pushed the changes: better names, a new test for the null case, and the fix for the SQL query.\n\nThere is one comment where I see things differently. Marco suggested moving the cache to a separate service. I understand the idea, but it would add a network call to every request, and our latency is already close to the limit.\n\nMaybe it's easier to discuss this on a quick call. Would tomorrow morning work for you?",
       "es": "Gracias por el feedback a todos. Revisé todos los comentarios y quiero dar un resumen rápido. Estuve de acuerdo con la mayoría, así que ya subí los cambios: mejores nombres, una prueba nueva para el caso null y la corrección de la consulta SQL.\n\nHay un comentario en el que veo las cosas de otra forma. Marco sugirió mover la caché a un servicio aparte. Entiendo la idea, pero agregaría una llamada de red en cada petición, y nuestra latencia ya está cerca del límite.\n\nQuizás es más fácil hablarlo en una llamada rápida. ¿Les sirve mañana en la mañana?",
-      "audio": "audio/thanks-for-the-feedback-everyone-i-ve-gone-through-1f1b90.mp3"
+      "audio": "audio/thanks-for-the-feedback-everyone-i-ve-gone-through-1f1b90.mp3",
+      "sub": 5
     }
   ]
 }

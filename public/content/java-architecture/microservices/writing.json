@@ -7,7 +7,8 @@
         "Each service owns its own database."
       ],
       "explanation": "'Each' takes a singular verb: owns.",
-      "explanationEs": "'Each' lleva verbo en singular: owns."
+      "explanationEs": "'Each' lleva verbo en singular: owns.",
+      "sub": 0
     },
     {
       "id": "ms-f2",
@@ -17,7 +18,8 @@
         "Clients never call the services directly."
       ],
       "explanation": "'The clients' is plural, so the verb has no -s: call.",
-      "explanationEs": "'The clients' es plural, así que el verbo no lleva -s: call."
+      "explanationEs": "'The clients' es plural, así que el verbo no lleva -s: call.",
+      "sub": 0
     },
     {
       "id": "ms-f3",
@@ -26,7 +28,8 @@
         "If one node goes down, the other one keeps serving requests."
       ],
       "explanation": "'The other one' is singular: keeps.",
-      "explanationEs": "'The other one' es singular: keeps."
+      "explanationEs": "'The other one' es singular: keeps.",
+      "sub": 1
     },
     {
       "id": "ms-f4",
@@ -35,7 +38,8 @@
         "We can't use one transaction, because the data lives in three services."
       ],
       "explanation": "In software, 'data' is usually treated as uncountable and singular: the data lives.",
-      "explanationEs": "En software, 'data' normalmente se trata como incontable y singular: the data lives."
+      "explanationEs": "En software, 'data' normalmente se trata como incontable y singular: the data lives.",
+      "sub": 2
     },
     {
       "id": "ms-f5",
@@ -44,7 +48,8 @@
         "The load balancer distributes the traffic between the two nodes."
       ],
       "explanation": "'The load balancer' is third person singular: distributes.",
-      "explanationEs": "'The load balancer' es tercera persona del singular: distributes."
+      "explanationEs": "'The load balancer' es tercera persona del singular: distributes.",
+      "sub": 1
     }
   ],
   "guided": [
