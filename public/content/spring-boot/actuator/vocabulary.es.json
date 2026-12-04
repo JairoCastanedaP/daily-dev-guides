@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "observability",
+      "back": "Poder entender qué hace un sistema a partir de lo que emite",
+      "example": "Logs, metrics and traces give us observability."
+    },
+    {
+      "front": "health check",
+      "back": "Una petición que dice si un servicio funciona",
+      "example": "Kubernetes calls the health check every ten seconds."
+    },
+    {
+      "front": "probe",
+      "back": "Una verificación periódica que hace la plataforma",
+      "example": "The readiness probe failed."
+    },
+    {
+      "front": "to scrape",
+      "back": "Recolectar datos leyendo un endpoint con regularidad",
+      "example": "Prometheus scrapes the metrics endpoint."
+    },
+    {
+      "front": "latency",
+      "back": "El tiempo que tarda una petición",
+      "example": "The p99 latency went up after the release."
+    },
+    {
+      "front": "span",
+      "back": "Una operación medida dentro de una traza",
+      "example": "The payment span took most of the time."
+    },
+    {
+      "front": "on-call",
+      "back": "Responsable de atender incidentes en un período",
+      "example": "I'm on call this week."
+    },
+    {
+      "front": "cardinality",
+      "back": "La cantidad de valores distintos que puede tener una etiqueta",
+      "example": "User ids have very high cardinality."
+    }
+  ]
+}

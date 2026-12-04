@@ -1,0 +1,75 @@
+{
+  "title": "Liveness vs. readiness cuando se cae la base de datos",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "k8s",
+      "label": "Kubernetes (kubelet)",
+      "sub": "sondea cada 10 s"
+    },
+    {
+      "id": "live",
+      "label": "/actuator/health/liveness",
+      "sub": "\"¿el proceso está vivo?\""
+    },
+    {
+      "id": "ready",
+      "label": "/actuator/health/readiness",
+      "sub": "\"¿puedo recibir tráfico?\""
+    },
+    {
+      "id": "db",
+      "label": "Base de datos",
+      "sub": "en el grupo readiness"
+    },
+    {
+      "id": "lb",
+      "label": "Service de Kubernetes",
+      "sub": "balanceo de carga"
+    }
+  ],
+  "steps": [
+    {
+      "from": "k8s",
+      "to": "live",
+      "label": "200 UP",
+      "text": "LIVENESS responde una pregunta: ¿la app está trabada? Si falla varias veces, Kubernetes REINICIA el pod."
+    },
+    {
+      "from": "k8s",
+      "to": "ready",
+      "label": "200 UP",
+      "text": "READINESS responde otra: ¿puede atender peticiones ahora mismo? Mientras esté UP, el pod recibe tráfico."
+    },
+    {
+      "from": "ready",
+      "to": "db",
+      "label": "conexión rechazada",
+      "text": "Se cae la base de datos. Agregamos el indicador db al grupo readiness (management.endpoint.health.group.readiness.include=readinessState,db)."
+    },
+    {
+      "from": "ready",
+      "to": "k8s",
+      "label": "503 OUT_OF_SERVICE",
+      "text": "Readiness falla…"
+    },
+    {
+      "from": "k8s",
+      "to": "lb",
+      "label": "saca el pod de la rotación",
+      "text": "…así que Kubernetes deja de enviar tráfico a este pod. Los usuarios reciben un error rápido de otra capa en lugar de esperar timeouts."
+    },
+    {
+      "from": "live",
+      "to": "k8s",
+      "label": "sigue en 200: sin reinicio",
+      "text": "Liveness sigue UP, así que el pod NO se reinicia. Reiniciar no arreglaría la base de datos, y reiniciar todos los pods a la vez empeora las cosas."
+    },
+    {
+      "from": "db",
+      "to": "ready",
+      "label": "de vuelta → 200",
+      "text": "Cuando vuelve la base de datos, readiness pasa a UP y el pod vuelve a la rotación automáticamente. Regla: nunca pongas dependencias externas en LIVENESS."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "title": "Dentro de un @WebMvcTest",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "test",
+      "label": "OrderControllerTest",
+      "sub": "@WebMvcTest(OrderController.class)"
+    },
+    {
+      "id": "mvc",
+      "label": "MockMvc",
+      "sub": "HTTP falso, sin servidor"
+    },
+    {
+      "id": "ds",
+      "label": "DispatcherServlet",
+      "sub": "Spring MVC real"
+    },
+    {
+      "id": "ctrl",
+      "label": "OrderController",
+      "sub": "real"
+    },
+    {
+      "id": "mock",
+      "label": "OrderService (mock)",
+      "sub": "@MockitoBean"
+    }
+  ],
+  "steps": [
+    {
+      "from": "test",
+      "to": "mock",
+      "label": "given(service.place(any())).willReturn(order)",
+      "text": "PREPARAR: el servicio es un mock de Mockito registrado como bean. Decidimos qué devuelve, así probamos SOLO la capa web."
+    },
+    {
+      "from": "test",
+      "to": "mvc",
+      "label": "perform(post(\"/api/orders\")…)",
+      "text": "ACTUAR: MockMvc arma una petición HTTP falsa con JSON. No se abre ningún puerto ni arranca Tomcat: por eso es rápido."
+    },
+    {
+      "from": "mvc",
+      "to": "ds",
+      "label": "pipeline MVC real",
+      "text": "Todo lo web es REAL: filtros, seguridad, conversión JSON, @Valid, @ControllerAdvice. Eso es lo que queremos probar."
+    },
+    {
+      "from": "ds",
+      "to": "ctrl",
+      "label": "enruta + vincula + valida",
+      "text": "La petición se mapea al método del controlador, el cuerpo JSON se vuelve un record y corre la validación. Una entrada inválida devolvería 400 aquí mismo."
+    },
+    {
+      "from": "ctrl",
+      "to": "mock",
+      "label": "service.place(cmd)",
+      "text": "El controlador llama al servicio… que es nuestro mock. Sin base de datos, sin lógica de negocio: esas tienen sus propias pruebas."
+    },
+    {
+      "from": "ds",
+      "to": "test",
+      "label": "201 + Location + JSON",
+      "text": "VERIFICAR: status().isCreated(), encabezado Location, jsonPath(\"$.id\").value(42). Verificamos el contrato HTTP del que dependen los clientes."
+    }
+  ]
+}

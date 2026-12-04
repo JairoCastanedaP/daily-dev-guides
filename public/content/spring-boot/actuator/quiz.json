@@ -1,0 +1,125 @@
+{
+  "title": "Actuator & Observability",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does Spring Boot Actuator add to an application?",
+      "options": [
+        "Production endpoints: health, metrics, info, loggers, env…",
+        "A database",
+        "A UI framework",
+        "A test runner"
+      ],
+      "answer": 0,
+      "explanation": "They let platforms and people check and operate the app while it runs."
+    },
+    {
+      "id": 2,
+      "question": "Which endpoints are exposed over HTTP by default?",
+      "options": [
+        "Only health",
+        "All of them",
+        "None",
+        "health and env"
+      ],
+      "answer": 0,
+      "explanation": "You choose the rest with management.endpoints.web.exposure.include. Expose only what you need."
+    },
+    {
+      "id": 3,
+      "question": "Why is exposing /actuator/env or /actuator/heapdump publicly dangerous?",
+      "options": [
+        "They can reveal configuration, secrets and memory contents",
+        "They are slow",
+        "They delete data",
+        "They are not dangerous"
+      ],
+      "answer": 0,
+      "explanation": "Use a separate management port, Spring Security, and never expose them to the internet."
+    },
+    {
+      "id": 4,
+      "question": "What is the difference between liveness and readiness probes?",
+      "options": [
+        "Liveness: should the pod be restarted? Readiness: should it receive traffic?",
+        "They are the same",
+        "Liveness checks the database",
+        "Readiness restarts the pod"
+      ],
+      "answer": 0,
+      "explanation": "Don't include external dependencies in liveness: a database outage would restart every pod for nothing."
+    },
+    {
+      "id": 5,
+      "question": "What HTTP status does /actuator/health return when it's DOWN?",
+      "options": [
+        "503",
+        "200",
+        "404",
+        "500"
+      ],
+      "answer": 0,
+      "explanation": "Load balancers and probes only need the status code."
+    },
+    {
+      "id": 6,
+      "question": "What is Micrometer?",
+      "options": [
+        "A metrics facade (like SLF4J for metrics) that exports to Prometheus, Datadog, CloudWatch…",
+        "A logging library",
+        "A database driver",
+        "A load tester"
+      ],
+      "answer": 0,
+      "explanation": "You record counters, timers and gauges once; the registry decides where they go."
+    },
+    {
+      "id": 7,
+      "question": "Which metric type fits 'number of orders placed'?",
+      "options": [
+        "Counter",
+        "Gauge",
+        "Histogram of sizes",
+        "Log line"
+      ],
+      "answer": 0,
+      "explanation": "A counter only goes up. A gauge is a current value (active connections); a timer measures durations."
+    },
+    {
+      "id": 8,
+      "question": "What does a distributed trace show?",
+      "options": [
+        "The path and timing of one request across services, as spans with a shared traceId",
+        "The CPU of each server",
+        "All logs of the day",
+        "The database schema"
+      ],
+      "answer": 0,
+      "explanation": "With Micrometer Tracing + OpenTelemetry, the traceId travels in the traceparent header and appears in the logs."
+    },
+    {
+      "id": 9,
+      "question": "Why use percentiles (p95, p99) instead of the average latency?",
+      "options": [
+        "The average hides the slow requests that real users suffer",
+        "Averages are hard to compute",
+        "Percentiles are always lower",
+        "No reason"
+      ],
+      "answer": 0,
+      "explanation": "p99 = 1.2 s means 1 in 100 requests takes at least 1.2 s, even if the average is 80 ms."
+    },
+    {
+      "id": 10,
+      "question": "What is a good practice for metric tags (labels)?",
+      "options": [
+        "Low cardinality: status, uri template, method; never user ids or order ids",
+        "Add the user id to every metric",
+        "Use the full URL with ids",
+        "Tags are forbidden"
+      ],
+      "answer": 0,
+      "explanation": "Each unique tag combination is a new time series; high cardinality can bring down the metrics system."
+    }
+  ]
+}

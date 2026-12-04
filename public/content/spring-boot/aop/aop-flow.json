@@ -1,0 +1,63 @@
+{
+  "title": "One call through the @Around advice",
+  "nodes": [
+    {
+      "id": "ctrl",
+      "label": "OrderController",
+      "sub": "the caller"
+    },
+    {
+      "id": "proxy",
+      "label": "Spring proxy",
+      "sub": "generated"
+    },
+    {
+      "id": "aspect",
+      "label": "TimingAspect",
+      "sub": "@Around"
+    },
+    {
+      "id": "svc",
+      "label": "OrderService",
+      "sub": "your code"
+    }
+  ],
+  "steps": [
+    {
+      "from": "ctrl",
+      "to": "proxy",
+      "label": "placeOrder(cmd)",
+      "text": "The controller calls placeOrder. It holds the proxy, not your class."
+    },
+    {
+      "from": "proxy",
+      "to": "aspect",
+      "label": "pointcut matches → advice",
+      "text": "The method has @Timed, so the proxy invokes the @Around advice. The JOIN POINT (this method call) is passed as pjp."
+    },
+    {
+      "from": "aspect",
+      "to": "svc",
+      "label": "pjp.proceed()",
+      "text": "BEFORE: the timer starts. Then proceed() calls the real method. (Forget proceed() and your method never runs!)"
+    },
+    {
+      "from": "svc",
+      "to": "aspect",
+      "label": "order (or exception)",
+      "text": "Your method returns a result or throws. The advice could even change the result or translate the exception."
+    },
+    {
+      "from": "aspect",
+      "to": "proxy",
+      "label": "record: 82 ms",
+      "text": "AFTER (in finally): the duration is recorded in Micrometer as orders.place, visible in /actuator/metrics."
+    },
+    {
+      "from": "proxy",
+      "to": "ctrl",
+      "label": "order",
+      "text": "The controller gets the order and has no idea it was measured. Zero lines of timing code in the business class."
+    }
+  ]
+}

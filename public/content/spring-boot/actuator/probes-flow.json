@@ -1,0 +1,75 @@
+{
+  "title": "Liveness vs. readiness when the database goes down",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "k8s",
+      "label": "Kubernetes (kubelet)",
+      "sub": "probes every 10 s"
+    },
+    {
+      "id": "live",
+      "label": "/actuator/health/liveness",
+      "sub": "\"is the process alive?\""
+    },
+    {
+      "id": "ready",
+      "label": "/actuator/health/readiness",
+      "sub": "\"can I take traffic?\""
+    },
+    {
+      "id": "db",
+      "label": "Database",
+      "sub": "in the readiness group"
+    },
+    {
+      "id": "lb",
+      "label": "Kubernetes Service",
+      "sub": "load balancing"
+    }
+  ],
+  "steps": [
+    {
+      "from": "k8s",
+      "to": "live",
+      "label": "200 UP",
+      "text": "LIVENESS answers one question: is the app stuck? If it fails several times, Kubernetes RESTARTS the pod."
+    },
+    {
+      "from": "k8s",
+      "to": "ready",
+      "label": "200 UP",
+      "text": "READINESS answers another: can it serve requests right now? While UP, the pod receives traffic."
+    },
+    {
+      "from": "ready",
+      "to": "db",
+      "label": "connection refused",
+      "text": "The database goes down. We added the db indicator to the readiness group (management.endpoint.health.group.readiness.include=readinessState,db)."
+    },
+    {
+      "from": "ready",
+      "to": "k8s",
+      "label": "503 OUT_OF_SERVICE",
+      "text": "Readiness fails…"
+    },
+    {
+      "from": "k8s",
+      "to": "lb",
+      "label": "remove pod from rotation",
+      "text": "…so Kubernetes stops sending traffic to this pod. Users get a fast error from another layer instead of waiting on timeouts."
+    },
+    {
+      "from": "live",
+      "to": "k8s",
+      "label": "still 200: no restart",
+      "text": "Liveness is still UP, so the pod is NOT restarted. Restarting would not fix the database, and restarting all pods at once makes things worse."
+    },
+    {
+      "from": "db",
+      "to": "ready",
+      "label": "back online → 200",
+      "text": "When the database comes back, readiness turns UP and the pod rejoins the rotation automatically. Rule: never put external dependencies in LIVENESS."
+    }
+  ]
+}

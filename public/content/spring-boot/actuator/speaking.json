@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "act-m1",
+      "sub": 0,
+      "en": "The database had a short outage this morning. The readiness probe failed, so Kubernetes stopped sending traffic to the pods, but it didn't restart them. When the database came back, the pods were ready again in a few seconds.",
+      "es": "La base de datos tuvo una caída corta esta mañana. El readiness probe falló, así que Kubernetes dejó de enviar tráfico a los pods, pero no los reinició. Cuando la base de datos volvió, los pods estuvieron listos de nuevo en pocos segundos."
+    },
+    {
+      "id": "act-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "We got an alert because the p99 latency of the orders API doubled. I opened a slow trace, and it shows that most of the time is spent in the call to the payment service. Let's check their dashboard.",
+      "es": "Recibimos una alerta porque la latencia p99 de la API de órdenes se duplicó. Abrí una traza lenta, y muestra que casi todo el tiempo se va en la llamada al servicio de pagos. Revisemos su tablero."
+    }
+  ],
+  "hard": [
+    {
+      "id": "act-h1",
+      "sub": [
+        0,
+        2
+      ],
+      "title": "The restart storm",
+      "titleEs": "La tormenta de reinicios",
+      "en": "One Friday night, our database had a two-minute network problem. That should have been a small incident. Instead, the whole orders platform was down for almost half an hour.\n\nThe reason was our probe configuration. The liveness probe checked the database. When the database stopped answering, every pod failed its liveness probe at the same time, and Kubernetes restarted all of them. When the database came back, two hundred pods were starting together, opening thousands of connections, and the database fell over again.\n\nWe changed two things. The liveness probe now only checks that the application itself is alive, and the database check moved to the readiness probe. So if the database is down, pods simply stop receiving traffic, and they come back on their own. We also limited the connection pool size so a mass restart can't overload the database.",
+      "es": "Un viernes por la noche, nuestra base de datos tuvo un problema de red de dos minutos. Eso debía ser un incidente pequeño. En cambio, toda la plataforma de órdenes estuvo caída casi media hora.\n\nLa razón fue nuestra configuración de probes. El liveness probe revisaba la base de datos. Cuando la base de datos dejó de responder, todos los pods fallaron su liveness probe al mismo tiempo, y Kubernetes los reinició todos. Cuando la base de datos volvió, doscientos pods estaban arrancando juntos, abriendo miles de conexiones, y la base de datos se cayó otra vez.\n\nCambiamos dos cosas. El liveness probe ahora solo verifica que la aplicación misma esté viva, y la verificación de la base de datos pasó al readiness probe. Así, si la base de datos se cae, los pods simplemente dejan de recibir tráfico y vuelven solos. También limitamos el tamaño del pool de conexiones para que un reinicio masivo no pueda sobrecargar la base de datos."
+    }
+  ]
+}

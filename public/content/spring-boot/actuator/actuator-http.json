@@ -1,0 +1,132 @@
+{
+  "title": "Talking to Actuator",
+  "client": "Kubernetes / curl / Prometheus",
+  "server": "orders-service :8081/actuator",
+  "exchanges": [
+    {
+      "label": "Healthy",
+      "request": {
+        "method": "GET",
+        "url": "/actuator/health",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/vnd.spring-boot.actuator.v3+json"
+        },
+        "body": "{\n  \"status\": \"UP\",\n  \"components\": {\n    \"db\": { \"status\": \"UP\" },\n    \"diskSpace\": { \"status\": \"UP\" },\n    \"ping\": { \"status\": \"UP\" }\n  }\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "One dependency (spring-boot-starter-actuator) adds /actuator/health. Kubernetes, the load balancer or a monitor call it all day."
+        },
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "body"
+          ],
+          "text": "The overall status is the combination of every HealthIndicator: the database, disk space, Redis, Kafka… all UP → 200."
+        }
+      ]
+    },
+    {
+      "label": "Database down",
+      "request": {
+        "method": "GET",
+        "url": "/actuator/health",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 503,
+        "statusText": "Service Unavailable",
+        "headers": {
+          "Content-Type": "application/vnd.spring-boot.actuator.v3+json"
+        },
+        "body": "{\n  \"status\": \"DOWN\",\n  \"components\": {\n    \"db\": {\n      \"status\": \"DOWN\",\n      \"details\": { \"error\": \"Connection refused\" }\n    }\n  }\n}"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": "start",
+          "text": "One component DOWN makes the whole health DOWN, and the HTTP status becomes 503: tools only need to read the status code."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Details like the error are shown only to authorized users (show-details: when-authorized). Never expose them to the internet."
+        }
+      ]
+    },
+    {
+      "label": "Metrics",
+      "request": {
+        "method": "GET",
+        "url": "/actuator/prometheus",
+        "headers": {
+          "Accept": "text/plain"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "text/plain; version=0.0.4"
+        },
+        "body": "http_server_requests_seconds_count{uri=\"/api/orders\",status=\"200\"} 18342\nhttp_server_requests_seconds_sum{uri=\"/api/orders\",status=\"200\"} 912.4\njvm_memory_used_bytes{area=\"heap\"} 2.31e8\nhikaricp_connections_active 7\norders_placed_total 1290"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "Prometheus SCRAPES this endpoint every 15 seconds (it needs micrometer-registry-prometheus)."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Micrometer gives you HTTP, JVM, connection pool and Tomcat metrics for free, plus your own business metrics like orders_placed_total."
+        }
+      ]
+    },
+    {
+      "label": "Change log level",
+      "request": {
+        "method": "POST",
+        "url": "/actuator/loggers/com.shop.orders",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJ…"
+        },
+        "body": "{ \"configuredLevel\": \"DEBUG\" }"
+      },
+      "response": {
+        "status": 204,
+        "statusText": "No Content",
+        "headers": {}
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": [
+            "start",
+            "body"
+          ],
+          "text": "During an incident you can turn on DEBUG logs for one package, without redeploying or restarting."
+        },
+        {
+          "side": "request",
+          "target": "header:Authorization",
+          "text": "This changes the running app, so it MUST be protected (Spring Security, separate management port). Turn it back to INFO afterwards."
+        }
+      ]
+    }
+  ]
+}

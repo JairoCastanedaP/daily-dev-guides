@@ -1,0 +1,35 @@
+{
+  "medium": [
+    {
+      "id": "aop-m1",
+      "sub": 0,
+      "en": "Every service was measuring its own execution time with the same few lines of code. We moved that logic into one aspect. Now we just add an annotation to a method, and the aspect records the time automatically.",
+      "es": "Cada servicio medía su propio tiempo de ejecución con las mismas pocas líneas de código. Movimos esa lógica a un aspecto. Ahora solo agregamos una anotación a un método, y el aspecto registra el tiempo automáticamente.",
+      "audio": "audio/every-service-was-measuring-its-own-execution-time-66ec6f.mp3"
+    },
+    {
+      "id": "aop-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "The audit aspect isn't working for the cancel method. That's because the method is called with this from inside the same class, so the call never goes through the proxy. It's the same rule as with transactional.",
+      "es": "El aspecto de auditoría no funciona para el método cancel. Es porque el método se llama con this desde dentro de la misma clase, así que la llamada nunca pasa por el proxy. Es la misma regla que con transactional.",
+      "audio": "audio/the-audit-aspect-isn-t-working-for-the-cancel-meth-dfc85f.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "aop-h1",
+      "sub": [
+        0,
+        2
+      ],
+      "title": "The aspect that was too clever",
+      "titleEs": "El aspecto demasiado inteligente",
+      "en": "A developer on our team wrote an aspect to apply discounts. It intercepted every method that returned a price and reduced it if the customer had a promotion. It worked, and nobody had to touch the services.\n\nSix months later, nobody understood why some prices were wrong. The discount logic was invisible: there was nothing in the order service that mentioned it, and the pointcut matched more methods than anyone expected, including the invoice generator.\n\nWe removed the aspect and moved the discount rules into a normal domain service, called explicitly from the order flow. The lesson was clear. Aspects are great for technical concerns like logging, metrics, security and transactions. But business rules must be visible in the business code, where the next developer will look for them.",
+      "es": "Un desarrollador de nuestro equipo escribió un aspecto para aplicar descuentos. Interceptaba cada método que devolvía un precio y lo reducía si el cliente tenía una promoción. Funcionaba, y nadie tuvo que tocar los servicios.\n\nSeis meses después, nadie entendía por qué algunos precios estaban mal. La lógica del descuento era invisible: no había nada en el servicio de órdenes que la mencionara, y el pointcut coincidía con más métodos de los que nadie esperaba, incluido el generador de facturas.\n\nQuitamos el aspecto y movimos las reglas de descuento a un servicio de dominio normal, llamado explícitamente desde el flujo de órdenes. La lección fue clara. Los aspectos son geniales para temas técnicos como logs, métricas, seguridad y transacciones. Pero las reglas de negocio deben ser visibles en el código de negocio, donde el próximo desarrollador las va a buscar.",
+      "audio": "audio/a-developer-on-our-team-wrote-an-aspect-to-apply-d-22d5d2.mp3"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "act-f1",
+      "wrong": "The readiness probe are failing.",
+      "correct": [
+        "The readiness probe is failing."
+      ],
+      "explanation": "'The readiness probe' is singular: is.",
+      "explanationEs": "'The readiness probe' es singular: is.",
+      "sub": 0
+    },
+    {
+      "id": "act-f2",
+      "wrong": "Kubernetes stopped to send traffic to that pod.",
+      "correct": [
+        "Kubernetes stopped sending traffic to that pod."
+      ],
+      "explanation": "'Stop sending' = no longer send. 'Stop to send' means stop in order to send.",
+      "explanationEs": "'Stop sending' = dejar de enviar. 'Stop to send' significa detenerse para enviar.",
+      "sub": 0
+    },
+    {
+      "id": "act-f3",
+      "wrong": "The p99 latency double after the release.",
+      "correct": [
+        "The p99 latency doubled after the release."
+      ],
+      "explanation": "Past event: doubled.",
+      "explanationEs": "Evento pasado: doubled.",
+      "sub": 1
+    },
+    {
+      "id": "act-f4",
+      "wrong": "I'm in call this week.",
+      "correct": [
+        "I'm on call this week."
+      ],
+      "explanation": "The expression is 'on call'.",
+      "explanationEs": "La expresión es 'on call'.",
+      "sub": 2
+    },
+    {
+      "id": "act-f5",
+      "wrong": "The trace show that the payment call is slow.",
+      "correct": [
+        "The trace shows that the payment call is slow."
+      ],
+      "explanation": "'The trace' is singular: shows.",
+      "explanationEs": "'The trace' es singular: shows.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "act-g1",
+      "title": "Write an incident update",
+      "titleEs": "Escribe una actualización de incidente",
+      "sub": 2,
+      "situation": "You're on call. The orders API is slow: p99 latency went from 300 ms to 2.5 s. A trace shows the payment service is the slow part. Write an update for the incident channel: impact, what you know, what you're doing, and when the next update will be.",
+      "situationEs": "Estás de guardia. La API de órdenes está lenta: la latencia p99 pasó de 300 ms a 2,5 s. Una traza muestra que el servicio de pagos es la parte lenta. Escribe una actualización para el canal del incidente: impacto, qué sabes, qué estás haciendo y cuándo será la próxima actualización.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the impact",
+          "labelEs": "Describe el impacto",
+          "keywords": [
+            "slow",
+            "customers",
+            "users",
+            "checkout"
+          ]
+        },
+        {
+          "label": "Give numbers",
+          "labelEs": "Da números",
+          "keywords": [
+            "p99",
+            "ms",
+            "seconds",
+            "s"
+          ]
+        },
+        {
+          "label": "Mention the trace",
+          "labelEs": "Menciona la traza",
+          "keywords": [
+            "trace",
+            "span"
+          ]
+        },
+        {
+          "label": "Say what you are doing",
+          "labelEs": "Di qué estás haciendo",
+          "keywords": [
+            "i'm",
+            "we are",
+            "working",
+            "contacted",
+            "checking"
+          ]
+        },
+        {
+          "label": "Give a next update time",
+          "labelEs": "Da la hora de la próxima actualización",
+          "keywords": [
+            "next update",
+            "minutes"
+          ]
+        }
+      ],
+      "model": "Incident update (14:20): the orders API is slow. Customers can still place orders, but checkout takes up to 3 seconds. The p99 latency went from 300 ms to 2.5 s at 13:55.\n\nWhat we know: traces show that almost all the time is spent in the call to the payment service. Our database and pods look healthy.\n\nWhat we're doing: I contacted the payments team, and we're checking whether their last release is related.\n\nNext update in 20 minutes."
+    }
+  ]
+}

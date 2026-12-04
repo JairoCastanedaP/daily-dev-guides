@@ -1,0 +1,116 @@
+{
+  "fix": [
+    {
+      "id": "tst-f1",
+      "wrong": "This logic only need a unit test.",
+      "correct": [
+        "This logic only needs a unit test."
+      ],
+      "explanation": "'This logic' is singular: needs.",
+      "explanationEs": "'This logic' es singular: needs.",
+      "sub": 0
+    },
+    {
+      "id": "tst-f2",
+      "wrong": "The service is mock in this test.",
+      "correct": [
+        "The service is mocked in this test."
+      ],
+      "explanation": "Passive voice: is + past participle (mocked).",
+      "explanationEs": "Voz pasiva: is + participio (mocked).",
+      "sub": 1
+    },
+    {
+      "id": "tst-f3",
+      "wrong": "H2 behaves different from our production database.",
+      "correct": [
+        "H2 behaves differently from our production database."
+      ],
+      "explanation": "To describe a verb, use the adverb: differently.",
+      "explanationEs": "Para describir un verbo se usa el adverbio: differently.",
+      "sub": 1
+    },
+    {
+      "id": "tst-f4",
+      "wrong": "It pass alone but fails with the whole suite.",
+      "correct": [
+        "It passes alone but fails with the whole suite."
+      ],
+      "explanation": "'It' is third person singular: passes.",
+      "explanationEs": "'It' es tercera persona del singular: passes.",
+      "sub": 2
+    },
+    {
+      "id": "tst-f5",
+      "wrong": "I added a regression test for that bug yesterday and it work.",
+      "correct": [
+        "I added a regression test for that bug yesterday and it works.",
+        "I added a regression test for that bug yesterday and it worked."
+      ],
+      "explanation": "'It' needs works (present) or worked (past).",
+      "explanationEs": "'It' necesita works (presente) o worked (pasado).",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "tst-g1",
+      "title": "Propose a testing strategy",
+      "titleEs": "Propón una estrategia de pruebas",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "Your team is starting a new Spring Boot service. Write a short proposal for the testing strategy: which kinds of tests, what each one covers, and which database you'll use in tests.",
+      "situationEs": "Tu equipo está empezando un nuevo servicio Spring Boot. Escribe una propuesta corta para la estrategia de pruebas: qué tipos de pruebas, qué cubre cada uno y qué base de datos usarán en las pruebas.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Mention unit tests",
+          "labelEs": "Menciona pruebas unitarias",
+          "keywords": [
+            "unit"
+          ]
+        },
+        {
+          "label": "Mention a web slice",
+          "labelEs": "Menciona un slice web",
+          "keywords": [
+            "webmvctest",
+            "web slice",
+            "mockmvc",
+            "controller"
+          ]
+        },
+        {
+          "label": "Mention repository tests",
+          "labelEs": "Menciona pruebas de repositorio",
+          "keywords": [
+            "datajpatest",
+            "repository",
+            "repositories"
+          ]
+        },
+        {
+          "label": "Mention Testcontainers",
+          "labelEs": "Menciona Testcontainers",
+          "keywords": [
+            "testcontainers",
+            "real postgresql",
+            "real database"
+          ]
+        },
+        {
+          "label": "Mention a few end-to-end tests",
+          "labelEs": "Menciona unas pocas pruebas de extremo a extremo",
+          "keywords": [
+            "end-to-end",
+            "springboottest",
+            "integration"
+          ]
+        }
+      ],
+      "model": "Here's my proposal for the testing strategy of the new service.\n\nMost tests will be unit tests for the domain and services, without Spring, so they run in milliseconds.\n\nFor each controller, a @WebMvcTest with MockMvc and the services mocked, to check status codes, validation and the JSON contract.\n\nFor repositories, @DataJpaTest against a real PostgreSQL with Testcontainers, the same version as production, not H2.\n\nFinally, a few @SpringBootTest end-to-end tests for the critical flows, like placing an order. What do you think?"
+    }
+  ]
+}

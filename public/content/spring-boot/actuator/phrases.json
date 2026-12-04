@@ -1,0 +1,60 @@
+{
+  "title": "Talking about monitoring",
+  "groups": [
+    {
+      "title": "Health and probes",
+      "phrases": [
+        {
+          "en": "The readiness probe is failing because the database is down.",
+          "es": "El readiness probe está fallando porque la base de datos está caída."
+        },
+        {
+          "en": "Kubernetes stopped sending traffic to that pod.",
+          "es": "Kubernetes dejó de enviar tráfico a ese pod."
+        },
+        {
+          "en": "We shouldn't check the database in the liveness probe.",
+          "es": "No deberíamos revisar la base de datos en el liveness probe."
+        }
+      ]
+    },
+    {
+      "title": "Metrics and alerts",
+      "phrases": [
+        {
+          "en": "The p99 latency doubled after the last release.",
+          "es": "La latencia p99 se duplicó después del último release."
+        },
+        {
+          "en": "The error rate is above five percent.",
+          "es": "La tasa de errores está por encima del cinco por ciento."
+        },
+        {
+          "en": "Let's add a counter for failed payments.",
+          "es": "Agreguemos un contador para los pagos fallidos."
+        }
+      ]
+    },
+    {
+      "title": "During an incident",
+      "phrases": [
+        {
+          "en": "I'm on call this week.",
+          "es": "Estoy de guardia esta semana."
+        },
+        {
+          "en": "The trace shows that the payment call takes three seconds.",
+          "es": "La traza muestra que la llamada al pago tarda tres segundos."
+        },
+        {
+          "en": "I turned on debug logs for the orders package.",
+          "es": "Activé los logs de debug para el paquete de órdenes."
+        },
+        {
+          "en": "Let's search the logs by trace id.",
+          "es": "Busquemos en los logs por el trace id."
+        }
+      ]
+    }
+  ]
+}

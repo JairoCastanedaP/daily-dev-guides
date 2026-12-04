@@ -1,0 +1,125 @@
+{
+  "title": "Pruebas en Spring",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué prueba es la más rápida y no necesita contexto de Spring?",
+      "options": [
+        "Una prueba unitaria simple con JUnit (y Mockito si hace falta)",
+        "@SpringBootTest",
+        "@DataJpaTest",
+        "@WebMvcTest"
+      ],
+      "answer": 0,
+      "explanation": "Con inyección por constructor solo haces new OrderService(fakes…). Milisegundos."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué carga @WebMvcTest?",
+      "options": [
+        "Solo la capa web: controladores, advice, filtros, JSON; los servicios deben simularse",
+        "Toda la aplicación",
+        "Solo los repositorios",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "Usa @MockitoBean para los servicios que necesita el controlador."
+    },
+    {
+      "id": 3,
+      "question": "¿Para qué sirve @MockitoBean?",
+      "options": [
+        "Para reemplazar un bean del contexto de pruebas de Spring con un mock de Mockito",
+        "Para crear un bean real",
+        "Para simular el motor de base de datos",
+        "Para saltar pruebas"
+      ],
+      "answer": 0,
+      "explanation": "Reemplazó al obsoleto @MockBean (Spring Boot 3.4+)."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué te da @DataJpaTest por defecto?",
+      "options": [
+        "Repositorios JPA, un EntityManager y una transacción que se revierte después de cada prueba",
+        "Controladores y MockMvc",
+        "La app completa con un servidor real",
+        "Solo Mockito"
+      ],
+      "answer": 0,
+      "explanation": "Cada prueba empieza con un estado limpio. Combínalo con Testcontainers para usar tu motor de base de datos real."
+    },
+    {
+      "id": 5,
+      "question": "¿Por qué preferir Testcontainers sobre H2 para las pruebas de repositorios?",
+      "options": [
+        "Corre el mismo motor y versión de base de datos que producción, así el SQL y las migraciones se comportan igual",
+        "H2 es más lento",
+        "H2 no soporta Java",
+        "No hay diferencia"
+      ],
+      "answer": 0,
+      "explanation": "Las consultas nativas, columnas JSON, secuencias y restricciones a menudo se comportan distinto en H2."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué hace @ServiceConnection con un contenedor de Testcontainers?",
+      "options": [
+        "Configura automáticamente Spring para conectarse a él (URL, usuario, contraseña)",
+        "Arranca un servidor web",
+        "Simula el contenedor",
+        "Borra la base de datos"
+      ],
+      "answer": 0,
+      "explanation": "Se acabó el código repetitivo de @DynamicPropertySource (Spring Boot 3.1+)."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuándo deberías usar @SpringBootTest?",
+      "options": [
+        "Para unas pocas pruebas de extremo a extremo de los flujos más importantes",
+        "Para todas las pruebas",
+        "Solo para pruebas unitarias",
+        "Nunca"
+      ],
+      "answer": 0,
+      "explanation": "Carga todo el contexto: lento pero realista. Mantén la mayoría de las pruebas más pequeñas."
+    },
+    {
+      "id": 8,
+      "question": "¿Por qué muchas combinaciones distintas de @MockitoBean pueden volver lenta la suite de pruebas?",
+      "options": [
+        "Cada configuración distinta crea un nuevo contexto de Spring en lugar de reutilizar el que está en caché",
+        "Mockito es lento",
+        "Los mocks usan la red",
+        "No la vuelven lenta"
+      ],
+      "answer": 0,
+      "explanation": "Spring guarda en caché los contextos según su configuración. Estandariza tu configuración de pruebas para maximizar la reutilización."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué hace MockMvc?",
+      "options": [
+        "Envía peticiones HTTP falsas a través del stack real de Spring MVC sin arrancar un servidor",
+        "Simula la base de datos",
+        "Genera controladores",
+        "Arranca Tomcat"
+      ],
+      "answer": 0,
+      "explanation": "Para un servidor real en un puerto aleatorio, usa @SpringBootTest(webEnvironment = RANDOM_PORT) con RestTestClient/TestRestTemplate."
+    },
+    {
+      "id": 10,
+      "question": "Una prueba pasa sola pero falla cuando corre toda la suite. ¿Cuál es una causa probable?",
+      "options": [
+        "Estado compartido entre pruebas: datos que quedaron en la base de datos o un singleton modificado",
+        "La prueba es muy corta",
+        "JUnit está roto",
+        "El computador es lento"
+      ],
+      "answer": 0,
+      "explanation": "Cada prueba debe preparar y limpiar sus propios datos; no dependas del orden de ejecución."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="Inter, system-ui, sans-serif">
+  <title>Tipos de advice: Before corre primero, AfterReturning con éxito, AfterThrowing con una excepción, After siempre, y Around envuelve toda la llamada</title>
+  <style>
+    .a { opacity: 0; animation: in .4s ease-out forwards; }
+    .an { font-size: 12px; font-weight: 800; text-anchor: middle; font-family: 'JetBrains Mono', monospace; }
+    .ds { fill: #c9d1e3; font-size: 10.5px; text-anchor: middle; }
+    @keyframes in { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; opacity: 1; } }
+  </style>
+  <rect width="680" height="320" rx="16" fill="#151b27"/>
+  <text x="340" y="32" fill="#e4e7ee" font-size="16" font-weight="800" text-anchor="middle">¿Cuándo corre cada advice?</text>
+  <line x1="40" y1="160" x2="640" y2="160" stroke="#3a4560" stroke-width="3"/>
+  <text x="44" y="150" fill="#98a1b3" font-size="10.5">llamada →</text>
+  <g class="a" style="animation-delay:.2s"><rect x="250" y="140" width="170" height="40" rx="8" fill="#2a3346" stroke="#5aa2ff" stroke-width="2"/>
+  <text x="335" y="165" fill="#fff" font-size="13" font-weight="800" text-anchor="middle" font-family="JetBrains Mono, monospace">placeOrder()</text></g>
+  <g class="a" style="animation-delay:0.7s"><line x1="170" y1="108" x2="170" y2="146" stroke="#5aa2ff" stroke-width="2"/><circle cx="170" cy="160" r="6" fill="#5aa2ff"/><text x="170" y="86" class="an" fill="#5aa2ff">@Before</text><text x="170" y="100" class="ds">verificar, registrar entrada</text></g>
+  <g class="a" style="animation-delay:1.3s"><line x1="480" y1="108" x2="480" y2="146" stroke="#3fb950" stroke-width="2"/><circle cx="480" cy="160" r="6" fill="#3fb950"/><text x="480" y="86" class="an" fill="#3fb950">@AfterReturning</text><text x="480" y="100" class="ds">solo si hubo éxito</text></g>
+  <g class="a" style="animation-delay:1.9s"><line x1="480" y1="174" x2="480" y2="206" stroke="#e5534b" stroke-width="2"/><circle cx="480" cy="160" r="6" fill="#e5534b"/><text x="480" y="222" class="an" fill="#e5534b">@AfterThrowing</text><text x="480" y="236" class="ds">solo si hubo excepción</text></g>
+  <g class="a" style="animation-delay:2.5s"><line x1="590" y1="108" x2="590" y2="146" stroke="#d29922" stroke-width="2"/><circle cx="590" cy="160" r="6" fill="#d29922"/><text x="590" y="86" class="an" fill="#d29922">@After</text><text x="590" y="100" class="ds">siempre (finally)</text></g>
+  <g class="a" style="animation-delay:3.1s"><path d="M120 262 L120 276 L610 276 L610 262" fill="none" stroke="#b48cff" stroke-width="2.5"/>
+  <text x="365" y="298" fill="#b48cff" font-size="12.5" font-weight="800" text-anchor="middle" font-family="JetBrains Mono, monospace">@Around</text>
+  <text x="365" y="313" class="ds">envuelve todo: código antes, pjp.proceed(), código después</text></g>
+</svg>

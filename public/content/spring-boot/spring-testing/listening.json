@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "tst-l1",
+      "textId": "tst-m1",
+      "questions": [
+        {
+          "q": "What kind of tests are most of their tests?",
+          "options": [
+            "End-to-end tests",
+            "Plain unit tests",
+            "Manual tests",
+            "Load tests"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How do they test the controllers?",
+          "options": [
+            "With the full app",
+            "With a web slice and mocked services",
+            "Manually",
+            "They don't"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "tst-l2",
+      "textId": "tst-m2",
+      "questions": [
+        {
+          "q": "Why did the query fail in production?",
+          "options": [
+            "A typo",
+            "It uses a PostgreSQL function",
+            "The server was down",
+            "A missing index"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they use now for those tests?",
+          "options": [
+            "H2",
+            "A real PostgreSQL with Testcontainers",
+            "Mocks",
+            "Production"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "tst-l3",
+      "textId": "tst-h1",
+      "questions": [
+        {
+          "q": "How long did the suite take at first?",
+          "options": [
+            "Four minutes",
+            "Twenty-five minutes",
+            "Sixty minutes",
+            "One hour"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why were so many contexts started?",
+          "options": [
+            "Too many tests",
+            "Slightly different mocks in each test",
+            "A Spring bug",
+            "Slow computers"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens now before every push?",
+          "options": [
+            "Nothing",
+            "People run the suite again",
+            "A manager reviews it",
+            "The pipeline is skipped"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

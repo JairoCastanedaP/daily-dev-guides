@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "Many orders belong to one customer.",
-          "es": "Muchas órdenes pertenecen a un cliente."
+          "es": "Muchas órdenes pertenecen a un cliente.",
+          "audio": "audio/many-orders-belong-to-one-customer-737f5c.mp3"
         },
         {
           "en": "The order side owns the relationship, because it has the foreign key.",
-          "es": "El lado de la orden es dueño de la relación, porque tiene la llave foránea."
+          "es": "El lado de la orden es dueño de la relación, porque tiene la llave foránea.",
+          "audio": "audio/the-order-side-owns-the-relationship-because-it-ha-9b79a0.mp3"
         },
         {
           "en": "The lines are saved and deleted together with the order.",
-          "es": "Las líneas se guardan y se borran junto con la orden."
+          "es": "Las líneas se guardan y se borran junto con la orden.",
+          "audio": "audio/the-lines-are-saved-and-deleted-together-with-the-053e40.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "This page runs a hundred and one queries.",
-          "es": "Esta página ejecuta ciento una consultas."
+          "es": "Esta página ejecuta ciento una consultas.",
+          "audio": "audio/this-page-runs-a-hundred-and-one-queries-9240c7.mp3"
         },
         {
           "en": "Each customer is loaded in a separate query.",
-          "es": "Cada cliente se carga en una consulta separada."
+          "es": "Cada cliente se carga en una consulta separada.",
+          "audio": "audio/each-customer-is-loaded-in-a-separate-query-35a98f.mp3"
         },
         {
           "en": "Let's turn on SQL logging and count the queries.",
-          "es": "Activemos el log de SQL y contemos las consultas."
+          "es": "Activemos el log de SQL y contemos las consultas.",
+          "audio": "audio/let-s-turn-on-sql-logging-and-count-the-queries-c1b6fd.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "Let's fetch the customers in the same query with a join.",
-          "es": "Traigamos los clientes en la misma consulta con un join."
+          "es": "Traigamos los clientes en la misma consulta con un join.",
+          "audio": "audio/let-s-fetch-the-customers-in-the-same-query-with-a-fdbd78.mp3"
         },
         {
           "en": "We shouldn't make the relationship eager everywhere.",
-          "es": "No deberíamos hacer la relación eager en todas partes."
+          "es": "No deberíamos hacer la relación eager en todas partes.",
+          "audio": "audio/we-shouldn-t-make-the-relationship-eager-everywher-dac5f6.mp3"
         },
         {
           "en": "We can use an entity graph for this use case.",
-          "es": "Podemos usar un entity graph para este caso de uso."
+          "es": "Podemos usar un entity graph para este caso de uso.",
+          "audio": "audio/we-can-use-an-entity-graph-for-this-use-case-a6f7b6.mp3"
         },
         {
           "en": "I added a test that fails if the query count goes up.",
-          "es": "Agregué una prueba que falla si sube el número de consultas."
+          "es": "Agregué una prueba que falla si sube el número de consultas.",
+          "audio": "audio/i-added-a-test-that-fails-if-the-query-count-goes-fa88b9.mp3"
         }
       ]
     }

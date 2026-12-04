@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "aspect",
+      "back": "A module that contains a cross-cutting concern",
+      "example": "The timing aspect measures every service call."
+    },
+    {
+      "front": "cross-cutting concern",
+      "back": "Logic needed in many places but not part of the core purpose",
+      "example": "Logging is a cross-cutting concern."
+    },
+    {
+      "front": "pointcut",
+      "back": "An expression that selects where an aspect applies",
+      "example": "The pointcut matches methods annotated with Timed."
+    },
+    {
+      "front": "advice",
+      "back": "The code an aspect runs at the selected points",
+      "example": "The around advice wraps the call."
+    },
+    {
+      "front": "join point",
+      "back": "A point in the execution, such as a method call",
+      "example": "Each method call is a join point."
+    },
+    {
+      "front": "to weave",
+      "back": "To combine aspects with the normal code",
+      "example": "Spring weaves aspects at runtime with proxies."
+    },
+    {
+      "front": "boilerplate",
+      "back": "Repetitive code that adds no business value",
+      "example": "The aspect removes timing boilerplate."
+    },
+    {
+      "front": "to proceed",
+      "back": "To continue to the next step",
+      "example": "Don't forget to call proceed."
+    }
+  ]
+}

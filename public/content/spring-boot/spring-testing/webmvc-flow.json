@@ -1,0 +1,69 @@
+{
+  "title": "Inside a @WebMvcTest",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "test",
+      "label": "OrderControllerTest",
+      "sub": "@WebMvcTest(OrderController.class)"
+    },
+    {
+      "id": "mvc",
+      "label": "MockMvc",
+      "sub": "fake HTTP, no server"
+    },
+    {
+      "id": "ds",
+      "label": "DispatcherServlet",
+      "sub": "real Spring MVC"
+    },
+    {
+      "id": "ctrl",
+      "label": "OrderController",
+      "sub": "real"
+    },
+    {
+      "id": "mock",
+      "label": "OrderService (mock)",
+      "sub": "@MockitoBean"
+    }
+  ],
+  "steps": [
+    {
+      "from": "test",
+      "to": "mock",
+      "label": "given(service.place(any())).willReturn(order)",
+      "text": "ARRANGE: the service is a Mockito mock registered as a bean. We decide what it returns, so we test ONLY the web layer."
+    },
+    {
+      "from": "test",
+      "to": "mvc",
+      "label": "perform(post(\"/api/orders\")…)",
+      "text": "ACT: MockMvc builds a fake HTTP request with JSON. No port is opened and no Tomcat starts: that's why it's fast."
+    },
+    {
+      "from": "mvc",
+      "to": "ds",
+      "label": "real MVC pipeline",
+      "text": "Everything web-related is REAL: filters, security, JSON conversion, @Valid, @ControllerAdvice. That's what we want to test."
+    },
+    {
+      "from": "ds",
+      "to": "ctrl",
+      "label": "route + bind + validate",
+      "text": "The request is mapped to the controller method, the JSON body becomes a record and validation runs. Invalid input would return 400 right here."
+    },
+    {
+      "from": "ctrl",
+      "to": "mock",
+      "label": "service.place(cmd)",
+      "text": "The controller calls the service… which is our mock. No database, no business logic: those have their own tests."
+    },
+    {
+      "from": "ds",
+      "to": "test",
+      "label": "201 + Location + JSON",
+      "text": "ASSERT: status().isCreated(), header Location, jsonPath(\"$.id\").value(42). We check the HTTP contract the clients rely on."
+    }
+  ]
+}

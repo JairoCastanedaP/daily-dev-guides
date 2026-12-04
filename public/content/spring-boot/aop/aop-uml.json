@@ -1,0 +1,138 @@
+{
+  "title": "A @Timed aspect: one class measures every annotated method",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "svc",
+      "name": "OrderService",
+      "x": 20,
+      "y": 200,
+      "methods": [
+        "+ placeOrder(cmd)",
+        "+ cancel(id)"
+      ]
+    },
+    {
+      "id": "timed",
+      "name": "@Timed",
+      "kind": "interface",
+      "x": 540,
+      "y": 200,
+      "fields": [
+        "value: String"
+      ]
+    },
+    {
+      "id": "aspect",
+      "name": "TimingAspect",
+      "x": 270,
+      "y": 190,
+      "fields": [
+        "- registry: MeterRegistry"
+      ],
+      "methods": [
+        "+ time(pjp): Object"
+      ]
+    },
+    {
+      "id": "proxy",
+      "name": "OrderService$$SpringCGLIB",
+      "x": 260,
+      "y": 20,
+      "methods": [
+        "+ placeOrder(cmd)"
+      ]
+    },
+    {
+      "id": "ctrl",
+      "name": "OrderController",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ place(request)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "aspect",
+      "to": "timed",
+      "type": "uses",
+      "label": "pointcut"
+    },
+    {
+      "from": "ctrl",
+      "to": "proxy",
+      "type": "association",
+      "label": "injected"
+    },
+    {
+      "from": "proxy",
+      "to": "aspect",
+      "type": "uses",
+      "label": "runs advice"
+    },
+    {
+      "from": "proxy",
+      "to": "svc",
+      "type": "association",
+      "label": "target"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "svc"
+      ],
+      "links": [],
+      "text": "The problem: we want to measure how long service methods take. Copying a stopwatch into 40 methods buries the business logic.",
+      "code": "public Order placeOrder(PlaceOrder cmd) {\n    long start = System.nanoTime();             // ⚠ plumbing\n    try {\n        return doPlaceOrder(cmd);               // the real work\n    } finally {\n        metrics.record(\"placeOrder\", System.nanoTime() - start);   // ⚠ plumbing\n    }\n}"
+    },
+    {
+      "focus": [
+        "timed"
+      ],
+      "links": [],
+      "text": "Step 1: a custom annotation to MARK the methods. It contains no logic, it's just a label.",
+      "code": "@Target(ElementType.METHOD)\n@Retention(RetentionPolicy.RUNTIME)\npublic @interface Timed {\n    String value();\n}\n\n@Timed(\"orders.place\")\npublic Order placeOrder(PlaceOrder cmd) { … }   // clean again"
+    },
+    {
+      "focus": [
+        "aspect",
+        "timed"
+      ],
+      "links": [
+        "aspect>timed"
+      ],
+      "text": "Step 2: the ASPECT. The POINTCUT selects where to apply it (methods annotated with @Timed); the ADVICE is what to do (@Around: time it).",
+      "code": "@Aspect\n@Component\nclass TimingAspect {\n    private final MeterRegistry registry;\n\n    @Around(\"@annotation(timed)\")\n    Object time(ProceedingJoinPoint pjp, Timed timed) throws Throwable {\n        Timer.Sample sample = Timer.start(registry);\n        try {\n            return pjp.proceed();                 // call the real method\n        } finally {\n            sample.stop(registry.timer(timed.value()));\n        }\n    }\n}"
+    },
+    {
+      "focus": [
+        "proxy",
+        "svc"
+      ],
+      "links": [
+        "proxy>svc",
+        "proxy>aspect"
+      ],
+      "text": "At startup Spring sees that OrderService has a method matching a pointcut, so it creates a PROXY (CGLIB subclass) around it."
+    },
+    {
+      "focus": [
+        "ctrl",
+        "proxy",
+        "aspect",
+        "svc"
+      ],
+      "links": [
+        "ctrl>proxy",
+        "proxy>aspect",
+        "proxy>svc"
+      ],
+      "text": "The controller calls the proxy → the proxy runs the advice → proceed() reaches your method. Same mechanism as @Transactional, with the same limit: no self-invocation."
+    }
+  ]
+}

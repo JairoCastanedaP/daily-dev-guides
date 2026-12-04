@@ -4,7 +4,8 @@
       "id": "rel-m1",
       "sub": 0,
       "en": "An order belongs to one customer, and a customer can have many orders. The foreign key is in the orders table, so the order side owns the relationship. The list of orders in the customer is just a mirror.",
-      "es": "Una orden pertenece a un cliente, y un cliente puede tener muchas órdenes. La llave foránea está en la tabla de órdenes, así que el lado de la orden es dueño de la relación. La lista de órdenes en el cliente es solo un espejo."
+      "es": "Una orden pertenece a un cliente, y un cliente puede tener muchas órdenes. La llave foránea está en la tabla de órdenes, así que el lado de la orden es dueño de la relación. La lista de órdenes en el cliente es solo un espejo.",
+      "audio": "audio/an-order-belongs-to-one-customer-and-a-customer-ca-0a691c.mp3"
     },
     {
       "id": "rel-m2",
@@ -13,7 +14,8 @@
         2
       ],
       "en": "The orders page is slow because it runs a hundred and one queries. One query loads the orders, and then each customer is loaded separately. Let's fetch the customers in the same query with a join.",
-      "es": "La página de órdenes es lenta porque ejecuta ciento una consultas. Una consulta carga las órdenes, y luego cada cliente se carga por separado. Traigamos los clientes en la misma consulta con un join."
+      "es": "La página de órdenes es lenta porque ejecuta ciento una consultas. Una consulta carga las órdenes, y luego cada cliente se carga por separado. Traigamos los clientes en la misma consulta con un join.",
+      "audio": "audio/the-orders-page-is-slow-because-it-runs-a-hundred-20543f.mp3"
     }
   ],
   "hard": [
@@ -26,7 +28,8 @@
       "title": "Fast in dev, slow in production",
       "titleEs": "Rápido en dev, lento en producción",
       "en": "The new orders dashboard was fast on every developer's laptop. Then we released it, and the page took almost nine seconds to load. The database was not under heavy load, and the code looked simple.\n\nWe turned on SQL logging in staging and immediately saw the problem. For a page of two hundred orders, the application ran more than six hundred queries: one for the orders, then one for each customer, one for each shipping address and one for each payment. In dev we had five orders, so nobody noticed.\n\nWe fixed it with a dedicated query that fetches the orders together with their customers and returns a small DTO for the dashboard. The page now loads in about two hundred milliseconds. We also added a test that counts the queries, so if someone adds another lazy relation to the screen, the build fails before it reaches production.",
-      "es": "El nuevo tablero de órdenes era rápido en el portátil de cada desarrollador. Luego lo lanzamos, y la página tardaba casi nueve segundos en cargar. La base de datos no estaba bajo mucha carga y el código parecía simple.\n\nActivamos el log de SQL en staging y vimos el problema de inmediato. Para una página de doscientas órdenes, la aplicación ejecutaba más de seiscientas consultas: una para las órdenes, luego una por cada cliente, una por cada dirección de envío y una por cada pago. En dev teníamos cinco órdenes, así que nadie lo notó.\n\nLo arreglamos con una consulta dedicada que trae las órdenes junto con sus clientes y devuelve un DTO pequeño para el tablero. La página ahora carga en unos doscientos milisegundos. También agregamos una prueba que cuenta las consultas, así si alguien agrega otra relación perezosa a la pantalla, el build falla antes de llegar a producción."
+      "es": "El nuevo tablero de órdenes era rápido en el portátil de cada desarrollador. Luego lo lanzamos, y la página tardaba casi nueve segundos en cargar. La base de datos no estaba bajo mucha carga y el código parecía simple.\n\nActivamos el log de SQL en staging y vimos el problema de inmediato. Para una página de doscientas órdenes, la aplicación ejecutaba más de seiscientas consultas: una para las órdenes, luego una por cada cliente, una por cada dirección de envío y una por cada pago. En dev teníamos cinco órdenes, así que nadie lo notó.\n\nLo arreglamos con una consulta dedicada que trae las órdenes junto con sus clientes y devuelve un DTO pequeño para el tablero. La página ahora carga en unos doscientos milisegundos. También agregamos una prueba que cuenta las consultas, así si alguien agrega otra relación perezosa a la pantalla, el build falla antes de llegar a producción.",
+      "audio": "audio/the-new-orders-dashboard-was-fast-on-every-develop-1ebc14.mp3"
     }
   ]
 }

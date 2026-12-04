@@ -1,0 +1,125 @@
+{
+  "title": "Programación orientada a aspectos",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué es un tema transversal (cross-cutting concern)?",
+      "options": [
+        "Lógica que muchos módulos necesitan pero que no es su propósito principal, como logs, seguridad o métricas",
+        "Un bug que afecta muchas clases",
+        "Un join de base de datos",
+        "Una dependencia circular"
+      ],
+      "answer": 0,
+      "explanation": "AOP mueve esos temas a un solo lugar en lugar de copiarlos en todas partes."
+    },
+    {
+      "id": 2,
+      "question": "En AOP, ¿qué es un pointcut?",
+      "options": [
+        "Una expresión que selecciona DÓNDE se aplica el advice",
+        "El código que se ejecuta",
+        "Un breakpoint",
+        "Un endpoint REST"
+      ],
+      "answer": 0,
+      "explanation": "Ejemplos: @annotation(Timed), execution(* com.shop.service.*.*(..)), within(@Service *)."
+    },
+    {
+      "id": 3,
+      "question": "¿Y qué es un advice?",
+      "options": [
+        "El código que corre en los puntos seleccionados (antes, después, alrededor…)",
+        "Una sugerencia del IDE",
+        "Un archivo de configuración",
+        "Un tipo de scope de bean"
+      ],
+      "answer": 0,
+      "explanation": "Aspecto = pointcut (dónde) + advice (qué)."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué advice puede impedir que el método corra o cambiar su valor de retorno?",
+      "options": [
+        "@Around",
+        "@Before",
+        "@After",
+        "@AfterReturning"
+      ],
+      "answer": 0,
+      "explanation": "@Around decide si llamar a pjp.proceed() y qué devolver. Es el más poderoso, así que úsalo con cuidado."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué pasa si un advice @Around olvida llamar a pjp.proceed()?",
+      "options": [
+        "El método real nunca corre",
+        "Spring lo llama automáticamente",
+        "Error de compilación",
+        "Corre dos veces"
+      ],
+      "answer": 0,
+      "explanation": "Un bug silencioso: la llamada 'tiene éxito' pero no hace nada, y devuelve null."
+    },
+    {
+      "id": 6,
+      "question": "¿Cómo aplica Spring AOP los aspectos?",
+      "options": [
+        "Con proxies en tiempo de ejecución alrededor de los beans",
+        "Modificando los archivos .java",
+        "Con triggers de base de datos",
+        "Recompilando el JDK"
+      ],
+      "answer": 0,
+      "explanation": "Por eso aplican las reglas de los proxies: solo beans de Spring, métodos públicos, sin autoinvocación. El weaving de AspectJ quita esos límites."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué funciones de Spring están construidas sobre proxies AOP?",
+      "options": [
+        "@Transactional, @Cacheable, @Async, @PreAuthorize, @Retryable",
+        "@Entity y @Table",
+        "Solo @Value",
+        "Solo @RestController"
+      ],
+      "answer": 0,
+      "explanation": "Entender AOP explica cómo funcionan todas y por qué comparten las mismas trampas."
+    },
+    {
+      "id": 8,
+      "question": "¿Por qué un pointcut como execution(* *(..)) es mala idea?",
+      "options": [
+        "Coincide con todos los métodos de todos los beans: lento y sorprendente",
+        "No compila",
+        "No coincide con nada",
+        "Es el valor recomendado"
+      ],
+      "answer": 0,
+      "explanation": "Prefiere pointcuts explícitos: una anotación propia o un paquete específico."
+    },
+    {
+      "id": 9,
+      "question": "Cuando varios aspectos aplican al mismo método, ¿cómo controlas su orden?",
+      "options": [
+        "Con @Order en las clases de aspecto",
+        "Alfabéticamente por nombre de clase",
+        "No se puede controlar",
+        "Con Thread.sleep"
+      ],
+      "answer": 0,
+      "explanation": "Los valores más bajos corren primero (más externos). Por ejemplo, seguridad antes que transacciones."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es un buen uso de un aspecto propio?",
+      "options": [
+        "Auditar quién llamó a los métodos anotados con @Audited",
+        "Calcular el total de la orden",
+        "Validar reglas de negocio ocultas del código",
+        "Reemplazar todos los if"
+      ],
+      "answer": 0,
+      "explanation": "Las reglas de negocio deben quedar visibles en el código de negocio; los aspectos son para temas técnicos."
+    }
+  ]
+}

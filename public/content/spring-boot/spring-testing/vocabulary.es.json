@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "test slice",
+      "back": "Una prueba que carga solo una capa de la aplicación",
+      "example": "@WebMvcTest is a test slice for the web layer."
+    },
+    {
+      "front": "mock",
+      "back": "Un objeto falso cuyo comportamiento controla la prueba",
+      "example": "The service is a mock in the controller test."
+    },
+    {
+      "front": "to stub",
+      "back": "Decirle a un mock qué debe devolver",
+      "example": "We stub the service to return an order."
+    },
+    {
+      "front": "assertion",
+      "back": "Una verificación de que el resultado es el esperado",
+      "example": "The assertion checks the status code."
+    },
+    {
+      "front": "flaky",
+      "back": "Que a veces pasa y a veces falla sin cambios en el código",
+      "example": "That flaky test depends on the clock."
+    },
+    {
+      "front": "container",
+      "back": "Un entorno liviano y aislado que ejecuta un programa",
+      "example": "Testcontainers starts a database container."
+    },
+    {
+      "front": "test suite",
+      "back": "El conjunto completo de pruebas de un proyecto",
+      "example": "The test suite runs in four minutes."
+    },
+    {
+      "front": "regression",
+      "back": "Un bug en algo que antes funcionaba",
+      "example": "This test protects us from a regression."
+    }
+  ]
+}

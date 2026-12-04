@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "act-l1",
+      "textId": "act-m1",
+      "questions": [
+        {
+          "q": "What failed when the database had an outage?",
+          "options": [
+            "The liveness probe",
+            "The readiness probe",
+            "The build",
+            "The login"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did Kubernetes NOT do?",
+          "options": [
+            "Stop sending traffic",
+            "Restart the pods",
+            "Keep the pods running",
+            "Check the probes"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "act-l2",
+      "textId": "act-m2",
+      "questions": [
+        {
+          "q": "Why did they get an alert?",
+          "options": [
+            "Errors went up",
+            "The p99 latency doubled",
+            "The disk was full",
+            "A pod restarted"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where is most of the time spent?",
+          "options": [
+            "The database",
+            "The call to the payment service",
+            "The frontend",
+            "The logs"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "act-l3",
+      "textId": "act-h1",
+      "questions": [
+        {
+          "q": "How long was the database problem?",
+          "options": [
+            "Two minutes",
+            "Half an hour",
+            "Two hours",
+            "A day"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Why did all the pods restart?",
+          "options": [
+            "A new release",
+            "The liveness probe checked the database",
+            "Kubernetes was updated",
+            "Out of memory"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where is the database check now?",
+          "options": [
+            "In the liveness probe",
+            "In the readiness probe",
+            "Nowhere",
+            "In the logs"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

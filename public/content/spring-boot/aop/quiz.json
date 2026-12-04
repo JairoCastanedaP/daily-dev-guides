@@ -1,0 +1,125 @@
+{
+  "title": "Aspect-Oriented Programming",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a cross-cutting concern?",
+      "options": [
+        "Logic many modules need but that isn't their main purpose, like logging, security or metrics",
+        "A bug that affects many classes",
+        "A database join",
+        "A circular dependency"
+      ],
+      "answer": 0,
+      "explanation": "AOP moves those concerns into one place instead of copying them everywhere."
+    },
+    {
+      "id": 2,
+      "question": "In AOP, what is a pointcut?",
+      "options": [
+        "An expression that selects WHERE the advice applies",
+        "The code that runs",
+        "A breakpoint",
+        "A REST endpoint"
+      ],
+      "answer": 0,
+      "explanation": "Examples: @annotation(Timed), execution(* com.shop.service.*.*(..)), within(@Service *)."
+    },
+    {
+      "id": 3,
+      "question": "And what is an advice?",
+      "options": [
+        "The code that runs at the selected points (before, after, around…)",
+        "A suggestion from the IDE",
+        "A configuration file",
+        "A type of bean scope"
+      ],
+      "answer": 0,
+      "explanation": "Aspect = pointcut (where) + advice (what)."
+    },
+    {
+      "id": 4,
+      "question": "Which advice can prevent the method from running or change its return value?",
+      "options": [
+        "@Around",
+        "@Before",
+        "@After",
+        "@AfterReturning"
+      ],
+      "answer": 0,
+      "explanation": "@Around decides whether to call pjp.proceed() and what to return. It's the most powerful, so use it with care."
+    },
+    {
+      "id": 5,
+      "question": "What happens if an @Around advice forgets to call pjp.proceed()?",
+      "options": [
+        "The real method never runs",
+        "Spring calls it automatically",
+        "Compilation error",
+        "It runs twice"
+      ],
+      "answer": 0,
+      "explanation": "A silent bug: the call 'succeeds' but does nothing, and returns null."
+    },
+    {
+      "id": 6,
+      "question": "How does Spring AOP apply aspects?",
+      "options": [
+        "With runtime proxies around the beans",
+        "By modifying the .java files",
+        "With database triggers",
+        "By recompiling the JDK"
+      ],
+      "answer": 0,
+      "explanation": "That's why the proxy rules apply: Spring beans only, public methods, no self-invocation. AspectJ weaving removes those limits."
+    },
+    {
+      "id": 7,
+      "question": "Which Spring features are built on AOP proxies?",
+      "options": [
+        "@Transactional, @Cacheable, @Async, @PreAuthorize, @Retryable",
+        "@Entity and @Table",
+        "@Value only",
+        "@RestController only"
+      ],
+      "answer": 0,
+      "explanation": "Understanding AOP explains how all of them work and why they share the same pitfalls."
+    },
+    {
+      "id": 8,
+      "question": "Why is a pointcut like execution(* *(..)) a bad idea?",
+      "options": [
+        "It matches every method of every bean: slow and surprising",
+        "It doesn't compile",
+        "It matches nothing",
+        "It's the recommended default"
+      ],
+      "answer": 0,
+      "explanation": "Prefer explicit pointcuts: a custom annotation or a specific package."
+    },
+    {
+      "id": 9,
+      "question": "When several aspects apply to the same method, how do you control their order?",
+      "options": [
+        "With @Order on the aspect classes",
+        "Alphabetically by class name",
+        "It can't be controlled",
+        "With Thread.sleep"
+      ],
+      "answer": 0,
+      "explanation": "Lower values run first (outermost). For example, security before transactions."
+    },
+    {
+      "id": 10,
+      "question": "What is a good use of a custom aspect?",
+      "options": [
+        "Auditing who called methods annotated with @Audited",
+        "Calculating the order total",
+        "Validating business rules hidden from the code",
+        "Replacing all if statements"
+      ],
+      "answer": 0,
+      "explanation": "Business rules should stay visible in the business code; aspects are for technical concerns."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "fix": [
+    {
+      "id": "aop-f1",
+      "wrong": "Logging are a cross-cutting concern.",
+      "correct": [
+        "Logging is a cross-cutting concern."
+      ],
+      "explanation": "'Logging' is singular: is.",
+      "explanationEs": "'Logging' es singular: is.",
+      "sub": 0
+    },
+    {
+      "id": "aop-f2",
+      "wrong": "The pointcut decide where the aspect applies.",
+      "correct": [
+        "The pointcut decides where the aspect applies."
+      ],
+      "explanation": "'The pointcut' is singular: decides.",
+      "explanationEs": "'The pointcut' es singular: decides.",
+      "sub": 0
+    },
+    {
+      "id": "aop-f3",
+      "wrong": "Spring apply aspects through proxies.",
+      "correct": [
+        "Spring applies aspects through proxies."
+      ],
+      "explanation": "'Spring' is third person singular: applies.",
+      "explanationEs": "'Spring' es tercera persona del singular: applies.",
+      "sub": 1
+    },
+    {
+      "id": "aop-f4",
+      "wrong": "The around advice must calls proceed.",
+      "correct": [
+        "The around advice must call proceed."
+      ],
+      "explanation": "After 'must', use the base form: call.",
+      "explanationEs": "Después de 'must' se usa la forma base: call.",
+      "sub": 2
+    },
+    {
+      "id": "aop-f5",
+      "wrong": "This pointcut is too much broad.",
+      "correct": [
+        "This pointcut is too broad."
+      ],
+      "explanation": "Use 'too' + adjective, without 'much'.",
+      "explanationEs": "Se usa 'too' + adjetivo, sin 'much'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "aop-g1",
+      "title": "Propose an audit aspect",
+      "titleEs": "Propón un aspecto de auditoría",
+      "sub": [
+        0,
+        2
+      ],
+      "situation": "Compliance needs to know who called a few sensitive methods (refunds, role changes, data exports). Write a short proposal to your team: why an aspect, how it would work, and one risk you'll avoid.",
+      "situationEs": "Cumplimiento necesita saber quién llamó a algunos métodos sensibles (reembolsos, cambios de rol, exportación de datos). Escribe una propuesta corta para tu equipo: por qué un aspecto, cómo funcionaría y un riesgo que evitarás.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Explain why an aspect",
+          "labelEs": "Explica por qué un aspecto",
+          "keywords": [
+            "cross-cutting",
+            "once",
+            "every method",
+            "duplicate"
+          ]
+        },
+        {
+          "label": "Mention an annotation",
+          "labelEs": "Menciona una anotación",
+          "keywords": [
+            "annotation",
+            "@audited",
+            "audited"
+          ]
+        },
+        {
+          "label": "Mention the pointcut or advice",
+          "labelEs": "Menciona el pointcut o el advice",
+          "keywords": [
+            "pointcut",
+            "advice",
+            "around",
+            "before"
+          ]
+        },
+        {
+          "label": "Mention a risk",
+          "labelEs": "Menciona un riesgo",
+          "keywords": [
+            "self-invocation",
+            "this",
+            "proxy",
+            "broad",
+            "too many"
+          ]
+        },
+        {
+          "label": "Close with a next step",
+          "labelEs": "Cierra con un siguiente paso",
+          "keywords": [
+            "could",
+            "propose",
+            "let me know",
+            "next"
+          ]
+        }
+      ],
+      "model": "Hi team! Compliance needs an audit trail for refunds, role changes and data exports. Instead of adding audit code to each method, I propose an aspect, because auditing is a cross-cutting concern.\n\nWe would create an @Audited annotation and an aspect with an around advice. The pointcut only matches methods with that annotation, so it's explicit and easy to find. The advice records the user, the method, the result and the time.\n\nOne risk: calls with this skip the proxy, so I'll add a test for each audited method. I could have a first version ready on Friday."
+    }
+  ]
+}

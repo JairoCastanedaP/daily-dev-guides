@@ -1,0 +1,63 @@
+{
+  "title": "Una llamada a través del advice @Around",
+  "nodes": [
+    {
+      "id": "ctrl",
+      "label": "OrderController",
+      "sub": "quien llama"
+    },
+    {
+      "id": "proxy",
+      "label": "Proxy de Spring",
+      "sub": "generado"
+    },
+    {
+      "id": "aspect",
+      "label": "TimingAspect",
+      "sub": "@Around"
+    },
+    {
+      "id": "svc",
+      "label": "OrderService",
+      "sub": "tu código"
+    }
+  ],
+  "steps": [
+    {
+      "from": "ctrl",
+      "to": "proxy",
+      "label": "placeOrder(cmd)",
+      "text": "El controlador llama a placeOrder. Tiene el proxy, no tu clase."
+    },
+    {
+      "from": "proxy",
+      "to": "aspect",
+      "label": "el pointcut coincide → advice",
+      "text": "El método tiene @Timed, así que el proxy invoca el advice @Around. El JOIN POINT (esta llamada) se pasa como pjp."
+    },
+    {
+      "from": "aspect",
+      "to": "svc",
+      "label": "pjp.proceed()",
+      "text": "ANTES: arranca el cronómetro. Luego proceed() llama al método real. (¡Si olvidas proceed() tu método nunca corre!)"
+    },
+    {
+      "from": "svc",
+      "to": "aspect",
+      "label": "order (o excepción)",
+      "text": "Tu método devuelve un resultado o lanza una excepción. El advice incluso podría cambiar el resultado o traducir la excepción."
+    },
+    {
+      "from": "aspect",
+      "to": "proxy",
+      "label": "registra: 82 ms",
+      "text": "DESPUÉS (en finally): la duración se registra en Micrometer como orders.place, visible en /actuator/metrics."
+    },
+    {
+      "from": "proxy",
+      "to": "ctrl",
+      "label": "order",
+      "text": "El controlador recibe la orden y no sabe que fue medida. Cero líneas de código de medición en la clase de negocio."
+    }
+  ]
+}

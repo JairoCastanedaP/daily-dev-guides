@@ -1,0 +1,70 @@
+{
+  "title": "Talking about tests",
+  "groups": [
+    {
+      "title": "Choosing the right test",
+      "phrases": [
+        {
+          "en": "This logic only needs a unit test.",
+          "es": "Esta lógica solo necesita una prueba unitaria.",
+          "audio": "audio/this-logic-only-needs-a-unit-test-363ac4.mp3"
+        },
+        {
+          "en": "Let's test the controller with a web slice.",
+          "es": "Probemos el controlador con un slice web.",
+          "audio": "audio/let-s-test-the-controller-with-a-web-slice-f6a48d.mp3"
+        },
+        {
+          "en": "We only need a few end-to-end tests.",
+          "es": "Solo necesitamos unas pocas pruebas de extremo a extremo.",
+          "audio": "audio/we-only-need-a-few-end-to-end-tests-c9cc36.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Mocks and databases",
+      "phrases": [
+        {
+          "en": "The service is mocked in this test.",
+          "es": "El servicio está simulado en esta prueba.",
+          "audio": "audio/the-service-is-mocked-in-this-test-aa7203.mp3"
+        },
+        {
+          "en": "We run the repository tests against a real PostgreSQL.",
+          "es": "Corremos las pruebas de repositorio contra un PostgreSQL real.",
+          "audio": "audio/we-run-the-repository-tests-against-a-real-postgre-1c54c1.mp3"
+        },
+        {
+          "en": "H2 behaves differently from our production database.",
+          "es": "H2 se comporta distinto a nuestra base de datos de producción.",
+          "audio": "audio/h2-behaves-differently-from-our-production-databas-aa8abc.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Fixing the test suite",
+      "phrases": [
+        {
+          "en": "This test is flaky; it fails about once a week.",
+          "es": "Esta prueba es inestable; falla más o menos una vez por semana.",
+          "audio": "audio/this-test-is-flaky-it-fails-about-once-a-week-985264.mp3"
+        },
+        {
+          "en": "It passes alone but fails with the whole suite.",
+          "es": "Pasa sola pero falla con toda la suite.",
+          "audio": "audio/it-passes-alone-but-fails-with-the-whole-suite-486f8a.mp3"
+        },
+        {
+          "en": "The suite is slow because every test starts a new context.",
+          "es": "La suite es lenta porque cada prueba arranca un contexto nuevo.",
+          "audio": "audio/the-suite-is-slow-because-every-test-starts-a-new-10dce2.mp3"
+        },
+        {
+          "en": "I added a regression test for that bug.",
+          "es": "Agregué una prueba de regresión para ese bug.",
+          "audio": "audio/i-added-a-regression-test-for-that-bug-1485f8.mp3"
+        }
+      ]
+    }
+  ]
+}

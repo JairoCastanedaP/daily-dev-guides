@@ -1,0 +1,70 @@
+{
+  "title": "Talking about aspects",
+  "groups": [
+    {
+      "title": "Explaining AOP",
+      "phrases": [
+        {
+          "en": "Logging is a cross-cutting concern.",
+          "es": "Los logs son un tema transversal.",
+          "audio": "audio/logging-is-a-cross-cutting-concern-67c949.mp3"
+        },
+        {
+          "en": "We write the logic once, in an aspect.",
+          "es": "Escribimos la lógica una vez, en un aspecto.",
+          "audio": "audio/we-write-the-logic-once-in-an-aspect-164568.mp3"
+        },
+        {
+          "en": "The pointcut decides where the aspect applies.",
+          "es": "El pointcut decide dónde aplica el aspecto.",
+          "audio": "audio/the-pointcut-decides-where-the-aspect-applies-0ab0c3.mp3"
+        }
+      ]
+    },
+    {
+      "title": "How it works in Spring",
+      "phrases": [
+        {
+          "en": "Spring applies aspects through proxies.",
+          "es": "Spring aplica los aspectos a través de proxies.",
+          "audio": "audio/spring-applies-aspects-through-proxies-1c3892.mp3"
+        },
+        {
+          "en": "Transactional and Cacheable are aspects too.",
+          "es": "Transactional y Cacheable también son aspectos.",
+          "audio": "audio/transactional-and-cacheable-are-aspects-too-6be290.mp3"
+        },
+        {
+          "en": "Calls with this skip the aspect.",
+          "es": "Las llamadas con this se saltan el aspecto.",
+          "audio": "audio/calls-with-this-skip-the-aspect-1f44fd.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Reviewing an aspect",
+      "phrases": [
+        {
+          "en": "This pointcut is too broad; it matches every method.",
+          "es": "Este pointcut es demasiado amplio; coincide con todos los métodos.",
+          "audio": "audio/this-pointcut-is-too-broad-it-matches-every-method-941e63.mp3"
+        },
+        {
+          "en": "Let's use a custom annotation instead.",
+          "es": "Usemos una anotación propia en su lugar.",
+          "audio": "audio/let-s-use-a-custom-annotation-instead-0db0df.mp3"
+        },
+        {
+          "en": "The around advice must call proceed.",
+          "es": "El advice around debe llamar a proceed.",
+          "audio": "audio/the-around-advice-must-call-proceed-05bf68.mp3"
+        },
+        {
+          "en": "Business rules shouldn't be hidden in an aspect.",
+          "es": "Las reglas de negocio no deberían esconderse en un aspecto.",
+          "audio": "audio/business-rules-shouldn-t-be-hidden-in-an-aspect-7c06f2.mp3"
+        }
+      ]
+    }
+  ]
+}

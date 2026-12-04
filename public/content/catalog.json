@@ -740,34 +740,55 @@
           "id": "aop",
           "title": "Aspect-Oriented Programming",
           "summary": "Cross-cutting concerns with @Aspect.",
-          "status": "soon",
+          "status": "ready",
           "level": "advanced",
           "es": {
             "title": "Programación orientada a aspectos",
             "summary": "Temas transversales con @Aspect."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "actuator",
           "title": "Actuator & Observability",
           "summary": "Health checks, metrics and tracing.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Actuator y observabilidad",
             "summary": "Health checks, métricas y trazas."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "spring-testing",
           "title": "Testing Spring Apps",
           "summary": "@WebMvcTest, @DataJpaTest and @SpringBootTest.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Pruebas en Spring",
             "summary": "@WebMvcTest, @DataJpaTest y @SpringBootTest."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         }
       ]
     },

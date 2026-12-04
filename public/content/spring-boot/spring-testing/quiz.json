@@ -1,0 +1,125 @@
+{
+  "title": "Testing Spring Apps",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which test is fastest and needs no Spring context?",
+      "options": [
+        "A plain unit test with JUnit (and Mockito if needed)",
+        "@SpringBootTest",
+        "@DataJpaTest",
+        "@WebMvcTest"
+      ],
+      "answer": 0,
+      "explanation": "With constructor injection you just call new OrderService(fakes…). Milliseconds."
+    },
+    {
+      "id": 2,
+      "question": "What does @WebMvcTest load?",
+      "options": [
+        "Only the web layer: controllers, advice, filters, JSON; services must be mocked",
+        "The whole application",
+        "Only repositories",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Use @MockitoBean for the services the controller needs."
+    },
+    {
+      "id": 3,
+      "question": "What is @MockitoBean used for?",
+      "options": [
+        "To replace a bean in the Spring test context with a Mockito mock",
+        "To create a real bean",
+        "To mock the database engine",
+        "To skip tests"
+      ],
+      "answer": 0,
+      "explanation": "It replaced the deprecated @MockBean (Spring Boot 3.4+)."
+    },
+    {
+      "id": 4,
+      "question": "What does @DataJpaTest give you by default?",
+      "options": [
+        "JPA repositories, an EntityManager, and a transaction rolled back after each test",
+        "Controllers and MockMvc",
+        "The full app with a real server",
+        "Only Mockito"
+      ],
+      "answer": 0,
+      "explanation": "Each test starts with a clean state. Combine it with Testcontainers to use your real database engine."
+    },
+    {
+      "id": 5,
+      "question": "Why prefer Testcontainers over H2 for repository tests?",
+      "options": [
+        "It runs the same database engine and version as production, so SQL and migrations behave the same",
+        "H2 is slower",
+        "H2 doesn't support Java",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "Native queries, JSON columns, sequences and constraints often behave differently in H2."
+    },
+    {
+      "id": 6,
+      "question": "What does @ServiceConnection do with a Testcontainers container?",
+      "options": [
+        "Automatically configures Spring to connect to it (URL, user, password)",
+        "Starts a web server",
+        "Mocks the container",
+        "Deletes the database"
+      ],
+      "answer": 0,
+      "explanation": "No more @DynamicPropertySource boilerplate (Spring Boot 3.1+)."
+    },
+    {
+      "id": 7,
+      "question": "When should you use @SpringBootTest?",
+      "options": [
+        "For a few end-to-end tests of the most important flows",
+        "For every test",
+        "Only for unit tests",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation": "It loads the whole context: slow but realistic. Keep most tests smaller."
+    },
+    {
+      "id": 8,
+      "question": "Why can many different @MockitoBean combinations make the test suite slow?",
+      "options": [
+        "Each different configuration creates a new Spring context instead of reusing the cached one",
+        "Mockito is slow",
+        "Mocks use the network",
+        "They don't"
+      ],
+      "answer": 0,
+      "explanation": "Spring caches contexts by configuration. Standardize your test setup to maximize reuse."
+    },
+    {
+      "id": 9,
+      "question": "What does MockMvc do?",
+      "options": [
+        "Sends fake HTTP requests through the real Spring MVC stack without starting a server",
+        "Mocks the database",
+        "Generates controllers",
+        "Starts Tomcat"
+      ],
+      "answer": 0,
+      "explanation": "For a real server on a random port, use @SpringBootTest(webEnvironment = RANDOM_PORT) with RestTestClient/TestRestTemplate."
+    },
+    {
+      "id": 10,
+      "question": "A test passes alone but fails when the whole suite runs. What's a likely cause?",
+      "options": [
+        "Shared state between tests: data left in the database or a modified singleton",
+        "The test is too short",
+        "JUnit is broken",
+        "The computer is slow"
+      ],
+      "answer": 0,
+      "explanation": "Each test must prepare and clean its own data; don't rely on execution order."
+    }
+  ]
+}

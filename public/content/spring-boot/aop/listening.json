@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "aop-l1",
+      "textId": "aop-m1",
+      "questions": [
+        {
+          "q": "What was every service doing?",
+          "options": [
+            "Sending emails",
+            "Measuring its own execution time",
+            "Logging in users",
+            "Calling the database"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they add to a method now?",
+          "options": [
+            "A comment",
+            "An annotation",
+            "A new class",
+            "A test"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "aop-l2",
+      "textId": "aop-m2",
+      "questions": [
+        {
+          "q": "Which method has the problem?",
+          "options": [
+            "place",
+            "cancel",
+            "refund",
+            "save"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why doesn't the aspect work?",
+          "options": [
+            "The annotation is wrong",
+            "The call uses this and skips the proxy",
+            "The aspect is disabled",
+            "The database is down"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "aop-l3",
+      "textId": "aop-h1",
+      "questions": [
+        {
+          "q": "What did the aspect do?",
+          "options": [
+            "Logged errors",
+            "Applied discounts to prices",
+            "Measured time",
+            "Checked security"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the main problem?",
+          "options": [
+            "It was slow",
+            "The business logic was invisible",
+            "It crashed the app",
+            "It needed a new database"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where did the discount rules go?",
+          "options": [
+            "Into another aspect",
+            "Into a normal domain service",
+            "Into the database",
+            "Into the frontend"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

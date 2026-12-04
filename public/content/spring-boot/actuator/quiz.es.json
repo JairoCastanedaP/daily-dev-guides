@@ -1,0 +1,125 @@
+{
+  "title": "Actuator y observabilidad",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué agrega Spring Boot Actuator a una aplicación?",
+      "options": [
+        "Endpoints de producción: health, metrics, info, loggers, env…",
+        "Una base de datos",
+        "Un framework de UI",
+        "Un ejecutor de pruebas"
+      ],
+      "answer": 0,
+      "explanation": "Permiten que plataformas y personas revisen y operen la app mientras corre."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué endpoints se exponen por HTTP por defecto?",
+      "options": [
+        "Solo health",
+        "Todos",
+        "Ninguno",
+        "health y env"
+      ],
+      "answer": 0,
+      "explanation": "Eliges el resto con management.endpoints.web.exposure.include. Expón solo lo que necesitas."
+    },
+    {
+      "id": 3,
+      "question": "¿Por qué es peligroso exponer públicamente /actuator/env o /actuator/heapdump?",
+      "options": [
+        "Pueden revelar configuración, secretos y contenido de la memoria",
+        "Son lentos",
+        "Borran datos",
+        "No son peligrosos"
+      ],
+      "answer": 0,
+      "explanation": "Usa un puerto de gestión separado, Spring Security, y nunca los expongas a internet."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué diferencia hay entre los probes de liveness y readiness?",
+      "options": [
+        "Liveness: ¿se debe reiniciar el pod? Readiness: ¿debe recibir tráfico?",
+        "Son iguales",
+        "Liveness revisa la base de datos",
+        "Readiness reinicia el pod"
+      ],
+      "answer": 0,
+      "explanation": "No incluyas dependencias externas en liveness: una caída de la base de datos reiniciaría todos los pods sin razón."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué código HTTP devuelve /actuator/health cuando está DOWN?",
+      "options": [
+        "503",
+        "200",
+        "404",
+        "500"
+      ],
+      "answer": 0,
+      "explanation": "Los balanceadores y los probes solo necesitan el código de estado."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué es Micrometer?",
+      "options": [
+        "Una fachada de métricas (como SLF4J para métricas) que exporta a Prometheus, Datadog, CloudWatch…",
+        "Una librería de logs",
+        "Un driver de base de datos",
+        "Un probador de carga"
+      ],
+      "answer": 0,
+      "explanation": "Registras contadores, timers y gauges una vez; el registry decide a dónde van."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué tipo de métrica encaja con 'número de órdenes registradas'?",
+      "options": [
+        "Counter",
+        "Gauge",
+        "Histograma de tamaños",
+        "Línea de log"
+      ],
+      "answer": 0,
+      "explanation": "Un contador solo sube. Un gauge es un valor actual (conexiones activas); un timer mide duraciones."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué muestra una traza distribuida?",
+      "options": [
+        "El recorrido y los tiempos de una petición a través de servicios, como spans con un traceId compartido",
+        "La CPU de cada servidor",
+        "Todos los logs del día",
+        "El esquema de la base de datos"
+      ],
+      "answer": 0,
+      "explanation": "Con Micrometer Tracing + OpenTelemetry, el traceId viaja en el encabezado traceparent y aparece en los logs."
+    },
+    {
+      "id": 9,
+      "question": "¿Por qué usar percentiles (p95, p99) en lugar de la latencia promedio?",
+      "options": [
+        "El promedio oculta las peticiones lentas que sufren los usuarios reales",
+        "Los promedios son difíciles de calcular",
+        "Los percentiles siempre son menores",
+        "Sin razón"
+      ],
+      "answer": 0,
+      "explanation": "p99 = 1,2 s significa que 1 de cada 100 peticiones tarda al menos 1,2 s, aunque el promedio sea 80 ms."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es una buena práctica para las etiquetas (tags) de las métricas?",
+      "options": [
+        "Baja cardinalidad: status, plantilla de uri, método; nunca ids de usuario u orden",
+        "Agregar el id de usuario a cada métrica",
+        "Usar la URL completa con ids",
+        "Las etiquetas están prohibidas"
+      ],
+      "answer": 0,
+      "explanation": "Cada combinación única de tags es una nueva serie de tiempo; la alta cardinalidad puede tumbar el sistema de métricas."
+    }
+  ]
+}

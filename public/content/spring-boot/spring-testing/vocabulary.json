@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "test slice",
+      "back": "A test that loads only one layer of the application",
+      "example": "@WebMvcTest is a test slice for the web layer."
+    },
+    {
+      "front": "mock",
+      "back": "A fake object whose behavior the test controls",
+      "example": "The service is a mock in the controller test."
+    },
+    {
+      "front": "to stub",
+      "back": "To tell a mock what to return",
+      "example": "We stub the service to return an order."
+    },
+    {
+      "front": "assertion",
+      "back": "A check that the result is what we expect",
+      "example": "The assertion checks the status code."
+    },
+    {
+      "front": "flaky",
+      "back": "Sometimes passes and sometimes fails without code changes",
+      "example": "That flaky test depends on the clock."
+    },
+    {
+      "front": "container",
+      "back": "A lightweight, isolated environment that runs a program",
+      "example": "Testcontainers starts a database container."
+    },
+    {
+      "front": "test suite",
+      "back": "The full set of tests of a project",
+      "example": "The test suite runs in four minutes."
+    },
+    {
+      "front": "regression",
+      "back": "A bug in something that used to work",
+      "example": "This test protects us from a regression."
+    }
+  ]
+}

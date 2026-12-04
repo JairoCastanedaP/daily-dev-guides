@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "tst-m1",
+      "sub": 0,
+      "en": "Most of our tests are plain unit tests, so they run in milliseconds. For the controllers, we use a web slice with the services mocked. And we have a few end-to-end tests for the most important flows, like placing an order.",
+      "es": "La mayoría de nuestras pruebas son unitarias simples, así que corren en milisegundos. Para los controladores, usamos un slice web con los servicios simulados. Y tenemos unas pocas pruebas de extremo a extremo para los flujos más importantes, como registrar una orden.",
+      "audio": "audio/most-of-our-tests-are-plain-unit-tests-so-they-run-a20ea7.mp3"
+    },
+    {
+      "id": "tst-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "The repository tests passed with H2, but the query failed in production, because it uses a PostgreSQL function. Now we run those tests against a real PostgreSQL with Testcontainers, so we catch these problems before the release.",
+      "es": "Las pruebas de repositorio pasaban con H2, pero la consulta falló en producción, porque usa una función de PostgreSQL. Ahora corremos esas pruebas contra un PostgreSQL real con Testcontainers, así detectamos estos problemas antes del release.",
+      "audio": "audio/the-repository-tests-passed-with-h2-but-the-query-5e12cc.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "tst-h1",
+      "sub": 2,
+      "title": "From twenty-five minutes to four",
+      "titleEs": "De veinticinco minutos a cuatro",
+      "en": "Our test suite took twenty-five minutes. Developers stopped running it locally, pushed their changes and waited for the pipeline, so we found bugs late and pull requests piled up.\n\nWhen we analyzed it, we saw that almost every test used the full application context, and many of them declared slightly different mocks. Spring caches contexts, but only when the configuration is identical, so it was starting more than sixty contexts in every run.\n\nWe made three changes. First, we turned most service tests into plain unit tests with constructor injection, without Spring at all. Second, we used web and data slices instead of the full context. Third, we created one shared base class for the remaining integration tests, with one Testcontainers database. The suite now runs in four minutes, and people run it before every push again.",
+      "es": "Nuestra suite de pruebas tardaba veinticinco minutos. Los desarrolladores dejaron de correrla localmente, subían sus cambios y esperaban el pipeline, así que encontrábamos los bugs tarde y los pull requests se acumulaban.\n\nCuando la analizamos, vimos que casi todas las pruebas usaban el contexto completo de la aplicación, y muchas declaraban mocks ligeramente distintos. Spring guarda los contextos en caché, pero solo cuando la configuración es idéntica, así que arrancaba más de sesenta contextos en cada ejecución.\n\nHicimos tres cambios. Primero, convertimos la mayoría de las pruebas de servicios en pruebas unitarias simples con inyección por constructor, sin Spring. Segundo, usamos slices web y de datos en lugar del contexto completo. Tercero, creamos una clase base compartida para las pruebas de integración restantes, con una sola base de datos de Testcontainers. La suite ahora corre en cuatro minutos, y la gente vuelve a correrla antes de cada push.",
+      "audio": "audio/our-test-suite-took-twenty-five-minutes-developers-15ba1d.mp3"
+    }
+  ]
+}
