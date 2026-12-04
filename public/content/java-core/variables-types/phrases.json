@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "This variable stores the customer's age.",
-          "es": "Esta variable guarda la edad del cliente."
+          "es": "Esta variable guarda la edad del cliente.",
+          "audio": "audio/this-variable-stores-the-customer-s-age-8ef1df.mp3"
         },
         {
           "en": "It's an int, so it can't hold decimals.",
-          "es": "Es un int, así que no puede guardar decimales."
+          "es": "Es un int, así que no puede guardar decimales.",
+          "audio": "audio/it-s-an-int-so-it-can-t-hold-decimals-fe41d0.mp3"
         },
         {
           "en": "Let's use a long, because the value can be very big.",
-          "es": "Usemos un long, porque el valor puede ser muy grande."
+          "es": "Usemos un long, porque el valor puede ser muy grande.",
+          "audio": "audio/let-s-use-a-long-because-the-value-can-be-very-big-b134c8.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "Integer division drops the decimal part.",
-          "es": "La división entera descarta la parte decimal."
+          "es": "La división entera descarta la parte decimal.",
+          "audio": "audio/integer-division-drops-the-decimal-part-7f1dda.mp3"
         },
         {
           "en": "The cast converts the double into an int.",
-          "es": "El cast convierte el double en un int."
+          "es": "El cast convierte el double en un int.",
+          "audio": "audio/the-cast-converts-the-double-into-an-int-db5703.mp3"
         },
         {
           "en": "Both variables point to the same object.",
-          "es": "Ambas variables apuntan al mismo objeto."
+          "es": "Ambas variables apuntan al mismo objeto.",
+          "audio": "audio/both-variables-point-to-the-same-object-85968f.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "This line doesn't compile, because the variable isn't initialized.",
-          "es": "Esta línea no compila, porque la variable no está inicializada."
+          "es": "Esta línea no compila, porque la variable no está inicializada.",
+          "audio": "audio/this-line-doesn-t-compile-because-the-variable-isn-26bcc2.mp3"
         },
         {
           "en": "I think the answer is twenty-two.",
-          "es": "Creo que la respuesta es veintidós."
+          "es": "Creo que la respuesta es veintidós.",
+          "audio": "audio/i-think-the-answer-is-twenty-two-a2e33f.mp3"
         },
         {
           "en": "Let me trace the value of each variable step by step.",
-          "es": "Déjame rastrear el valor de cada variable paso a paso."
+          "es": "Déjame rastrear el valor de cada variable paso a paso.",
+          "audio": "audio/let-me-trace-the-value-of-each-variable-step-by-st-1197c2.mp3"
         },
         {
           "en": "We should compare wrappers with equals, not with the double equals sign.",
-          "es": "Deberíamos comparar los wrappers con equals, no con el doble signo igual."
+          "es": "Deberíamos comparar los wrappers con equals, no con el doble signo igual.",
+          "audio": "audio/we-should-compare-wrappers-with-equals-not-with-th-008396.mp3"
         }
       ]
     }

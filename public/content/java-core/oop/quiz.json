@@ -1,0 +1,132 @@
+{
+  "title": "Object-Oriented Programming",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does this print?",
+      "options": [
+        "Woof",
+        "...",
+        "It doesn't compile",
+        "ClassCastException"
+      ],
+      "answer": 0,
+      "explanation": "The reference is Animal, but the object is a Dog. Overridden instance methods are chosen by the OBJECT type at runtime.",
+      "code": "Animal a = new Dog(\"Rex\");\nSystem.out.println(a.speak());"
+    },
+    {
+      "id": 2,
+      "question": "Why doesn't this compile?",
+      "options": [
+        "The first statement of Child() must call super(\"x\") because Parent has no no-arg constructor",
+        "Child needs a main method",
+        "Constructors can't be public",
+        "It compiles"
+      ],
+      "answer": 0,
+      "explanation": "If you don't write super(…), the compiler inserts super() with no arguments. Parent only has Parent(String), so super() doesn't exist.",
+      "code": "class Parent {\n    Parent(String name) { }\n}\nclass Child extends Parent {\n    Child() { System.out.println(\"child\"); }\n}"
+    },
+    {
+      "id": 3,
+      "question": "What does this print?",
+      "options": [
+        "SP1C1",
+        "P1SC1",
+        "SPC11",
+        "S1P1C"
+      ],
+      "answer": 0,
+      "explanation": "Static block first (S), then the parent's constructor (P1), then the child's (C1). The static block runs only once.",
+      "code": "class P { P() { System.out.print(\"P1\"); } }\nclass C extends P {\n    static { System.out.print(\"S\"); }\n    C() { System.out.print(\"C1\"); }\n}\n// main: new C();"
+    },
+    {
+      "id": 4,
+      "question": "Which method can override  protected Number get() throws IOException  in a subclass?",
+      "options": [
+        "public Integer get()",
+        "private Number get()",
+        "protected Object get()",
+        "protected Number get() throws Exception"
+      ],
+      "answer": 0,
+      "explanation": "Overriding rules: same signature, access equal or MORE open, return type equal or a SUBTYPE (covariant), no new or broader checked exceptions. Throwing fewer exceptions is fine."
+    },
+    {
+      "id": 5,
+      "question": "Which call is chosen?",
+      "options": [
+        "print(long)",
+        "print(Integer)",
+        "print(int...)",
+        "It's ambiguous"
+      ],
+      "answer": 0,
+      "explanation": "Overload resolution order: exact match → widening (int → long) → boxing (int → Integer) → varargs. Widening wins over boxing.",
+      "code": "static void print(long x) { … }\nstatic void print(Integer x) { … }\nstatic void print(int... x) { … }\n\nprint(5);"
+    },
+    {
+      "id": 6,
+      "question": "What does this print?",
+      "options": [
+        "5",
+        "10",
+        "0",
+        "It doesn't compile"
+      ],
+      "answer": 0,
+      "explanation": "Java is ALWAYS pass-by-value. The method gets a copy of x; changing the copy doesn't change the caller's variable.",
+      "code": "static void change(int x) { x = 10; }\n\nint n = 5;\nchange(n);\nSystem.out.println(n);"
+    },
+    {
+      "id": 7,
+      "question": "What does this print?",
+      "options": [
+        "Max",
+        "Rex",
+        "null",
+        "It doesn't compile"
+      ],
+      "answer": 0,
+      "explanation": "The method gets a copy of the REFERENCE, which points to the same object. Changing the object's field is visible outside. Reassigning d = new Dog() would not be.",
+      "code": "static void rename(Dog d) { d.setName(\"Max\"); }\n\nDog rex = new Dog(\"Rex\");\nrename(rex);\nSystem.out.println(rex.getName());"
+    },
+    {
+      "id": 8,
+      "question": "A field is declared without any access modifier. Who can access it?",
+      "options": [
+        "Classes in the same package",
+        "Everyone",
+        "Only the class",
+        "Subclasses in any package"
+      ],
+      "answer": 0,
+      "explanation": "Package-private (default) access: same package only. protected adds subclasses in other packages."
+    },
+    {
+      "id": 9,
+      "question": "What does this print?",
+      "options": [
+        "Parent",
+        "Child",
+        "It doesn't compile",
+        "null"
+      ],
+      "answer": 0,
+      "explanation": "Static methods are NOT overridden, they are HIDDEN. The call is resolved by the reference type (Parent). Same for fields.",
+      "code": "class Parent { static String who() { return \"Parent\"; } }\nclass Child extends Parent { static String who() { return \"Child\"; } }\n\nParent p = new Child();\nSystem.out.println(p.who());"
+    },
+    {
+      "id": 10,
+      "question": "Which statement about final is TRUE?",
+      "options": [
+        "A final class can't be extended and a final method can't be overridden",
+        "A final variable can be reassigned once more",
+        "A final object can't have its fields changed",
+        "final methods can't be called"
+      ],
+      "answer": 0,
+      "explanation": "final on a reference means the ARROW can't change; the object it points to can still be modified (unless it's immutable)."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "record",
+      "back": "A compact class for immutable data",
+      "example": "Point is a record with two components."
+    },
+    {
+      "front": "component",
+      "back": "One of the values declared in a record header",
+      "example": "x and y are the components of Point."
+    },
+    {
+      "front": "accessor",
+      "back": "A method that returns the value of a component",
+      "example": "The accessor is p.x(), not getX()."
+    },
+    {
+      "front": "enum",
+      "back": "A type with a fixed set of named constants",
+      "example": "Size is an enum with three values."
+    },
+    {
+      "front": "constant",
+      "back": "A value that never changes",
+      "example": "SMALL is an enum constant."
+    },
+    {
+      "front": "sealed",
+      "back": "Allowing only a listed set of subtypes",
+      "example": "Shape is a sealed interface."
+    },
+    {
+      "front": "to permit",
+      "back": "To allow",
+      "example": "The interface permits only three classes."
+    },
+    {
+      "front": "boilerplate",
+      "back": "Repetitive code that adds no value",
+      "example": "Records remove a lot of boilerplate."
+    }
+  ]
+}

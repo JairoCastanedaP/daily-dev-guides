@@ -1,0 +1,63 @@
+{
+  "title": "Two interfaces, the same default method: who wins?",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "interface Walker",
+      "sub": "default move() → \"walk\""
+    },
+    {
+      "id": "b",
+      "label": "interface Swimmer",
+      "sub": "default move() → \"swim\""
+    },
+    {
+      "id": "duck",
+      "label": "class Duck",
+      "sub": "implements Walker, Swimmer"
+    },
+    {
+      "id": "javac",
+      "label": "Compiler",
+      "sub": "checks conflicts"
+    }
+  ],
+  "steps": [
+    {
+      "from": "duck",
+      "to": "a",
+      "label": "inherits move()",
+      "text": "Duck implements Walker, which has a default move() returning \"walk\"."
+    },
+    {
+      "from": "duck",
+      "to": "b",
+      "label": "inherits move() too",
+      "text": "…and Swimmer, which has ANOTHER default move() returning \"swim\". Same signature, two bodies."
+    },
+    {
+      "from": "duck",
+      "to": "javac",
+      "label": "❌ ambiguous",
+      "text": "The compiler refuses to guess: \"class Duck inherits unrelated defaults for move()\". It doesn't compile."
+    },
+    {
+      "from": "javac",
+      "to": "duck",
+      "label": "override it",
+      "text": "The fix: Duck must override move(). Inside, it can call one or both parents with InterfaceName.super.move()."
+    },
+    {
+      "from": "duck",
+      "to": "a",
+      "label": "Walker.super.move()",
+      "text": "public String move() { return Walker.super.move() + \" and \" + Swimmer.super.move(); } → \"walk and swim\"."
+    },
+    {
+      "from": "duck",
+      "to": "b",
+      "label": "rule: class wins",
+      "text": "Other rules: 1) a method from a SUPERCLASS always beats an interface default; 2) a more specific interface (a subinterface) beats its parent."
+    }
+  ]
+}

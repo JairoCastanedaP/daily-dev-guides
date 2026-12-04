@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "rec-l1",
+      "textId": "rec-m1",
+      "questions": [
+        {
+          "q": "How many lines did each old class have?",
+          "options": [
+            "Five",
+            "Fifty",
+            "Five hundred",
+            "One"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the benefit of immutable objects?",
+          "options": [
+            "They are faster",
+            "Nobody can change them by accident",
+            "They use less memory",
+            "They are colorful"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "rec-l2",
+      "textId": "rec-m2",
+      "questions": [
+        {
+          "q": "What was the payment status before?",
+          "options": [
+            "An enum",
+            "A string",
+            "A number",
+            "A record"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why can't they forget a status now?",
+          "options": [
+            "They have tests",
+            "The switch is exhaustive",
+            "The database checks it",
+            "They write it down"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "rec-l3",
+      "textId": "rec-h1",
+      "questions": [
+        {
+          "q": "What did they forget when they added same-day delivery?",
+          "options": [
+            "The price",
+            "The label printer",
+            "The database",
+            "The email"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they replace the instanceof chains with?",
+          "options": [
+            "More classes",
+            "A switch without a default",
+            "If statements",
+            "Comments"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happened when they added drone delivery?",
+          "options": [
+            "Nothing compiled for a month",
+            "The code stopped compiling in four places",
+            "The warehouse sorted by hand",
+            "They forgot the price"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

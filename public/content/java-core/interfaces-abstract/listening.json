@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "ifc-l1",
+      "textId": "ifc-m1",
+      "questions": [
+        {
+          "q": "What does the checkout know?",
+          "options": [
+            "The card class",
+            "Only the interface",
+            "The database",
+            "Every payment method"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happened when they added a new payment method?",
+          "options": [
+            "The checkout broke",
+            "They didn't touch the checkout",
+            "They rewrote everything",
+            "Tests failed"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ifc-l2",
+      "textId": "ifc-m2",
+      "questions": [
+        {
+          "q": "Why doesn't the duck class compile?",
+          "options": [
+            "It has no constructor",
+            "Both interfaces have a default move method",
+            "It's abstract",
+            "A typo"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the fix?",
+          "options": [
+            "Remove an interface",
+            "Override move and call one version explicitly",
+            "Make it static",
+            "Rename the class"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ifc-l3",
+      "textId": "ifc-h1",
+      "questions": [
+        {
+          "q": "What did they need to add?",
+          "options": [
+            "A new interface",
+            "Support for a priority",
+            "A database",
+            "A new team"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What would an abstract method have caused?",
+          "options": [
+            "Nothing",
+            "Classes in many services would stop compiling",
+            "Faster code",
+            "Better tests"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why were default methods added to Java?",
+          "options": [
+            "For speed",
+            "To let interfaces evolve without breaking code",
+            "For security",
+            "To replace classes"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "class",
+      "back": "Un plano que define campos y métodos",
+      "example": "Car is a class."
+    },
+    {
+      "front": "object",
+      "back": "Una instancia de una clase, creada con new",
+      "example": "Each object has its own color."
+    },
+    {
+      "front": "constructor",
+      "back": "Un método especial que inicializa un objeto nuevo",
+      "example": "The constructor sets the name."
+    },
+    {
+      "front": "encapsulation",
+      "back": "Ocultar los datos y exponer solo métodos",
+      "example": "Encapsulation keeps the fields private."
+    },
+    {
+      "front": "inheritance",
+      "back": "Una clase que reutiliza y extiende otra clase",
+      "example": "Dog uses inheritance to extend Animal."
+    },
+    {
+      "front": "to override",
+      "back": "Reemplazar un método heredado con una nueva versión",
+      "example": "Cat overrides the speak method."
+    },
+    {
+      "front": "to overload",
+      "back": "Tener varios métodos con el mismo nombre y distintos parámetros",
+      "example": "print is overloaded for int and String."
+    },
+    {
+      "front": "polymorphism",
+      "back": "Un tipo de referencia, muchos comportamientos de objetos",
+      "example": "Polymorphism lets each animal speak differently."
+    }
+  ]
+}

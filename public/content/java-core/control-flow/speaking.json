@@ -7,13 +7,15 @@
         1
       ],
       "en": "The old code used a long chain of if and else statements to choose the shipping price. We replaced it with a switch expression. It's shorter, it returns the price directly, and the compiler tells us if we forget a case.",
-      "es": "El código viejo usaba una larga cadena de if y else para elegir el precio del envío. Lo reemplazamos con un switch expression. Es más corto, devuelve el precio directamente, y el compilador nos avisa si olvidamos un caso."
+      "es": "El código viejo usaba una larga cadena de if y else para elegir el precio del envío. Lo reemplazamos con un switch expression. Es más corto, devuelve el precio directamente, y el compilador nos avisa si olvidamos un caso.",
+      "audio": "audio/the-old-code-used-a-long-chain-of-if-and-else-stat-fe7dec.mp3"
     },
     {
       "id": "cf-m2",
       "sub": 2,
       "en": "For questions with nested loops, I write a small table with the values of i and j. Every time there is a break or a continue, I check which loop it affects. Doing it on paper is slower, but I make far fewer mistakes.",
-      "es": "Para las preguntas con ciclos anidados, escribo una pequeña tabla con los valores de i y j. Cada vez que hay un break o un continue, verifico a qué ciclo afecta. Hacerlo en papel es más lento, pero me equivoco mucho menos."
+      "es": "Para las preguntas con ciclos anidados, escribo una pequeña tabla con los valores de i y j. Cada vez que hay un break o un continue, verifico a qué ciclo afecta. Hacerlo en papel es más lento, pero me equivoco mucho menos.",
+      "audio": "audio/for-questions-with-nested-loops-i-write-a-small-ta-0f154e.mp3"
     }
   ],
   "hard": [
@@ -26,7 +28,8 @@
       "title": "The missing break",
       "titleEs": "El break que faltaba",
       "en": "A few years ago, our billing system started charging some customers twice for the same plan. The amounts were small, so it took us a week to notice.\n\nThe bug was in an old switch statement that calculated the price for each plan. Someone had added a new case for a premium plan, but forgot the break at the end. When a customer had the premium plan, the code fell through to the next case and added the price of the business plan too.\n\nWe fixed the bug and refunded the customers. Then we rewrote the method with a switch expression using arrows. Arrows never fall through, the switch returns the price directly, and because the plan is an enum, the compiler checks that every plan is covered. Now, when someone adds a new plan, the code doesn't compile until they decide its price.",
-      "es": "Hace unos años, nuestro sistema de facturación empezó a cobrar dos veces el mismo plan a algunos clientes. Los montos eran pequeños, así que tardamos una semana en notarlo.\n\nEl bug estaba en un switch viejo que calculaba el precio de cada plan. Alguien había agregado un caso nuevo para un plan premium, pero olvidó el break al final. Cuando un cliente tenía el plan premium, el código caía al siguiente caso y además sumaba el precio del plan empresarial.\n\nArreglamos el bug y les devolvimos el dinero a los clientes. Luego reescribimos el método con un switch expression usando flechas. Las flechas nunca caen al siguiente caso, el switch devuelve el precio directamente, y como el plan es un enum, el compilador verifica que todos los planes estén cubiertos. Ahora, cuando alguien agrega un plan nuevo, el código no compila hasta que decida su precio."
+      "es": "Hace unos años, nuestro sistema de facturación empezó a cobrar dos veces el mismo plan a algunos clientes. Los montos eran pequeños, así que tardamos una semana en notarlo.\n\nEl bug estaba en un switch viejo que calculaba el precio de cada plan. Alguien había agregado un caso nuevo para un plan premium, pero olvidó el break al final. Cuando un cliente tenía el plan premium, el código caía al siguiente caso y además sumaba el precio del plan empresarial.\n\nArreglamos el bug y les devolvimos el dinero a los clientes. Luego reescribimos el método con un switch expression usando flechas. Las flechas nunca caen al siguiente caso, el switch devuelve el precio directamente, y como el plan es un enum, el compilador verifica que todos los planes estén cubiertos. Ahora, cuando alguien agrega un plan nuevo, el código no compila hasta que decida su precio.",
+      "audio": "audio/a-few-years-ago-our-billing-system-started-chargin-0653a1.mp3"
     }
   ]
 }

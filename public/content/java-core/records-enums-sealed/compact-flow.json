@@ -1,0 +1,63 @@
+{
+  "title": "new Money(amount, currency): the compact constructor at work",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "call",
+      "label": "new Money(10, \"usd\")",
+      "sub": "the caller"
+    },
+    {
+      "id": "compact",
+      "label": "Compact constructor",
+      "sub": "Money { … }"
+    },
+    {
+      "id": "check",
+      "label": "Validate",
+      "sub": "amount >= 0 ?"
+    },
+    {
+      "id": "normalize",
+      "label": "Normalize",
+      "sub": "currency.toUpperCase()"
+    },
+    {
+      "id": "fields",
+      "label": "Fields assigned",
+      "sub": "automatically, at the end"
+    }
+  ],
+  "steps": [
+    {
+      "from": "call",
+      "to": "compact",
+      "label": "parameters arrive",
+      "text": "A compact constructor has no parameter list: the parameters (amount, currency) are available by name."
+    },
+    {
+      "from": "compact",
+      "to": "check",
+      "label": "if (amount < 0) throw …",
+      "text": "Validate first. new Money(-5, \"USD\") would throw IllegalArgumentException here, and the object would never exist."
+    },
+    {
+      "from": "check",
+      "to": "normalize",
+      "label": "currency = currency.toUpperCase();",
+      "text": "You can REASSIGN the parameters to normalize them: \"usd\" becomes \"USD\". (You can't write this.currency = … here.)"
+    },
+    {
+      "from": "normalize",
+      "to": "fields",
+      "label": "this.amount = amount; …",
+      "text": "At the end, the compiler assigns the fields from the (possibly changed) parameters. You never write those lines."
+    },
+    {
+      "from": "fields",
+      "to": "call",
+      "label": "Money[amount=10, currency=USD]",
+      "text": "Result: an object that is valid FROM BIRTH and can never change. Every Money in the system respects the rules."
+    }
+  ]
+}

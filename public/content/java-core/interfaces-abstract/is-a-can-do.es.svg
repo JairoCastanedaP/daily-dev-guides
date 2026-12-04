@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" font-family="Inter, system-ui, sans-serif">
+  <title>Una clase extiende solo una clase abstracta (es-un) pero puede implementar muchas interfaces (puede-hacer)</title>
+  <defs><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1L11 6L1 11z" fill="#151b27" stroke="#5aa2ff" stroke-width="1.5"/></marker>
+  <marker id="trg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1L11 6L1 11z" fill="#151b27" stroke="#3fb950" stroke-width="1.5"/></marker></defs>
+  <style>.a { opacity: 0; animation: in .4s ease-out forwards; }
+    .w { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw .6s ease-out forwards; }
+    .m { font-size: 11px; font-family: 'JetBrains Mono', monospace; white-space: pre; }
+    @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; opacity: 1; } .w { animation: none; stroke-dashoffset: 0; } }</style>
+  <rect width="680" height="380" rx="16" fill="#151b27"/>
+  <text x="340" y="30" fill="#e4e7ee" font-size="16" font-weight="800" text-anchor="middle">class Bird extends Animal implements Flyable, Singer</text>
+  <g class="a" style="animation-delay:.2s"><rect x="40" y="56" width="230" height="96" rx="10" fill="#1a2742" stroke="#5aa2ff" stroke-width="1.8"/>
+  <text x="155" y="76" fill="#5aa2ff" font-size="10" font-weight="800" text-anchor="middle">«abstract class»</text>
+  <text x="155" y="96" fill="#fff" font-size="14" font-weight="800" text-anchor="middle" font-family="JetBrains Mono, monospace">Animal</text>
+  <text x="54" y="118" class="m" fill="#c9d1e3"># name, age   (estado)</text>
+  <text x="54" y="136" class="m" fill="#c9d1e3">+ abstract move()</text></g>
+  <g class="a" style="animation-delay:.6s"><rect x="410" y="56" width="110" height="60" rx="10" fill="#173326" stroke="#3fb950" stroke-width="1.8"/>
+  <text x="465" y="76" fill="#3fb950" font-size="10" font-weight="800" text-anchor="middle">«interface»</text>
+  <text x="465" y="98" fill="#fff" font-size="13" font-weight="800" text-anchor="middle" font-family="JetBrains Mono, monospace">Flyable</text></g>
+  <g class="a" style="animation-delay:.9s"><rect x="540" y="56" width="110" height="60" rx="10" fill="#173326" stroke="#3fb950" stroke-width="1.8"/>
+  <text x="595" y="76" fill="#3fb950" font-size="10" font-weight="800" text-anchor="middle">«interface»</text>
+  <text x="595" y="98" fill="#fff" font-size="13" font-weight="800" text-anchor="middle" font-family="JetBrains Mono, monospace">Singer</text></g>
+  <g class="a" style="animation-delay:1.3s"><rect x="250" y="220" width="180" height="56" rx="10" fill="#2b3550" stroke="#e4e7ee" stroke-width="1.8"/>
+  <text x="340" y="254" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="JetBrains Mono, monospace">Bird</text></g>
+  <path class="w" style="animation-delay:1.7s" d="M300 220 L170 154" stroke="#5aa2ff" stroke-width="2.4" marker-end="url(#tri)"/>
+  <path class="w" style="animation-delay:2.1s" d="M380 220 L460 118" stroke="#3fb950" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#trg)"/>
+  <path class="w" style="animation-delay:2.4s" d="M410 230 L590 118" stroke="#3fb950" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#trg)"/>
+  <text class="a" style="animation-delay:2.0s" x="120" y="196" fill="#5aa2ff" font-size="11.5" font-weight="800">extends: ES-UN · solo UNA</text>
+  <text class="a" style="animation-delay:2.6s" x="656" y="200" fill="#7ee2a8" font-size="11.5" font-weight="800" text-anchor="end">implements: PUEDE-HACER · MUCHAS</text>
+  <g class="a" style="animation-delay:3s"><rect x="40" y="300" width="290" height="62" rx="10" fill="#1d2433" stroke="#5aa2ff"/>
+  <text x="54" y="322" fill="#5aa2ff" font-size="11" font-weight="800">Clase abstracta</text>
+  <text x="54" y="340" fill="#c9d1e3" font-size="10.5">estado + código compartido, constructores,</text>
+  <text x="54" y="355" fill="#c9d1e3" font-size="10.5">no se puede instanciar con new</text></g>
+  <g class="a" style="animation-delay:3.2s"><rect x="350" y="300" width="300" height="62" rx="10" fill="#1d2433" stroke="#3fb950"/>
+  <text x="364" y="322" fill="#7ee2a8" font-size="11" font-weight="800">Interfaz</text>
+  <text x="364" y="340" fill="#c9d1e3" font-size="10.5">un contrato: qué puedes hacer; sin estado</text>
+  <text x="364" y="355" fill="#c9d1e3" font-size="10.5">de instancia; métodos default desde Java 8</text></g>
+</svg>

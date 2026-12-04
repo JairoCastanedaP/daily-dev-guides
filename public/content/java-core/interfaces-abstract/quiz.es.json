@@ -1,0 +1,127 @@
+{
+  "title": "Interfaces y clases abstractas",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué línea NO compila?",
+      "options": [
+        "Shape s = new Shape();",
+        "Shape s = new Circle();",
+        "Circle c = new Circle();",
+        "Shape[] all = new Shape[3];"
+      ],
+      "answer": 0,
+      "explanation": "Una clase abstracta no se puede instanciar. Una referencia del tipo abstracto, o un ARREGLO de ese tipo, está bien.",
+      "code": "abstract class Shape { abstract double area(); }\nclass Circle extends Shape { double area() { return 3.14; } }"
+    },
+    {
+      "id": 2,
+      "question": "¿Cuáles son los modificadores implícitos de  int LIMIT = 10;  dentro de una interfaz?",
+      "options": [
+        "public static final",
+        "private final",
+        "public abstract",
+        "Ninguno"
+      ],
+      "answer": 0,
+      "explanation": "Los campos de una interfaz son siempre constantes. Por eso deben inicializarse."
+    },
+    {
+      "id": 3,
+      "question": "¿Por qué no compila esto?",
+      "options": [
+        "run() es implícitamente public en la interfaz, y la clase lo deja de paquete (acceso más débil)",
+        "Task necesita un constructor",
+        "Las interfaces no pueden tener métodos void",
+        "Sí compila"
+      ],
+      "answer": 0,
+      "explanation": "Los métodos abstractos de interfaz son public. La implementación también debe ser public.",
+      "code": "interface Runner { void run(); }\nclass Task implements Runner {\n    void run() { System.out.println(\"go\"); }\n}"
+    },
+    {
+      "id": 4,
+      "question": "Una clase concreta extiende una clase abstracta con dos métodos abstractos e implementa solo uno. ¿Qué pasa?",
+      "options": [
+        "Error de compilación, a menos que la clase se declare abstract",
+        "Compila; el método faltante devuelve null",
+        "Excepción en ejecución al llamarlo",
+        "El método se hereda vacío"
+      ],
+      "answer": 0,
+      "explanation": "La primera clase concreta de la jerarquía debe implementar todos los métodos abstractos heredados."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué combinación NO está permitida?",
+      "options": [
+        "abstract final class",
+        "abstract class con un constructor",
+        "abstract class sin métodos abstractos",
+        "interface que extiende dos interfaces"
+      ],
+      "answer": 0,
+      "explanation": "abstract significa 'debe extenderse', final significa 'no se puede extender': contradicción. Lo mismo con abstract + private o abstract + static en un método."
+    },
+    {
+      "id": 6,
+      "question": "¿Cómo llamas al move() default de Walker desde una clase que implementa Walker?",
+      "options": [
+        "Walker.super.move()",
+        "super.move()",
+        "Walker.move()",
+        "this.Walker.move()"
+      ],
+      "answer": 0,
+      "explanation": "super.move() se refiere a la superCLASE. Para un default de interfaz, usa NombreInterfaz.super.metodo()."
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo llamas a un método estático de una interfaz?",
+      "options": [
+        "Con el nombre de la interfaz: Validator.of(...)",
+        "A través de un objeto que la implementa",
+        "Con el nombre de la clase que la implementa",
+        "Es imposible"
+      ],
+      "answer": 0,
+      "explanation": "Los métodos estáticos de interfaz NO los heredan las clases que la implementan. Solo funciona NombreInterfaz.metodo()."
+    },
+    {
+      "id": 8,
+      "question": "La clase Duck extends Bird implements Swimmer. Bird tiene un move() público y Swimmer un move() default. ¿Cuál corre?",
+      "options": [
+        "El move() de Bird: gana la clase",
+        "El move() de Swimmer",
+        "Error de compilación: ambiguo",
+        "Ambos"
+      ],
+      "answer": 0,
+      "explanation": "Un método concreto heredado de una superclase siempre tiene prioridad sobre un default de interfaz."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué es una interfaz funcional?",
+      "options": [
+        "Una interfaz con exactamente un método abstracto, usable con lambdas",
+        "Una interfaz con solo métodos default",
+        "Cualquier interfaz anotada con @Override",
+        "Una interfaz sin métodos"
+      ],
+      "answer": 0,
+      "explanation": "Los métodos default, static y private no cuentan, ni los métodos de Object como equals(). @FunctionalInterface hace que el compilador lo verifique."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuándo deberías preferir una clase abstracta sobre una interfaz?",
+      "options": [
+        "Cuando las subclases comparten estado (campos) y lógica de constructor",
+        "Cuando una clase necesita varios padres",
+        "Cuando quieres lambdas",
+        "Nunca"
+      ],
+      "answer": 0,
+      "explanation": "Las interfaces son la opción por defecto para contratos (una clase puede implementar muchas). Usa una clase abstracta para una relación es-un real con estado compartido."
+    }
+  ]
+}

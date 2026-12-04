@@ -1,0 +1,57 @@
+{
+  "title": "Animal a = new Dog(\"Rex\"); — ¿quién decide qué?",
+  "nodes": [
+    {
+      "id": "code",
+      "label": "Tu código",
+      "sub": "Animal a = new Dog()"
+    },
+    {
+      "id": "javac",
+      "label": "Compilador",
+      "sub": "mira la REFERENCIA"
+    },
+    {
+      "id": "jvm",
+      "label": "JVM",
+      "sub": "mira el OBJETO"
+    },
+    {
+      "id": "dog",
+      "label": "Objeto Dog",
+      "sub": "en el heap"
+    }
+  ],
+  "steps": [
+    {
+      "from": "code",
+      "to": "javac",
+      "label": "a.speak()",
+      "text": "AL COMPILAR: el compilador solo ve el tipo declarado, Animal. ¿Animal tiene speak()? Sí → compila."
+    },
+    {
+      "from": "code",
+      "to": "javac",
+      "label": "a.fetch() ❌",
+      "text": "¿Animal tiene fetch()? No → error de compilación, aunque el objeto realmente sea un Dog. El compilador no ejecuta tu código."
+    },
+    {
+      "from": "javac",
+      "to": "jvm",
+      "label": "bytecode: llama speak()",
+      "text": "EN EJECUCIÓN: la JVM debe decidir CUÁL speak() ejecutar…"
+    },
+    {
+      "from": "jvm",
+      "to": "dog",
+      "label": "tipo real: Dog → \"Woof\"",
+      "text": "…y mira el objeto real: un Dog. Ejecuta Dog.speak(). Esto es el despacho dinámico, el corazón del polimorfismo. (Los métodos estáticos y los campos NO funcionan así: usan el tipo de la referencia.)"
+    },
+    {
+      "from": "code",
+      "to": "jvm",
+      "label": "(Cat) a",
+      "text": "Un cast compila si los tipos están relacionados (Cat es un Animal)… pero en ejecución el objeto es un Dog, así que lanza ClassCastException. Verifica con instanceof primero."
+    }
+  ]
+}

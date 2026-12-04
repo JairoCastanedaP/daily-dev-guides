@@ -1,0 +1,112 @@
+{
+  "fix": [
+    {
+      "id": "oop-f1",
+      "wrong": "The Order class have three fields.",
+      "correct": [
+        "The Order class has three fields."
+      ],
+      "explanation": "'The Order class' is singular: has.",
+      "explanationEs": "'The Order class' es singular: has.",
+      "sub": 0
+    },
+    {
+      "id": "oop-f2",
+      "wrong": "Each object have its own state.",
+      "correct": [
+        "Each object has its own state."
+      ],
+      "explanation": "'Each' takes a singular verb: has.",
+      "explanationEs": "'Each' lleva verbo en singular: has.",
+      "sub": 0
+    },
+    {
+      "id": "oop-f3",
+      "wrong": "Dog extends Animal and override the speak method.",
+      "correct": [
+        "Dog extends Animal and overrides the speak method."
+      ],
+      "explanation": "Both verbs need -s with 'Dog': extends, overrides.",
+      "explanationEs": "Ambos verbos llevan -s con 'Dog': extends, overrides.",
+      "sub": 1
+    },
+    {
+      "id": "oop-f4",
+      "wrong": "I'd prefer composition than inheritance.",
+      "correct": [
+        "I'd prefer composition over inheritance.",
+        "I'd prefer composition to inheritance."
+      ],
+      "explanation": "Use 'prefer X over Y' or 'prefer X to Y'.",
+      "explanationEs": "Se usa 'prefer X over Y' o 'prefer X to Y'.",
+      "sub": 2
+    },
+    {
+      "id": "oop-f5",
+      "wrong": "This class has too much responsibilities.",
+      "correct": [
+        "This class has too many responsibilities."
+      ],
+      "explanation": "Countable plural nouns use 'many'.",
+      "explanationEs": "Los sustantivos contables en plural usan 'many'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "oop-g1",
+      "title": "Explain polymorphism to a junior",
+      "titleEs": "Explica el polimorfismo a un junior",
+      "sub": 1,
+      "situation": "A junior developer asks: \"Why does `Animal a = new Dog(); a.speak();` print Woof, but `a.fetch()` doesn't compile?\" Write a clear explanation with a simple analogy.",
+      "situationEs": "Un desarrollador junior pregunta: \"¿Por qué `Animal a = new Dog(); a.speak();` imprime Woof, pero `a.fetch()` no compila?\" Escribe una explicación clara con una analogía simple.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Explain the reference type",
+          "labelEs": "Explica el tipo de la referencia",
+          "keywords": [
+            "reference",
+            "declared",
+            "variable type"
+          ]
+        },
+        {
+          "label": "Explain the object type",
+          "labelEs": "Explica el tipo del objeto",
+          "keywords": [
+            "object",
+            "runtime",
+            "real"
+          ]
+        },
+        {
+          "label": "Mention the compiler",
+          "labelEs": "Menciona el compilador",
+          "keywords": [
+            "compiler",
+            "compile"
+          ]
+        },
+        {
+          "label": "Give a fix with a cast or instanceof",
+          "labelEs": "Da una solución con cast o instanceof",
+          "keywords": [
+            "instanceof",
+            "cast"
+          ]
+        },
+        {
+          "label": "Use an analogy",
+          "labelEs": "Usa una analogía",
+          "keywords": [
+            "like",
+            "imagine",
+            "think of"
+          ]
+        }
+      ],
+      "model": "Great question! There are two types here: the reference type (Animal) and the object type (Dog).\n\nThe compiler only looks at the reference type. Animal has speak(), so a.speak() compiles, but Animal has no fetch(), so a.fetch() doesn't compile.\n\nAt runtime, Java looks at the real object, a Dog, and runs Dog's speak(), so it prints Woof.\n\nThink of it like a TV remote: the buttons on the remote decide what you can press, but the TV decides what happens. If you need fetch(), check it first: if (a instanceof Dog d) d.fetch();"
+    }
+  ]
+}

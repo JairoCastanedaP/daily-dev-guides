@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "ifc-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "We defined a payment interface with one method, pay. The checkout only knows the interface, so it doesn't care if the customer uses a card or a wallet. When we added a new payment method, we didn't touch the checkout at all.",
+      "es": "Definimos una interfaz de pago con un método, pay. El checkout solo conoce la interfaz, así que no le importa si el cliente usa una tarjeta o una billetera. Cuando agregamos un nuevo método de pago, no tocamos el checkout para nada."
+    },
+    {
+      "id": "ifc-m2",
+      "sub": 2,
+      "en": "The duck class doesn't compile, because both interfaces have a default move method. Java doesn't know which one to use. We override move in the duck class and call the walker's version explicitly.",
+      "es": "La clase duck no compila, porque ambas interfaces tienen un método default move. Java no sabe cuál usar. Sobrescribimos move en la clase duck y llamamos a la versión de walker explícitamente."
+    }
+  ],
+  "hard": [
+    {
+      "id": "ifc-h1",
+      "sub": [
+        0,
+        1
+      ],
+      "title": "Adding a method without breaking anyone",
+      "titleEs": "Agregar un método sin romper a nadie",
+      "en": "Our team maintains a small library that other teams use. It has a notification interface with one method, send. One day, we needed every notifier to also support a priority.\n\nIf we had added a normal abstract method, every class that implemented the interface, in more than twenty services, would have stopped compiling. Every team would have had to change their code on the same day.\n\nInstead, we added a default method. It sends the message with normal priority by calling the existing method. Old classes kept working without any change, and teams that needed priorities could override the new method when they were ready. This is exactly why default methods were added to Java: to let interfaces evolve without breaking the code that implements them.",
+      "es": "Nuestro equipo mantiene una pequeña librería que usan otros equipos. Tiene una interfaz de notificaciones con un método, send. Un día, necesitamos que cada notificador también soportara una prioridad.\n\nSi hubiéramos agregado un método abstracto normal, cada clase que implementaba la interfaz, en más de veinte servicios, habría dejado de compilar. Todos los equipos habrían tenido que cambiar su código el mismo día.\n\nEn cambio, agregamos un método default. Envía el mensaje con prioridad normal llamando al método existente. Las clases viejas siguieron funcionando sin ningún cambio, y los equipos que necesitaban prioridades podían sobrescribir el nuevo método cuando estuvieran listos. Justo por eso se agregaron los métodos default a Java: para que las interfaces evolucionen sin romper el código que las implementa."
+    }
+  ]
+}

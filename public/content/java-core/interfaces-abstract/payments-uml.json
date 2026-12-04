@@ -1,0 +1,152 @@
+{
+  "title": "Interface for the contract, abstract class for the shared code",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "pay",
+      "name": "Payment",
+      "kind": "interface",
+      "x": 250,
+      "y": 20,
+      "methods": [
+        "+ pay(amount): Receipt",
+        "+ fee(amount): BigDecimal"
+      ]
+    },
+    {
+      "id": "base",
+      "name": "BasePayment",
+      "kind": "abstract",
+      "x": 250,
+      "y": 170,
+      "fields": [
+        "# log: Logger"
+      ],
+      "methods": [
+        "+ pay(amount): Receipt",
+        "# charge(amount): Receipt"
+      ]
+    },
+    {
+      "id": "card",
+      "name": "CardPayment",
+      "x": 60,
+      "y": 360,
+      "methods": [
+        "# charge(amount)",
+        "+ refund(id)"
+      ]
+    },
+    {
+      "id": "wallet",
+      "name": "WalletPayment",
+      "x": 300,
+      "y": 360,
+      "methods": [
+        "# charge(amount)"
+      ]
+    },
+    {
+      "id": "refund",
+      "name": "Refundable",
+      "kind": "interface",
+      "x": 20,
+      "y": 170,
+      "methods": [
+        "+ refund(id)"
+      ]
+    },
+    {
+      "id": "client",
+      "name": "Checkout",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ complete(order)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "base",
+      "to": "pay",
+      "type": "implements"
+    },
+    {
+      "from": "card",
+      "to": "base",
+      "type": "extends"
+    },
+    {
+      "from": "wallet",
+      "to": "base",
+      "type": "extends"
+    },
+    {
+      "from": "card",
+      "to": "refund",
+      "type": "implements"
+    },
+    {
+      "from": "client",
+      "to": "pay",
+      "type": "uses"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "pay"
+      ],
+      "links": [],
+      "text": "The INTERFACE is the contract: WHAT a payment can do. fee() is a default method: every payment gets it for free.",
+      "code": "public interface Payment {\n    Receipt pay(BigDecimal amount);                 // implicitly public abstract\n\n    default BigDecimal fee(BigDecimal amount) {     // shared default behavior\n        return amount.multiply(new BigDecimal(\"0.02\"));\n    }\n}"
+    },
+    {
+      "focus": [
+        "base",
+        "pay"
+      ],
+      "links": [
+        "base>pay"
+      ],
+      "text": "The ABSTRACT CLASS holds shared code and state. pay() is final: it validates and logs, then calls the abstract step charge() (a Template Method).",
+      "code": "public abstract class BasePayment implements Payment {\n    protected final Logger log = …;\n\n    @Override\n    public final Receipt pay(BigDecimal amount) {\n        if (amount.signum() <= 0) throw new IllegalArgumentException(\"amount\");\n        log.info(\"Paying {}\", amount);\n        return charge(amount);                       // subclass decides HOW\n    }\n\n    protected abstract Receipt charge(BigDecimal amount);\n}"
+    },
+    {
+      "focus": [
+        "card",
+        "wallet"
+      ],
+      "links": [
+        "card>base",
+        "wallet>base"
+      ],
+      "text": "CONCRETE classes only implement what's different: charge(). They MUST implement every abstract method, or be abstract themselves."
+    },
+    {
+      "focus": [
+        "card",
+        "refund"
+      ],
+      "links": [
+        "card>refund"
+      ],
+      "text": "A class extends ONE class but implements MANY interfaces. Only cards can be refunded, so only CardPayment implements Refundable.",
+      "code": "public class CardPayment extends BasePayment implements Refundable {\n    @Override protected Receipt charge(BigDecimal amount) { … }\n    @Override public void refund(String id) { … }\n}"
+    },
+    {
+      "focus": [
+        "client",
+        "pay"
+      ],
+      "links": [
+        "client>pay"
+      ],
+      "text": "The client depends only on the interface. new BasePayment() doesn't compile (abstract), but a BasePayment or Payment REFERENCE to a CardPayment object is fine.",
+      "code": "Payment p = new CardPayment();      // ✅\nPayment q = new BasePayment();      // ❌ cannot instantiate an abstract class\np.pay(new BigDecimal(\"50\"));"
+    }
+  ]
+}

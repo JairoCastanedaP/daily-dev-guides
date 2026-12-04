@@ -1,0 +1,129 @@
+{
+  "title": "Records, enums y clases sealed",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "true Point[x=1, y=2]",
+        "false Point@1b6d3586",
+        "true Point@1b6d3586",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "Los records generan equals() por VALOR y un toString() legible.",
+      "code": "record Point(int x, int y) { }\n\nvar a = new Point(1, 2);\nvar b = new Point(1, 2);\nSystem.out.println(a.equals(b) + \" \" + a);"
+    },
+    {
+      "id": 2,
+      "question": "¿Cómo lees el componente x de un record Point?",
+      "options": [
+        "p.x()",
+        "p.getX()",
+        "p.x",
+        "Point.x(p)"
+      ],
+      "answer": 0,
+      "explanation": "Los accesores tienen el mismo nombre que el componente, sin 'get'. El campo en sí es privado."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué línea NO compila dentro de un record?",
+      "options": [
+        "private int counter;",
+        "static int count;",
+        "public double distance() { … }",
+        "Un constructor compacto"
+      ],
+      "answer": 0,
+      "explanation": "Los records no pueden declarar campos de INSTANCIA extra: el estado son solo los componentes. Los campos y métodos estáticos están bien."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué es VERDADERO sobre los records?",
+      "options": [
+        "Son implícitamente final y pueden implementar interfaces, pero no extender una clase",
+        "Pueden extender cualquier clase",
+        "Sus campos se pueden reasignar con setters",
+        "No pueden tener métodos"
+      ],
+      "answer": 0,
+      "explanation": "Todo record extiende implícitamente java.lang.Record. Sus componentes son campos private final."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "MEDIUM 1",
+        "MEDIUM 2",
+        "medium 1",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "ordinal() empieza en 0: SMALL=0, MEDIUM=1. toString() de un enum devuelve su nombre por defecto.",
+      "code": "enum Size { SMALL, MEDIUM, LARGE }\n\nSize s = Size.valueOf(\"MEDIUM\");\nSystem.out.println(s + \" \" + s.ordinal());"
+    },
+    {
+      "id": 6,
+      "question": "¿Qué afirmación sobre los constructores de enum es VERDADERA?",
+      "options": [
+        "Son implícitamente private y corren una vez por constante",
+        "Pueden ser public",
+        "Se llaman con new",
+        "Corren cada vez que usas la constante"
+      ],
+      "answer": 0,
+      "explanation": "Las constantes se crean cuando se inicializa la clase enum. new Size(…) nunca compila."
+    },
+    {
+      "id": 7,
+      "question": "¿Por qué no compila esto?",
+      "options": [
+        "Triangle no está en la lista permits de la interfaz sealed",
+        "Los records no pueden implementar interfaces",
+        "sealed no es una palabra reservada",
+        "Sí compila"
+      ],
+      "answer": 0,
+      "explanation": "Solo los tipos listados pueden implementar un tipo sealed.",
+      "code": "sealed interface Shape permits Circle, Square { }\nrecord Circle(double r) implements Shape { }\nrecord Square(double s) implements Shape { }\nrecord Triangle(double b) implements Shape { }"
+    },
+    {
+      "id": 8,
+      "question": "Una clase permitida por una clase sealed debe declararse…",
+      "options": [
+        "final, sealed o non-sealed",
+        "abstract",
+        "public",
+        "static"
+      ],
+      "answer": 0,
+      "explanation": "Debe decir cómo continúa la jerarquía. Los records y enums son implícitamente final, así que no necesitan nada extra."
+    },
+    {
+      "id": 9,
+      "question": "¿Por qué este switch puede omitir default?",
+      "options": [
+        "Shape es sealed, y cada subtipo permitido tiene un caso: es exhaustivo",
+        "Un switch nunca necesita default",
+        "Los records son especiales en switch",
+        "En realidad no compila"
+      ],
+      "answer": 0,
+      "explanation": "El compilador conoce la lista completa de subtipos. Agrega un nuevo tipo permitido y este switch deja de compilar, que es justo lo que quieres.",
+      "code": "sealed interface Shape permits Circle, Square { }\n\ndouble area(Shape s) {\n    return switch (s) {\n        case Circle c -> Math.PI * c.r() * c.r();\n        case Square q -> q.side() * q.side();\n    };\n}"
+    },
+    {
+      "id": 10,
+      "question": "¿Qué puede hacer un constructor compacto?",
+      "options": [
+        "Validar y reasignar los parámetros; los campos se asignan automáticamente al final",
+        "Asignar this.x directamente",
+        "Declarar una lista de parámetros distinta",
+        "Devolver un valor"
+      ],
+      "answer": 0,
+      "explanation": "record Money(BigDecimal amount, String currency) { Money { if (amount.signum() < 0) throw …; currency = currency.toUpperCase(); } }"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Dos interfaces, el mismo método default: ¿quién gana?",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "interface Walker",
+      "sub": "default move() → \"walk\""
+    },
+    {
+      "id": "b",
+      "label": "interface Swimmer",
+      "sub": "default move() → \"swim\""
+    },
+    {
+      "id": "duck",
+      "label": "class Duck",
+      "sub": "implements Walker, Swimmer"
+    },
+    {
+      "id": "javac",
+      "label": "Compilador",
+      "sub": "revisa conflictos"
+    }
+  ],
+  "steps": [
+    {
+      "from": "duck",
+      "to": "a",
+      "label": "hereda move()",
+      "text": "Duck implementa Walker, que tiene un move() default que devuelve \"walk\"."
+    },
+    {
+      "from": "duck",
+      "to": "b",
+      "label": "también hereda move()",
+      "text": "…y Swimmer, que tiene OTRO move() default que devuelve \"swim\". Misma firma, dos cuerpos."
+    },
+    {
+      "from": "duck",
+      "to": "javac",
+      "label": "❌ ambiguo",
+      "text": "El compilador se niega a adivinar: \"class Duck inherits unrelated defaults for move()\". No compila."
+    },
+    {
+      "from": "javac",
+      "to": "duck",
+      "label": "sobrescríbelo",
+      "text": "La solución: Duck debe sobrescribir move(). Adentro puede llamar a uno o ambos padres con NombreInterfaz.super.move()."
+    },
+    {
+      "from": "duck",
+      "to": "a",
+      "label": "Walker.super.move()",
+      "text": "public String move() { return Walker.super.move() + \" and \" + Swimmer.super.move(); } → \"walk and swim\"."
+    },
+    {
+      "from": "duck",
+      "to": "b",
+      "label": "regla: gana la clase",
+      "text": "Otras reglas: 1) un método de una SUPERCLASE siempre gana sobre un default de interfaz; 2) una interfaz más específica (una subinterfaz) gana sobre su padre."
+    }
+  ]
+}

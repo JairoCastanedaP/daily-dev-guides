@@ -1,0 +1,127 @@
+{
+  "title": "Interfaces & Abstract Classes",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which line does NOT compile?",
+      "options": [
+        "Shape s = new Shape();",
+        "Shape s = new Circle();",
+        "Circle c = new Circle();",
+        "Shape[] all = new Shape[3];"
+      ],
+      "answer": 0,
+      "explanation": "An abstract class can't be instantiated. A reference of the abstract type, or an ARRAY of that type, is fine.",
+      "code": "abstract class Shape { abstract double area(); }\nclass Circle extends Shape { double area() { return 3.14; } }"
+    },
+    {
+      "id": 2,
+      "question": "What are the implicit modifiers of  int LIMIT = 10;  inside an interface?",
+      "options": [
+        "public static final",
+        "private final",
+        "public abstract",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Interface fields are always constants. That's why they must be initialized."
+    },
+    {
+      "id": 3,
+      "question": "Why doesn't this compile?",
+      "options": [
+        "run() is implicitly public in the interface, and the class makes it package-private (weaker access)",
+        "Task needs a constructor",
+        "Interfaces can't have void methods",
+        "It compiles"
+      ],
+      "answer": 0,
+      "explanation": "Abstract interface methods are public. The implementation must be public too.",
+      "code": "interface Runner { void run(); }\nclass Task implements Runner {\n    void run() { System.out.println(\"go\"); }\n}"
+    },
+    {
+      "id": 4,
+      "question": "A concrete class extends an abstract class with two abstract methods and implements only one. What happens?",
+      "options": [
+        "Compile error, unless the class is declared abstract",
+        "It compiles; the missing method returns null",
+        "Runtime exception when called",
+        "The method is inherited empty"
+      ],
+      "answer": 0,
+      "explanation": "The first concrete class in the hierarchy must implement every inherited abstract method."
+    },
+    {
+      "id": 5,
+      "question": "Which combination is NOT allowed?",
+      "options": [
+        "abstract final class",
+        "abstract class with a constructor",
+        "abstract class with no abstract methods",
+        "interface extending two interfaces"
+      ],
+      "answer": 0,
+      "explanation": "abstract means 'must be extended', final means 'can't be extended': contradiction. Same for abstract + private or abstract + static on a method."
+    },
+    {
+      "id": 6,
+      "question": "How do you call Walker's default move() from a class that implements Walker?",
+      "options": [
+        "Walker.super.move()",
+        "super.move()",
+        "Walker.move()",
+        "this.Walker.move()"
+      ],
+      "answer": 0,
+      "explanation": "super.move() refers to the superCLASS. For an interface default, use InterfaceName.super.method()."
+    },
+    {
+      "id": 7,
+      "question": "How do you call a static method of an interface?",
+      "options": [
+        "Through the interface name: Validator.of(...)",
+        "Through an implementing object",
+        "Through the implementing class name",
+        "It's impossible"
+      ],
+      "answer": 0,
+      "explanation": "Interface static methods are NOT inherited by implementing classes. Only InterfaceName.method() works."
+    },
+    {
+      "id": 8,
+      "question": "Class Duck extends Bird implements Swimmer. Bird has a public move() and Swimmer has a default move(). Which runs?",
+      "options": [
+        "Bird's move(): the class wins",
+        "Swimmer's move()",
+        "Compile error: ambiguous",
+        "Both"
+      ],
+      "answer": 0,
+      "explanation": "A concrete method inherited from a superclass always takes priority over an interface default."
+    },
+    {
+      "id": 9,
+      "question": "What is a functional interface?",
+      "options": [
+        "An interface with exactly one abstract method, usable with lambdas",
+        "An interface with only default methods",
+        "Any interface annotated with @Override",
+        "An interface without methods"
+      ],
+      "answer": 0,
+      "explanation": "Default, static and private methods don't count, nor do methods of Object like equals(). @FunctionalInterface makes the compiler check it."
+    },
+    {
+      "id": 10,
+      "question": "When should you prefer an abstract class over an interface?",
+      "options": [
+        "When subclasses share state (fields) and constructor logic",
+        "When a class needs several parents",
+        "When you want lambdas",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation": "Interfaces are the default for contracts (a class can implement many). Use an abstract class for a real is-a relationship with shared state."
+    }
+  ]
+}

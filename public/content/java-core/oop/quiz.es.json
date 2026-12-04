@@ -1,0 +1,132 @@
+{
+  "title": "Programación orientada a objetos",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "Woof",
+        "...",
+        "No compila",
+        "ClassCastException"
+      ],
+      "answer": 0,
+      "explanation": "La referencia es Animal, pero el objeto es un Dog. Los métodos de instancia sobrescritos se eligen por el tipo del OBJETO en ejecución.",
+      "code": "Animal a = new Dog(\"Rex\");\nSystem.out.println(a.speak());"
+    },
+    {
+      "id": 2,
+      "question": "¿Por qué no compila esto?",
+      "options": [
+        "La primera sentencia de Child() debe llamar a super(\"x\") porque Parent no tiene constructor sin argumentos",
+        "Child necesita un método main",
+        "Los constructores no pueden ser públicos",
+        "Sí compila"
+      ],
+      "answer": 0,
+      "explanation": "Si no escribes super(…), el compilador inserta super() sin argumentos. Parent solo tiene Parent(String), así que super() no existe.",
+      "code": "class Parent {\n    Parent(String name) { }\n}\nclass Child extends Parent {\n    Child() { System.out.println(\"child\"); }\n}"
+    },
+    {
+      "id": 3,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "SP1C1",
+        "P1SC1",
+        "SPC11",
+        "S1P1C"
+      ],
+      "answer": 0,
+      "explanation": "Primero el bloque estático (S), luego el constructor del padre (P1), luego el del hijo (C1). El bloque estático corre una sola vez.",
+      "code": "class P { P() { System.out.print(\"P1\"); } }\nclass C extends P {\n    static { System.out.print(\"S\"); }\n    C() { System.out.print(\"C1\"); }\n}\n// main: new C();"
+    },
+    {
+      "id": 4,
+      "question": "¿Qué método puede sobrescribir  protected Number get() throws IOException  en una subclase?",
+      "options": [
+        "public Integer get()",
+        "private Number get()",
+        "protected Object get()",
+        "protected Number get() throws Exception"
+      ],
+      "answer": 0,
+      "explanation": "Reglas de sobrescritura: misma firma, acceso igual o MÁS abierto, tipo de retorno igual o un SUBTIPO (covariante), sin excepciones checked nuevas o más amplias. Lanzar menos excepciones está bien."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué llamada se elige?",
+      "options": [
+        "print(long)",
+        "print(Integer)",
+        "print(int...)",
+        "Es ambigua"
+      ],
+      "answer": 0,
+      "explanation": "Orden de resolución de sobrecarga: coincidencia exacta → ampliación (int → long) → boxing (int → Integer) → varargs. La ampliación gana al boxing.",
+      "code": "static void print(long x) { … }\nstatic void print(Integer x) { … }\nstatic void print(int... x) { … }\n\nprint(5);"
+    },
+    {
+      "id": 6,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "5",
+        "10",
+        "0",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "Java SIEMPRE pasa por valor. El método recibe una copia de x; cambiar la copia no cambia la variable de quien llama.",
+      "code": "static void change(int x) { x = 10; }\n\nint n = 5;\nchange(n);\nSystem.out.println(n);"
+    },
+    {
+      "id": 7,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "Max",
+        "Rex",
+        "null",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "El método recibe una copia de la REFERENCIA, que apunta al mismo objeto. Cambiar el campo del objeto se ve afuera. Reasignar d = new Dog() no se vería.",
+      "code": "static void rename(Dog d) { d.setName(\"Max\"); }\n\nDog rex = new Dog(\"Rex\");\nrename(rex);\nSystem.out.println(rex.getName());"
+    },
+    {
+      "id": 8,
+      "question": "Un campo se declara sin modificador de acceso. ¿Quién puede accederlo?",
+      "options": [
+        "Las clases del mismo paquete",
+        "Todos",
+        "Solo la clase",
+        "Las subclases en cualquier paquete"
+      ],
+      "answer": 0,
+      "explanation": "Acceso de paquete (por defecto): solo el mismo paquete. protected agrega las subclases en otros paquetes."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "Parent",
+        "Child",
+        "No compila",
+        "null"
+      ],
+      "answer": 0,
+      "explanation": "Los métodos estáticos NO se sobrescriben, se OCULTAN. La llamada se resuelve por el tipo de la referencia (Parent). Lo mismo pasa con los campos.",
+      "code": "class Parent { static String who() { return \"Parent\"; } }\nclass Child extends Parent { static String who() { return \"Child\"; } }\n\nParent p = new Child();\nSystem.out.println(p.who());"
+    },
+    {
+      "id": 10,
+      "question": "¿Qué afirmación sobre final es VERDADERA?",
+      "options": [
+        "Una clase final no se puede extender y un método final no se puede sobrescribir",
+        "Una variable final se puede reasignar una vez más",
+        "A un objeto final no se le pueden cambiar los campos",
+        "Los métodos final no se pueden llamar"
+      ],
+      "answer": 0,
+      "explanation": "final en una referencia significa que la FLECHA no puede cambiar; el objeto al que apunta aún se puede modificar (salvo que sea inmutable)."
+    }
+  ]
+}

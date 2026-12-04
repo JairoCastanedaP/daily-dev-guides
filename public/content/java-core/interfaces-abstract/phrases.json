@@ -1,0 +1,60 @@
+{
+  "title": "Talking about interfaces",
+  "groups": [
+    {
+      "title": "Explaining the difference",
+      "phrases": [
+        {
+          "en": "An interface says what a class can do.",
+          "es": "Una interfaz dice qué puede hacer una clase."
+        },
+        {
+          "en": "An abstract class shares code and state with its subclasses.",
+          "es": "Una clase abstracta comparte código y estado con sus subclases."
+        },
+        {
+          "en": "A class can implement many interfaces, but it can only extend one class.",
+          "es": "Una clase puede implementar muchas interfaces, pero solo puede extender una clase."
+        }
+      ]
+    },
+    {
+      "title": "Design decisions",
+      "phrases": [
+        {
+          "en": "Let's depend on the interface, not on the implementation.",
+          "es": "Dependamos de la interfaz, no de la implementación."
+        },
+        {
+          "en": "We can add a default method so the old classes don't break.",
+          "es": "Podemos agregar un método default para que las clases viejas no se rompan."
+        },
+        {
+          "en": "This abstract class has no state, so it could be an interface.",
+          "es": "Esta clase abstracta no tiene estado, así que podría ser una interfaz."
+        }
+      ]
+    },
+    {
+      "title": "Compiler errors",
+      "phrases": [
+        {
+          "en": "The class doesn't implement all the abstract methods.",
+          "es": "La clase no implementa todos los métodos abstractos."
+        },
+        {
+          "en": "The method must be public, because interface methods are public.",
+          "es": "El método debe ser público, porque los métodos de interfaz son públicos."
+        },
+        {
+          "en": "The two default methods are ambiguous, so we have to override them.",
+          "es": "Los dos métodos default son ambiguos, así que tenemos que sobrescribirlos."
+        },
+        {
+          "en": "You can't create an object of an abstract class.",
+          "es": "No puedes crear un objeto de una clase abstracta."
+        }
+      ]
+    }
+  ]
+}

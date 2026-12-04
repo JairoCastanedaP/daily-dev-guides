@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "oop-l1",
+      "textId": "oop-m1",
+      "questions": [
+        {
+          "q": "What is a class compared to?",
+          "options": [
+            "A house",
+            "A blueprint",
+            "A car",
+            "A box"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens when one car accelerates?",
+          "options": [
+            "All cars accelerate",
+            "The others don't change",
+            "The class changes",
+            "It crashes"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "oop-l2",
+      "textId": "oop-m2",
+      "questions": [
+        {
+          "q": "What does the compiler look at?",
+          "options": [
+            "The object",
+            "The methods that animal has",
+            "The database",
+            "The JVM"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which version of speak runs?",
+          "options": [
+            "Animal's",
+            "The dog's",
+            "None",
+            "Both"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "oop-l3",
+      "textId": "oop-h1",
+      "questions": [
+        {
+          "q": "How deep were some classes?",
+          "options": [
+            "Two levels",
+            "Six levels",
+            "Ten levels",
+            "One level"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the problem with deep inheritance?",
+          "options": [
+            "It was slow",
+            "Changes in a parent broke a child",
+            "It didn't compile",
+            "It used too much memory"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When do they still use inheritance?",
+          "options": [
+            "Always",
+            "When the child really is a special kind of the parent",
+            "Never",
+            "Only for tests"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

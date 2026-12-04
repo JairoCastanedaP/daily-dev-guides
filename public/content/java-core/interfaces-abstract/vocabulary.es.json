@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "interface",
+      "back": "Un contrato que lista lo que una clase puede hacer",
+      "example": "Payment is an interface."
+    },
+    {
+      "front": "abstract class",
+      "back": "Una clase que no se puede instanciar y puede tener métodos sin terminar",
+      "example": "BasePayment is an abstract class."
+    },
+    {
+      "front": "to implement",
+      "back": "Escribir el código de los métodos de una interfaz",
+      "example": "CardPayment implements Refundable."
+    },
+    {
+      "front": "contract",
+      "back": "Un acuerdo sobre lo que algo debe hacer",
+      "example": "The interface defines the contract."
+    },
+    {
+      "front": "default method",
+      "back": "Un método de interfaz con cuerpo",
+      "example": "fee is a default method."
+    },
+    {
+      "front": "to instantiate",
+      "back": "Crear un objeto de una clase con new",
+      "example": "You can't instantiate an abstract class."
+    },
+    {
+      "front": "ambiguous",
+      "back": "Que tiene más de un significado posible",
+      "example": "Two defaults make the call ambiguous."
+    },
+    {
+      "front": "implicit",
+      "back": "Que se agrega automáticamente, sin escribirlo",
+      "example": "Interface methods are implicitly public."
+    }
+  ]
+}

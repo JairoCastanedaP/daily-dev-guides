@@ -1,0 +1,119 @@
+{
+  "fix": [
+    {
+      "id": "ifc-f1",
+      "wrong": "An interface say what a class can do.",
+      "correct": [
+        "An interface says what a class can do."
+      ],
+      "explanation": "'An interface' is singular: says.",
+      "explanationEs": "'An interface' es singular: says.",
+      "sub": 0
+    },
+    {
+      "id": "ifc-f2",
+      "wrong": "A class can implements many interfaces.",
+      "correct": [
+        "A class can implement many interfaces."
+      ],
+      "explanation": "After 'can', use the base form: implement.",
+      "explanationEs": "Después de 'can' se usa la forma base: implement.",
+      "sub": 0
+    },
+    {
+      "id": "ifc-f3",
+      "wrong": "Let's depend of the interface.",
+      "correct": [
+        "Let's depend on the interface."
+      ],
+      "explanation": "The verb is 'depend on'.",
+      "explanationEs": "El verbo es 'depend on'.",
+      "sub": 1
+    },
+    {
+      "id": "ifc-f4",
+      "wrong": "The class don't implement all the methods.",
+      "correct": [
+        "The class doesn't implement all the methods.",
+        "The class does not implement all the methods."
+      ],
+      "explanation": "'The class' is singular: doesn't.",
+      "explanationEs": "'The class' es singular: doesn't.",
+      "sub": 2
+    },
+    {
+      "id": "ifc-f5",
+      "wrong": "You can't to create an object of an abstract class.",
+      "correct": [
+        "You can't create an object of an abstract class."
+      ],
+      "explanation": "After 'can't', use the verb without 'to'.",
+      "explanationEs": "Después de 'can't' el verbo va sin 'to'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "ifc-g1",
+      "title": "Interface or abstract class?",
+      "titleEs": "¿Interfaz o clase abstracta?",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "Your team is modeling notifications (email, SMS, push). A teammate wants an abstract class Notifier; another wants an interface. Write a short message with your recommendation and why.",
+      "situationEs": "Tu equipo está modelando notificaciones (correo, SMS, push). Un compañero quiere una clase abstracta Notifier; otro quiere una interfaz. Escribe un mensaje corto con tu recomendación y por qué.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Give a clear recommendation",
+          "labelEs": "Da una recomendación clara",
+          "keywords": [
+            "recommend",
+            "i would",
+            "i'd",
+            "suggest"
+          ]
+        },
+        {
+          "label": "Mention the interface as a contract",
+          "labelEs": "Menciona la interfaz como contrato",
+          "keywords": [
+            "interface",
+            "contract"
+          ]
+        },
+        {
+          "label": "Mention shared state or code",
+          "labelEs": "Menciona estado o código compartido",
+          "keywords": [
+            "shared",
+            "state",
+            "common code",
+            "abstract class"
+          ]
+        },
+        {
+          "label": "Mention implementing many interfaces",
+          "labelEs": "Menciona implementar muchas interfaces",
+          "keywords": [
+            "many",
+            "several",
+            "multiple",
+            "only one"
+          ]
+        },
+        {
+          "label": "Mention default methods or a mix",
+          "labelEs": "Menciona métodos default o una mezcla",
+          "keywords": [
+            "default",
+            "both",
+            "combine"
+          ]
+        }
+      ],
+      "model": "I'd recommend starting with an interface, Notifier, with a send method. It's a contract: the services only need to know that something can send a notification, and a class can implement several interfaces, but it can only extend one class.\n\nIf the three notifiers end up sharing state or common code, like retries and logging, we can add an abstract class that implements the interface and keep the shared code there. That way we get both: a simple contract for the clients and reuse for the implementations. We can also use default methods for small shared behavior."
+    }
+  ]
+}

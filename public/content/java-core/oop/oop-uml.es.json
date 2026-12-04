@@ -1,0 +1,140 @@
+{
+  "title": "Herencia y polimorfismo: un tipo de referencia, muchos tipos de objeto",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "animal",
+      "name": "Animal",
+      "x": 250,
+      "y": 20,
+      "fields": [
+        "- name: String",
+        "# age: int"
+      ],
+      "methods": [
+        "+ Animal(name)",
+        "+ speak(): String",
+        "+ getName(): String"
+      ]
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "x": 60,
+      "y": 230,
+      "methods": [
+        "+ Dog(name)",
+        "+ speak(): String",
+        "+ fetch()"
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "x": 300,
+      "y": 230,
+      "methods": [
+        "+ Cat(name)",
+        "+ speak(): String"
+      ]
+    },
+    {
+      "id": "cow",
+      "name": "Cow",
+      "x": 530,
+      "y": 230,
+      "methods": [
+        "+ Cow(name)"
+      ]
+    },
+    {
+      "id": "client",
+      "name": "Farm",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ chorus(List<Animal>)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "dog",
+      "to": "animal",
+      "type": "extends"
+    },
+    {
+      "from": "cat",
+      "to": "animal",
+      "type": "extends"
+    },
+    {
+      "from": "cow",
+      "to": "animal",
+      "type": "extends"
+    },
+    {
+      "from": "client",
+      "to": "animal",
+      "type": "uses"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "animal"
+      ],
+      "links": [],
+      "text": "ENCAPSULAMIENTO: la clase padre mantiene sus datos privados y expone comportamiento con métodos públicos.",
+      "code": "public class Animal {\n    private final String name;       // hidden\n    protected int age;               // visible to subclasses\n\n    public Animal(String name) { this.name = name; }\n    public String getName() { return name; }\n    public String speak() { return \"...\"; }\n}"
+    },
+    {
+      "focus": [
+        "dog",
+        "animal"
+      ],
+      "links": [
+        "dog>animal"
+      ],
+      "text": "HERENCIA: Dog extends Animal, así que hereda getName() y speak(). Su constructor debe llamar a un constructor del padre con super(…), como PRIMERA sentencia.",
+      "code": "public class Dog extends Animal {\n    public Dog(String name) {\n        super(name);                 // required: Animal has no no-arg constructor\n    }\n\n    @Override\n    public String speak() { return \"Woof\"; }\n\n    public void fetch() { … }        // only dogs can fetch\n}"
+    },
+    {
+      "focus": [
+        "cat",
+        "cow"
+      ],
+      "links": [
+        "cat>animal",
+        "cow>animal"
+      ],
+      "text": "SOBRESCRITURA: Cat reemplaza speak() con su propia versión. Cow no lo sobrescribe, así que usa el \"...\" de Animal. @Override hace que el compilador verifique que de verdad sobrescribes algo."
+    },
+    {
+      "focus": [
+        "client",
+        "animal",
+        "dog",
+        "cat",
+        "cow"
+      ],
+      "links": [
+        "client>animal"
+      ],
+      "text": "POLIMORFISMO: la granja solo conoce Animal. En ejecución, cada objeto responde con SU PROPIO speak(). Agrega un Horse mañana y Farm no cambia.",
+      "code": "List<Animal> animals = List.of(new Dog(\"Rex\"), new Cat(\"Tom\"), new Cow(\"Lola\"));\nfor (Animal a : animals) {\n    System.out.println(a.speak());   // Woof, Meow, ...\n}"
+    },
+    {
+      "focus": [
+        "dog"
+      ],
+      "links": [
+        "dog>animal"
+      ],
+      "text": "El tipo de la REFERENCIA decide qué puedes LLAMAR; el tipo del OBJETO decide qué versión CORRE. a.fetch() no compila sobre una referencia Animal: haz cast primero.",
+      "code": "Animal a = new Dog(\"Rex\");\na.speak();                 // ✅ \"Woof\" (Dog's version)\na.fetch();                 // ❌ compile error: Animal has no fetch()\nif (a instanceof Dog d) {\n    d.fetch();             // ✅\n}"
+    }
+  ]
+}

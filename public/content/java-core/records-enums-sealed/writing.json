@@ -1,0 +1,112 @@
+{
+  "fix": [
+    {
+      "id": "rec-f1",
+      "wrong": "The record generate equals for us.",
+      "correct": [
+        "The record generates equals for us."
+      ],
+      "explanation": "'The record' is singular: generates.",
+      "explanationEs": "'The record' es singular: generates.",
+      "sub": 0
+    },
+    {
+      "id": "rec-f2",
+      "wrong": "We validates the amount in the constructor.",
+      "correct": [
+        "We validate the amount in the constructor."
+      ],
+      "explanation": "With 'we', no -s: validate.",
+      "explanationEs": "Con 'we', sin -s: validate.",
+      "sub": 0
+    },
+    {
+      "id": "rec-f3",
+      "wrong": "Each constant have its own price.",
+      "correct": [
+        "Each constant has its own price."
+      ],
+      "explanation": "'Each' takes a singular verb: has.",
+      "explanationEs": "'Each' lleva verbo en singular: has.",
+      "sub": 1
+    },
+    {
+      "id": "rec-f4",
+      "wrong": "The switch is exhaustive, so we doesn't need a default.",
+      "correct": [
+        "The switch is exhaustive, so we don't need a default."
+      ],
+      "explanation": "With 'we', use don't.",
+      "explanationEs": "Con 'we' se usa don't.",
+      "sub": 2
+    },
+    {
+      "id": "rec-f5",
+      "wrong": "Nobody outside the module can adds a new shape.",
+      "correct": [
+        "Nobody outside the module can add a new shape."
+      ],
+      "explanation": "After 'can', use the base form: add.",
+      "explanationEs": "Después de 'can' se usa la forma base: add.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "rec-g1",
+      "title": "Propose records and a sealed type",
+      "titleEs": "Propón records y un tipo sealed",
+      "sub": [
+        0,
+        2
+      ],
+      "situation": "Your team models notifications as classes Email, Sms and Push that extend an abstract Notification, with getters, setters and instanceof checks everywhere. Write a short proposal to modernize it.",
+      "situationEs": "Tu equipo modela las notificaciones como clases Email, Sms y Push que extienden una Notification abstracta, con getters, setters y verificaciones instanceof por todas partes. Escribe una propuesta corta para modernizarlo.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Propose records",
+          "labelEs": "Propone records",
+          "keywords": [
+            "record"
+          ]
+        },
+        {
+          "label": "Mention immutability",
+          "labelEs": "Menciona la inmutabilidad",
+          "keywords": [
+            "immutable",
+            "setters",
+            "can't change"
+          ]
+        },
+        {
+          "label": "Propose a sealed interface",
+          "labelEs": "Propone una interfaz sealed",
+          "keywords": [
+            "sealed",
+            "permits"
+          ]
+        },
+        {
+          "label": "Mention switch or pattern matching",
+          "labelEs": "Menciona switch o pattern matching",
+          "keywords": [
+            "switch",
+            "pattern"
+          ]
+        },
+        {
+          "label": "Mention the compiler checking new types",
+          "labelEs": "Menciona que el compilador revisa los tipos nuevos",
+          "keywords": [
+            "compiler",
+            "exhaustive",
+            "forget"
+          ]
+        }
+      ],
+      "model": "I'd like to propose a small modernization of our notification model.\n\nFirst, Email, Sms and Push could be records. They only carry data, so we would remove the getters, setters, equals and hashCode, and the objects would be immutable.\n\nSecond, Notification could be a sealed interface that permits only those three records. Then we can replace the instanceof chains with a switch using pattern matching, without a default. If we add a new channel later, the compiler will show us every switch we need to update, so we can't forget one."
+    }
+  ]
+}

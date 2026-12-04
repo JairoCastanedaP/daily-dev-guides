@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "The loop runs once for each order.",
-          "es": "El ciclo corre una vez por cada orden."
+          "es": "El ciclo corre una vez por cada orden.",
+          "audio": "audio/the-loop-runs-once-for-each-order-c7908c.mp3"
         },
         {
           "en": "This loop never ends, because the counter never changes.",
-          "es": "Este ciclo nunca termina, porque el contador nunca cambia."
+          "es": "Este ciclo nunca termina, porque el contador nunca cambia.",
+          "audio": "audio/this-loop-never-ends-because-the-counter-never-cha-d28e0a.mp3"
         },
         {
           "en": "We break out of the loop when we find the customer.",
-          "es": "Salimos del ciclo cuando encontramos al cliente."
+          "es": "Salimos del ciclo cuando encontramos al cliente.",
+          "audio": "audio/we-break-out-of-the-loop-when-we-find-the-customer-b03d6d.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "Without a break, the case falls through to the next one.",
-          "es": "Sin un break, el caso cae al siguiente."
+          "es": "Sin un break, el caso cae al siguiente.",
+          "audio": "audio/without-a-break-the-case-falls-through-to-the-next-accfc5.mp3"
         },
         {
           "en": "The switch expression returns a value.",
-          "es": "El switch expression devuelve un valor."
+          "es": "El switch expression devuelve un valor.",
+          "audio": "audio/the-switch-expression-returns-a-value-66d9fd.mp3"
         },
         {
           "en": "The compiler says the switch isn't exhaustive.",
-          "es": "El compilador dice que el switch no es exhaustivo."
+          "es": "El compilador dice que el switch no es exhaustivo.",
+          "audio": "audio/the-compiler-says-the-switch-isn-t-exhaustive-5ead12.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "Let's trace the values of i and j step by step.",
-          "es": "Rastreemos los valores de i y j paso a paso."
+          "es": "Rastreemos los valores de i y j paso a paso.",
+          "audio": "audio/let-s-trace-the-values-of-i-and-j-step-by-step-4570e6.mp3"
         },
         {
           "en": "This case is unreachable, so the code doesn't compile.",
-          "es": "Este caso es inalcanzable, así que el código no compila."
+          "es": "Este caso es inalcanzable, así que el código no compila.",
+          "audio": "audio/this-case-is-unreachable-so-the-code-doesn-t-compi-2a9753.mp3"
         },
         {
           "en": "The pattern variable is only in scope after the double ampersand.",
-          "es": "La variable de patrón solo está en alcance después del doble ampersand."
+          "es": "La variable de patrón solo está en alcance después del doble ampersand.",
+          "audio": "audio/the-pattern-variable-is-only-in-scope-after-the-do-f14ef4.mp3"
         },
         {
           "en": "We should put the more specific case first.",
-          "es": "Deberíamos poner primero el caso más específico."
+          "es": "Deberíamos poner primero el caso más específico.",
+          "audio": "audio/we-should-put-the-more-specific-case-first-03fe62.mp3"
         }
       ]
     }

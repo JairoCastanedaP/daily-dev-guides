@@ -1,0 +1,57 @@
+{
+  "title": "Animal a = new Dog(\"Rex\"); — who decides what?",
+  "nodes": [
+    {
+      "id": "code",
+      "label": "Your code",
+      "sub": "Animal a = new Dog()"
+    },
+    {
+      "id": "javac",
+      "label": "Compiler",
+      "sub": "looks at the REFERENCE"
+    },
+    {
+      "id": "jvm",
+      "label": "JVM",
+      "sub": "looks at the OBJECT"
+    },
+    {
+      "id": "dog",
+      "label": "Dog object",
+      "sub": "in the heap"
+    }
+  ],
+  "steps": [
+    {
+      "from": "code",
+      "to": "javac",
+      "label": "a.speak()",
+      "text": "COMPILE TIME: the compiler only sees the declared type, Animal. Does Animal have speak()? Yes → it compiles."
+    },
+    {
+      "from": "code",
+      "to": "javac",
+      "label": "a.fetch() ❌",
+      "text": "Does Animal have fetch()? No → compile error, even though the object really is a Dog. The compiler doesn't run your code."
+    },
+    {
+      "from": "javac",
+      "to": "jvm",
+      "label": "bytecode: call speak()",
+      "text": "RUNTIME: the JVM must decide WHICH speak() to run…"
+    },
+    {
+      "from": "jvm",
+      "to": "dog",
+      "label": "real type: Dog → \"Woof\"",
+      "text": "…and it looks at the real object: a Dog. It runs Dog.speak(). This is dynamic dispatch, the heart of polymorphism. (Static methods and fields DON'T work like this: they use the reference type.)"
+    },
+    {
+      "from": "code",
+      "to": "jvm",
+      "label": "(Cat) a",
+      "text": "A cast compiles if the types are related (Cat is an Animal)… but at runtime the object is a Dog, so it throws ClassCastException. Check with instanceof first."
+    }
+  ]
+}

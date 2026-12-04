@@ -1,0 +1,131 @@
+{
+  "title": "Interfaz sealed + records + pattern matching = un modelo cerrado y seguro",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "shape",
+      "name": "Shape",
+      "kind": "interface",
+      "x": 260,
+      "y": 20,
+      "methods": [
+        "sealed … permits Circle, Square, Rect"
+      ]
+    },
+    {
+      "id": "circle",
+      "name": "Circle",
+      "x": 40,
+      "y": 200,
+      "fields": [
+        "radius: double"
+      ],
+      "methods": [
+        "radius(): double"
+      ]
+    },
+    {
+      "id": "square",
+      "name": "Square",
+      "x": 280,
+      "y": 200,
+      "fields": [
+        "side: double"
+      ],
+      "methods": [
+        "side(): double"
+      ]
+    },
+    {
+      "id": "rect",
+      "name": "Rect",
+      "x": 510,
+      "y": 200,
+      "fields": [
+        "w: double",
+        "h: double"
+      ],
+      "methods": [
+        "w(), h()"
+      ]
+    },
+    {
+      "id": "calc",
+      "name": "AreaCalculator",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ area(Shape): double"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "circle",
+      "to": "shape",
+      "type": "implements"
+    },
+    {
+      "from": "square",
+      "to": "shape",
+      "type": "implements"
+    },
+    {
+      "from": "rect",
+      "to": "shape",
+      "type": "implements"
+    },
+    {
+      "from": "calc",
+      "to": "shape",
+      "type": "uses"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "shape"
+      ],
+      "links": [],
+      "text": "Una interfaz SEALED lista todos los tipos que pueden implementarla. La familia está cerrada: nadie más puede unirse.",
+      "code": "public sealed interface Shape permits Circle, Square, Rect { }"
+    },
+    {
+      "focus": [
+        "circle",
+        "square",
+        "rect"
+      ],
+      "links": [
+        "circle>shape",
+        "square>shape",
+        "rect>shape"
+      ],
+      "text": "Los subtipos son RECORDS: portadores de datos inmutables. Los records son implícitamente final, así que cumplen la regla de sealed automáticamente.",
+      "code": "public record Circle(double radius) implements Shape { }\npublic record Square(double side) implements Shape { }\npublic record Rect(double w, double h) implements Shape { }"
+    },
+    {
+      "focus": [
+        "calc",
+        "shape"
+      ],
+      "links": [
+        "calc>shape"
+      ],
+      "text": "La calculadora hace switch sobre Shape con record patterns. No hace falta default: el compilador SABE que solo hay estos tres casos.",
+      "code": "static double area(Shape s) {\n    return switch (s) {\n        case Circle(double r)        -> Math.PI * r * r;\n        case Square(double side)     -> side * side;\n        case Rect(double w, double h) -> w * h;\n    };                                   // exhaustive: no default\n}"
+    },
+    {
+      "focus": [
+        "shape",
+        "calc"
+      ],
+      "links": [
+        "calc>shape"
+      ],
+      "text": "Agrega Triangle a permits mañana y cada switch sin ese caso DEJA DE COMPILAR. El compilador te muestra cada lugar que debes actualizar. Por eso este trío es tan poderoso."
+    }
+  ]
+}

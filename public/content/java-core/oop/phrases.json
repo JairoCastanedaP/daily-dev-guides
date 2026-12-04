@@ -1,0 +1,60 @@
+{
+  "title": "Talking about object-oriented code",
+  "groups": [
+    {
+      "title": "Describing classes",
+      "phrases": [
+        {
+          "en": "The Order class has three fields and two methods.",
+          "es": "La clase Order tiene tres campos y dos métodos."
+        },
+        {
+          "en": "The fields are private, so other classes use the getters.",
+          "es": "Los campos son privados, así que otras clases usan los getters."
+        },
+        {
+          "en": "Each object has its own state.",
+          "es": "Cada objeto tiene su propio estado."
+        }
+      ]
+    },
+    {
+      "title": "Inheritance and polymorphism",
+      "phrases": [
+        {
+          "en": "Dog extends Animal and overrides the speak method.",
+          "es": "Dog extiende Animal y sobrescribe el método speak."
+        },
+        {
+          "en": "The reference type decides which methods you can call.",
+          "es": "El tipo de la referencia decide qué métodos puedes llamar."
+        },
+        {
+          "en": "At runtime, the object decides which version runs.",
+          "es": "En ejecución, el objeto decide qué versión corre."
+        }
+      ]
+    },
+    {
+      "title": "Design discussions",
+      "phrases": [
+        {
+          "en": "I'd prefer composition over inheritance here.",
+          "es": "Aquí preferiría composición en lugar de herencia."
+        },
+        {
+          "en": "This class has too many responsibilities.",
+          "es": "Esta clase tiene demasiadas responsabilidades."
+        },
+        {
+          "en": "Let's make the field private and add a method instead.",
+          "es": "Hagamos el campo privado y agreguemos un método en su lugar."
+        },
+        {
+          "en": "We shouldn't expose the internal list.",
+          "es": "No deberíamos exponer la lista interna."
+        }
+      ]
+    }
+  ]
+}

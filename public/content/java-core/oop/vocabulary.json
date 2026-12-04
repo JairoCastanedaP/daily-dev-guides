@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "class",
+      "back": "A blueprint that defines fields and methods",
+      "example": "Car is a class."
+    },
+    {
+      "front": "object",
+      "back": "An instance of a class, created with new",
+      "example": "Each object has its own color."
+    },
+    {
+      "front": "constructor",
+      "back": "A special method that initializes a new object",
+      "example": "The constructor sets the name."
+    },
+    {
+      "front": "encapsulation",
+      "back": "Hiding data and exposing only methods",
+      "example": "Encapsulation keeps the fields private."
+    },
+    {
+      "front": "inheritance",
+      "back": "A class reusing and extending another class",
+      "example": "Dog uses inheritance to extend Animal."
+    },
+    {
+      "front": "to override",
+      "back": "To replace an inherited method with a new version",
+      "example": "Cat overrides the speak method."
+    },
+    {
+      "front": "to overload",
+      "back": "To have several methods with the same name and different parameters",
+      "example": "print is overloaded for int and String."
+    },
+    {
+      "front": "polymorphism",
+      "back": "One reference type, many object behaviors",
+      "example": "Polymorphism lets each animal speak differently."
+    }
+  ]
+}

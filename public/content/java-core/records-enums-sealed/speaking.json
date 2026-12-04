@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "rec-m1",
+      "sub": 0,
+      "en": "We replaced our old data classes with records. Each class had fifty lines of getters, equals and hash code. Now each one is a single line, and the objects are immutable, so nobody can change them by accident.",
+      "es": "Reemplazamos nuestras viejas clases de datos con records. Cada clase tenía cincuenta líneas de getters, equals y hash code. Ahora cada una es una sola línea, y los objetos son inmutables, así que nadie puede cambiarlos por accidente.",
+      "audio": "audio/we-replaced-our-old-data-classes-with-records-each-998020.mp3"
+    },
+    {
+      "id": "rec-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "The payment status used to be a string, and we had typos like pendng in the database. Now it's an enum, so the compiler checks every value. And because the switch is exhaustive, we can't forget a status.",
+      "es": "El estado del pago antes era un string, y teníamos errores como pendng en la base de datos. Ahora es un enum, así que el compilador verifica cada valor. Y como el switch es exhaustivo, no podemos olvidar un estado.",
+      "audio": "audio/the-payment-status-used-to-be-a-string-and-we-had-6d4207.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "rec-h1",
+      "sub": 2,
+      "title": "The new shipping method nobody forgot",
+      "titleEs": "El nuevo método de envío que nadie olvidó",
+      "en": "In our store, the shipping options were classes that extended a common parent: standard, express and pickup. The price, the delivery date and the label were calculated in different places, each with a long chain of instanceof checks.\n\nWhen we added same-day delivery, we updated the price calculation but forgot the label printer. For a week, same-day packages were printed with no label, and the warehouse had to sort them by hand.\n\nWe redesigned the options as a sealed interface with records, and replaced every instanceof chain with a switch without a default. A few months later, we added drone delivery. This time, the moment we added it to the permits list, the code stopped compiling in four places. The compiler gave us the exact list of what to update, and nothing was forgotten.",
+      "es": "En nuestra tienda, las opciones de envío eran clases que extendían un padre común: estándar, exprés y recogida. El precio, la fecha de entrega y la etiqueta se calculaban en lugares distintos, cada uno con una larga cadena de instanceof.\n\nCuando agregamos la entrega el mismo día, actualizamos el cálculo del precio pero olvidamos la impresora de etiquetas. Durante una semana, los paquetes del mismo día se imprimieron sin etiqueta, y la bodega tuvo que clasificarlos a mano.\n\nRediseñamos las opciones como una interfaz sealed con records, y reemplazamos cada cadena de instanceof por un switch sin default. Unos meses después, agregamos la entrega con dron. Esta vez, en el momento en que la agregamos a la lista permits, el código dejó de compilar en cuatro lugares. El compilador nos dio la lista exacta de lo que había que actualizar, y no se olvidó nada.",
+      "audio": "audio/in-our-store-the-shipping-options-were-classes-tha-bea74f.mp3"
+    }
+  ]
+}

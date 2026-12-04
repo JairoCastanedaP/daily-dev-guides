@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de tipos de datos modernos",
+  "groups": [
+    {
+      "title": "Records",
+      "phrases": [
+        {
+          "en": "Let's use a record for this DTO.",
+          "es": "Usemos un record para este DTO.",
+          "audio": "audio/let-s-use-a-record-for-this-dto-e3534f.mp3"
+        },
+        {
+          "en": "The record generates equals, hash code and to string for us.",
+          "es": "El record genera equals, hash code y to string por nosotros.",
+          "audio": "audio/the-record-generates-equals-hash-code-and-to-strin-11b933.mp3"
+        },
+        {
+          "en": "We validate the amount in the compact constructor.",
+          "es": "Validamos el monto en el constructor compacto.",
+          "audio": "audio/we-validate-the-amount-in-the-compact-constructor-1ce686.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Enums",
+      "phrases": [
+        {
+          "en": "The order status should be an enum, not a string.",
+          "es": "El estado de la orden debería ser un enum, no un string.",
+          "audio": "audio/the-order-status-should-be-an-enum-not-a-string-ca9b1a.mp3"
+        },
+        {
+          "en": "Each constant has its own price.",
+          "es": "Cada constante tiene su propio precio.",
+          "audio": "audio/each-constant-has-its-own-price-7f8418.mp3"
+        },
+        {
+          "en": "We store the name of the enum in the database, not the ordinal.",
+          "es": "Guardamos el nombre del enum en la base de datos, no el ordinal.",
+          "audio": "audio/we-store-the-name-of-the-enum-in-the-database-not-b059f4.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Jerarquías sealed",
+      "phrases": [
+        {
+          "en": "The sealed interface lists every allowed type.",
+          "es": "La interfaz sealed lista todos los tipos permitidos.",
+          "audio": "audio/the-sealed-interface-lists-every-allowed-type-a48a04.mp3"
+        },
+        {
+          "en": "The switch is exhaustive, so we don't need a default.",
+          "es": "El switch es exhaustivo, así que no necesitamos un default.",
+          "audio": "audio/the-switch-is-exhaustive-so-we-don-t-need-a-defaul-967c9b.mp3"
+        },
+        {
+          "en": "When we add a new type, the compiler shows us every switch to update.",
+          "es": "Cuando agregamos un tipo nuevo, el compilador nos muestra cada switch a actualizar.",
+          "audio": "audio/when-we-add-a-new-type-the-compiler-shows-us-every-e5457e.mp3"
+        },
+        {
+          "en": "Nobody outside the module can add a new shape.",
+          "es": "Nadie fuera del módulo puede agregar una figura nueva.",
+          "audio": "audio/nobody-outside-the-module-can-add-a-new-shape-09f373.mp3"
+        }
+      ]
+    }
+  ]
+}

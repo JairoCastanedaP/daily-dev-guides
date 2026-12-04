@@ -1,0 +1,63 @@
+{
+  "title": "new Money(amount, currency): el constructor compacto en acción",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "call",
+      "label": "new Money(10, \"usd\")",
+      "sub": "quien llama"
+    },
+    {
+      "id": "compact",
+      "label": "Constructor compacto",
+      "sub": "Money { … }"
+    },
+    {
+      "id": "check",
+      "label": "Validar",
+      "sub": "amount >= 0 ?"
+    },
+    {
+      "id": "normalize",
+      "label": "Normalizar",
+      "sub": "currency.toUpperCase()"
+    },
+    {
+      "id": "fields",
+      "label": "Campos asignados",
+      "sub": "automáticamente, al final"
+    }
+  ],
+  "steps": [
+    {
+      "from": "call",
+      "to": "compact",
+      "label": "llegan los parámetros",
+      "text": "Un constructor compacto no tiene lista de parámetros: los parámetros (amount, currency) están disponibles por nombre."
+    },
+    {
+      "from": "compact",
+      "to": "check",
+      "label": "if (amount < 0) throw …",
+      "text": "Primero valida. new Money(-5, \"USD\") lanzaría IllegalArgumentException aquí, y el objeto nunca existiría."
+    },
+    {
+      "from": "check",
+      "to": "normalize",
+      "label": "currency = currency.toUpperCase();",
+      "text": "Puedes REASIGNAR los parámetros para normalizarlos: \"usd\" pasa a \"USD\". (Aquí no puedes escribir this.currency = ….)"
+    },
+    {
+      "from": "normalize",
+      "to": "fields",
+      "label": "this.amount = amount; …",
+      "text": "Al final, el compilador asigna los campos a partir de los parámetros (quizá modificados). Tú nunca escribes esas líneas."
+    },
+    {
+      "from": "fields",
+      "to": "call",
+      "label": "Money[amount=10, currency=USD]",
+      "text": "Resultado: un objeto válido DESDE SU NACIMIENTO y que nunca puede cambiar. Todo Money del sistema respeta las reglas."
+    }
+  ]
+}

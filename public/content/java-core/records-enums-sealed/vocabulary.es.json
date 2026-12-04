@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "record",
+      "back": "Una clase compacta para datos inmutables",
+      "example": "Point is a record with two components."
+    },
+    {
+      "front": "component",
+      "back": "Uno de los valores declarados en la cabecera de un record",
+      "example": "x and y are the components of Point."
+    },
+    {
+      "front": "accessor",
+      "back": "Un método que devuelve el valor de un componente",
+      "example": "The accessor is p.x(), not getX()."
+    },
+    {
+      "front": "enum",
+      "back": "Un tipo con un conjunto fijo de constantes con nombre",
+      "example": "Size is an enum with three values."
+    },
+    {
+      "front": "constant",
+      "back": "Un valor que nunca cambia",
+      "example": "SMALL is an enum constant."
+    },
+    {
+      "front": "sealed",
+      "back": "Que solo permite un conjunto listado de subtipos",
+      "example": "Shape is a sealed interface."
+    },
+    {
+      "front": "to permit",
+      "back": "Permitir",
+      "example": "The interface permits only three classes."
+    },
+    {
+      "front": "boilerplate",
+      "back": "Código repetitivo que no aporta valor",
+      "example": "Records remove a lot of boilerplate."
+    }
+  ]
+}

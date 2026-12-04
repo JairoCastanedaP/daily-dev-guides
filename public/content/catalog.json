@@ -182,34 +182,55 @@
           "id": "oop",
           "title": "Object-Oriented Programming",
           "summary": "Classes, encapsulation, inheritance and polymorphism.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Programación orientada a objetos",
             "summary": "Clases, encapsulamiento, herencia y polimorfismo."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "interfaces-abstract",
           "title": "Interfaces & Abstract Classes",
           "summary": "Default, static and private methods; when to use each.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Interfaces y clases abstractas",
             "summary": "Métodos default, static y private; cuándo usar cada una."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "records-enums-sealed",
           "title": "Records, Enums & Sealed Classes",
           "summary": "Modern ways to model data and closed hierarchies.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Records, enums y sealed classes",
             "summary": "Formas modernas de modelar datos y jerarquías cerradas."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "exceptions",
@@ -1507,6 +1528,105 @@
       ]
     },
     {
+      "id": "docker",
+      "title": "Docker",
+      "description": "Package and run applications in containers, from your laptop to production.",
+      "es": {
+        "title": "Docker",
+        "description": "Empaqueta y ejecuta aplicaciones en contenedores, desde tu portátil hasta producción."
+      },
+      "topics": [
+        {
+          "id": "containers-vs-vms",
+          "title": "Containers vs. Virtual Machines",
+          "summary": "What a container really is and why it changed deployments.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Contenedores vs. máquinas virtuales",
+            "summary": "Qué es realmente un contenedor y por qué cambió los despliegues."
+          }
+        },
+        {
+          "id": "images-layers",
+          "title": "Images & Layers",
+          "summary": "Images, tags, layers and the build cache.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Imágenes y capas",
+            "summary": "Imágenes, tags, capas y la caché de construcción."
+          }
+        },
+        {
+          "id": "docker",
+          "title": "Dockerfiles for Java",
+          "summary": "Write a Dockerfile for a Spring Boot app, step by step.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Dockerfiles para Java",
+            "summary": "Escribe un Dockerfile para una app Spring Boot, paso a paso."
+          }
+        },
+        {
+          "id": "running-containers",
+          "title": "Running Containers",
+          "summary": "run, ports, environment variables, logs and exec.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Ejecutar contenedores",
+            "summary": "run, puertos, variables de entorno, logs y exec."
+          }
+        },
+        {
+          "id": "volumes-networks",
+          "title": "Volumes & Networks",
+          "summary": "Keep data and connect containers to each other.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Volúmenes y redes",
+            "summary": "Conservar datos y conectar contenedores entre sí."
+          }
+        },
+        {
+          "id": "docker-compose",
+          "title": "Docker Compose",
+          "summary": "Run your app with its database and broker locally.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Docker Compose",
+            "summary": "Corre tu app con su base de datos y broker en local."
+          }
+        },
+        {
+          "id": "optimizing-images",
+          "title": "Optimizing Java Images",
+          "summary": "Multi-stage builds, layered jars, jlink and Buildpacks.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Optimizar imágenes Java",
+            "summary": "Builds multi-stage, jars por capas, jlink y Buildpacks."
+          }
+        },
+        {
+          "id": "registries-security",
+          "title": "Registries & Security",
+          "summary": "Docker Hub, ECR, image scanning and non-root containers.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Registros y seguridad",
+            "summary": "Docker Hub, ECR, escaneo de imágenes y contenedores sin root."
+          }
+        }
+      ]
+    },
+    {
       "id": "devops",
       "title": "DevOps & Tools",
       "description": "Everything between your code and production.",
@@ -1524,28 +1644,6 @@
           "es": {
             "title": "Maven y Gradle",
             "summary": "Ciclo de build, dependencias y plugins."
-          }
-        },
-        {
-          "id": "docker",
-          "title": "Docker",
-          "summary": "Images, containers, layers and Dockerfiles for Java.",
-          "status": "soon",
-          "level": "basic",
-          "es": {
-            "title": "Docker",
-            "summary": "Imágenes, contenedores, capas y Dockerfiles para Java."
-          }
-        },
-        {
-          "id": "docker-compose",
-          "title": "Docker Compose",
-          "summary": "Run your app with its database and broker locally.",
-          "status": "soon",
-          "level": "basic",
-          "es": {
-            "title": "Docker Compose",
-            "summary": "Corre tu app con su base de datos y broker en local."
           }
         },
         {
@@ -1590,6 +1688,127 @@
           "es": {
             "title": "Fundamentos de redes",
             "summary": "DNS, TCP/IP, puertos, TLS y balanceadores."
+          }
+        }
+      ]
+    },
+    {
+      "id": "aws",
+      "title": "AWS",
+      "description": "The core Amazon Web Services a backend developer uses every day.",
+      "es": {
+        "title": "AWS",
+        "description": "Los servicios principales de Amazon Web Services que un desarrollador backend usa a diario."
+      },
+      "topics": [
+        {
+          "id": "cloud-fundamentals",
+          "title": "Cloud & AWS Fundamentals",
+          "summary": "Regions, availability zones, pricing and shared responsibility.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Fundamentos de la nube y AWS",
+            "summary": "Regiones, zonas de disponibilidad, precios y responsabilidad compartida."
+          }
+        },
+        {
+          "id": "iam",
+          "title": "IAM: Users, Roles & Policies",
+          "summary": "Who can do what, and the principle of least privilege.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "IAM: usuarios, roles y políticas",
+            "summary": "Quién puede hacer qué, y el principio de mínimo privilegio."
+          }
+        },
+        {
+          "id": "ec2",
+          "title": "EC2 & Compute",
+          "summary": "Virtual servers, instance types, AMIs and auto scaling.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "EC2 y cómputo",
+            "summary": "Servidores virtuales, tipos de instancia, AMIs y auto scaling."
+          }
+        },
+        {
+          "id": "s3",
+          "title": "S3 Storage",
+          "summary": "Buckets, objects, storage classes and presigned URLs.",
+          "status": "soon",
+          "level": "basic",
+          "es": {
+            "title": "Almacenamiento S3",
+            "summary": "Buckets, objetos, clases de almacenamiento y URLs prefirmadas."
+          }
+        },
+        {
+          "id": "vpc",
+          "title": "VPC & Networking",
+          "summary": "Subnets, security groups, load balancers and Route 53.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "VPC y redes",
+            "summary": "Subredes, security groups, balanceadores y Route 53."
+          }
+        },
+        {
+          "id": "rds-dynamodb",
+          "title": "Databases: RDS & DynamoDB",
+          "summary": "Managed relational databases vs. a key-value store.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Bases de datos: RDS y DynamoDB",
+            "summary": "Bases relacionales gestionadas vs. un almacén llave-valor."
+          }
+        },
+        {
+          "id": "containers-on-aws",
+          "title": "Containers: ECS, Fargate & EKS",
+          "summary": "Run your Docker images on AWS.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Contenedores: ECS, Fargate y EKS",
+            "summary": "Ejecuta tus imágenes Docker en AWS."
+          }
+        },
+        {
+          "id": "serverless",
+          "title": "Serverless: Lambda & API Gateway",
+          "summary": "Functions that run on demand, and when to use them.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "Serverless: Lambda y API Gateway",
+            "summary": "Funciones que corren bajo demanda, y cuándo usarlas."
+          }
+        },
+        {
+          "id": "messaging-aws",
+          "title": "SQS, SNS & EventBridge",
+          "summary": "Queues, topics and events between services.",
+          "status": "soon",
+          "level": "intermediate",
+          "es": {
+            "title": "SQS, SNS y EventBridge",
+            "summary": "Colas, tópicos y eventos entre servicios."
+          }
+        },
+        {
+          "id": "infrastructure-as-code",
+          "title": "Infrastructure as Code & CloudWatch",
+          "summary": "CloudFormation, CDK, logs, metrics and alarms.",
+          "status": "soon",
+          "level": "advanced",
+          "es": {
+            "title": "Infraestructura como código y CloudWatch",
+            "summary": "CloudFormation, CDK, logs, métricas y alarmas."
           }
         }
       ]
