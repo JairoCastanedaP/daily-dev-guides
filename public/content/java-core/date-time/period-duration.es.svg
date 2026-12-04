@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" font-family="Inter, system-ui, sans-serif">
+  <title>En Nueva York la noche en que se adelanta el reloj, sumar un Period de un día mantiene las 12:00 tras solo 23 horas, mientras que sumar una Duration de 24 horas da las 13:00</title>
+  <style>.a { opacity: 0; animation: in .4s ease-out forwards; }
+    .g { transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: grow .7s ease-out forwards; }
+    .m { font-size: 11px; font-family: 'JetBrains Mono', monospace; white-space: pre; }
+    .n { font-size: 12px; font-weight: 800; text-anchor: middle; font-family: 'JetBrains Mono', monospace; }
+    @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes grow { to { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; opacity: 1; } .g { animation: none; transform: none; } }</style>
+  <rect width="680" height="330" rx="16" fill="#151b27"/>
+  <text x="340" y="30" fill="#e4e7ee" font-size="16" font-weight="800" text-anchor="middle">Period (calendario) vs. Duration (tiempo exacto)</text>
+  <text x="340" y="52" class="m" fill="#b9c6ff" text-anchor="middle">ZonedDateTime 2026-03-07T12:00 America/New_York</text>
+  <line x1="90" y1="110" x2="630" y2="110" stroke="#3a4560" stroke-width="2"/><line x1="90" y1="104" x2="90" y2="116" stroke="#56606f"/><text x="90" y="130" fill="#98a1b3" font-size="9.5" text-anchor="middle">7 mar · 12:00</text><line x1="381" y1="104" x2="381" y2="116" stroke="#56606f"/><text x="381" y="130" fill="#98a1b3" font-size="9.5" text-anchor="middle">02:00 → 03:00</text><line x1="568" y1="104" x2="568" y2="116" stroke="#56606f"/><text x="568" y="130" fill="#98a1b3" font-size="9.5" text-anchor="middle">8 mar · 12:00</text><g class="a" style="animation-delay:1s"><rect x="372" y="80" width="17" height="60" fill="#e5534b" fill-opacity=".25"/><text x="381" y="74" fill="#ff9b94" font-size="10" font-weight="700" text-anchor="middle">el reloj se adelanta (horario de verano)</text></g><rect class="g" style="animation-delay:1.6s" x="90" y="160" width="478" height="30" rx="6" fill="#2f7de1" fill-opacity=".35" stroke="#2f7de1"/><text class="a" style="animation-delay:2.2s" x="98" y="180" fill="#fff" font-size="11" font-family="JetBrains Mono, monospace">plus(Period.ofDays(1))</text><text class="a" style="animation-delay:2.4s" x="560" y="180" fill="#fff" font-size="11" font-weight="800" text-anchor="end">→ 12:00 (pasaron 23 h)</text><rect class="g" style="animation-delay:2.8s" x="90" y="210" width="498" height="30" rx="6" fill="#1a9d5b" fill-opacity=".35" stroke="#1a9d5b"/><text class="a" style="animation-delay:3.4s" x="98" y="230" fill="#fff" font-size="11" font-family="JetBrains Mono, monospace">plus(Duration.ofHours(24))</text><text class="a" style="animation-delay:3.6s" x="580" y="230" fill="#fff" font-size="11" font-weight="800" text-anchor="end">→ 13:00</text>
+  <g class="a" style="animation-delay:4s"><rect x="24" y="258" width="300" height="56" rx="10" fill="#1d2433" stroke="#2f7de1"/>
+  <text x="38" y="280" fill="#5aa2ff" font-size="11.5" font-weight="800">Period</text>
+  <text x="38" y="298" fill="#c9d1e3" font-size="10.5">años, meses, días · para fechas</text></g>
+  <g class="a" style="animation-delay:4.2s"><rect x="356" y="258" width="300" height="56" rx="10" fill="#1d2433" stroke="#1a9d5b"/>
+  <text x="370" y="280" fill="#7ee2a8" font-size="11.5" font-weight="800">Duration</text>
+  <text x="370" y="298" fill="#c9d1e3" font-size="10.5">horas, minutos, segundos, nanos · para horas</text></g>
+</svg>

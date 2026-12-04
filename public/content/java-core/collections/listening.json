@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "col-l1",
+      "textId": "col-m1",
+      "questions": [
+        {
+          "q": "How many customers were in the list?",
+          "options": [
+            "One hundred",
+            "Ten thousand",
+            "One million",
+            "Ten"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the key of the map?",
+          "options": [
+            "The name",
+            "The email",
+            "The id",
+            "The cart"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "col-l2",
+      "textId": "col-m2",
+      "questions": [
+        {
+          "q": "What problem did the set have?",
+          "options": [
+            "It was slow",
+            "It had duplicates",
+            "It was empty",
+            "It was immutable"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they convert the class to?",
+          "options": [
+            "An enum",
+            "A record",
+            "An interface",
+            "A map"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "col-l3",
+      "textId": "col-h1",
+      "questions": [
+        {
+          "q": "What did customers lose?",
+          "options": [
+            "Their password",
+            "Their cart",
+            "Their email",
+            "Their discount"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why couldn't the map find the cart?",
+          "options": [
+            "The map was full",
+            "The key's hash code changed",
+            "The cart was deleted",
+            "A network error"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they use as the key now?",
+          "options": [
+            "The email",
+            "The customer id",
+            "The cart",
+            "The name"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

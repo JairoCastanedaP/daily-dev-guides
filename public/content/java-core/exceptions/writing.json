@@ -1,0 +1,114 @@
+{
+  "fix": [
+    {
+      "id": "exc-f1",
+      "wrong": "The method throw an exception.",
+      "correct": [
+        "The method throws an exception."
+      ],
+      "explanation": "'The method' is singular: throws.",
+      "explanationEs": "'The method' es singular: throws.",
+      "sub": 0
+    },
+    {
+      "id": "exc-f2",
+      "wrong": "We catches the exception.",
+      "correct": [
+        "We catch the exception."
+      ],
+      "explanation": "With 'we', no -s: catch.",
+      "explanationEs": "Con 'we', sin -s: catch.",
+      "sub": 0
+    },
+    {
+      "id": "exc-f3",
+      "wrong": "The real cause is in the bottom of the trace.",
+      "correct": [
+        "The real cause is at the bottom of the trace."
+      ],
+      "explanation": "We say 'at the bottom'.",
+      "explanationEs": "Se dice 'at the bottom'.",
+      "sub": 1
+    },
+    {
+      "id": "exc-f4",
+      "wrong": "Please don't swallow the exception; at least log.",
+      "correct": [
+        "Please don't swallow the exception; at least log it."
+      ],
+      "explanation": "'Log' needs an object here: log it.",
+      "explanationEs": "'Log' necesita un objeto aquí: log it.",
+      "sub": 2
+    },
+    {
+      "id": "exc-f5",
+      "wrong": "We should to catch the specific exception.",
+      "correct": [
+        "We should catch the specific exception."
+      ],
+      "explanation": "After 'should', use the verb without 'to'.",
+      "explanationEs": "Después de 'should' el verbo va sin 'to'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "exc-g1",
+      "title": "Review an empty catch",
+      "titleEs": "Revisa un catch vacío",
+      "sub": 2,
+      "situation": "In a pull request you find: `try { sendInvoice(order); } catch (Exception e) { }`. Write a review comment that explains the risk and suggests a better way.",
+      "situationEs": "En un pull request encuentras: `try { sendInvoice(order); } catch (Exception e) { }`. Escribe un comentario de revisión que explique el riesgo y sugiera una mejor forma.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain the hidden failure",
+          "labelEs": "Explica la falla oculta",
+          "keywords": [
+            "hide",
+            "hidden",
+            "silent",
+            "nobody will know",
+            "swallow"
+          ]
+        },
+        {
+          "label": "Suggest logging",
+          "labelEs": "Sugiere registrar en el log",
+          "keywords": [
+            "log"
+          ]
+        },
+        {
+          "label": "Suggest a specific exception",
+          "labelEs": "Sugiere una excepción específica",
+          "keywords": [
+            "specific",
+            "instead of exception"
+          ]
+        },
+        {
+          "label": "Suggest rethrowing or handling",
+          "labelEs": "Sugiere relanzar o manejar",
+          "keywords": [
+            "rethrow",
+            "throw",
+            "retry",
+            "mark"
+          ]
+        },
+        {
+          "label": "Be polite",
+          "labelEs": "Sé cortés",
+          "keywords": [
+            "could",
+            "let's",
+            "suggest",
+            "thanks"
+          ]
+        }
+      ],
+      "model": "Thanks for the change! One concern: this catch block is empty, so if sending the invoice fails, the error is swallowed and nobody will know. The order will look fine, but the customer won't get the invoice.\n\nCould we catch the specific exception the mail client throws instead of Exception, log it with the order id, and either rethrow it or mark the invoice as failed so it can be retried? That way we keep the original cause and we can see the problem in the logs."
+    }
+  ]
+}

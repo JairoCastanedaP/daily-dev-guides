@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "exception",
+      "back": "Un evento que interrumpe el flujo normal de un programa",
+      "example": "The method throws an exception if the file is missing."
+    },
+    {
+      "front": "to throw",
+      "back": "Señalar que ocurrió un error",
+      "example": "validate throws an IllegalArgumentException."
+    },
+    {
+      "front": "to catch",
+      "back": "Manejar una excepción en un bloque catch",
+      "example": "We catch the exception and show a message."
+    },
+    {
+      "front": "checked exception",
+      "back": "Una excepción que el compilador te obliga a manejar o declarar",
+      "example": "IOException is a checked exception."
+    },
+    {
+      "front": "stack trace",
+      "back": "La lista de llamadas a métodos que llevaron a una excepción",
+      "example": "Read the stack trace from the top."
+    },
+    {
+      "front": "to propagate",
+      "back": "Pasar una excepción hacia quien llamó",
+      "example": "The exception propagates to main."
+    },
+    {
+      "front": "resource",
+      "back": "Algo que debe cerrarse después de usarlo, como un archivo",
+      "example": "try-with-resources closes the resource."
+    },
+    {
+      "front": "to swallow",
+      "back": "Atrapar una excepción e ignorarla",
+      "example": "Don't swallow exceptions."
+    }
+  ]
+}

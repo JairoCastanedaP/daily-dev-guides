@@ -7,13 +7,15 @@
         1
       ],
       "en": "A class is like a blueprint, and objects are the things you build from it. Every car object has a color and a speed, but each one has its own values. When one car accelerates, the others don't change.",
-      "es": "Una clase es como un plano, y los objetos son las cosas que construyes a partir de él. Cada objeto carro tiene un color y una velocidad, pero cada uno tiene sus propios valores. Cuando un carro acelera, los demás no cambian."
+      "es": "Una clase es como un plano, y los objetos son las cosas que construyes a partir de él. Cada objeto carro tiene un color y una velocidad, pero cada uno tiene sus propios valores. Cuando un carro acelera, los demás no cambian.",
+      "audio": "audio/a-class-is-like-a-blueprint-and-objects-are-the-th-305a3e.mp3"
     },
     {
       "id": "oop-m2",
       "sub": 1,
       "en": "The variable is declared as an animal, but the object is a dog. The compiler only lets you call methods that animal has. But when the program runs, Java calls the dog's version of speak. That's polymorphism.",
-      "es": "La variable está declarada como animal, pero el objeto es un perro. El compilador solo te deja llamar los métodos que tiene animal. Pero cuando el programa corre, Java llama la versión de speak del perro. Eso es polimorfismo."
+      "es": "La variable está declarada como animal, pero el objeto es un perro. El compilador solo te deja llamar los métodos que tiene animal. Pero cuando el programa corre, Java llama la versión de speak del perro. Eso es polimorfismo.",
+      "audio": "audio/the-variable-is-declared-as-an-animal-but-the-obje-20832a.mp3"
     }
   ],
   "hard": [
@@ -26,7 +28,8 @@
       "title": "When inheritance went too far",
       "titleEs": "Cuando la herencia fue demasiado lejos",
       "en": "In one of my first projects, we loved inheritance. We had a base class for every report, then a base class for financial reports, then one for monthly financial reports, and so on. Some classes were six levels deep.\n\nAt first, it felt elegant, because we reused a lot of code. But every change in a parent class broke something in a child class we had forgotten about. To understand one report, you had to open six files and remember which methods were overridden where.\n\nWe slowly moved to composition. Instead of extending a base class, each report receives small objects that do one thing: one formats dates, one calculates totals, one exports to PDF. Now a change in the PDF exporter can't break the totals. We still use inheritance, but only when the child really is a special kind of the parent, not just to reuse code.",
-      "es": "En uno de mis primeros proyectos, nos encantaba la herencia. Teníamos una clase base para cada reporte, luego una clase base para reportes financieros, luego una para reportes financieros mensuales, y así sucesivamente. Algunas clases tenían seis niveles de profundidad.\n\nAl principio parecía elegante, porque reutilizábamos mucho código. Pero cada cambio en una clase padre rompía algo en una clase hija que habíamos olvidado. Para entender un reporte, tenías que abrir seis archivos y recordar qué métodos estaban sobrescritos y dónde.\n\nPoco a poco pasamos a la composición. En lugar de extender una clase base, cada reporte recibe objetos pequeños que hacen una sola cosa: uno formatea fechas, otro calcula totales, otro exporta a PDF. Ahora un cambio en el exportador de PDF no puede romper los totales. Todavía usamos herencia, pero solo cuando el hijo realmente es un tipo especial del padre, no solo para reutilizar código."
+      "es": "En uno de mis primeros proyectos, nos encantaba la herencia. Teníamos una clase base para cada reporte, luego una clase base para reportes financieros, luego una para reportes financieros mensuales, y así sucesivamente. Algunas clases tenían seis niveles de profundidad.\n\nAl principio parecía elegante, porque reutilizábamos mucho código. Pero cada cambio en una clase padre rompía algo en una clase hija que habíamos olvidado. Para entender un reporte, tenías que abrir seis archivos y recordar qué métodos estaban sobrescritos y dónde.\n\nPoco a poco pasamos a la composición. En lugar de extender una clase base, cada reporte recibe objetos pequeños que hacen una sola cosa: uno formatea fechas, otro calcula totales, otro exporta a PDF. Ahora un cambio en el exportador de PDF no puede romper los totales. Todavía usamos herencia, pero solo cuando el hijo realmente es un tipo especial del padre, no solo para reutilizar código.",
+      "audio": "audio/in-one-of-my-first-projects-we-loved-inheritance-w-9cf8c0.mp3"
     }
   ]
 }

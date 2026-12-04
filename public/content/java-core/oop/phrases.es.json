@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "The Order class has three fields and two methods.",
-          "es": "La clase Order tiene tres campos y dos métodos."
+          "es": "La clase Order tiene tres campos y dos métodos.",
+          "audio": "audio/the-order-class-has-three-fields-and-two-methods-4c8273.mp3"
         },
         {
           "en": "The fields are private, so other classes use the getters.",
-          "es": "Los campos son privados, así que otras clases usan los getters."
+          "es": "Los campos son privados, así que otras clases usan los getters.",
+          "audio": "audio/the-fields-are-private-so-other-classes-use-the-ge-975228.mp3"
         },
         {
           "en": "Each object has its own state.",
-          "es": "Cada objeto tiene su propio estado."
+          "es": "Cada objeto tiene su propio estado.",
+          "audio": "audio/each-object-has-its-own-state-901495.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "Dog extends Animal and overrides the speak method.",
-          "es": "Dog extiende Animal y sobrescribe el método speak."
+          "es": "Dog extiende Animal y sobrescribe el método speak.",
+          "audio": "audio/dog-extends-animal-and-overrides-the-speak-method-27482e.mp3"
         },
         {
           "en": "The reference type decides which methods you can call.",
-          "es": "El tipo de la referencia decide qué métodos puedes llamar."
+          "es": "El tipo de la referencia decide qué métodos puedes llamar.",
+          "audio": "audio/the-reference-type-decides-which-methods-you-can-c-c29f6e.mp3"
         },
         {
           "en": "At runtime, the object decides which version runs.",
-          "es": "En ejecución, el objeto decide qué versión corre."
+          "es": "En ejecución, el objeto decide qué versión corre.",
+          "audio": "audio/at-runtime-the-object-decides-which-version-runs-e6640d.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "I'd prefer composition over inheritance here.",
-          "es": "Aquí preferiría composición en lugar de herencia."
+          "es": "Aquí preferiría composición en lugar de herencia.",
+          "audio": "audio/i-d-prefer-composition-over-inheritance-here-4db9c5.mp3"
         },
         {
           "en": "This class has too many responsibilities.",
-          "es": "Esta clase tiene demasiadas responsabilidades."
+          "es": "Esta clase tiene demasiadas responsabilidades.",
+          "audio": "audio/this-class-has-too-many-responsibilities-dbc55f.mp3"
         },
         {
           "en": "Let's make the field private and add a method instead.",
-          "es": "Hagamos el campo privado y agreguemos un método en su lugar."
+          "es": "Hagamos el campo privado y agreguemos un método en su lugar.",
+          "audio": "audio/let-s-make-the-field-private-and-add-a-method-inst-176ee8.mp3"
         },
         {
           "en": "We shouldn't expose the internal list.",
-          "es": "No deberíamos exponer la lista interna."
+          "es": "No deberíamos exponer la lista interna.",
+          "audio": "audio/we-shouldn-t-expose-the-internal-list-05fbc7.mp3"
         }
       ]
     }

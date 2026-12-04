@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "stm-l1",
+      "textId": "str-m1x",
+      "questions": [
+        {
+          "q": "What does the report keep?",
+          "options": [
+            "All orders",
+            "Only the paid orders",
+            "Only new customers",
+            "Cancelled orders"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How are the orders grouped?",
+          "options": [
+            "By date",
+            "By country",
+            "By price",
+            "By customer"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "stm-l2",
+      "textId": "str-m2x",
+      "questions": [
+        {
+          "q": "What did the method return before?",
+          "options": [
+            "An optional",
+            "null",
+            "An exception",
+            "A list"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the caller have to do now?",
+          "options": [
+            "Nothing",
+            "Decide what to do when the user is missing",
+            "Retry",
+            "Restart"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "stm-l3",
+      "textId": "str-h1x",
+      "questions": [
+        {
+          "q": "Which query ran on every request?",
+          "options": [
+            "Loading products",
+            "Loading the default shipping options",
+            "Loading users",
+            "Saving orders"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did it run every time?",
+          "options": [
+            "A missing index",
+            "or else always evaluates its argument",
+            "A cache bug",
+            "A loop"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the fix?",
+          "options": [
+            "A new index",
+            "Using or else get with a lambda",
+            "More servers",
+            "Removing the default"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

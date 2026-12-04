@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "col-m1",
+      "sub": 0,
+      "en": "To find customers by email, we used to loop through a list of ten thousand customers every time. We changed it to a map, where the email is the key. Now each lookup is almost instant, no matter how many customers we have.",
+      "es": "Para encontrar clientes por correo, antes recorríamos una lista de diez mil clientes cada vez. La cambiamos por un mapa, donde el correo es la llave. Ahora cada búsqueda es casi instantánea, sin importar cuántos clientes tengamos.",
+      "audio": "audio/to-find-customers-by-email-we-used-to-loop-through-a210de.mp3"
+    },
+    {
+      "id": "col-m2",
+      "sub": 2,
+      "en": "Our set of products had duplicates. The product class overrode equals, but not hash code, so two equal products went to different buckets. We converted it to a record, which generates both methods correctly.",
+      "es": "Nuestro set de productos tenía duplicados. La clase producto sobrescribía equals, pero no hash code, así que dos productos iguales iban a cubetas distintas. La convertimos en un record, que genera ambos métodos correctamente.",
+      "audio": "audio/our-set-of-products-had-duplicates-the-product-cla-159513.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "col-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The key that changed",
+      "titleEs": "La llave que cambió",
+      "en": "We had a cache of shopping carts in a hash map. The key was a customer object, and the value was the cart. Sometimes, customers lost their cart in the middle of a purchase, even though it was still in the map.\n\nIt took us a while to understand. The customer's hash code depended on the email. When a customer updated their email during checkout, the object inside the map changed, so its hash code changed too. The map kept the entry in the old bucket, but every new lookup went to a different bucket and found nothing.\n\nWe fixed it by using the customer id, an immutable long, as the key instead of the whole object. We also wrote a rule in our team guide: map keys and set elements must be immutable, or at least the fields used in equals and hash code must never change. Records make that easy.",
+      "es": "Teníamos una caché de carritos de compra en un hash map. La llave era un objeto cliente, y el valor era el carrito. A veces, los clientes perdían su carrito en medio de una compra, aunque seguía en el mapa.\n\nNos tomó un tiempo entenderlo. El hash code del cliente dependía del correo. Cuando un cliente actualizaba su correo durante el checkout, el objeto dentro del mapa cambiaba, así que su hash code también cambiaba. El mapa mantenía la entrada en la cubeta vieja, pero cada nueva búsqueda iba a otra cubeta y no encontraba nada.\n\nLo arreglamos usando el id del cliente, un long inmutable, como llave en lugar del objeto completo. También escribimos una regla en la guía del equipo: las llaves de los mapas y los elementos de los sets deben ser inmutables, o al menos los campos usados en equals y hash code nunca deben cambiar. Los records lo hacen fácil.",
+      "audio": "audio/we-had-a-cache-of-shopping-carts-in-a-hash-map-the-d816ef.mp3"
+    }
+  ]
+}

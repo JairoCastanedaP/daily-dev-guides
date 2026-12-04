@@ -1,0 +1,131 @@
+{
+  "title": "API de fecha y hora",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "2026-01-31",
+        "2026-02-01",
+        "2026-02-28",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "Los objetos de java.time son INMUTABLES: plusDays devuelve una fecha nueva que aquí se ignora. Escribe date = date.plusDays(1).",
+      "code": "LocalDate date = LocalDate.of(2026, 1, 31);\ndate.plusDays(1);\nSystem.out.println(date);"
+    },
+    {
+      "id": 2,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "2026-02-28",
+        "2026-03-03",
+        "2026-03-01",
+        "DateTimeException"
+      ],
+      "answer": 0,
+      "explanation": "plusMonths conserva el día si es posible; febrero de 2026 no tiene día 31, así que se ajusta al último día válido.",
+      "code": "System.out.println(LocalDate.of(2026, 1, 31).plusMonths(1));"
+    },
+    {
+      "id": 3,
+      "question": "¿Qué pasa?",
+      "options": [
+        "DateTimeException en ejecución",
+        "Imprime 2026-03-02",
+        "No compila",
+        "Imprime 2026-02-28"
+      ],
+      "answer": 0,
+      "explanation": "of() valida los valores: el 30 de febrero no existe. Los meses son 1-12 (no 0-11 como en el viejo Calendar).",
+      "code": "LocalDate.of(2026, 2, 30);"
+    },
+    {
+      "id": 4,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "P2M",
+        "P1Y2M",
+        "P1Y",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "ofYears y ofMonths son métodos ESTÁTICOS: encadenarlos solo conserva el último. Usa Period.of(1, 2, 0) → P1Y2M.",
+      "code": "Period p = Period.ofYears(1).ofMonths(2);\nSystem.out.println(p);"
+    },
+    {
+      "id": 5,
+      "question": "¿Qué imprime Duration.ofMinutes(90)?",
+      "options": [
+        "PT1H30M",
+        "PT90M",
+        "P90M",
+        "1:30"
+      ],
+      "answer": 0,
+      "explanation": "El toString de Duration usa ISO-8601: PT significa 'periodo de tiempo', normalizado a horas, minutos y segundos."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué pasa?",
+      "options": [
+        "UnsupportedTemporalTypeException",
+        "Suma 3 horas",
+        "No compila",
+        "No cambia nada"
+      ],
+      "answer": 0,
+      "explanation": "Un LocalDate no tiene hora, así que no puede sumar horas. Compila (plus recibe un TemporalUnit) pero falla en ejecución.",
+      "code": "LocalDate.now().plus(3, ChronoUnit.HOURS);"
+    },
+    {
+      "id": 7,
+      "question": "¿Qué tipo deberías usar para guardar cuándo ocurrió un pago?",
+      "options": [
+        "Instant",
+        "LocalDateTime",
+        "LocalDate",
+        "String"
+      ],
+      "answer": 0,
+      "explanation": "Un Instant es un punto exacto en la línea de tiempo UTC, independiente de dónde estén el servidor o el usuario. Convierte a una zona solo para mostrarlo."
+    },
+    {
+      "id": 8,
+      "question": "¿Cuántos días hay entre estas fechas?",
+      "options": [
+        "30",
+        "31",
+        "29",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "ChronoUnit.DAYS.between(inicio, fin) cuenta desde inicio (incluido) hasta fin (excluido). Period.between daría P30D.",
+      "code": "ChronoUnit.DAYS.between(LocalDate.of(2026, 4, 1), LocalDate.of(2026, 5, 1))"
+    },
+    {
+      "id": 9,
+      "question": "¿Qué está mal en el patrón \"dd/mm/yyyy\"?",
+      "options": [
+        "mm significa minutos; el mes es MM",
+        "Nada",
+        "yyyy debería ser YY",
+        "dd debería ser DD"
+      ],
+      "answer": 0,
+      "explanation": "Con un LocalDate incluso lanza UnsupportedTemporalTypeException (no hay minutos). DD es el día del año, otra trampa clásica."
+    },
+    {
+      "id": 10,
+      "question": "En Nueva York el reloj pasa de 02:00 a 03:00 el 2026-03-08. ¿Qué es  ZonedDateTime.of(2026-03-08 02:30, New_York) ?",
+      "options": [
+        "03:30-04:00 (se adelanta por el hueco)",
+        "02:30-05:00",
+        "DateTimeException",
+        "01:30-05:00"
+      ],
+      "answer": 0,
+      "explanation": "Las 02:30 no existen ese día (están en el hueco del horario de verano), así que Java la adelanta lo que dura el hueco."
+    }
+  ]
+}

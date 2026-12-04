@@ -1,0 +1,63 @@
+{
+  "title": "Una reunión a las 9:00 en Nueva York: ¿qué hora es en otros lugares?",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "local",
+      "label": "LocalDateTime",
+      "sub": "2026-03-10T09:00"
+    },
+    {
+      "id": "ny",
+      "label": "ZonedDateTime",
+      "sub": "09:00-04:00[America/New_York]"
+    },
+    {
+      "id": "instant",
+      "label": "Instant",
+      "sub": "2026-03-10T13:00:00Z"
+    },
+    {
+      "id": "bog",
+      "label": "Bogotá",
+      "sub": "08:00-05:00[America/Bogota]"
+    },
+    {
+      "id": "mad",
+      "label": "Madrid",
+      "sub": "14:00+01:00[Europe/Madrid]"
+    }
+  ],
+  "steps": [
+    {
+      "from": "local",
+      "to": "ny",
+      "label": ".atZone(ZoneId.of(\"America/New_York\"))",
+      "text": "Un LocalDateTime es solo \"9:00 del 10 de marzo\": no es un momento real hasta que dices DÓNDE. atZone le pone la zona; Nueva York ya está en horario de verano (-04:00)."
+    },
+    {
+      "from": "ny",
+      "to": "instant",
+      "label": ".toInstant()",
+      "text": "Ahora es un punto preciso en la línea de tiempo global: 13:00 UTC. Esto es lo que guardas en una base de datos o envías entre sistemas."
+    },
+    {
+      "from": "instant",
+      "to": "bog",
+      "label": ".atZone(America/Bogota)",
+      "text": "El MISMO instante visto desde Bogotá (-05:00, sin horario de verano): 08:00."
+    },
+    {
+      "from": "instant",
+      "to": "mad",
+      "label": ".atZone(Europe/Madrid)",
+      "text": "Y desde Madrid (+01:00 hasta su propio cambio a finales de marzo): 14:00. Un momento, tres relojes de pared."
+    },
+    {
+      "from": "ny",
+      "to": "bog",
+      "label": "withZoneSameInstant(…)",
+      "text": "Atajo: ny.withZoneSameInstant(bogota) mantiene el instante y cambia el reloj. withZoneSameLocal mantendría las 09:00 y cambiaría el instante: ¡otra reunión!"
+    }
+  ]
+}

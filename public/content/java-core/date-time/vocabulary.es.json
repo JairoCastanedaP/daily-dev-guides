@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "time zone",
+      "back": "Una región que usa las mismas reglas de hora local",
+      "example": "Bogotá and Lima are in the same time zone."
+    },
+    {
+      "front": "offset",
+      "back": "La diferencia con UTC, como -05:00",
+      "example": "New York has an offset of -04:00 in summer."
+    },
+    {
+      "front": "daylight saving time",
+      "back": "Adelantar los relojes en verano",
+      "example": "Daylight saving time skips one hour in March."
+    },
+    {
+      "front": "instant",
+      "back": "Un punto exacto en la línea de tiempo universal",
+      "example": "We store the payment time as an instant."
+    },
+    {
+      "front": "period",
+      "back": "Una cantidad de tiempo en años, meses y días",
+      "example": "The warranty period is two years."
+    },
+    {
+      "front": "duration",
+      "back": "Una cantidad exacta de tiempo en horas, minutos y segundos",
+      "example": "The call had a duration of ninety minutes."
+    },
+    {
+      "front": "to format",
+      "back": "Convertir un valor en texto con un patrón",
+      "example": "We format the date as day, month and year."
+    },
+    {
+      "front": "to parse",
+      "back": "Leer texto y convertirlo en un valor",
+      "example": "We parse the date the user typed."
+    }
+  ]
+}

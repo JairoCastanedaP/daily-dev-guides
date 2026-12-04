@@ -1,0 +1,35 @@
+{
+  "medium": [
+    {
+      "id": "exc-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "When the quantity is negative, the validate method throws an illegal argument exception. The service doesn't catch it, so it propagates to the controller, where the error handler turns it into a clear message for the user.",
+      "es": "Cuando la cantidad es negativa, el método validate lanza una illegal argument exception. El servicio no la atrapa, así que se propaga al controlador, donde el manejador de errores la convierte en un mensaje claro para el usuario.",
+      "audio": "audio/when-the-quantity-is-negative-the-validate-method-35efe8.mp3"
+    },
+    {
+      "id": "exc-m2",
+      "sub": 2,
+      "en": "This code opens a connection and a statement, but if an exception happens, they are never closed. After a few hours, the pool runs out of connections. Let's use try with resources, so they're always closed, even when something fails.",
+      "es": "Este código abre una conexión y un statement, pero si ocurre una excepción, nunca se cierran. Después de unas horas, el pool se queda sin conexiones. Usemos try with resources, así siempre se cierran, incluso cuando algo falla.",
+      "audio": "audio/this-code-opens-a-connection-and-a-statement-but-i-e616ee.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "exc-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The empty catch block",
+      "titleEs": "El bloque catch vacío",
+      "en": "For two weeks, some customers said their invoices never arrived. There were no errors in the logs, and every test passed. It looked like the emails simply disappeared.\n\nWe finally found an empty catch block in the code that generated the PDF. When the template had a special character, the library threw an exception. Somebody had caught it and done nothing, probably to make a test pass. The method returned normally, so the rest of the system thought the invoice had been sent.\n\nWe replaced the empty block with proper handling: we log the exception with the invoice number, keep the original exception as the cause, and mark the invoice as failed so it can be retried. We also added a rule to our code review checklist: an empty catch block always needs a comment that explains why it's safe. Since then, we've found two more of them.",
+      "es": "Durante dos semanas, algunos clientes dijeron que sus facturas nunca llegaban. No había errores en los logs y todas las pruebas pasaban. Parecía que los correos simplemente desaparecían.\n\nFinalmente encontramos un bloque catch vacío en el código que generaba el PDF. Cuando la plantilla tenía un carácter especial, la librería lanzaba una excepción. Alguien la había atrapado y no había hecho nada, probablemente para que pasara una prueba. El método terminaba normalmente, así que el resto del sistema pensaba que la factura se había enviado.\n\nReemplazamos el bloque vacío con un manejo adecuado: registramos la excepción con el número de factura, conservamos la excepción original como causa y marcamos la factura como fallida para poder reintentarla. También agregamos una regla a nuestra lista de code review: un bloque catch vacío siempre necesita un comentario que explique por qué es seguro. Desde entonces, hemos encontrado dos más.",
+      "audio": "audio/for-two-weeks-some-customers-said-their-invoices-n-d40383.mp3"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "fix": [
+    {
+      "id": "dt-f1",
+      "wrong": "The invoice is due in the fifteenth of every month.",
+      "correct": [
+        "The invoice is due on the fifteenth of every month."
+      ],
+      "explanation": "Use 'on' with dates.",
+      "explanationEs": "Se usa 'on' con fechas.",
+      "sub": 0
+    },
+    {
+      "id": "dt-f2",
+      "wrong": "The meeting is at nine in the morning, New York hour.",
+      "correct": [
+        "The meeting is at nine in the morning, New York time."
+      ],
+      "explanation": "We say 'New York time', not 'hour'.",
+      "explanationEs": "Se dice 'New York time', no 'hour'.",
+      "sub": 0
+    },
+    {
+      "id": "dt-f3",
+      "wrong": "These objects are immutable, so plus days return a new date.",
+      "correct": [
+        "These objects are immutable, so plus days returns a new date."
+      ],
+      "explanation": "'plus days' is one method (singular): returns.",
+      "explanationEs": "'plus days' es un método (singular): returns.",
+      "sub": 1
+    },
+    {
+      "id": "dt-f4",
+      "wrong": "The job run twice when the clocks changed.",
+      "correct": [
+        "The job ran twice when the clocks changed."
+      ],
+      "explanation": "Past event: ran.",
+      "explanationEs": "Evento pasado: ran.",
+      "sub": 2
+    },
+    {
+      "id": "dt-f5",
+      "wrong": "Capital M is the month; lowercase m are the minutes.",
+      "correct": [
+        "Capital M is the month; lowercase m is the minutes."
+      ],
+      "explanation": "'Lowercase m' is singular: is.",
+      "explanationEs": "'Lowercase m' es singular: is.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "dt-g1",
+      "title": "Explain a time zone bug",
+      "titleEs": "Explica un bug de zona horaria",
+      "sub": 2,
+      "situation": "Users in Bogotá see their orders with the wrong date when they order late at night: the server saves LocalDateTime.now() and runs in UTC. Write a short explanation of the bug and the fix for your team.",
+      "situationEs": "Los usuarios en Bogotá ven sus órdenes con la fecha equivocada cuando compran tarde en la noche: el servidor guarda LocalDateTime.now() y corre en UTC. Escribe una explicación corta del bug y la solución para tu equipo.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain the server zone",
+          "labelEs": "Explica la zona del servidor",
+          "keywords": [
+            "utc",
+            "server"
+          ]
+        },
+        {
+          "label": "Explain LocalDateTime has no zone",
+          "labelEs": "Explica que LocalDateTime no tiene zona",
+          "keywords": [
+            "no zone",
+            "without a zone",
+            "localdatetime"
+          ]
+        },
+        {
+          "label": "Propose Instant",
+          "labelEs": "Propone Instant",
+          "keywords": [
+            "instant"
+          ]
+        },
+        {
+          "label": "Convert to the user's zone",
+          "labelEs": "Convierte a la zona del usuario",
+          "keywords": [
+            "user",
+            "bogota",
+            "display",
+            "show"
+          ]
+        },
+        {
+          "label": "Mention a test",
+          "labelEs": "Menciona una prueba",
+          "keywords": [
+            "test"
+          ]
+        }
+      ],
+      "model": "Here's what's happening: the server runs in UTC, and we save LocalDateTime.now(), which has no zone. When a user in Bogotá orders at 9 p.m., it's already 2 a.m. of the next day in UTC, so the order is saved with tomorrow's date.\n\nThe fix: store the moment as an Instant, which is an exact point in time, and convert it to the user's zone (America/Bogota) only when we display it. I'll also add a test with an order placed late at night to make sure the date is right."
+    }
+  ]
+}

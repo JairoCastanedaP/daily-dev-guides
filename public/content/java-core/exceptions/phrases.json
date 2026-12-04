@@ -1,0 +1,70 @@
+{
+  "title": "Talking about errors",
+  "groups": [
+    {
+      "title": "Describing exceptions",
+      "phrases": [
+        {
+          "en": "The method throws an exception when the quantity is negative.",
+          "es": "El método lanza una excepción cuando la cantidad es negativa.",
+          "audio": "audio/the-method-throws-an-exception-when-the-quantity-i-5f0c9d.mp3"
+        },
+        {
+          "en": "We catch the exception and return a clear message.",
+          "es": "Atrapamos la excepción y devolvemos un mensaje claro.",
+          "audio": "audio/we-catch-the-exception-and-return-a-clear-message-c2ab3f.mp3"
+        },
+        {
+          "en": "IOException is checked, so we have to handle it or declare it.",
+          "es": "IOException es checked, así que tenemos que manejarla o declararla.",
+          "audio": "audio/ioexception-is-checked-so-we-have-to-handle-it-or-f3f03e.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Reading a stack trace",
+      "phrases": [
+        {
+          "en": "The stack trace shows a null pointer exception on line forty-two.",
+          "es": "El stack trace muestra una null pointer exception en la línea cuarenta y dos.",
+          "audio": "audio/the-stack-trace-shows-a-null-pointer-exception-on-131200.mp3"
+        },
+        {
+          "en": "The real cause is at the bottom of the trace.",
+          "es": "La causa real está al final del trace.",
+          "audio": "audio/the-real-cause-is-at-the-bottom-of-the-trace-ebc32c.mp3"
+        },
+        {
+          "en": "The exception propagates up to the controller.",
+          "es": "La excepción se propaga hasta el controlador.",
+          "audio": "audio/the-exception-propagates-up-to-the-controller-2ba407.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Code review comments",
+      "phrases": [
+        {
+          "en": "Please don't swallow the exception; at least log it.",
+          "es": "Por favor no te tragues la excepción; al menos regístrala en el log.",
+          "audio": "audio/please-don-t-swallow-the-exception-at-least-log-it-056ecc.mp3"
+        },
+        {
+          "en": "Let's use try with resources so the connection is always closed.",
+          "es": "Usemos try with resources para que la conexión siempre se cierre.",
+          "audio": "audio/let-s-use-try-with-resources-so-the-connection-is-b15cad.mp3"
+        },
+        {
+          "en": "We should catch the specific exception, not Exception.",
+          "es": "Deberíamos atrapar la excepción específica, no Exception.",
+          "audio": "audio/we-should-catch-the-specific-exception-not-excepti-1e0e21.mp3"
+        },
+        {
+          "en": "Let's keep the original exception as the cause.",
+          "es": "Conservemos la excepción original como causa.",
+          "audio": "audio/let-s-keep-the-original-exception-as-the-cause-5d9b5d.mp3"
+        }
+      ]
+    }
+  ]
+}

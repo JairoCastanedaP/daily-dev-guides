@@ -1,0 +1,63 @@
+{
+  "title": "Predicate<String> isEmpty = s -> s.isEmpty(); — ¿cómo lo entiende Java?",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "code",
+      "label": "s -> s.isEmpty()",
+      "sub": "la lambda"
+    },
+    {
+      "id": "target",
+      "label": "Predicate<String>",
+      "sub": "el tipo DESTINO"
+    },
+    {
+      "id": "sam",
+      "label": "boolean test(String t)",
+      "sub": "su único método abstracto"
+    },
+    {
+      "id": "check",
+      "label": "Verificación",
+      "sub": "s es String; devuelve boolean"
+    },
+    {
+      "id": "call",
+      "label": "isEmpty.test(\"\")",
+      "sub": "ejecuta el cuerpo → true"
+    }
+  ],
+  "steps": [
+    {
+      "from": "code",
+      "to": "target",
+      "label": "¿qué tipo?",
+      "text": "Una lambda no tiene tipo propio. El compilador mira hacia dónde va: el tipo DESTINO (la variable, el parámetro o el tipo de retorno)."
+    },
+    {
+      "from": "target",
+      "to": "sam",
+      "label": "busca el único método",
+      "text": "El destino debe ser una interfaz FUNCIONAL: exactamente un método abstracto. Para Predicate<String> es boolean test(String t)."
+    },
+    {
+      "from": "sam",
+      "to": "check",
+      "label": "empareja las formas",
+      "text": "Un parámetro → s se infiere como String. El cuerpo s.isEmpty() devuelve un boolean, como exige test(). ✅ Compila."
+    },
+    {
+      "from": "check",
+      "to": "call",
+      "label": "llama al método de la interfaz",
+      "text": "Para EJECUTAR la lambda, llamas al método de la interfaz: isEmpty.test(\"\") ejecuta el cuerpo y devuelve true."
+    },
+    {
+      "from": "call",
+      "to": "code",
+      "label": "variables capturadas: efectivamente final",
+      "text": "Si el cuerpo usa una variable local de afuera (int min = 3; s -> s.length() > min), esa variable nunca debe cambiar: debe ser efectivamente final."
+    }
+  ]
+}

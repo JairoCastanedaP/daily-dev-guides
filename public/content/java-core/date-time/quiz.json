@@ -1,0 +1,131 @@
+{
+  "title": "Date & Time API",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does this print?",
+      "options": [
+        "2026-01-31",
+        "2026-02-01",
+        "2026-02-28",
+        "It doesn't compile"
+      ],
+      "answer": 0,
+      "explanation": "java.time objects are IMMUTABLE: plusDays returns a new date that is ignored here. Write date = date.plusDays(1).",
+      "code": "LocalDate date = LocalDate.of(2026, 1, 31);\ndate.plusDays(1);\nSystem.out.println(date);"
+    },
+    {
+      "id": 2,
+      "question": "What does this print?",
+      "options": [
+        "2026-02-28",
+        "2026-03-03",
+        "2026-03-01",
+        "DateTimeException"
+      ],
+      "answer": 0,
+      "explanation": "plusMonths keeps the day if possible; February 2026 has no 31st, so it adjusts to the last valid day.",
+      "code": "System.out.println(LocalDate.of(2026, 1, 31).plusMonths(1));"
+    },
+    {
+      "id": 3,
+      "question": "What happens?",
+      "options": [
+        "DateTimeException at runtime",
+        "It prints 2026-03-02",
+        "It doesn't compile",
+        "It prints 2026-02-28"
+      ],
+      "answer": 0,
+      "explanation": "of() validates the values: February 30 doesn't exist. Months are 1-12 (not 0-11 like the old Calendar).",
+      "code": "LocalDate.of(2026, 2, 30);"
+    },
+    {
+      "id": 4,
+      "question": "What does this print?",
+      "options": [
+        "P2M",
+        "P1Y2M",
+        "P1Y",
+        "It doesn't compile"
+      ],
+      "answer": 0,
+      "explanation": "ofYears and ofMonths are STATIC methods: chaining them only keeps the last one. Use Period.of(1, 2, 0) → P1Y2M.",
+      "code": "Period p = Period.ofYears(1).ofMonths(2);\nSystem.out.println(p);"
+    },
+    {
+      "id": 5,
+      "question": "What does Duration.ofMinutes(90) print?",
+      "options": [
+        "PT1H30M",
+        "PT90M",
+        "P90M",
+        "1:30"
+      ],
+      "answer": 0,
+      "explanation": "Duration's toString uses ISO-8601: PT means 'period of time', normalized to hours, minutes and seconds."
+    },
+    {
+      "id": 6,
+      "question": "What happens?",
+      "options": [
+        "UnsupportedTemporalTypeException",
+        "It adds 3 hours",
+        "It doesn't compile",
+        "Nothing changes"
+      ],
+      "answer": 0,
+      "explanation": "A LocalDate has no time, so it can't add hours. It compiles (plus takes a TemporalUnit) but fails at runtime.",
+      "code": "LocalDate.now().plus(3, ChronoUnit.HOURS);"
+    },
+    {
+      "id": 7,
+      "question": "Which type should you use to store when a payment happened?",
+      "options": [
+        "Instant",
+        "LocalDateTime",
+        "LocalDate",
+        "String"
+      ],
+      "answer": 0,
+      "explanation": "An Instant is an exact point on the UTC timeline, independent of where the server or the user is. Convert to a zone only to display it."
+    },
+    {
+      "id": 8,
+      "question": "How many days are between these dates?",
+      "options": [
+        "30",
+        "31",
+        "29",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "ChronoUnit.DAYS.between(start, end) counts from start (included) to end (excluded). Period.between would give P30D.",
+      "code": "ChronoUnit.DAYS.between(LocalDate.of(2026, 4, 1), LocalDate.of(2026, 5, 1))"
+    },
+    {
+      "id": 9,
+      "question": "What is wrong with the pattern \"dd/mm/yyyy\"?",
+      "options": [
+        "mm means minutes; the month is MM",
+        "Nothing",
+        "yyyy should be YY",
+        "dd should be DD"
+      ],
+      "answer": 0,
+      "explanation": "For a LocalDate it even throws UnsupportedTemporalTypeException (no minutes). DD is day-of-year, another classic trap."
+    },
+    {
+      "id": 10,
+      "question": "In New York the clocks go from 02:00 to 03:00 on 2026-03-08. What is  ZonedDateTime.of(2026-03-08 02:30, New_York) ?",
+      "options": [
+        "03:30-04:00 (moved forward by the gap)",
+        "02:30-05:00",
+        "DateTimeException",
+        "01:30-05:00"
+      ],
+      "answer": 0,
+      "explanation": "02:30 doesn't exist that day (it's in the DST gap), so Java moves it forward by the length of the gap."
+    }
+  ]
+}

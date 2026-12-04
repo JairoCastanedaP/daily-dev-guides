@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de streams",
+  "groups": [
+    {
+      "title": "Describir un pipeline",
+      "phrases": [
+        {
+          "en": "First we filter the paid orders, then we map them to invoices.",
+          "es": "Primero filtramos las órdenes pagadas, luego las mapeamos a facturas.",
+          "audio": "audio/first-we-filter-the-paid-orders-then-we-map-them-t-aa0614.mp3"
+        },
+        {
+          "en": "Finally, we collect the results into a list.",
+          "es": "Finalmente, recolectamos los resultados en una lista.",
+          "audio": "audio/finally-we-collect-the-results-into-a-list-ced65f.mp3"
+        },
+        {
+          "en": "We group the orders by status and count them.",
+          "es": "Agrupamos las órdenes por estado y las contamos.",
+          "audio": "audio/we-group-the-orders-by-status-and-count-them-c289f9.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Cómo se comportan los streams",
+      "phrases": [
+        {
+          "en": "Nothing happens until the terminal operation runs.",
+          "es": "No pasa nada hasta que corre la operación terminal.",
+          "audio": "audio/nothing-happens-until-the-terminal-operation-runs-b2b7a6.mp3"
+        },
+        {
+          "en": "A stream can only be used once.",
+          "es": "Un stream solo se puede usar una vez.",
+          "audio": "audio/a-stream-can-only-be-used-once-60354e.mp3"
+        },
+        {
+          "en": "findFirst stops as soon as it finds an element.",
+          "es": "findFirst se detiene en cuanto encuentra un elemento.",
+          "audio": "audio/findfirst-stops-as-soon-as-it-finds-an-element-6b9a65.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Optional",
+      "phrases": [
+        {
+          "en": "The method returns an optional, because the user may not exist.",
+          "es": "El método devuelve un optional, porque el usuario puede no existir.",
+          "audio": "audio/the-method-returns-an-optional-because-the-user-ma-c52b02.mp3"
+        },
+        {
+          "en": "Let's use or else throw instead of get.",
+          "es": "Usemos or else throw en lugar de get.",
+          "audio": "audio/let-s-use-or-else-throw-instead-of-get-9db2de.mp3"
+        },
+        {
+          "en": "We shouldn't use optional for fields or parameters.",
+          "es": "No deberíamos usar optional para campos o parámetros.",
+          "audio": "audio/we-shouldn-t-use-optional-for-fields-or-parameters-56fd81.mp3"
+        },
+        {
+          "en": "If the value is missing, we return a default.",
+          "es": "Si falta el valor, devolvemos un valor por defecto.",
+          "audio": "audio/if-the-value-is-missing-we-return-a-default-6c35e0.mp3"
+        }
+      ]
+    }
+  ]
+}

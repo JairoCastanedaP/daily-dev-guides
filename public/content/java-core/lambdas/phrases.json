@@ -1,0 +1,70 @@
+{
+  "title": "Talking about lambdas",
+  "groups": [
+    {
+      "title": "Explaining lambdas",
+      "phrases": [
+        {
+          "en": "A lambda is a short way to pass behavior to a method.",
+          "es": "Una lambda es una forma corta de pasarle comportamiento a un método.",
+          "audio": "audio/a-lambda-is-a-short-way-to-pass-behavior-to-a-meth-542c6b.mp3"
+        },
+        {
+          "en": "This predicate checks if the order is paid.",
+          "es": "Este predicado verifica si la orden está pagada.",
+          "audio": "audio/this-predicate-checks-if-the-order-is-paid-a02449.mp3"
+        },
+        {
+          "en": "The compiler infers the type from the context.",
+          "es": "El compilador infiere el tipo a partir del contexto.",
+          "audio": "audio/the-compiler-infers-the-type-from-the-context-0737c5.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Reviewing lambda code",
+      "phrases": [
+        {
+          "en": "We can replace this lambda with a method reference.",
+          "es": "Podemos reemplazar esta lambda con una referencia a método.",
+          "audio": "audio/we-can-replace-this-lambda-with-a-method-reference-023f23.mp3"
+        },
+        {
+          "en": "This lambda is too long; let's extract it into a method.",
+          "es": "Esta lambda es demasiado larga; extraigámosla a un método.",
+          "audio": "audio/this-lambda-is-too-long-let-s-extract-it-into-a-me-434f74.mp3"
+        },
+        {
+          "en": "The variable must be effectively final to use it inside the lambda.",
+          "es": "La variable debe ser efectivamente final para usarla dentro de la lambda.",
+          "audio": "audio/the-variable-must-be-effectively-final-to-use-it-i-5b4425.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Combining functions",
+      "phrases": [
+        {
+          "en": "We combine the two predicates with and.",
+          "es": "Combinamos los dos predicados con and.",
+          "audio": "audio/we-combine-the-two-predicates-with-and-c8a2e2.mp3"
+        },
+        {
+          "en": "andThen applies the second function to the result of the first.",
+          "es": "andThen aplica la segunda función al resultado de la primera.",
+          "audio": "audio/andthen-applies-the-second-function-to-the-result-98aadf.mp3"
+        },
+        {
+          "en": "The supplier creates the object only when we need it.",
+          "es": "El supplier crea el objeto solo cuando lo necesitamos.",
+          "audio": "audio/the-supplier-creates-the-object-only-when-we-need-cebdcf.mp3"
+        },
+        {
+          "en": "Let's pass the comparator as a parameter.",
+          "es": "Pasemos el comparador como parámetro.",
+          "audio": "audio/let-s-pass-the-comparator-as-a-parameter-c9a92e.mp3"
+        }
+      ]
+    }
+  ]
+}

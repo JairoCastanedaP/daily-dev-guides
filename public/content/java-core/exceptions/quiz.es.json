@@ -1,0 +1,131 @@
+{
+  "title": "Excepciones",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "ACD",
+        "ABCD",
+        "ACDE",
+        "AD"
+      ],
+      "answer": 0,
+      "explanation": "A, luego la división lanza ArithmeticException (B se salta), catch imprime C, finally imprime D.",
+      "code": "try {\n    System.out.print(\"A\");\n    int x = 1 / 0;\n    System.out.print(\"B\");\n} catch (ArithmeticException e) {\n    System.out.print(\"C\");\n} finally {\n    System.out.print(\"D\");\n}"
+    },
+    {
+      "id": 2,
+      "question": "¿Qué excepción es CHECKED?",
+      "options": [
+        "IOException",
+        "NullPointerException",
+        "IllegalArgumentException",
+        "ArithmeticException"
+      ],
+      "answer": 0,
+      "explanation": "Las otras tres extienden RuntimeException, así que son unchecked."
+    },
+    {
+      "id": 3,
+      "question": "¿Por qué no compila esto?",
+      "options": [
+        "El catch de Exception va antes del IOException, más específico: inalcanzable",
+        "No se puede atrapar IOException",
+        "No hay finally",
+        "Sí compila"
+      ],
+      "answer": 0,
+      "explanation": "Los bloques catch deben ir del más específico al más general.",
+      "code": "try {\n    readFile();\n} catch (Exception e) {\n    …\n} catch (IOException e) {\n    …\n}"
+    },
+    {
+      "id": 4,
+      "question": "¿Qué devuelve este método?",
+      "options": [
+        "2",
+        "1",
+        "No compila",
+        "Excepción"
+      ],
+      "answer": 0,
+      "explanation": "finally corre después de evaluar la expresión del return, y un return dentro de finally lo REEMPLAZA. (No lo hagas en código real.)",
+      "code": "static int test() {\n    try {\n        return 1;\n    } finally {\n        return 2;\n    }\n}"
+    },
+    {
+      "id": 5,
+      "question": "¿Por qué no compila esto?",
+      "options": [
+        "FileNotFoundException es subclase de IOException: no pueden compartir un multi-catch",
+        "El multi-catch no existe",
+        "e debe ser final",
+        "Sí compila"
+      ],
+      "answer": 0,
+      "explanation": "En un multi-catch (A | B), los tipos no pueden estar relacionados por herencia. Además, e es implícitamente final ahí.",
+      "code": "try { … }\ncatch (FileNotFoundException | IOException e) { … }"
+    },
+    {
+      "id": 6,
+      "question": "¿En qué orden se cierran A y B?",
+      "options": [
+        "B, luego A",
+        "A, luego B",
+        "Solo B",
+        "No se cierran si hay una excepción"
+      ],
+      "answer": 0,
+      "explanation": "try-with-resources cierra en orden inverso al de declaración, antes de catch y finally.",
+      "code": "try (var a = new Res(\"A\"); var b = new Res(\"B\")) {\n    …\n}"
+    },
+    {
+      "id": 7,
+      "question": "Un método sobrescribe  void read() throws IOException. ¿Qué declaración NO está permitida?",
+      "options": [
+        "void read() throws Exception",
+        "void read()",
+        "void read() throws FileNotFoundException",
+        "void read() throws RuntimeException"
+      ],
+      "answer": 0,
+      "explanation": "Una sobrescritura puede lanzar menos excepciones CHECKED o más específicas, nunca más amplias. Las unchecked siempre se permiten."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué pasa cuando se llama este método?",
+      "options": [
+        "StackOverflowError",
+        "OutOfMemoryError",
+        "Devuelve 0",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "La recursión infinita llena la pila de llamadas. Es un Error: no deberías atraparlo, deberías arreglar el código.",
+      "code": "static int count(int n) {\n    return count(n + 1);\n}"
+    },
+    {
+      "id": 9,
+      "question": "¿Qué debe implementar un recurso en try-with-resources?",
+      "options": [
+        "AutoCloseable (o Closeable)",
+        "Serializable",
+        "Runnable",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "Closeable extiende AutoCloseable. También puedes usar una variable efectivamente final declarada antes: try (conn) { … }."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es la mejor forma de crear una excepción propia para 'orden no encontrada'?",
+      "options": [
+        "class OrderNotFoundException extends RuntimeException, con un constructor con mensaje",
+        "class OrderNotFoundException extends Error",
+        "class OrderNotFoundException extends Throwable",
+        "Devolver null en su lugar"
+      ],
+      "answer": 0,
+      "explanation": "Las excepciones de negocio suelen extender RuntimeException (o Exception si quien llama debe manejarlas). Nunca extiendas Error ni Throwable directamente."
+    }
+  ]
+}

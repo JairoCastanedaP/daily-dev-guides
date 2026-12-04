@@ -1,0 +1,63 @@
+{
+  "title": "Why equals AND hashCode must be overridden together",
+  "nodes": [
+    {
+      "id": "code",
+      "label": "set.add(p)",
+      "sub": "new Point(1, 2)"
+    },
+    {
+      "id": "hash",
+      "label": "hashCode()",
+      "sub": "→ which bucket"
+    },
+    {
+      "id": "eq",
+      "label": "equals()",
+      "sub": "→ same element?"
+    },
+    {
+      "id": "set",
+      "label": "HashSet",
+      "sub": "buckets"
+    }
+  ],
+  "steps": [
+    {
+      "from": "code",
+      "to": "hash",
+      "label": "add Point(1, 2)",
+      "text": "First add: the set asks the object for its hashCode to pick a bucket."
+    },
+    {
+      "from": "hash",
+      "to": "set",
+      "label": "bucket 3: empty → stored",
+      "text": "The bucket is empty, so the point is stored. size() = 1."
+    },
+    {
+      "from": "code",
+      "to": "hash",
+      "label": "add ANOTHER Point(1, 2)",
+      "text": "Second add with an equal point (a different object). If hashCode is overridden correctly, it gives the SAME bucket…"
+    },
+    {
+      "from": "hash",
+      "to": "eq",
+      "label": "bucket 3: compare",
+      "text": "…and equals() confirms they're equal, so it's NOT added again. size() stays 1. ✅"
+    },
+    {
+      "from": "eq",
+      "to": "set",
+      "label": "⚠ without hashCode: bucket 6",
+      "text": "But if you override ONLY equals, Object's hashCode gives each object a different number: another bucket, equals is never called, and the set has a DUPLICATE. size() = 2. 💥"
+    },
+    {
+      "from": "set",
+      "to": "code",
+      "label": "records do it for you",
+      "text": "The contract: equal objects MUST have equal hash codes. Records generate both correctly; for classes, generate them from the same fields."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "dt-m1",
+      "sub": [
+        0,
+        2
+      ],
+      "en": "We store every timestamp as an instant in UTC. The server can be anywhere, and users can be in different countries, but the instant is always the same. We only convert it to the user's time zone when we show it on the screen.",
+      "es": "Guardamos todos los timestamps como un instant en UTC. El servidor puede estar en cualquier lugar y los usuarios en distintos países, pero el instant siempre es el mismo. Solo lo convertimos a la zona horaria del usuario cuando lo mostramos en pantalla.",
+      "audio": "audio/we-store-every-timestamp-as-an-instant-in-utc-the-1818c9.mp3"
+    },
+    {
+      "id": "dt-m2",
+      "sub": 1,
+      "en": "Remember that local date is immutable. If you call plus days and don't use the result, the original date doesn't change. Always assign the result to a variable, or return it directly.",
+      "es": "Recuerda que local date es inmutable. Si llamas a plus days y no usas el resultado, la fecha original no cambia. Asigna siempre el resultado a una variable, o devuélvelo directamente.",
+      "audio": "audio/remember-that-local-date-is-immutable-if-you-call-d88cac.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "dt-h1",
+      "sub": 2,
+      "title": "The interest that was charged twice",
+      "titleEs": "El interés que se cobró dos veces",
+      "en": "One November morning, several customers complained that they had been charged interest twice. It only happened once a year, so nobody remembered the last time.\n\nThe nightly job that calculated interest was scheduled at one thirty in the morning, local time, in a country that changes its clocks in the autumn. That night, the clocks went back from two to one, so one thirty happened twice. The scheduler used a local date time without a zone, and it ran the job both times.\n\nWe fixed it in two ways. First, the job now runs on a schedule in UTC, which never jumps or repeats. Second, the job records which day it already processed, so even if it runs again, it doesn't charge anybody twice. Since then, every scheduled task in our team uses UTC, and we test our date logic around daylight saving changes.",
+      "es": "Una mañana de noviembre, varios clientes se quejaron de que les habían cobrado intereses dos veces. Solo pasaba una vez al año, así que nadie recordaba la última vez.\n\nEl job nocturno que calculaba los intereses estaba programado a la una y media de la mañana, hora local, en un país que cambia la hora en otoño. Esa noche, los relojes retrocedieron de las dos a la una, así que la una y media ocurrió dos veces. El programador de tareas usaba un local date time sin zona, y ejecutó el job ambas veces.\n\nLo arreglamos de dos formas. Primero, el job ahora corre con un horario en UTC, que nunca salta ni se repite. Segundo, el job registra qué día ya procesó, así que aunque corra de nuevo, no le cobra dos veces a nadie. Desde entonces, cada tarea programada de nuestro equipo usa UTC, y probamos nuestra lógica de fechas alrededor de los cambios de horario de verano.",
+      "audio": "audio/one-november-morning-several-customers-complained-19caf1.mp3"
+    }
+  ]
+}

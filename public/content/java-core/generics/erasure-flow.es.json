@@ -1,0 +1,63 @@
+{
+  "title": "Qué le pasa a List<String> cuando compilas",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "src",
+      "label": "List<String> names",
+      "sub": "tu código fuente"
+    },
+    {
+      "id": "check",
+      "label": "Verificación de tipos",
+      "sub": "javac"
+    },
+    {
+      "id": "erase",
+      "label": "Borrado de tipos",
+      "sub": "<String> desaparece"
+    },
+    {
+      "id": "byte",
+      "label": "Bytecode",
+      "sub": "List + casts"
+    },
+    {
+      "id": "run",
+      "label": "Ejecución",
+      "sub": "sin info genérica"
+    }
+  ],
+  "steps": [
+    {
+      "from": "src",
+      "to": "check",
+      "label": "names.add(42) ❌",
+      "text": "El compilador usa el argumento de tipo para revisar cada llamada: agregar 42 a una List<String> se rechaza AQUÍ."
+    },
+    {
+      "from": "check",
+      "to": "erase",
+      "label": "T → Object (o su límite)",
+      "text": "Luego los parámetros de tipo se BORRAN: T se vuelve Object, y <T extends Number> se vuelve Number."
+    },
+    {
+      "from": "erase",
+      "to": "byte",
+      "label": "se insertan casts",
+      "text": "El compilador inserta los casts que antes escribías a mano: String s = (String) names.get(0). Siempre son seguros, porque las verificaciones ya pasaron."
+    },
+    {
+      "from": "byte",
+      "to": "run",
+      "label": "List<String> == List<Integer>",
+      "text": "En ejecución solo hay ArrayList: names.getClass() == numbers.getClass() es true. Los genéricos existen solo para el compilador."
+    },
+    {
+      "from": "run",
+      "to": "src",
+      "label": "consecuencias",
+      "text": "Por eso NO puedes: new T(), new T[10], instanceof List<String>, usar primitivos (List<int>), ni sobrecargar m(List<String>) y m(List<Integer>)."
+    }
+  ]
+}

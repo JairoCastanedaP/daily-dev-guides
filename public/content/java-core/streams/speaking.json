@@ -1,0 +1,35 @@
+{
+  "medium": [
+    {
+      "id": "str-m1x",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "This report takes all the orders of the month, keeps only the paid ones, groups them by country and adds up the totals. With a stream, it's five lines that read like the business rule. And because streams are lazy, nothing runs until we collect the result.",
+      "es": "Este reporte toma todas las órdenes del mes, conserva solo las pagadas, las agrupa por país y suma los totales. Con un stream, son cinco líneas que se leen como la regla de negocio. Y como los streams son perezosos, nada corre hasta que recolectamos el resultado.",
+      "audio": "audio/this-report-takes-all-the-orders-of-the-month-keep-d1facc.mp3"
+    },
+    {
+      "id": "str-m2x",
+      "sub": 2,
+      "en": "The find user method used to return null when the user didn't exist, and we had null pointer exceptions everywhere. Now it returns an optional, so the caller has to decide what to do when the user is missing.",
+      "es": "El método find user antes devolvía null cuando el usuario no existía, y teníamos null pointer exceptions por todas partes. Ahora devuelve un optional, así que quien llama tiene que decidir qué hacer cuando falta el usuario.",
+      "audio": "audio/the-find-user-method-used-to-return-null-when-the-383e3c.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "str-h1x",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The default that went to the database",
+      "titleEs": "El valor por defecto que iba a la base de datos",
+      "en": "Our product page was slower than expected, and the database showed a strange query running on every request: the one that loads the default shipping options.\n\nThe code looked fine at first. It took the user's saved shipping option from an optional, and if it was missing, it used the default. But it was written with or else, and the argument was a method call that loaded the default from the database. With or else, the argument is always evaluated, even when the optional has a value. So we were running that query for every user, including the ninety percent who had their own option.\n\nThe fix was one word: or else get, with a lambda. Now the default is loaded only when it's really needed. The query count dropped by ninety percent, and the page became noticeably faster. It was a good lesson about how lazy and eager evaluation can affect performance.",
+      "es": "Nuestra página de producto era más lenta de lo esperado, y la base de datos mostraba una consulta extraña que corría en cada petición: la que carga las opciones de envío por defecto.\n\nAl principio el código parecía correcto. Tomaba la opción de envío guardada del usuario de un optional, y si faltaba, usaba la de por defecto. Pero estaba escrito con or else, y el argumento era una llamada a un método que cargaba el valor por defecto de la base de datos. Con or else, el argumento siempre se evalúa, incluso cuando el optional tiene un valor. Así que ejecutábamos esa consulta para cada usuario, incluido el noventa por ciento que tenía su propia opción.\n\nEl arreglo fue una palabra: or else get, con una lambda. Ahora el valor por defecto se carga solo cuando realmente se necesita. El número de consultas bajó un noventa por ciento, y la página se volvió notablemente más rápida. Fue una buena lección sobre cómo la evaluación perezosa y la anticipada pueden afectar el rendimiento.",
+      "audio": "audio/our-product-page-was-slower-than-expected-and-the-9c132e.mp3"
+    }
+  ]
+}

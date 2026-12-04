@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "generic",
+      "back": "Escrito una vez para funcionar con muchos tipos",
+      "example": "List is a generic interface."
+    },
+    {
+      "front": "type parameter",
+      "back": "Un marcador de lugar para un tipo, como T",
+      "example": "T is the type parameter of Box."
+    },
+    {
+      "front": "type argument",
+      "back": "El tipo real que pasas, como String",
+      "example": "String is the type argument in Box<String>."
+    },
+    {
+      "front": "bound",
+      "back": "Un límite sobre qué tipos se permiten",
+      "example": "The bound extends Number allows only numbers."
+    },
+    {
+      "front": "wildcard",
+      "back": "Un signo de interrogación que significa un tipo desconocido",
+      "example": "List<?> uses a wildcard."
+    },
+    {
+      "front": "type safety",
+      "back": "Los errores de tipos los atrapa el compilador",
+      "example": "Generics give us type safety."
+    },
+    {
+      "front": "to infer",
+      "back": "Deducir algo a partir del contexto",
+      "example": "The compiler infers the type with the diamond."
+    },
+    {
+      "front": "erasure",
+      "back": "Eliminar los tipos genéricos después de compilar",
+      "example": "Because of erasure, you cannot create new T()."
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "title": "Exceptions",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does this print?",
+      "options": [
+        "ACD",
+        "ABCD",
+        "ACDE",
+        "AD"
+      ],
+      "answer": 0,
+      "explanation": "A, then the division throws ArithmeticException (B is skipped), catch prints C, and finally prints D.",
+      "code": "try {\n    System.out.print(\"A\");\n    int x = 1 / 0;\n    System.out.print(\"B\");\n} catch (ArithmeticException e) {\n    System.out.print(\"C\");\n} finally {\n    System.out.print(\"D\");\n}"
+    },
+    {
+      "id": 2,
+      "question": "Which exception is CHECKED?",
+      "options": [
+        "IOException",
+        "NullPointerException",
+        "IllegalArgumentException",
+        "ArithmeticException"
+      ],
+      "answer": 0,
+      "explanation": "The other three extend RuntimeException, so they're unchecked."
+    },
+    {
+      "id": 3,
+      "question": "Why doesn't this compile?",
+      "options": [
+        "The catch for Exception comes before the more specific IOException: unreachable",
+        "You can't catch IOException",
+        "There's no finally",
+        "It compiles"
+      ],
+      "answer": 0,
+      "explanation": "Catch blocks must go from the most specific to the most general.",
+      "code": "try {\n    readFile();\n} catch (Exception e) {\n    …\n} catch (IOException e) {\n    …\n}"
+    },
+    {
+      "id": 4,
+      "question": "What does this method return?",
+      "options": [
+        "2",
+        "1",
+        "It doesn't compile",
+        "Exception"
+      ],
+      "answer": 0,
+      "explanation": "finally runs after the return expression is evaluated, and a return inside finally OVERRIDES it. (Don't do this in real code.)",
+      "code": "static int test() {\n    try {\n        return 1;\n    } finally {\n        return 2;\n    }\n}"
+    },
+    {
+      "id": 5,
+      "question": "Why doesn't this compile?",
+      "options": [
+        "FileNotFoundException is a subclass of IOException: they can't share a multi-catch",
+        "Multi-catch doesn't exist",
+        "e must be final",
+        "It compiles"
+      ],
+      "answer": 0,
+      "explanation": "In a multi-catch (A | B), the types can't be related by inheritance. Also, e is implicitly final there.",
+      "code": "try { … }\ncatch (FileNotFoundException | IOException e) { … }"
+    },
+    {
+      "id": 6,
+      "question": "In what order are A and B closed?",
+      "options": [
+        "B, then A",
+        "A, then B",
+        "Only B",
+        "They aren't closed if there's an exception"
+      ],
+      "answer": 0,
+      "explanation": "try-with-resources closes in reverse order of declaration, before catch and finally.",
+      "code": "try (var a = new Res(\"A\"); var b = new Res(\"B\")) {\n    …\n}"
+    },
+    {
+      "id": 7,
+      "question": "A method overrides  void read() throws IOException. Which declaration is NOT allowed?",
+      "options": [
+        "void read() throws Exception",
+        "void read()",
+        "void read() throws FileNotFoundException",
+        "void read() throws RuntimeException"
+      ],
+      "answer": 0,
+      "explanation": "An override can throw fewer or narrower CHECKED exceptions, never broader ones. Unchecked exceptions are always allowed."
+    },
+    {
+      "id": 8,
+      "question": "What happens when this method is called?",
+      "options": [
+        "StackOverflowError",
+        "OutOfMemoryError",
+        "It returns 0",
+        "It doesn't compile"
+      ],
+      "answer": 0,
+      "explanation": "Infinite recursion fills the call stack. It's an Error: you shouldn't catch it, you should fix the code.",
+      "code": "static int count(int n) {\n    return count(n + 1);\n}"
+    },
+    {
+      "id": 9,
+      "question": "What must a resource in try-with-resources implement?",
+      "options": [
+        "AutoCloseable (or Closeable)",
+        "Serializable",
+        "Runnable",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Closeable extends AutoCloseable. You can also use an effectively final variable declared before: try (conn) { … }."
+    },
+    {
+      "id": 10,
+      "question": "What is the best way to create a custom exception for 'order not found'?",
+      "options": [
+        "class OrderNotFoundException extends RuntimeException, with a message constructor",
+        "class OrderNotFoundException extends Error",
+        "class OrderNotFoundException extends Throwable",
+        "Return null instead"
+      ],
+      "answer": 0,
+      "explanation": "Business exceptions usually extend RuntimeException (or Exception if callers must handle them). Never extend Error or Throwable directly."
+    }
+  ]
+}

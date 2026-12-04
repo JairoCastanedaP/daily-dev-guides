@@ -1,0 +1,63 @@
+{
+  "title": "A 9:00 meeting in New York: what time is it elsewhere?",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "local",
+      "label": "LocalDateTime",
+      "sub": "2026-03-10T09:00"
+    },
+    {
+      "id": "ny",
+      "label": "ZonedDateTime",
+      "sub": "09:00-04:00[America/New_York]"
+    },
+    {
+      "id": "instant",
+      "label": "Instant",
+      "sub": "2026-03-10T13:00:00Z"
+    },
+    {
+      "id": "bog",
+      "label": "Bogotá",
+      "sub": "08:00-05:00[America/Bogota]"
+    },
+    {
+      "id": "mad",
+      "label": "Madrid",
+      "sub": "14:00+01:00[Europe/Madrid]"
+    }
+  ],
+  "steps": [
+    {
+      "from": "local",
+      "to": "ny",
+      "label": ".atZone(ZoneId.of(\"America/New_York\"))",
+      "text": "A LocalDateTime is just \"9:00 on March 10\": it's not a real moment until you say WHERE. atZone attaches the zone; New York is already on summer time (-04:00)."
+    },
+    {
+      "from": "ny",
+      "to": "instant",
+      "label": ".toInstant()",
+      "text": "Now it's a precise point on the global timeline: 13:00 UTC. This is what you store in a database or send between systems."
+    },
+    {
+      "from": "instant",
+      "to": "bog",
+      "label": ".atZone(America/Bogota)",
+      "text": "The SAME instant seen from Bogotá (-05:00, no daylight saving): 08:00."
+    },
+    {
+      "from": "instant",
+      "to": "mad",
+      "label": ".atZone(Europe/Madrid)",
+      "text": "And from Madrid (+01:00 until its own change at the end of March): 14:00. One moment, three wall clocks."
+    },
+    {
+      "from": "ny",
+      "to": "bog",
+      "label": "withZoneSameInstant(…)",
+      "text": "Shortcut: ny.withZoneSameInstant(bogota) keeps the instant and changes the clock. withZoneSameLocal would keep 09:00 and change the instant: a different meeting!"
+    }
+  ]
+}

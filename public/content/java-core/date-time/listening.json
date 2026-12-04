@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "dt-l1",
+      "textId": "dt-m1",
+      "questions": [
+        {
+          "q": "How do they store every timestamp?",
+          "options": [
+            "As a string",
+            "As an instant in UTC",
+            "As a local date",
+            "In the user's zone"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When do they convert to the user's zone?",
+          "options": [
+            "When they save it",
+            "When they show it on the screen",
+            "Never",
+            "Every night"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dt-l2",
+      "textId": "dt-m2",
+      "questions": [
+        {
+          "q": "What happens if you don't use the result of plus days?",
+          "options": [
+            "An error",
+            "The original date doesn't change",
+            "The date is deleted",
+            "It adds two days"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What should you always do?",
+          "options": [
+            "Use a string",
+            "Assign the result to a variable",
+            "Use the old Date class",
+            "Call it twice"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dt-l3",
+      "textId": "dt-h1",
+      "questions": [
+        {
+          "q": "What did customers complain about?",
+          "options": [
+            "Wrong prices",
+            "Interest charged twice",
+            "Late deliveries",
+            "Missing invoices"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did the job run twice?",
+          "options": [
+            "A bug in the database",
+            "One thirty happened twice when the clocks went back",
+            "Two servers",
+            "A manual mistake"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What schedule does the job use now?",
+          "options": [
+            "Local time",
+            "UTC",
+            "New York time",
+            "No schedule"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

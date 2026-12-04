@@ -1,0 +1,70 @@
+{
+  "title": "Talking about generics",
+  "groups": [
+    {
+      "title": "Explaining generics",
+      "phrases": [
+        {
+          "en": "Generics let the compiler check the types for us.",
+          "es": "Los genéricos permiten que el compilador revise los tipos por nosotros.",
+          "audio": "audio/generics-let-the-compiler-check-the-types-for-us-ce60c4.mp3"
+        },
+        {
+          "en": "This list can only hold strings.",
+          "es": "Esta lista solo puede guardar strings.",
+          "audio": "audio/this-list-can-only-hold-strings-d871ee.mp3"
+        },
+        {
+          "en": "We don't need to cast the result anymore.",
+          "es": "Ya no necesitamos hacer cast del resultado.",
+          "audio": "audio/we-don-t-need-to-cast-the-result-anymore-3b0270.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Designing generic code",
+      "phrases": [
+        {
+          "en": "Let's make the repository generic, so it works for every entity.",
+          "es": "Hagamos el repositorio genérico, para que funcione con cada entidad.",
+          "audio": "audio/let-s-make-the-repository-generic-so-it-works-for-a7dae8.mp3"
+        },
+        {
+          "en": "The type parameter must be comparable.",
+          "es": "El parámetro de tipo debe ser comparable.",
+          "audio": "audio/the-type-parameter-must-be-comparable-db1430.mp3"
+        },
+        {
+          "en": "This method only reads from the list, so it should use extends.",
+          "es": "Este método solo lee de la lista, así que debería usar extends.",
+          "audio": "audio/this-method-only-reads-from-the-list-so-it-should-eb9a66.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Compiler messages",
+      "phrases": [
+        {
+          "en": "A list of integers is not a list of numbers.",
+          "es": "Una lista de integers no es una lista de numbers.",
+          "audio": "audio/a-list-of-integers-is-not-a-list-of-numbers-312afa.mp3"
+        },
+        {
+          "en": "We can't create a new instance of T because of type erasure.",
+          "es": "No podemos crear una nueva instancia de T por el borrado de tipos.",
+          "audio": "audio/we-can-t-create-a-new-instance-of-t-because-of-typ-9c5890.mp3"
+        },
+        {
+          "en": "Please don't use raw types; they hide errors until runtime.",
+          "es": "Por favor no uses tipos raw; ocultan los errores hasta la ejecución.",
+          "audio": "audio/please-don-t-use-raw-types-they-hide-errors-until-7f7983.mp3"
+        },
+        {
+          "en": "The two methods clash after erasure.",
+          "es": "Los dos métodos chocan después del borrado.",
+          "audio": "audio/the-two-methods-clash-after-erasure-b28671.mp3"
+        }
+      ]
+    }
+  ]
+}

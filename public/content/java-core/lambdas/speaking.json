@@ -1,0 +1,35 @@
+{
+  "medium": [
+    {
+      "id": "lam-m1",
+      "sub": 0,
+      "en": "Before Java 8, sorting a list by price needed an anonymous class with six lines of code. Now we write a lambda that compares the two prices, or even shorter, a comparator built with a method reference. The logic is the same, but it's much easier to read.",
+      "es": "Antes de Java 8, ordenar una lista por precio necesitaba una clase anónima con seis líneas de código. Ahora escribimos una lambda que compara los dos precios, o aún más corto, un comparador construido con una referencia a método. La lógica es la misma, pero es mucho más fácil de leer.",
+      "audio": "audio/before-java-8-sorting-a-list-by-price-needed-an-an-057577.mp3"
+    },
+    {
+      "id": "lam-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "Our discount rules are predicates. One checks if the customer is new, another checks if the cart is bigger than a hundred dollars. We combine them with and or or, so adding a new rule doesn't change the existing code.",
+      "es": "Nuestras reglas de descuento son predicados. Uno verifica si el cliente es nuevo, otro si el carrito supera los cien dólares. Los combinamos con and u or, así agregar una regla nueva no cambia el código existente.",
+      "audio": "audio/our-discount-rules-are-predicates-one-checks-if-th-791f71.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "lam-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The lambda that was a whole program",
+      "titleEs": "La lambda que era un programa entero",
+      "en": "When our team discovered lambdas, we started using them everywhere. At some point, a stream in the order service had a lambda of more than forty lines inside a map call. It validated the order, calculated taxes, called another service and logged the result.\n\nNobody could test it, because a lambda has no name, and the stack traces only said lambda dollar zero. When it failed, it took hours to find out which part had broken.\n\nWe agreed on a simple rule: a lambda should fit on one or two lines. If it needs more, we extract it into a private method with a good name and pass a method reference instead. The stream now reads like a sentence: filter valid orders, map to invoice, collect to a list. Each step is a method that we can test and that appears with its real name in the stack trace.",
+      "es": "Cuando nuestro equipo descubrió las lambdas, empezamos a usarlas en todas partes. En algún momento, un stream del servicio de órdenes tenía una lambda de más de cuarenta líneas dentro de un map. Validaba la orden, calculaba impuestos, llamaba a otro servicio y registraba el resultado.\n\nNadie podía probarla, porque una lambda no tiene nombre, y los stack traces solo decían lambda dólar cero. Cuando fallaba, tardábamos horas en descubrir qué parte se había roto.\n\nAcordamos una regla simple: una lambda debe caber en una o dos líneas. Si necesita más, la extraemos a un método privado con un buen nombre y pasamos una referencia a método. El stream ahora se lee como una frase: filtrar órdenes válidas, mapear a factura, recolectar en una lista. Cada paso es un método que podemos probar y que aparece con su nombre real en el stack trace.",
+      "audio": "audio/when-our-team-discovered-lambdas-we-started-using-06f3d0.mp3"
+    }
+  ]
+}

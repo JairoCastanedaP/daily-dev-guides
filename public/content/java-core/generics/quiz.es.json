@@ -1,0 +1,127 @@
+{
+  "title": "Genéricos",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué línea NO compila?",
+      "options": [
+        "List<int> nums = new ArrayList<>();",
+        "List<Integer> nums = new ArrayList<>();",
+        "var nums = new ArrayList<Integer>();",
+        "Map<String, List<Integer>> m = new HashMap<>();"
+      ],
+      "answer": 0,
+      "explanation": "Los argumentos de tipo deben ser tipos de referencia. Usa el wrapper Integer; el autoboxing hace el resto."
+    },
+    {
+      "id": 2,
+      "question": "¿Por qué no compila esto?",
+      "options": [
+        "List<Integer> no es un subtipo de List<Number>",
+        "Integer no es un Number",
+        "No se pueden asignar listas",
+        "Sí compila"
+      ],
+      "answer": 0,
+      "explanation": "Los genéricos son invariantes. Si compilara, podrías agregar un Double a una lista de Integers a través de la referencia Number. Usa List<? extends Number>.",
+      "code": "List<Integer> ints = new ArrayList<>();\nList<Number> nums = ints;"
+    },
+    {
+      "id": 3,
+      "question": "¿Qué operación se permite sobre  List<? extends Number> list ?",
+      "options": [
+        "Number n = list.get(0);",
+        "list.add(5);",
+        "list.add(5.0);",
+        "Integer i = list.get(0);"
+      ],
+      "answer": 0,
+      "explanation": "Solo sabes que los elementos son ALGÚN tipo de Number, así que puedes leerlos como Number pero no agregar (podría ser una List<Double>)."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué operación se permite sobre  List<? super Integer> list ?",
+      "options": [
+        "list.add(42);",
+        "Integer i = list.get(0);",
+        "Number n = list.get(0);",
+        "list.add(4.2);"
+      ],
+      "answer": 0,
+      "explanation": "La lista guarda Integer o uno de sus supertipos, así que un Integer siempre cabe. Leer solo da Object."
+    },
+    {
+      "id": 5,
+      "question": "¿Dónde se declara el parámetro de tipo de un método genérico?",
+      "options": [
+        "Antes del tipo de retorno: public static <T> T first(List<T> list)",
+        "Después del nombre del método",
+        "Al final de la lista de parámetros",
+        "Solo en la clase"
+      ],
+      "answer": 0,
+      "explanation": "public static T <T> first(...) no compila. El <T> siempre va justo antes del tipo de retorno."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué significa <T extends Comparable<T>>?",
+      "options": [
+        "T puede ser cualquier tipo que se pueda comparar consigo mismo",
+        "T debe ser subclase de una clase llamada Comparable",
+        "T no se puede comparar",
+        "T debe ser un String"
+      ],
+      "answer": 0,
+      "explanation": "En los límites, 'extends' sirve para clases E interfaces. Te permite llamar compareTo sobre valores T."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál de estas NO se permite por el borrado de tipos?",
+      "options": [
+        "T item = new T();",
+        "List<T> items = new ArrayList<>();",
+        "T first = items.get(0);",
+        "public T get() { return item; }"
+      ],
+      "answer": 0,
+      "explanation": "En ejecución T ya no existe, así que la JVM no sabría qué clase crear. Pasa un Supplier<T> o un Class<T> en su lugar."
+    },
+    {
+      "id": 8,
+      "question": "¿Por qué no compila esta clase?",
+      "options": [
+        "Después del borrado ambos métodos tienen la misma firma: print(List)",
+        "No se pueden sobrecargar métodos",
+        "List no puede ser un parámetro",
+        "Sí compila"
+      ],
+      "answer": 0,
+      "explanation": "Las sobrecargas que solo difieren en sus argumentos de tipo chocan después del borrado.",
+      "code": "class Printer {\n    void print(List<String> list) { }\n    void print(List<Integer> list) { }\n}"
+    },
+    {
+      "id": 9,
+      "question": "¿Qué hace el operador diamante <>?",
+      "options": [
+        "Permite que el compilador infiera los argumentos de tipo del contexto",
+        "Crea un tipo raw",
+        "Hace la lista inmutable",
+        "Permite cualquier tipo"
+      ],
+      "answer": 0,
+      "explanation": "Map<String, List<Order>> m = new HashMap<>(); — no hace falta repetir los tipos. Cuidado: var list = new ArrayList<>(); infiere ArrayList<Object>."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es la firma más flexible para un método que agrega Integers a una lista?",
+      "options": [
+        "void fill(List<? super Integer> list)",
+        "void fill(List<Integer> list)",
+        "void fill(List<? extends Integer> list)",
+        "void fill(List<?> list)"
+      ],
+      "answer": 0,
+      "explanation": "La lista CONSUME Integers: Consumer Super. Acepta List<Integer>, List<Number> y List<Object>."
+    }
+  ]
+}

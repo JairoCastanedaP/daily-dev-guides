@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "gen-f1",
+      "wrong": "Generics lets the compiler check the types.",
+      "correct": [
+        "Generics let the compiler check the types."
+      ],
+      "explanation": "'Generics' is plural here: let.",
+      "explanationEs": "'Generics' es plural aquí: let.",
+      "sub": 0
+    },
+    {
+      "id": "gen-f2",
+      "wrong": "This list can only holds strings.",
+      "correct": [
+        "This list can only hold strings."
+      ],
+      "explanation": "After 'can', use the base form: hold.",
+      "explanationEs": "Después de 'can' se usa la forma base: hold.",
+      "sub": 0
+    },
+    {
+      "id": "gen-f3",
+      "wrong": "The type parameter must to be comparable.",
+      "correct": [
+        "The type parameter must be comparable."
+      ],
+      "explanation": "After 'must', use the verb without 'to'.",
+      "explanationEs": "Después de 'must' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "gen-f4",
+      "wrong": "A list of integers are not a list of numbers.",
+      "correct": [
+        "A list of integers is not a list of numbers."
+      ],
+      "explanation": "The subject is 'a list' (singular): is.",
+      "explanationEs": "El sujeto es 'a list' (singular): is.",
+      "sub": 2
+    },
+    {
+      "id": "gen-f5",
+      "wrong": "We can't create a new instance of T because the type erasure.",
+      "correct": [
+        "We can't create a new instance of T because of type erasure."
+      ],
+      "explanation": "Before a noun, use 'because of'.",
+      "explanationEs": "Antes de un sustantivo se usa 'because of'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "gen-g1",
+      "title": "Explain extends vs. super",
+      "titleEs": "Explica extends vs. super",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "A teammate wrote `double sum(List<Number> list)` and is surprised that `sum(List.of(1, 2, 3))` with a `List<Integer>` variable doesn't compile. Explain why and suggest the fix, mentioning PECS.",
+      "situationEs": "Un compañero escribió `double sum(List<Number> list)` y le sorprende que `sum(...)` con una variable `List<Integer>` no compile. Explica por qué y sugiere la solución, mencionando PECS.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain invariance",
+          "labelEs": "Explica la invarianza",
+          "keywords": [
+            "not a list of number",
+            "not a subtype",
+            "invariant"
+          ]
+        },
+        {
+          "label": "Give the extends fix",
+          "labelEs": "Da la solución con extends",
+          "keywords": [
+            "? extends number",
+            "extends"
+          ]
+        },
+        {
+          "label": "Explain reading only",
+          "labelEs": "Explica que solo se lee",
+          "keywords": [
+            "read",
+            "only reads",
+            "producer"
+          ]
+        },
+        {
+          "label": "Mention PECS",
+          "labelEs": "Menciona PECS",
+          "keywords": [
+            "pecs",
+            "producer extends"
+          ]
+        },
+        {
+          "label": "Mention super for adding",
+          "labelEs": "Menciona super para agregar",
+          "keywords": [
+            "super",
+            "consumer"
+          ]
+        }
+      ],
+      "model": "Good question! A List<Integer> is not a List<Number>, even though Integer is a Number. Generics are invariant: if Java allowed it, you could add a Double to your list of integers through the Number reference.\n\nSince sum only reads the values, change the parameter to List<? extends Number>. Then it accepts lists of Integer, Double or Number, and you can read every element as a Number.\n\nThe rule is PECS: producer extends, consumer super. If a method needs to add Integers to a list, use List<? super Integer> instead."
+    }
+  ]
+}

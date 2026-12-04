@@ -1,0 +1,57 @@
+{
+  "title": "try (var a = open(\"A\"); var b = open(\"B\")) { … } y el cuerpo lanza una excepción",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "open",
+      "label": "Abrir A, luego B",
+      "sub": "en orden de declaración"
+    },
+    {
+      "id": "body",
+      "label": "cuerpo del try",
+      "sub": "lanza ExceptionX"
+    },
+    {
+      "id": "close",
+      "label": "Cerrar B, luego A",
+      "sub": "orden INVERSO"
+    },
+    {
+      "id": "catch",
+      "label": "catch (Exception e)",
+      "sub": "después de cerrar"
+    },
+    {
+      "id": "fin",
+      "label": "finally",
+      "sub": "al final"
+    }
+  ],
+  "steps": [
+    {
+      "from": "open",
+      "to": "body",
+      "label": "A y B están abiertos",
+      "text": "Los recursos se abren en el orden en que los declaras. Deben implementar AutoCloseable."
+    },
+    {
+      "from": "body",
+      "to": "close",
+      "label": "¡ExceptionX!",
+      "text": "El cuerpo lanza una excepción. Antes de que corra CUALQUIER catch, Java cierra los recursos automáticamente, en orden INVERSO: primero B, luego A."
+    },
+    {
+      "from": "close",
+      "to": "catch",
+      "label": "e = ExceptionX",
+      "text": "Si close() también lanza una excepción, esa queda SUPRIMIDA: e sigue siendo ExceptionX, y la otra está en e.getSuppressed()."
+    },
+    {
+      "from": "catch",
+      "to": "fin",
+      "label": "luego finally",
+      "text": "Orden: recursos cerrados → catch → finally. Dentro de catch y finally, a y b ya están fuera de alcance y cerrados."
+    }
+  ]
+}

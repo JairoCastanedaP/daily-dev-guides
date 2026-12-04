@@ -1,0 +1,131 @@
+{
+  "title": "Streams y Optional",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "Nada",
+        "a b c",
+        "A B C",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "No hay operación terminal, así que el pipeline perezoso nunca corre y peek nunca imprime.",
+      "code": "Stream.of(\"a\", \"b\", \"c\")\n      .peek(s -> System.out.print(s + \" \"))\n      .map(String::toUpperCase);"
+    },
+    {
+      "id": 2,
+      "question": "¿Qué pasa en la última línea?",
+      "options": [
+        "IllegalStateException: el stream ya se usó",
+        "Imprime 3 de nuevo",
+        "Imprime 0",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "Un stream se puede consumir solo UNA vez. Crea uno nuevo (o guarda un Supplier<Stream<T>>).",
+      "code": "Stream<String> s = Stream.of(\"a\", \"b\", \"c\");\nSystem.out.println(s.count());\nSystem.out.println(s.count());"
+    },
+    {
+      "id": 3,
+      "question": "¿Qué devuelve esto?",
+      "options": [
+        "15",
+        "Optional[15]",
+        "0",
+        "120"
+      ],
+      "answer": 0,
+      "explanation": "reduce con IDENTIDAD (0) devuelve un valor simple. Sin identidad, reduce devuelve un Optional (el stream podría estar vacío).",
+      "code": "Stream.of(1, 2, 3, 4, 5).reduce(0, Integer::sum)"
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál es el tipo de  IntStream.of(1, 2, 3).average() ?",
+      "options": [
+        "OptionalDouble",
+        "double",
+        "int",
+        "Optional<Integer>"
+      ],
+      "answer": 0,
+      "explanation": "average() podría no tener elementos, así que devuelve OptionalDouble. sum() en un IntStream devuelve un int simple (0 si está vacío)."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué pasa?",
+      "options": [
+        "IllegalStateException: llave duplicada",
+        "Gana el último valor",
+        "Gana el primer valor",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "toMap con dos argumentos falla con llaves duplicadas. Agrega una función de combinación: toMap(String::length, s -> s, (a, b) -> a).",
+      "code": "Stream.of(\"ab\", \"cd\")\n      .collect(Collectors.toMap(String::length, s -> s));"
+    },
+    {
+      "id": 6,
+      "question": "¿Qué devuelve partitioningBy?",
+      "options": [
+        "Un Map<Boolean, List<T>> con las llaves true y false",
+        "Dos streams",
+        "Una List de listas",
+        "Un Set"
+      ],
+      "answer": 0,
+      "explanation": "Ambas llaves SIEMPRE están presentes, aunque una lista esté vacía. groupingBy solo crea las llaves que aparecen."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué pasa?",
+      "options": [
+        "NullPointerException",
+        "Devuelve Optional.empty()",
+        "Devuelve Optional[null]",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "Optional.of exige un valor no nulo. Usa Optional.ofNullable(value) cuando puede ser null.",
+      "code": "String name = null;\nOptional<String> opt = Optional.of(name);"
+    },
+    {
+      "id": 8,
+      "question": "¿Cuál es la diferencia entre orElse y orElseGet?",
+      "options": [
+        "orElse siempre evalúa su argumento; orElseGet llama al supplier solo si está vacío",
+        "Son iguales",
+        "orElseGet lanza una excepción",
+        "orElse solo funciona con strings"
+      ],
+      "answer": 0,
+      "explanation": "orElse(loadDefaultFromDatabase()) ejecuta la consulta incluso cuando hay un valor. Usa orElseGet(() -> loadDefault…())."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "[1, 2, 3, 4]",
+        "[[1, 2], [3, 4]]",
+        "4",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "flatMap convierte cada elemento en un stream y los APLANA todos en un solo stream.",
+      "code": "List<List<Integer>> nested = List.of(List.of(1, 2), List.of(3, 4));\nSystem.out.println(nested.stream().flatMap(List::stream).toList());"
+    },
+    {
+      "id": 10,
+      "question": "¿Qué operación es TERMINAL?",
+      "options": [
+        "anyMatch",
+        "filter",
+        "sorted",
+        "peek"
+      ],
+      "answer": 0,
+      "explanation": "Las operaciones terminales producen un resultado o un efecto y cierran el stream: forEach, collect, toList, reduce, count, min, max, anyMatch, allMatch, noneMatch, findFirst, findAny."
+    }
+  ]
+}

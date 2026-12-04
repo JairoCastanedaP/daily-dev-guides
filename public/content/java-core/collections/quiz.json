@@ -1,0 +1,131 @@
+{
+  "title": "Collections Framework",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does this print?",
+      "options": [
+        "[1, 3]",
+        "[1, 2]",
+        "[2, 3]",
+        "IndexOutOfBoundsException"
+      ],
+      "answer": 0,
+      "explanation": "remove(1) with an int calls remove(int index): it removes the element at index 1 (the 2). Use remove(Integer.valueOf(1)) to remove the value.",
+      "code": "List<Integer> list = new ArrayList<>(List.of(1, 2, 3));\nlist.remove(1);\nSystem.out.println(list);"
+    },
+    {
+      "id": 2,
+      "question": "What happens?",
+      "options": [
+        "UnsupportedOperationException",
+        "It prints [a, b, c]",
+        "It doesn't compile",
+        "NullPointerException"
+      ],
+      "answer": 0,
+      "explanation": "List.of creates an IMMUTABLE list. To modify it, copy it: new ArrayList<>(List.of(...)).",
+      "code": "List<String> list = List.of(\"a\", \"b\");\nlist.add(\"c\");"
+    },
+    {
+      "id": 3,
+      "question": "What is the size of the set?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "It doesn't compile"
+      ],
+      "answer": 0,
+      "explanation": "Point only overrides equals(). Without a matching hashCode(), the two equal points land in different buckets and both are stored.",
+      "code": "class Point {\n    int x, y;\n    Point(int x, int y) { this.x = x; this.y = y; }\n    @Override public boolean equals(Object o) {\n        return o instanceof Point p && p.x == x && p.y == y;\n    }\n}\nSet<Point> set = new HashSet<>();\nset.add(new Point(1, 2));\nset.add(new Point(1, 2));"
+    },
+    {
+      "id": 4,
+      "question": "What does this print?",
+      "options": [
+        "[apple, banana, cherry]",
+        "[cherry, apple, banana]",
+        "Unpredictable order",
+        "[cherry, banana, apple]"
+      ],
+      "answer": 0,
+      "explanation": "TreeSet keeps its elements SORTED (natural order for Strings: alphabetical).",
+      "code": "Set<String> set = new TreeSet<>(List.of(\"cherry\", \"apple\", \"banana\"));\nSystem.out.println(set);"
+    },
+    {
+      "id": 5,
+      "question": "What does map.put(\"a\", 2) return here?",
+      "options": [
+        "1 (the old value)",
+        "2",
+        "null",
+        "true"
+      ],
+      "answer": 0,
+      "explanation": "put replaces the value for an existing key and returns the PREVIOUS one (null if the key was new).",
+      "code": "Map<String, Integer> map = new HashMap<>();\nmap.put(\"a\", 1);\nmap.put(\"a\", 2);   // returns?"
+    },
+    {
+      "id": 6,
+      "question": "Which collection does NOT allow null elements?",
+      "options": [
+        "TreeSet (and List.of)",
+        "ArrayList",
+        "HashSet",
+        "LinkedList"
+      ],
+      "answer": 0,
+      "explanation": "TreeSet must compare elements, and null can't be compared. Immutable factories (List.of, Set.of, Map.of) also reject null. HashMap allows one null key."
+    },
+    {
+      "id": 7,
+      "question": "What happens when you remove inside a for-each over an ArrayList?",
+      "options": [
+        "ConcurrentModificationException (usually)",
+        "It works fine",
+        "It doesn't compile",
+        "The loop restarts"
+      ],
+      "answer": 0,
+      "explanation": "Modifying a list while iterating it breaks the iterator. Use list.removeIf(x -> …) or an explicit Iterator with iterator.remove().",
+      "code": "for (String name : names) {\n    if (name.isBlank()) names.remove(name);\n}"
+    },
+    {
+      "id": 8,
+      "question": "Which Deque methods make it behave like a stack (LIFO)?",
+      "options": [
+        "push / pop / peek",
+        "offer / poll",
+        "add / get",
+        "put / take"
+      ],
+      "answer": 0,
+      "explanation": "push and pop work on the FRONT. offer/poll is the queue (FIFO) style: add at the back, remove from the front."
+    },
+    {
+      "id": 9,
+      "question": "How do you sort people by last name, then by first name?",
+      "options": [
+        "people.sort(Comparator.comparing(Person::last).thenComparing(Person::first))",
+        "Collections.sort(people) always works",
+        "people.sort(null)",
+        "Use a TreeMap"
+      ],
+      "answer": 0,
+      "explanation": "Comparator.comparing builds the comparator; thenComparing breaks ties; .reversed() inverts it. Collections.sort(list) needs Comparable elements."
+    },
+    {
+      "id": 10,
+      "question": "What is the difference between Arrays.asList and List.of?",
+      "options": [
+        "Arrays.asList is fixed-size but allows set(); List.of is fully immutable",
+        "They are the same",
+        "List.of allows null",
+        "Arrays.asList allows add()"
+      ],
+      "answer": 0,
+      "explanation": "Arrays.asList is a view of the array: set() changes the array too, add/remove throw. List.of: no changes at all, and no nulls."
+    }
+  ]
+}

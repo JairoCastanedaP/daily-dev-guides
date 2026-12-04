@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de fechas y horas",
+  "groups": [
+    {
+      "title": "Describir fechas",
+      "phrases": [
+        {
+          "en": "The invoice is due on the fifteenth of every month.",
+          "es": "La factura vence el quince de cada mes.",
+          "audio": "audio/the-invoice-is-due-on-the-fifteenth-of-every-month-3aa507.mp3"
+        },
+        {
+          "en": "The meeting is at nine in the morning, New York time.",
+          "es": "La reunión es a las nueve de la mañana, hora de Nueva York.",
+          "audio": "audio/the-meeting-is-at-nine-in-the-morning-new-york-tim-990d07.mp3"
+        },
+        {
+          "en": "We store every timestamp in UTC.",
+          "es": "Guardamos todos los timestamps en UTC.",
+          "audio": "audio/we-store-every-timestamp-in-utc-33c245.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Explicar la API",
+      "phrases": [
+        {
+          "en": "Local date has no time and no zone.",
+          "es": "Local date no tiene hora ni zona.",
+          "audio": "audio/local-date-has-no-time-and-no-zone-530840.mp3"
+        },
+        {
+          "en": "These objects are immutable, so plus days returns a new date.",
+          "es": "Estos objetos son inmutables, así que plus days devuelve una fecha nueva.",
+          "audio": "audio/these-objects-are-immutable-so-plus-days-returns-a-4af9c6.mp3"
+        },
+        {
+          "en": "A period counts calendar days; a duration counts exact hours.",
+          "es": "Un period cuenta días del calendario; una duration cuenta horas exactas.",
+          "audio": "audio/a-period-counts-calendar-days-a-duration-counts-ex-d82c58.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Bugs de zonas horarias",
+      "phrases": [
+        {
+          "en": "The report was wrong because the server uses a different time zone.",
+          "es": "El reporte estaba mal porque el servidor usa otra zona horaria.",
+          "audio": "audio/the-report-was-wrong-because-the-server-uses-a-dif-8cd8d5.mp3"
+        },
+        {
+          "en": "The job ran twice when the clocks changed.",
+          "es": "El job corrió dos veces cuando cambió la hora.",
+          "audio": "audio/the-job-ran-twice-when-the-clocks-changed-9e294b.mp3"
+        },
+        {
+          "en": "Let's convert to the user's zone only when we display the date.",
+          "es": "Convirtamos a la zona del usuario solo cuando mostremos la fecha.",
+          "audio": "audio/let-s-convert-to-the-user-s-zone-only-when-we-disp-632fd7.mp3"
+        },
+        {
+          "en": "Capital M is the month; lowercase m is the minutes.",
+          "es": "La M mayúscula es el mes; la m minúscula son los minutos.",
+          "audio": "audio/capital-m-is-the-month-lowercase-m-is-the-minutes-4451ad.mp3"
+        }
+      ]
+    }
+  ]
+}

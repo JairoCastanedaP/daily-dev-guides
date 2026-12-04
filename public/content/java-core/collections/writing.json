@@ -1,0 +1,110 @@
+{
+  "fix": [
+    {
+      "id": "col-f1",
+      "wrong": "A map let us find a customer quickly.",
+      "correct": [
+        "A map lets us find a customer quickly."
+      ],
+      "explanation": "'A map' is singular: lets.",
+      "explanationEs": "'A map' es singular: lets.",
+      "sub": 0
+    },
+    {
+      "id": "col-f2",
+      "wrong": "Let's declare the variable as a list, not as a array list.",
+      "correct": [
+        "Let's declare the variable as a list, not as an array list."
+      ],
+      "explanation": "Use 'an' before a vowel sound: an array list.",
+      "explanationEs": "Se usa 'an' antes de sonido vocal: an array list.",
+      "sub": 0
+    },
+    {
+      "id": "col-f3",
+      "wrong": "This list is immutable, so we can't to add anything.",
+      "correct": [
+        "This list is immutable, so we can't add anything."
+      ],
+      "explanation": "After 'can't', use the verb without 'to'.",
+      "explanationEs": "Después de 'can't' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "col-f4",
+      "wrong": "Equal objects must has the same hash code.",
+      "correct": [
+        "Equal objects must have the same hash code."
+      ],
+      "explanation": "After 'must', use the base form: have.",
+      "explanationEs": "Después de 'must' se usa la forma base: have.",
+      "sub": 2
+    },
+    {
+      "id": "col-f5",
+      "wrong": "The set have duplicates.",
+      "correct": [
+        "The set has duplicates."
+      ],
+      "explanation": "'The set' is singular: has.",
+      "explanationEs": "'The set' es singular: has.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "col-g1",
+      "title": "Choose the right collection",
+      "titleEs": "Elige la colección correcta",
+      "sub": 0,
+      "situation": "A teammate stores products in an ArrayList and checks `if (!list.contains(p)) list.add(p)` before adding, and also loops through the list to find a product by SKU. Write a short suggestion with better collections and why.",
+      "situationEs": "Un compañero guarda productos en un ArrayList y verifica `if (!list.contains(p)) list.add(p)` antes de agregar, y además recorre la lista para encontrar un producto por SKU. Escribe una sugerencia corta con mejores colecciones y por qué.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Suggest a Set for uniqueness",
+          "labelEs": "Sugiere un Set para unicidad",
+          "keywords": [
+            "set"
+          ]
+        },
+        {
+          "label": "Suggest a Map for lookups",
+          "labelEs": "Sugiere un Map para búsquedas",
+          "keywords": [
+            "map"
+          ]
+        },
+        {
+          "label": "Mention the SKU as key",
+          "labelEs": "Menciona el SKU como llave",
+          "keywords": [
+            "sku",
+            "key"
+          ]
+        },
+        {
+          "label": "Mention performance",
+          "labelEs": "Menciona el rendimiento",
+          "keywords": [
+            "fast",
+            "slow",
+            "quick",
+            "loop",
+            "every time"
+          ]
+        },
+        {
+          "label": "Mention equals and hashCode",
+          "labelEs": "Menciona equals y hashCode",
+          "keywords": [
+            "hashcode",
+            "equals",
+            "record"
+          ]
+        }
+      ],
+      "model": "Nice work! Two suggestions about the collections:\n\nSince products must be unique, a Set would do that for us: add() simply returns false if the product is already there, so we don't need the contains() check.\n\nFor finding a product by SKU, a Map<String, Product> with the SKU as the key is much faster than looping through the whole list every time, especially with thousands of products.\n\nJust make sure Product overrides equals and hashCode, or make it a record."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" font-family="Inter, system-ui, sans-serif">
+  <title>Sin genéricos una lista acepta cualquier cosa y falla en ejecución con ClassCastException; con genéricos el compilador rechaza el tipo equivocado</title>
+  <style>.a { opacity: 0; animation: in .4s ease-out forwards; }
+    .m { font-size: 11.5px; font-family: 'JetBrains Mono', monospace; white-space: pre; }
+    .n { font-size: 12px; font-weight: 800; text-anchor: middle; font-family: 'JetBrains Mono', monospace; }
+    @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; opacity: 1; } }</style>
+  <rect width="680" height="330" rx="16" fill="#151b27"/>
+  <text x="340" y="30" fill="#e4e7ee" font-size="16" font-weight="800" text-anchor="middle">Encuentra el bug: ¿en ejecución, o antes de ejecutar?</text>
+  <rect x="16" y="50" width="318" height="250" rx="12" fill="#1d2433" stroke="#e5534b"/>
+  <rect x="346" y="50" width="318" height="250" rx="12" fill="#1d2433" stroke="#3fb950"/>
+  <text x="30" y="74" fill="#ff9b94" font-size="12" font-weight="800">Tipo raw (antes de Java 5)</text>
+  <text x="360" y="74" fill="#7ee2a8" font-size="12" font-weight="800">Tipo genérico</text>
+  <text class="a m" style="animation-delay:0.30s" x="30" y="100" fill="#e4e7ee">List list = new ArrayList();</text><text class="a m" style="animation-delay:0.55s" x="30" y="122" fill="#e4e7ee">list.add(&quot;Ana&quot;);</text><text class="a m" style="animation-delay:0.80s" x="30" y="144" fill="#ffd27a">list.add(42);          // ¡aceptado!</text><text class="a m" style="animation-delay:1.30s" x="30" y="188" fill="#e4e7ee">String s = (String) list.get(1);</text>
+  <text class="a m" style="animation-delay:1.80s" x="360" y="100" fill="#e4e7ee">List&lt;String&gt; names = new ArrayList&lt;&gt;();</text><text class="a m" style="animation-delay:2.05s" x="360" y="122" fill="#e4e7ee">names.add(&quot;Ana&quot;);</text><text class="a m" style="animation-delay:2.30s" x="360" y="144" fill="#ff9b94">names.add(42);   // ❌ error de compilación</text><text class="a m" style="animation-delay:2.80s" x="360" y="188" fill="#7ee2a8">String s = names.get(0);  // sin cast</text>
+  <g class="a" style="animation-delay:1.5s"><rect x="30" y="218" width="290" height="62" rx="8" fill="#e5534b" fill-opacity=".18"/>
+  <text x="44" y="242" fill="#ff9b94" font-size="12" font-weight="800">💥 ClassCastException</text>
+  <text x="44" y="262" fill="#ffb3ad" font-size="11">la encuentra un USUARIO, en producción</text></g>
+  <g class="a" style="animation-delay:3s"><rect x="360" y="218" width="290" height="62" rx="8" fill="#3fb950" fill-opacity=".18"/>
+  <text x="374" y="242" fill="#7ee2a8" font-size="12" font-weight="800">✅ la atrapa el COMPILADOR</text>
+  <text x="374" y="262" fill="#b6f0cc" font-size="11">la encuentras TÚ, antes de ejecutar</text></g>
+  <text x="340" y="320" fill="#ffb86b" font-size="11.5" font-weight="700" text-anchor="middle" class="a" style="animation-delay:3.4s">Los genéricos llevan los errores de tipo de la ejecución a la compilación</text>
+</svg>

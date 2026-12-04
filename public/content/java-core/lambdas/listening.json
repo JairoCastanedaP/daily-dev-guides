@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "lam-l1",
+      "textId": "lam-m1",
+      "questions": [
+        {
+          "q": "How many lines did the anonymous class need?",
+          "options": [
+            "Two",
+            "Six",
+            "Twenty",
+            "One"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is shorter than a lambda?",
+          "options": [
+            "A loop",
+            "A comparator built with a method reference",
+            "An anonymous class",
+            "A switch"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lam-l2",
+      "textId": "lam-m2",
+      "questions": [
+        {
+          "q": "What are the discount rules?",
+          "options": [
+            "Classes",
+            "Predicates",
+            "Loops",
+            "Strings"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How do they combine the rules?",
+          "options": [
+            "With if statements",
+            "With and or or",
+            "With a database",
+            "With threads"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lam-l3",
+      "textId": "lam-h1",
+      "questions": [
+        {
+          "q": "How long was the lambda inside map?",
+          "options": [
+            "Two lines",
+            "More than forty lines",
+            "Ten lines",
+            "One line"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did the stack traces say?",
+          "options": [
+            "The method name",
+            "lambda dollar zero",
+            "Nothing",
+            "The line number only"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the new rule?",
+          "options": [
+            "Never use lambdas",
+            "A lambda should fit on one or two lines",
+            "Use anonymous classes",
+            "Write more comments"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Stream.of(\"a\", \"bb\", \"ccc\").filter(len > 1).map(upper).findFirst()",
+  "nodes": [
+    {
+      "id": "src",
+      "label": "Fuente",
+      "sub": "\"a\", \"bb\", \"ccc\""
+    },
+    {
+      "id": "filter",
+      "label": "filter",
+      "sub": "s.length() > 1"
+    },
+    {
+      "id": "map",
+      "label": "map",
+      "sub": "toUpperCase"
+    },
+    {
+      "id": "find",
+      "label": "findFirst()",
+      "sub": "terminal"
+    }
+  ],
+  "steps": [
+    {
+      "from": "find",
+      "to": "src",
+      "label": "\"dame un elemento\"",
+      "text": "No pasa nada hasta que corre la operación TERMINAL. Sin findFirst(), filter y map nunca se ejecutarían: los streams son PEREZOSOS."
+    },
+    {
+      "from": "src",
+      "to": "filter",
+      "label": "\"a\"",
+      "text": "Los elementos viajan UNO POR UNO por todo el pipeline (no etapa por etapa). Primero \"a\" va a filter…"
+    },
+    {
+      "from": "filter",
+      "to": "src",
+      "label": "\"a\" rechazado",
+      "text": "…longitud 1 no es > 1: rechazado. map nunca lo ve. El stream le pide a la fuente el siguiente."
+    },
+    {
+      "from": "src",
+      "to": "filter",
+      "label": "\"bb\"",
+      "text": "\"bb\" pasa el filtro…"
+    },
+    {
+      "from": "filter",
+      "to": "map",
+      "label": "\"bb\" → \"BB\"",
+      "text": "…y va directo a map, que lo convierte en \"BB\"."
+    },
+    {
+      "from": "map",
+      "to": "find",
+      "label": "Optional[\"BB\"] — PARA",
+      "text": "findFirst ya tiene su respuesta, así que el stream SE DETIENE (cortocircuito). \"ccc\" ni siquiera se lee. Trabajo total: 2 llamadas a filter, 1 a map."
+    }
+  ]
+}

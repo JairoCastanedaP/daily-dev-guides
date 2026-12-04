@@ -236,67 +236,109 @@
           "id": "exceptions",
           "title": "Exceptions",
           "summary": "Checked vs. unchecked, try-with-resources and custom exceptions.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Excepciones",
             "summary": "Checked vs. unchecked, try-with-resources y excepciones propias."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "generics",
           "title": "Generics",
           "summary": "Type parameters, wildcards and bounded types.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Generics",
             "summary": "Parámetros de tipo, wildcards y tipos acotados."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "collections",
           "title": "Collections Framework",
           "summary": "List, Set, Map, Queue, equals/hashCode and Comparator.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Collections Framework",
             "summary": "List, Set, Map, Queue, equals/hashCode y Comparator."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "lambdas",
           "title": "Lambdas & Functional Interfaces",
           "summary": "Lambda syntax, method references and java.util.function.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Lambdas e interfaces funcionales",
             "summary": "Sintaxis lambda, method references y java.util.function."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "streams",
           "title": "Streams & Optional",
           "summary": "Pipelines, collectors and Optional done right.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Streams y Optional",
             "summary": "Pipelines, collectors y Optional bien usado."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "date-time",
           "title": "Date & Time API",
           "summary": "LocalDate, Instant, ZonedDateTime, Duration and Period.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "API de fechas y horas",
             "summary": "LocalDate, Instant, ZonedDateTime, Duration y Period."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "concurrency",

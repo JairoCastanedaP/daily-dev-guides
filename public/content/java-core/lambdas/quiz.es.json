@@ -1,0 +1,129 @@
+{
+  "title": "Lambdas e interfaces funcionales",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué lambda NO es válida?",
+      "options": [
+        "(a, b) -> { a + b }",
+        "(a, b) -> a + b",
+        "(int a, int b) -> { return a + b; }",
+        "(var a, var b) -> a + b"
+      ],
+      "answer": 0,
+      "explanation": "Con llaves, el cuerpo es un bloque: necesita una sentencia con ; y un return explícito. Sin llaves, es una sola expresión y el return es implícito."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué lista de parámetros NO se permite?",
+      "options": [
+        "(var a, b) -> …",
+        "a -> …",
+        "(String a, String b) -> …",
+        "() -> …"
+      ],
+      "answer": 0,
+      "explanation": "No puedes mezclar estilos: o todos con tipo, todos con var, o ninguno. Y los paréntesis solo son opcionales con exactamente un parámetro sin tipo."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué interfaz funcional encaja con  s -> s.length() ?",
+      "options": [
+        "Function<String, Integer>",
+        "Predicate<String>",
+        "Supplier<Integer>",
+        "Consumer<String>"
+      ],
+      "answer": 0,
+      "explanation": "Recibe un String y devuelve un valor de otro tipo: Function<T, R>. (ToIntFunction<String> evitaría el boxing.)"
+    },
+    {
+      "id": 4,
+      "question": "¿Por qué no compila esto?",
+      "options": [
+        "count se modifica, así que no es efectivamente final",
+        "Las lambdas no pueden usar variables locales",
+        "Runnable necesita un parámetro",
+        "Sí compila"
+      ],
+      "answer": 0,
+      "explanation": "Las variables locales usadas dentro de una lambda deben ser final o efectivamente final (nunca reasignadas, ni antes ni después). Los campos no tienen esta regla.",
+      "code": "int count = 0;\nRunnable r = () -> System.out.println(count);\ncount++;"
+    },
+    {
+      "id": 5,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "true",
+        "false",
+        "No compila",
+        "NullPointerException"
+      ],
+      "answer": 0,
+      "explanation": "and() combina dos predicados: \"java\" no está vacío Y empieza con \"j\".",
+      "code": "Predicate<String> notEmpty = s -> !s.isEmpty();\nPredicate<String> startsJ = s -> s.startsWith(\"j\");\nSystem.out.println(notEmpty.and(startsJ).test(\"java\"));"
+    },
+    {
+      "id": 6,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "12",
+        "11",
+        "20",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "andThen aplica primero uno y luego el otro: (5 + 1) * 2 = 12. compose los aplicaría en el orden contrario: (5 * 2) + 1 = 11.",
+      "code": "Function<Integer, Integer> plusOne = x -> x + 1;\nFunction<Integer, Integer> times2 = x -> x * 2;\nSystem.out.println(plusOne.andThen(times2).apply(5));"
+    },
+    {
+      "id": 7,
+      "question": "¿Qué referencia a método equivale a  s -> s.toUpperCase() ?",
+      "options": [
+        "String::toUpperCase",
+        "s::toUpperCase",
+        "String.toUpperCase",
+        "toUpperCase::String"
+      ],
+      "answer": 0,
+      "explanation": "Un método de instancia de CUALQUIER objeto del tipo: el primer parámetro se vuelve el objeto sobre el que se llama el método."
+    },
+    {
+      "id": 8,
+      "question": "¿Cuál de estas es una interfaz funcional?",
+      "options": [
+        "interface A { void run(); default void stop() {} boolean equals(Object o); }",
+        "interface B { void run(); void stop(); }",
+        "interface C { default void run() {} }",
+        "interface D { }"
+      ],
+      "answer": 0,
+      "explanation": "Solo cuenta UN método abstracto. Los métodos default y los métodos abstractos de Object (equals, hashCode, toString) no cuentan."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué interfaz encaja con  (a, b) -> a + b  para dos Integers que devuelve un Integer?",
+      "options": [
+        "BinaryOperator<Integer>",
+        "UnaryOperator<Integer>",
+        "BiConsumer<Integer, Integer>",
+        "Supplier<Integer>"
+      ],
+      "answer": 0,
+      "explanation": "BinaryOperator<T> es una BiFunction<T, T, T>: dos entradas y una salida del mismo tipo."
+    },
+    {
+      "id": 10,
+      "question": "¿Por qué no compila esto?",
+      "options": [
+        "Una lambda necesita un tipo de interfaz funcional destino; var no le da ninguno",
+        "La lambda no tiene parámetros",
+        "var no está permitido en Java",
+        "Sí compila"
+      ],
+      "answer": 0,
+      "explanation": "El compilador no puede inferir a qué interfaz te refieres. Escribe Supplier<String> greet = () -> \"hi\";",
+      "code": "var greet = () -> \"hi\";"
+    }
+  ]
+}

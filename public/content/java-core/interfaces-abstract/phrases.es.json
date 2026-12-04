@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "An interface says what a class can do.",
-          "es": "Una interfaz dice qué puede hacer una clase."
+          "es": "Una interfaz dice qué puede hacer una clase.",
+          "audio": "audio/an-interface-says-what-a-class-can-do-7e5843.mp3"
         },
         {
           "en": "An abstract class shares code and state with its subclasses.",
-          "es": "Una clase abstracta comparte código y estado con sus subclases."
+          "es": "Una clase abstracta comparte código y estado con sus subclases.",
+          "audio": "audio/an-abstract-class-shares-code-and-state-with-its-s-fdef73.mp3"
         },
         {
           "en": "A class can implement many interfaces, but it can only extend one class.",
-          "es": "Una clase puede implementar muchas interfaces, pero solo puede extender una clase."
+          "es": "Una clase puede implementar muchas interfaces, pero solo puede extender una clase.",
+          "audio": "audio/a-class-can-implement-many-interfaces-but-it-can-o-30d334.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "Let's depend on the interface, not on the implementation.",
-          "es": "Dependamos de la interfaz, no de la implementación."
+          "es": "Dependamos de la interfaz, no de la implementación.",
+          "audio": "audio/let-s-depend-on-the-interface-not-on-the-implement-de897f.mp3"
         },
         {
           "en": "We can add a default method so the old classes don't break.",
-          "es": "Podemos agregar un método default para que las clases viejas no se rompan."
+          "es": "Podemos agregar un método default para que las clases viejas no se rompan.",
+          "audio": "audio/we-can-add-a-default-method-so-the-old-classes-don-a39a08.mp3"
         },
         {
           "en": "This abstract class has no state, so it could be an interface.",
-          "es": "Esta clase abstracta no tiene estado, así que podría ser una interfaz."
+          "es": "Esta clase abstracta no tiene estado, así que podría ser una interfaz.",
+          "audio": "audio/this-abstract-class-has-no-state-so-it-could-be-an-44b50a.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "The class doesn't implement all the abstract methods.",
-          "es": "La clase no implementa todos los métodos abstractos."
+          "es": "La clase no implementa todos los métodos abstractos.",
+          "audio": "audio/the-class-doesn-t-implement-all-the-abstract-metho-748596.mp3"
         },
         {
           "en": "The method must be public, because interface methods are public.",
-          "es": "El método debe ser público, porque los métodos de interfaz son públicos."
+          "es": "El método debe ser público, porque los métodos de interfaz son públicos.",
+          "audio": "audio/the-method-must-be-public-because-interface-method-419ce2.mp3"
         },
         {
           "en": "The two default methods are ambiguous, so we have to override them.",
-          "es": "Los dos métodos default son ambiguos, así que tenemos que sobrescribirlos."
+          "es": "Los dos métodos default son ambiguos, así que tenemos que sobrescribirlos.",
+          "audio": "audio/the-two-default-methods-are-ambiguous-so-we-have-t-1b7c85.mp3"
         },
         {
           "en": "You can't create an object of an abstract class.",
-          "es": "No puedes crear un objeto de una clase abstracta."
+          "es": "No puedes crear un objeto de una clase abstracta.",
+          "audio": "audio/you-can-t-create-an-object-of-an-abstract-class-333863.mp3"
         }
       ]
     }

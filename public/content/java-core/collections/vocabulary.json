@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "collection",
+      "back": "An object that groups many elements",
+      "example": "A list is a collection."
+    },
+    {
+      "front": "duplicate",
+      "back": "An element that appears more than once",
+      "example": "A set does not allow duplicates."
+    },
+    {
+      "front": "key",
+      "back": "The value used to look something up in a map",
+      "example": "The email is the key of the map."
+    },
+    {
+      "front": "to iterate",
+      "back": "To go through the elements one by one",
+      "example": "We iterate over the orders with a for-each."
+    },
+    {
+      "front": "immutable",
+      "back": "Cannot be changed after it is created",
+      "example": "List.of returns an immutable list."
+    },
+    {
+      "front": "queue",
+      "back": "A collection where the first in is the first out",
+      "example": "Tasks wait in a queue."
+    },
+    {
+      "front": "stack",
+      "back": "A collection where the last in is the first out",
+      "example": "The undo history works like a stack."
+    },
+    {
+      "front": "to sort",
+      "back": "To put elements in order",
+      "example": "We sort the products by price."
+    }
+  ]
+}

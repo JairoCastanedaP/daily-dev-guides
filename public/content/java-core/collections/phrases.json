@@ -1,0 +1,70 @@
+{
+  "title": "Talking about collections",
+  "groups": [
+    {
+      "title": "Choosing a collection",
+      "phrases": [
+        {
+          "en": "We need a set, because the tags must be unique.",
+          "es": "Necesitamos un set, porque las etiquetas deben ser únicas.",
+          "audio": "audio/we-need-a-set-because-the-tags-must-be-unique-62a43b.mp3"
+        },
+        {
+          "en": "A map lets us find a customer by email very quickly.",
+          "es": "Un mapa nos permite encontrar un cliente por correo muy rápido.",
+          "audio": "audio/a-map-lets-us-find-a-customer-by-email-very-quickl-18d962.mp3"
+        },
+        {
+          "en": "Let's declare the variable as a list, not as an array list.",
+          "es": "Declaremos la variable como list, no como array list.",
+          "audio": "audio/let-s-declare-the-variable-as-a-list-not-as-an-arr-81a136.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Working with collections",
+      "phrases": [
+        {
+          "en": "We sort the orders by date, newest first.",
+          "es": "Ordenamos las órdenes por fecha, la más reciente primero.",
+          "audio": "audio/we-sort-the-orders-by-date-newest-first-dc3741.mp3"
+        },
+        {
+          "en": "This list is immutable, so we can't add anything.",
+          "es": "Esta lista es inmutable, así que no podemos agregar nada.",
+          "audio": "audio/this-list-is-immutable-so-we-can-t-add-anything-53148c.mp3"
+        },
+        {
+          "en": "Let's use remove if instead of removing inside the loop.",
+          "es": "Usemos remove if en lugar de eliminar dentro del ciclo.",
+          "audio": "audio/let-s-use-remove-if-instead-of-removing-inside-the-76114e.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Equals and hash code",
+      "phrases": [
+        {
+          "en": "The set has duplicates because the class doesn't override hash code.",
+          "es": "El set tiene duplicados porque la clase no sobrescribe hash code.",
+          "audio": "audio/the-set-has-duplicates-because-the-class-doesn-t-o-a1401e.mp3"
+        },
+        {
+          "en": "Equal objects must have the same hash code.",
+          "es": "Los objetos iguales deben tener el mismo hash code.",
+          "audio": "audio/equal-objects-must-have-the-same-hash-code-7999f9.mp3"
+        },
+        {
+          "en": "We should never change a field that is part of the key.",
+          "es": "Nunca deberíamos cambiar un campo que forma parte de la llave.",
+          "audio": "audio/we-should-never-change-a-field-that-is-part-of-the-0d618a.mp3"
+        },
+        {
+          "en": "A record generates equals and hash code for us.",
+          "es": "Un record genera equals y hash code por nosotros.",
+          "audio": "audio/a-record-generates-equals-and-hash-code-for-us-31c082.mp3"
+        }
+      ]
+    }
+  ]
+}

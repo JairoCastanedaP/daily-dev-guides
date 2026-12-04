@@ -1,0 +1,220 @@
+{
+  "title": "El Collections Framework: interfaces arriba, implementaciones abajo",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "iter",
+      "name": "Iterable<E>",
+      "kind": "interface",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "id": "coll",
+      "name": "Collection<E>",
+      "kind": "interface",
+      "x": 220,
+      "y": 20
+    },
+    {
+      "id": "map",
+      "name": "Map<K, V>",
+      "kind": "interface",
+      "x": 560,
+      "y": 20
+    },
+    {
+      "id": "list",
+      "name": "List<E>",
+      "kind": "interface",
+      "x": 20,
+      "y": 130
+    },
+    {
+      "id": "set",
+      "name": "Set<E>",
+      "kind": "interface",
+      "x": 220,
+      "y": 130
+    },
+    {
+      "id": "deque",
+      "name": "Deque<E>",
+      "kind": "interface",
+      "x": 400,
+      "y": 130
+    },
+    {
+      "id": "arraylist",
+      "name": "ArrayList",
+      "x": 20,
+      "y": 240
+    },
+    {
+      "id": "linkedlist",
+      "name": "LinkedList",
+      "x": 160,
+      "y": 240
+    },
+    {
+      "id": "hashset",
+      "name": "HashSet",
+      "x": 300,
+      "y": 240
+    },
+    {
+      "id": "treeset",
+      "name": "TreeSet",
+      "x": 300,
+      "y": 300
+    },
+    {
+      "id": "arraydeque",
+      "name": "ArrayDeque",
+      "x": 440,
+      "y": 240
+    },
+    {
+      "id": "hashmap",
+      "name": "HashMap",
+      "x": 580,
+      "y": 130
+    },
+    {
+      "id": "treemap",
+      "name": "TreeMap",
+      "x": 580,
+      "y": 240
+    }
+  ],
+  "relations": [
+    {
+      "from": "coll",
+      "to": "iter",
+      "type": "extends"
+    },
+    {
+      "from": "list",
+      "to": "coll",
+      "type": "extends"
+    },
+    {
+      "from": "set",
+      "to": "coll",
+      "type": "extends"
+    },
+    {
+      "from": "deque",
+      "to": "coll",
+      "type": "extends"
+    },
+    {
+      "from": "arraylist",
+      "to": "list",
+      "type": "implements"
+    },
+    {
+      "from": "linkedlist",
+      "to": "list",
+      "type": "implements"
+    },
+    {
+      "from": "linkedlist",
+      "to": "deque",
+      "type": "implements"
+    },
+    {
+      "from": "hashset",
+      "to": "set",
+      "type": "implements"
+    },
+    {
+      "from": "treeset",
+      "to": "set",
+      "type": "implements"
+    },
+    {
+      "from": "arraydeque",
+      "to": "deque",
+      "type": "implements"
+    },
+    {
+      "from": "hashmap",
+      "to": "map",
+      "type": "implements"
+    },
+    {
+      "from": "treemap",
+      "to": "map",
+      "type": "implements"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "iter",
+        "coll"
+      ],
+      "links": [
+        "coll>iter"
+      ],
+      "text": "Todo empieza con Iterable (se puede usar en un for-each) y Collection (add, remove, contains, size, isEmpty, stream…)."
+    },
+    {
+      "focus": [
+        "list",
+        "arraylist",
+        "linkedlist"
+      ],
+      "links": [
+        "list>coll",
+        "arraylist>list",
+        "linkedlist>list"
+      ],
+      "text": "LIST: ordenada por índice, permite duplicados. ArrayList (respaldada por un arreglo) es la opción por defecto; LinkedList rara vez es más rápida en la práctica.",
+      "code": "List<String> names = new ArrayList<>();\nnames.add(\"Ana\"); names.add(\"Ana\");   // duplicates OK\nnames.get(0);                          // by index\nnames.remove(Integer.valueOf(3));     // ⚠ remove(3) removes by INDEX"
+    },
+    {
+      "focus": [
+        "set",
+        "hashset",
+        "treeset"
+      ],
+      "links": [
+        "set>coll",
+        "hashset>set",
+        "treeset>set"
+      ],
+      "text": "SET: sin duplicados (lo deciden equals/hashCode). HashSet: sin orden. LinkedHashSet: orden de inserción. TreeSet: ordenado.",
+      "code": "Set<String> tags = new HashSet<>();\ntags.add(\"java\");\nboolean added = tags.add(\"java\");   // false: already there"
+    },
+    {
+      "focus": [
+        "deque",
+        "arraydeque",
+        "linkedlist"
+      ],
+      "links": [
+        "deque>coll",
+        "arraydeque>deque",
+        "linkedlist>deque"
+      ],
+      "text": "DEQUE (cola doble): agregar/quitar en ambos extremos. Usa ArrayDeque como cola (FIFO) o como pila (LIFO) en lugar de la vieja clase Stack.",
+      "code": "Deque<String> queue = new ArrayDeque<>();\nqueue.offer(\"a\"); queue.offer(\"b\");\nqueue.poll();          // \"a\" (FIFO)\n\nDeque<String> stack = new ArrayDeque<>();\nstack.push(\"a\"); stack.push(\"b\");\nstack.pop();           // \"b\" (LIFO)"
+    },
+    {
+      "focus": [
+        "map",
+        "hashmap",
+        "treemap"
+      ],
+      "links": [
+        "hashmap>map",
+        "treemap>map"
+      ],
+      "text": "MAP NO es una Collection: guarda pares llave → valor con llaves únicas. HashMap: sin orden. LinkedHashMap: orden de inserción. TreeMap: llaves ordenadas.",
+      "code": "Map<String, Integer> stock = new HashMap<>();\nstock.put(\"apple\", 10);\nstock.put(\"apple\", 12);              // replaces: keys are unique\nstock.getOrDefault(\"pear\", 0);       // 0\nstock.merge(\"apple\", 5, Integer::sum); // 17"
+    }
+  ]
+}

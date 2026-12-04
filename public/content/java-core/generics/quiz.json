@@ -1,0 +1,127 @@
+{
+  "title": "Generics",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which line does NOT compile?",
+      "options": [
+        "List<int> nums = new ArrayList<>();",
+        "List<Integer> nums = new ArrayList<>();",
+        "var nums = new ArrayList<Integer>();",
+        "Map<String, List<Integer>> m = new HashMap<>();"
+      ],
+      "answer": 0,
+      "explanation": "Type arguments must be reference types. Use the wrapper Integer; autoboxing does the rest."
+    },
+    {
+      "id": 2,
+      "question": "Why doesn't this compile?",
+      "options": [
+        "List<Integer> is not a subtype of List<Number>",
+        "Integer is not a Number",
+        "You can't assign lists",
+        "It compiles"
+      ],
+      "answer": 0,
+      "explanation": "Generics are invariant. If it compiled, you could add a Double to a list of Integers through the Number reference. Use List<? extends Number>.",
+      "code": "List<Integer> ints = new ArrayList<>();\nList<Number> nums = ints;"
+    },
+    {
+      "id": 3,
+      "question": "Which operation is allowed on  List<? extends Number> list ?",
+      "options": [
+        "Number n = list.get(0);",
+        "list.add(5);",
+        "list.add(5.0);",
+        "Integer i = list.get(0);"
+      ],
+      "answer": 0,
+      "explanation": "You only know the elements are SOME kind of Number, so you can read them as Number but not add (it could be a List<Double>)."
+    },
+    {
+      "id": 4,
+      "question": "Which operation is allowed on  List<? super Integer> list ?",
+      "options": [
+        "list.add(42);",
+        "Integer i = list.get(0);",
+        "Number n = list.get(0);",
+        "list.add(4.2);"
+      ],
+      "answer": 0,
+      "explanation": "The list holds Integer or one of its supertypes, so an Integer always fits. Reading gives only Object."
+    },
+    {
+      "id": 5,
+      "question": "Where is the type parameter of a generic method declared?",
+      "options": [
+        "Before the return type: public static <T> T first(List<T> list)",
+        "After the method name",
+        "At the end of the parameter list",
+        "In the class only"
+      ],
+      "answer": 0,
+      "explanation": "public static T <T> first(...) doesn't compile. The <T> always comes right before the return type."
+    },
+    {
+      "id": 6,
+      "question": "What does <T extends Comparable<T>> mean?",
+      "options": [
+        "T can be any type that can be compared with itself",
+        "T must be a subclass of a class called Comparable",
+        "T can't be compared",
+        "T must be a String"
+      ],
+      "answer": 0,
+      "explanation": "In bounds, 'extends' works for classes AND interfaces. It lets you call compareTo on T values."
+    },
+    {
+      "id": 7,
+      "question": "Which of these is NOT allowed because of type erasure?",
+      "options": [
+        "T item = new T();",
+        "List<T> items = new ArrayList<>();",
+        "T first = items.get(0);",
+        "public T get() { return item; }"
+      ],
+      "answer": 0,
+      "explanation": "At runtime T is gone, so the JVM wouldn't know which class to create. Pass a Supplier<T> or a Class<T> instead."
+    },
+    {
+      "id": 8,
+      "question": "Why doesn't this class compile?",
+      "options": [
+        "After erasure both methods have the same signature: print(List)",
+        "You can't overload methods",
+        "List can't be a parameter",
+        "It compiles"
+      ],
+      "answer": 0,
+      "explanation": "Overloads that only differ in their type arguments clash after erasure.",
+      "code": "class Printer {\n    void print(List<String> list) { }\n    void print(List<Integer> list) { }\n}"
+    },
+    {
+      "id": 9,
+      "question": "What does the diamond operator <> do?",
+      "options": [
+        "Lets the compiler infer the type arguments from the context",
+        "Creates a raw type",
+        "Makes the list immutable",
+        "Allows any type"
+      ],
+      "answer": 0,
+      "explanation": "Map<String, List<Order>> m = new HashMap<>(); — no need to repeat the types. Careful: var list = new ArrayList<>(); infers ArrayList<Object>."
+    },
+    {
+      "id": 10,
+      "question": "What is the most flexible signature for a method that adds Integers to a list?",
+      "options": [
+        "void fill(List<? super Integer> list)",
+        "void fill(List<Integer> list)",
+        "void fill(List<? extends Integer> list)",
+        "void fill(List<?> list)"
+      ],
+      "answer": 0,
+      "explanation": "The list CONSUMES Integers: Consumer Super. It accepts List<Integer>, List<Number> and List<Object>."
+    }
+  ]
+}

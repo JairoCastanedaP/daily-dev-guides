@@ -1,0 +1,63 @@
+{
+  "title": "Por qué equals Y hashCode deben sobrescribirse juntos",
+  "nodes": [
+    {
+      "id": "code",
+      "label": "set.add(p)",
+      "sub": "new Point(1, 2)"
+    },
+    {
+      "id": "hash",
+      "label": "hashCode()",
+      "sub": "→ qué cubeta"
+    },
+    {
+      "id": "eq",
+      "label": "equals()",
+      "sub": "→ ¿mismo elemento?"
+    },
+    {
+      "id": "set",
+      "label": "HashSet",
+      "sub": "cubetas"
+    }
+  ],
+  "steps": [
+    {
+      "from": "code",
+      "to": "hash",
+      "label": "agregar Point(1, 2)",
+      "text": "Primer add: el set le pide al objeto su hashCode para elegir una cubeta."
+    },
+    {
+      "from": "hash",
+      "to": "set",
+      "label": "cubeta 3: vacía → se guarda",
+      "text": "La cubeta está vacía, así que el punto se guarda. size() = 1."
+    },
+    {
+      "from": "code",
+      "to": "hash",
+      "label": "agregar OTRO Point(1, 2)",
+      "text": "Segundo add con un punto igual (otro objeto). Si hashCode está bien sobrescrito, da la MISMA cubeta…"
+    },
+    {
+      "from": "hash",
+      "to": "eq",
+      "label": "cubeta 3: comparar",
+      "text": "…y equals() confirma que son iguales, así que NO se agrega de nuevo. size() sigue en 1. ✅"
+    },
+    {
+      "from": "eq",
+      "to": "set",
+      "label": "⚠ sin hashCode: cubeta 6",
+      "text": "Pero si sobrescribes SOLO equals, el hashCode de Object le da a cada objeto un número distinto: otra cubeta, nunca se llama a equals, y el set tiene un DUPLICADO. size() = 2. 💥"
+    },
+    {
+      "from": "set",
+      "to": "code",
+      "label": "los records lo hacen por ti",
+      "text": "El contrato: objetos iguales DEBEN tener el mismo hash code. Los records generan ambos correctamente; en las clases, genéralos a partir de los mismos campos."
+    }
+  ]
+}

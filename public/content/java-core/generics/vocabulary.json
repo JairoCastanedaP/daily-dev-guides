@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "generic",
+      "back": "Written once to work with many types",
+      "example": "List is a generic interface."
+    },
+    {
+      "front": "type parameter",
+      "back": "A placeholder for a type, like T",
+      "example": "T is the type parameter of Box."
+    },
+    {
+      "front": "type argument",
+      "back": "The real type you pass, like String",
+      "example": "String is the type argument in Box<String>."
+    },
+    {
+      "front": "bound",
+      "back": "A limit on which types are allowed",
+      "example": "The bound extends Number allows only numbers."
+    },
+    {
+      "front": "wildcard",
+      "back": "A question mark that means an unknown type",
+      "example": "List<?> uses a wildcard."
+    },
+    {
+      "front": "type safety",
+      "back": "Errors with types are caught by the compiler",
+      "example": "Generics give us type safety."
+    },
+    {
+      "front": "to infer",
+      "back": "To work out something from the context",
+      "example": "The compiler infers the type with the diamond."
+    },
+    {
+      "front": "erasure",
+      "back": "Removing generic types after compilation",
+      "example": "Because of erasure, you cannot create new T()."
+    }
+  ]
+}

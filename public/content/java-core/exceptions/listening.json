@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "exc-l1",
+      "textId": "exc-m1",
+      "questions": [
+        {
+          "q": "When does validate throw an exception?",
+          "options": [
+            "When the quantity is zero",
+            "When the quantity is negative",
+            "Always",
+            "Never"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where is the exception turned into a message?",
+          "options": [
+            "In the service",
+            "In the controller's error handler",
+            "In the database",
+            "In validate"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "exc-l2",
+      "textId": "exc-m2",
+      "questions": [
+        {
+          "q": "What is never closed when an exception happens?",
+          "options": [
+            "The file",
+            "The connection and the statement",
+            "The browser",
+            "The thread"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens after a few hours?",
+          "options": [
+            "The server restarts",
+            "The pool runs out of connections",
+            "Nothing",
+            "The logs fill up"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "exc-l3",
+      "textId": "exc-h1",
+      "questions": [
+        {
+          "q": "What did customers say?",
+          "options": [
+            "Invoices were wrong",
+            "Invoices never arrived",
+            "Prices were high",
+            "The site was slow"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the cause?",
+          "options": [
+            "A full disk",
+            "An empty catch block",
+            "A wrong email",
+            "A slow server"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the new code review rule?",
+          "options": [
+            "Never use catch",
+            "An empty catch needs a comment explaining why it's safe",
+            "Always catch Exception",
+            "Use more tests"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

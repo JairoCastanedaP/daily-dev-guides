@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "lambda",
+      "back": "Un bloque de código corto que se puede pasar como un valor",
+      "example": "We pass a lambda to sort the list."
+    },
+    {
+      "front": "functional interface",
+      "back": "Una interfaz con exactamente un método abstracto",
+      "example": "Predicate is a functional interface."
+    },
+    {
+      "front": "method reference",
+      "back": "Un atajo que nombra un método para usarlo como lambda",
+      "example": "String::length is a method reference."
+    },
+    {
+      "front": "predicate",
+      "back": "Una función que responde verdadero o falso",
+      "example": "The predicate checks if the order is paid."
+    },
+    {
+      "front": "to capture",
+      "back": "Usar una variable del código que rodea",
+      "example": "The lambda captures the minimum price."
+    },
+    {
+      "front": "effectively final",
+      "back": "Que nunca se reasigna después de su primer valor",
+      "example": "Captured variables must be effectively final."
+    },
+    {
+      "front": "to infer",
+      "back": "Deducir algo a partir del contexto",
+      "example": "The compiler infers the parameter type."
+    },
+    {
+      "front": "to compose",
+      "back": "Combinar funciones pequeñas en una más grande",
+      "example": "We compose two functions with andThen."
+    }
+  ]
+}

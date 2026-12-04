@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "stm-f1",
+      "wrong": "First we filters the paid orders.",
+      "correct": [
+        "First we filter the paid orders."
+      ],
+      "explanation": "With 'we', no -s: filter.",
+      "explanationEs": "Con 'we', sin -s: filter.",
+      "sub": 0
+    },
+    {
+      "id": "stm-f2",
+      "wrong": "We group the orders by status and count it.",
+      "correct": [
+        "We group the orders by status and count them."
+      ],
+      "explanation": "'Orders' is plural: them.",
+      "explanationEs": "'Orders' es plural: them.",
+      "sub": 0
+    },
+    {
+      "id": "stm-f3",
+      "wrong": "A stream can only used once.",
+      "correct": [
+        "A stream can only be used once."
+      ],
+      "explanation": "Passive with a modal: can be used.",
+      "explanationEs": "Pasiva con modal: can be used.",
+      "sub": 1
+    },
+    {
+      "id": "stm-f4",
+      "wrong": "findFirst stop as soon as it finds an element.",
+      "correct": [
+        "findFirst stops as soon as it finds an element."
+      ],
+      "explanation": "'findFirst' is singular: stops.",
+      "explanationEs": "'findFirst' es singular: stops.",
+      "sub": 1
+    },
+    {
+      "id": "stm-f5",
+      "wrong": "The method return an optional.",
+      "correct": [
+        "The method returns an optional."
+      ],
+      "explanation": "'The method' is singular: returns.",
+      "explanationEs": "'The method' es singular: returns.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "stm-g1",
+      "title": "Explain a stream to a teammate",
+      "titleEs": "Explica un stream a un compañero",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "A teammate who is new to Java asks what this code does: `orders.stream().filter(Order::isPaid).collect(groupingBy(Order::country, summingDouble(Order::total)))`. Explain it step by step in simple words.",
+      "situationEs": "Un compañero nuevo en Java pregunta qué hace este código: `orders.stream().filter(Order::isPaid).collect(groupingBy(Order::country, summingDouble(Order::total)))`. Explícalo paso a paso con palabras simples.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain the source",
+          "labelEs": "Explica la fuente",
+          "keywords": [
+            "orders",
+            "source",
+            "list"
+          ]
+        },
+        {
+          "label": "Explain the filter",
+          "labelEs": "Explica el filtro",
+          "keywords": [
+            "filter",
+            "paid",
+            "keeps"
+          ]
+        },
+        {
+          "label": "Explain grouping",
+          "labelEs": "Explica la agrupación",
+          "keywords": [
+            "group",
+            "country"
+          ]
+        },
+        {
+          "label": "Explain the sum",
+          "labelEs": "Explica la suma",
+          "keywords": [
+            "sum",
+            "total",
+            "adds"
+          ]
+        },
+        {
+          "label": "Mention the result type",
+          "labelEs": "Menciona el tipo del resultado",
+          "keywords": [
+            "map"
+          ]
+        }
+      ],
+      "model": "Sure! It reads from left to right, like a sentence.\n\nFirst, orders.stream() takes all the orders as the source. Then filter keeps only the paid ones; the others are ignored.\n\nFinally, collect with groupingBy puts the paid orders into groups by country, and summingDouble adds up the total of each group. The result is a Map where the key is the country and the value is the total amount paid in that country. The original list doesn't change."
+    }
+  ]
+}

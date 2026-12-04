@@ -1,0 +1,35 @@
+{
+  "medium": [
+    {
+      "id": "gen-m1",
+      "sub": 0,
+      "en": "Before generics, a list could hold anything, and you had to cast every element when you read it. If someone added the wrong type, the program failed at runtime. With generics, the compiler checks the type when you add the element.",
+      "es": "Antes de los genéricos, una lista podía guardar cualquier cosa, y tenías que hacer cast de cada elemento al leerlo. Si alguien agregaba el tipo equivocado, el programa fallaba en ejecución. Con genéricos, el compilador verifica el tipo cuando agregas el elemento.",
+      "audio": "audio/before-generics-a-list-could-hold-anything-and-you-242cf3.mp3"
+    },
+    {
+      "id": "gen-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "The method that calculates the total only reads the numbers, so it should accept a list of anything that extends number. That way, it works with a list of integers and with a list of doubles. Remember: producer extends, consumer super.",
+      "es": "El método que calcula el total solo lee los números, así que debería aceptar una lista de cualquier cosa que extienda number. Así funciona con una lista de integers y con una lista de doubles. Recuerda: producer extends, consumer super.",
+      "audio": "audio/the-method-that-calculates-the-total-only-reads-th-717a0d.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "gen-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "One repository instead of twelve",
+      "titleEs": "Un repositorio en lugar de doce",
+      "en": "In an old project, we had twelve repository classes: one for customers, one for orders, one for products, and so on. They were almost identical. Each one had methods to find by id, save, delete and list everything, and each one had its own small bugs.\n\nWe replaced them with one generic repository. It has two type parameters: the type of the entity and the type of its id. The methods are written once, and the compiler makes sure you can't save a product in the customer repository or look up an order with the wrong kind of id.\n\nIt wasn't completely free. Because of type erasure, the generic class doesn't know which entity it works with at runtime, so we had to pass the class object in the constructor. But we deleted more than two thousand lines of code, and a bug fixed in one place is now fixed for every entity.",
+      "es": "En un proyecto viejo, teníamos doce clases de repositorio: una para clientes, una para órdenes, una para productos, y así. Eran casi idénticas. Cada una tenía métodos para buscar por id, guardar, borrar y listar todo, y cada una tenía sus propios pequeños bugs.\n\nLas reemplazamos con un repositorio genérico. Tiene dos parámetros de tipo: el tipo de la entidad y el tipo de su id. Los métodos se escriben una vez, y el compilador asegura que no puedas guardar un producto en el repositorio de clientes ni buscar una orden con el tipo de id equivocado.\n\nNo fue totalmente gratis. Por el borrado de tipos, la clase genérica no sabe con qué entidad trabaja en ejecución, así que tuvimos que pasar el objeto de la clase en el constructor. Pero borramos más de dos mil líneas de código, y un bug arreglado en un lugar ahora queda arreglado para todas las entidades.",
+      "audio": "audio/in-an-old-project-we-had-twelve-repository-classes-4b806f.mp3"
+    }
+  ]
+}

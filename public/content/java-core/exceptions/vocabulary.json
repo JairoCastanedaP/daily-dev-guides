@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "exception",
+      "back": "An event that interrupts the normal flow of a program",
+      "example": "The method throws an exception if the file is missing."
+    },
+    {
+      "front": "to throw",
+      "back": "To signal that an error happened",
+      "example": "validate throws an IllegalArgumentException."
+    },
+    {
+      "front": "to catch",
+      "back": "To handle an exception in a catch block",
+      "example": "We catch the exception and show a message."
+    },
+    {
+      "front": "checked exception",
+      "back": "An exception the compiler forces you to handle or declare",
+      "example": "IOException is a checked exception."
+    },
+    {
+      "front": "stack trace",
+      "back": "The list of method calls that led to an exception",
+      "example": "Read the stack trace from the top."
+    },
+    {
+      "front": "to propagate",
+      "back": "To pass an exception up to the caller",
+      "example": "The exception propagates to main."
+    },
+    {
+      "front": "resource",
+      "back": "Something that must be closed after use, like a file",
+      "example": "try-with-resources closes the resource."
+    },
+    {
+      "front": "to swallow",
+      "back": "To catch an exception and ignore it",
+      "example": "Don't swallow exceptions."
+    }
+  ]
+}

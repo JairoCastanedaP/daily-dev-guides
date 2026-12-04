@@ -1,0 +1,57 @@
+{
+  "title": "try (var a = open(\"A\"); var b = open(\"B\")) { … } and the body throws",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "open",
+      "label": "Open A, then B",
+      "sub": "in declaration order"
+    },
+    {
+      "id": "body",
+      "label": "try body",
+      "sub": "throws ExceptionX"
+    },
+    {
+      "id": "close",
+      "label": "Close B, then A",
+      "sub": "REVERSE order"
+    },
+    {
+      "id": "catch",
+      "label": "catch (Exception e)",
+      "sub": "after closing"
+    },
+    {
+      "id": "fin",
+      "label": "finally",
+      "sub": "last"
+    }
+  ],
+  "steps": [
+    {
+      "from": "open",
+      "to": "body",
+      "label": "A and B are open",
+      "text": "Resources are opened in the order you declare them. They must implement AutoCloseable."
+    },
+    {
+      "from": "body",
+      "to": "close",
+      "label": "ExceptionX!",
+      "text": "The body throws. Before ANY catch runs, Java closes the resources automatically, in REVERSE order: B first, then A."
+    },
+    {
+      "from": "close",
+      "to": "catch",
+      "label": "e = ExceptionX",
+      "text": "If close() also throws, that exception is SUPPRESSED: e is still ExceptionX, and the other one is in e.getSuppressed()."
+    },
+    {
+      "from": "catch",
+      "to": "fin",
+      "label": "then finally",
+      "text": "Order: resources closed → catch → finally. Inside catch and finally, a and b are already out of scope and closed."
+    }
+  ]
+}

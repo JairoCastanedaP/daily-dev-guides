@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "lam-f1",
+      "wrong": "This predicate check if the order is paid.",
+      "correct": [
+        "This predicate checks if the order is paid."
+      ],
+      "explanation": "'This predicate' is singular: checks.",
+      "explanationEs": "'This predicate' es singular: checks.",
+      "sub": 0
+    },
+    {
+      "id": "lam-f2",
+      "wrong": "The compiler infer the type from the context.",
+      "correct": [
+        "The compiler infers the type from the context."
+      ],
+      "explanation": "'The compiler' is singular: infers.",
+      "explanationEs": "'The compiler' es singular: infers.",
+      "sub": 0
+    },
+    {
+      "id": "lam-f3",
+      "wrong": "This lambda is too much long.",
+      "correct": [
+        "This lambda is too long."
+      ],
+      "explanation": "Use 'too' + adjective, without 'much'.",
+      "explanationEs": "Se usa 'too' + adjetivo, sin 'much'.",
+      "sub": 1
+    },
+    {
+      "id": "lam-f4",
+      "wrong": "We combines the two predicates with and.",
+      "correct": [
+        "We combine the two predicates with and."
+      ],
+      "explanation": "With 'we', no -s: combine.",
+      "explanationEs": "Con 'we', sin -s: combine.",
+      "sub": 2
+    },
+    {
+      "id": "lam-f5",
+      "wrong": "The supplier create the object only when we need it.",
+      "correct": [
+        "The supplier creates the object only when we need it."
+      ],
+      "explanation": "'The supplier' is singular: creates.",
+      "explanationEs": "'The supplier' es singular: creates.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "lam-g1",
+      "title": "Review a long lambda",
+      "titleEs": "Revisa una lambda larga",
+      "sub": 1,
+      "situation": "In a pull request, a stream contains a 25-line lambda inside map() that validates, calculates and logs. Write a friendly review comment suggesting how to improve it.",
+      "situationEs": "En un pull request, un stream contiene una lambda de 25 líneas dentro de map() que valida, calcula y registra en el log. Escribe un comentario de revisión amable sugiriendo cómo mejorarla.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Say the lambda is too long",
+          "labelEs": "Di que la lambda es demasiado larga",
+          "keywords": [
+            "long",
+            "lines"
+          ]
+        },
+        {
+          "label": "Suggest extracting a method",
+          "labelEs": "Sugiere extraer un método",
+          "keywords": [
+            "extract",
+            "private method",
+            "method"
+          ]
+        },
+        {
+          "label": "Suggest a method reference",
+          "labelEs": "Sugiere una referencia a método",
+          "keywords": [
+            "method reference",
+            "::"
+          ]
+        },
+        {
+          "label": "Mention testing or stack traces",
+          "labelEs": "Menciona pruebas o stack traces",
+          "keywords": [
+            "test",
+            "stack trace",
+            "debug"
+          ]
+        },
+        {
+          "label": "Be friendly",
+          "labelEs": "Sé amable",
+          "keywords": [
+            "thanks",
+            "nice",
+            "great",
+            "could",
+            "let's"
+          ]
+        }
+      ],
+      "model": "Thanks, the logic looks right! One suggestion: the lambda inside map() is about 25 lines and does three things, so it's hard to read and to test.\n\nCould we extract it into a private method with a clear name, like toInvoice(order), and pass a method reference: map(this::toInvoice)? Then the stream reads like a sentence, we can unit test the method on its own, and the stack trace will show the real method name instead of lambda$0."
+    }
+  ]
+}

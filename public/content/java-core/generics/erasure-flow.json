@@ -1,0 +1,63 @@
+{
+  "title": "What happens to List<String> when you compile",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "src",
+      "label": "List<String> names",
+      "sub": "your source code"
+    },
+    {
+      "id": "check",
+      "label": "Type checks",
+      "sub": "javac"
+    },
+    {
+      "id": "erase",
+      "label": "Type erasure",
+      "sub": "<String> disappears"
+    },
+    {
+      "id": "byte",
+      "label": "Bytecode",
+      "sub": "List + casts"
+    },
+    {
+      "id": "run",
+      "label": "Runtime",
+      "sub": "no generic info"
+    }
+  ],
+  "steps": [
+    {
+      "from": "src",
+      "to": "check",
+      "label": "names.add(42) ❌",
+      "text": "The compiler uses the type argument to check every call: adding 42 to a List<String> is rejected HERE."
+    },
+    {
+      "from": "check",
+      "to": "erase",
+      "label": "T → Object (or its bound)",
+      "text": "Then the type parameters are ERASED: T becomes Object, and <T extends Number> becomes Number."
+    },
+    {
+      "from": "erase",
+      "to": "byte",
+      "label": "casts inserted",
+      "text": "The compiler inserts the casts you used to write by hand: String s = (String) names.get(0). They're always safe, because the checks already passed."
+    },
+    {
+      "from": "byte",
+      "to": "run",
+      "label": "List<String> == List<Integer>",
+      "text": "At runtime there is just ArrayList: names.getClass() == numbers.getClass() is true. Generics exist only for the compiler."
+    },
+    {
+      "from": "run",
+      "to": "src",
+      "label": "consequences",
+      "text": "That's why you CAN'T: new T(), new T[10], instanceof List<String>, use primitives (List<int>), or overload m(List<String>) and m(List<Integer>)."
+    }
+  ]
+}

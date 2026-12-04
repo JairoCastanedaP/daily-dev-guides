@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "stream",
+      "back": "Una secuencia de elementos procesados en un pipeline",
+      "example": "We filter the orders with a stream."
+    },
+    {
+      "front": "pipeline",
+      "back": "Una cadena de operaciones aplicadas una tras otra",
+      "example": "The pipeline filters, maps and collects."
+    },
+    {
+      "front": "intermediate operation",
+      "back": "Una operación que devuelve un nuevo stream",
+      "example": "filter is an intermediate operation."
+    },
+    {
+      "front": "terminal operation",
+      "back": "La operación que produce el resultado y termina el stream",
+      "example": "collect is a terminal operation."
+    },
+    {
+      "front": "lazy",
+      "back": "Que se hace solo cuando el resultado realmente se necesita",
+      "example": "Streams are lazy."
+    },
+    {
+      "front": "to collect",
+      "back": "Reunir los elementos en un resultado",
+      "example": "We collect the names into a list."
+    },
+    {
+      "front": "to flatten",
+      "back": "Convertir colecciones anidadas en una sola",
+      "example": "flatMap flattens the lists."
+    },
+    {
+      "front": "optional",
+      "back": "Un contenedor que puede tener o no un valor",
+      "example": "findFirst returns an optional."
+    }
+  ]
+}

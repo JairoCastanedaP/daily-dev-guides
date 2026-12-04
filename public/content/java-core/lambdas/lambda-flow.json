@@ -1,0 +1,63 @@
+{
+  "title": "Predicate<String> isEmpty = s -> s.isEmpty(); — how does Java understand it?",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "code",
+      "label": "s -> s.isEmpty()",
+      "sub": "the lambda"
+    },
+    {
+      "id": "target",
+      "label": "Predicate<String>",
+      "sub": "the TARGET type"
+    },
+    {
+      "id": "sam",
+      "label": "boolean test(String t)",
+      "sub": "its single abstract method"
+    },
+    {
+      "id": "check",
+      "label": "Type check",
+      "sub": "s is a String; returns boolean"
+    },
+    {
+      "id": "call",
+      "label": "isEmpty.test(\"\")",
+      "sub": "runs the body → true"
+    }
+  ],
+  "steps": [
+    {
+      "from": "code",
+      "to": "target",
+      "label": "which type?",
+      "text": "A lambda has no type of its own. The compiler looks at where it's going: the TARGET type (the variable, parameter or return type)."
+    },
+    {
+      "from": "target",
+      "to": "sam",
+      "label": "find the single method",
+      "text": "The target must be a FUNCTIONAL interface: exactly one abstract method. For Predicate<String> it's boolean test(String t)."
+    },
+    {
+      "from": "sam",
+      "to": "check",
+      "label": "match the shapes",
+      "text": "One parameter → s is inferred as String. The body s.isEmpty() returns a boolean, as test() requires. ✅ It compiles."
+    },
+    {
+      "from": "check",
+      "to": "call",
+      "label": "call the interface method",
+      "text": "To RUN the lambda, you call the interface's method: isEmpty.test(\"\") executes the body and returns true."
+    },
+    {
+      "from": "call",
+      "to": "code",
+      "label": "captured variables: effectively final",
+      "text": "If the body uses a local variable from outside (int min = 3; s -> s.length() > min), that variable must never change: it must be effectively final."
+    }
+  ]
+}
