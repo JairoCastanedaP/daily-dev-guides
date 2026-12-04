@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "template method",
+      "back": "Un método que define el orden fijo de los pasos de un algoritmo",
+      "example": "importFile() is the template method."
+    },
+    {
+      "front": "skeleton",
+      "back": "La estructura básica que se mantiene igual",
+      "example": "The base class defines the skeleton."
+    },
+    {
+      "front": "step",
+      "back": "Una parte de un proceso",
+      "example": "Parsing is the step that changes."
+    },
+    {
+      "front": "hook",
+      "back": "Un método con un valor por defecto que las subclases pueden sobrescribir",
+      "example": "validate() is a hook."
+    },
+    {
+      "front": "invariant",
+      "back": "Algo que nunca cambia",
+      "example": "Saving is the invariant part."
+    },
+    {
+      "front": "callback",
+      "back": "Una función que pasas para que otro código la llame después",
+      "example": "RowMapper is a callback."
+    },
+    {
+      "front": "to override",
+      "back": "Redefinir un método del padre en una subclase",
+      "example": "CsvImporter overrides parse()."
+    },
+    {
+      "front": "boilerplate",
+      "back": "Código repetitivo que es igual en todas partes",
+      "example": "The template removes the JDBC boilerplate."
+    }
+  ]
+}

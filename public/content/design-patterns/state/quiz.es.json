@@ -1,0 +1,125 @@
+{
+  "title": "State",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón State?",
+      "options": [
+        "Permitir que un objeto cambie su comportamiento cuando cambia su estado interno, como si cambiara de clase",
+        "Copiar objetos",
+        "Crear una sola instancia",
+        "Simplificar un subsistema"
+      ],
+      "answer": 0,
+      "explanation": "La misma llamada (cancel()) hace cosas distintas según el estado actual."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué code smell sugiere el patrón State?",
+      "options": [
+        "if/switch sobre un campo status repetido en muchos métodos",
+        "Una clase con builder",
+        "Un constructor largo",
+        "Demasiadas interfaces"
+      ],
+      "answer": 0,
+      "explanation": "Cada método pregunta '¿en qué estado estoy?'. Con State, cada estado es una clase que ya lo sabe."
+    },
+    {
+      "id": 3,
+      "question": "¿Quién decide la transición al siguiente estado?",
+      "options": [
+        "Normalmente el propio objeto del estado actual",
+        "La base de datos",
+        "El cliente siempre",
+        "Nadie"
+      ],
+      "answer": 0,
+      "explanation": "PaidState.ship() mueve el pedido a ShippedState. El contexto solo guarda el estado actual."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué debería pasar cuando una acción no está permitida en el estado actual?",
+      "options": [
+        "Lanzar una excepción clara (p. ej. IllegalStateException) en lugar de ignorarla en silencio",
+        "Ignorarla",
+        "Borrar el pedido",
+        "Reiniciar el servidor"
+      ],
+      "answer": 0,
+      "explanation": "Enviar un pedido no pagado es un bug o una petición incorrecta: hazlo visible."
+    },
+    {
+      "id": 5,
+      "question": "¿Cuál es la principal diferencia entre State y Strategy?",
+      "options": [
+        "Los estados cambian por sí mismos mediante transiciones; las estrategias las elige el cliente y no se conocen entre sí",
+        "Tienen estructuras distintas",
+        "Strategy no tiene interfaz",
+        "No hay ninguna"
+      ],
+      "answer": 0,
+      "explanation": "Misma forma UML, dinámica distinta: una máquina de estados vs. un algoritmo intercambiable."
+    },
+    {
+      "id": 6,
+      "question": "¿Cómo puede un enum de Java implementar el patrón State?",
+      "options": [
+        "Cada constante sobrescribe métodos abstractos y devuelve el siguiente estado",
+        "Los enums no pueden tener métodos",
+        "Con reflexión",
+        "Solo con Lombok"
+      ],
+      "answer": 0,
+      "explanation": "CREATED { OrderStatus pay() { return PAID; } } — compacto y fácil de persistir como texto."
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo se suele guardar el estado en una base de datos con JPA?",
+      "options": [
+        "Persistir un enum o una columna status y reconstruir el objeto estado a partir de ella",
+        "Serializar la clase de estado",
+        "No se puede guardar",
+        "En una cookie"
+      ],
+      "answer": 0,
+      "explanation": "Los objetos estado son comportamiento; el dato persistido es solo el nombre del estado actual."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué es un 'estado final'?",
+      "options": [
+        "Un estado sin transiciones de salida, como DELIVERED o CANCELLED",
+        "Un estado con la palabra final",
+        "El primer estado",
+        "Un estado guardado en memoria"
+      ],
+      "answer": 0,
+      "explanation": "Toda acción en un estado final debería rechazarse."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué librería ayuda con máquinas de estados complejas en Spring?",
+      "options": [
+        "Spring Statemachine",
+        "Spring Data REST",
+        "Lombok",
+        "Jackson"
+      ],
+      "answer": 0,
+      "explanation": "Para ciclos de vida simples, un enum o unas pocas clases bastan; para muchos estados, guardas y persistencia, una librería ayuda."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué beneficio da State para las pruebas?",
+      "options": [
+        "Las reglas de cada estado se pueden probar por separado, incluidas las acciones prohibidas",
+        "Elimina la necesidad de pruebas",
+        "Las pruebas corren más rápido en la base de datos",
+        "Ninguno"
+      ],
+      "answer": 0,
+      "explanation": "Una prueba por estado: 'en SHIPPED, cancel() lanza error' es fácil de leer y escribir."
+    }
+  ]
+}

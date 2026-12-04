@@ -1,0 +1,125 @@
+{
+  "title": "Observer",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Observer?",
+      "options": [
+        "Cuando un objeto cambia de estado, todos sus dependientes son notificados automáticamente",
+        "Convertir interfaces",
+        "Construir objetos paso a paso",
+        "Controlar el acceso a un objeto"
+      ],
+      "answer": 0,
+      "explanation": "Una dependencia uno a muchos: un sujeto, muchos observadores que reaccionan a sus eventos."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué sabe el sujeto de sus observadores?",
+      "options": [
+        "Solo que implementan la interfaz observer",
+        "Sus clases concretas",
+        "Sus tablas de base de datos",
+        "Todo"
+      ],
+      "answer": 0,
+      "explanation": "Ese es el bajo acoplamiento: el servicio de pedidos no depende del correo, el stock ni la facturación."
+    },
+    {
+      "id": 3,
+      "question": "¿Cómo publicas un evento en Spring?",
+      "options": [
+        "Con ApplicationEventPublisher.publishEvent(event)",
+        "Con @Value",
+        "Con @Bean",
+        "Con un método estático"
+      ],
+      "answer": 0,
+      "explanation": "Cualquier bean puede inyectar ApplicationEventPublisher y publicar objetos simples (records) como eventos."
+    },
+    {
+      "id": 4,
+      "question": "¿Por qué usar @TransactionalEventListener en vez de @EventListener para 'enviar el correo de confirmación'?",
+      "options": [
+        "Para que el correo se envíe solo después del commit, nunca para un pedido revertido",
+        "Porque es más rápido",
+        "Porque @EventListener está obsoleto",
+        "No hay diferencia"
+      ],
+      "answer": 0,
+      "explanation": "Por defecto se ejecuta en la fase AFTER_COMMIT. Con un @EventListener simple el correo podría salir y luego la transacción fallar."
+    },
+    {
+      "id": 5,
+      "question": "Por defecto, ¿los métodos @EventListener de Spring se ejecutan de forma síncrona?",
+      "options": [
+        "Sí, en el mismo hilo del publicador, a menos que agregues @Async",
+        "No, siempre en otro hilo",
+        "Solo los lunes",
+        "Solo con Kafka"
+      ],
+      "answer": 0,
+      "explanation": "Un listener lento hace lento al publicador. @Async (con @EnableAsync) lo ejecuta en un pool de hilos."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué pasa si un listener síncrono lanza una excepción?",
+      "options": [
+        "Se propaga al publicador y puede revertir su transacción",
+        "Nada, se ignora",
+        "La JVM se detiene",
+        "El evento se reintenta para siempre"
+      ],
+      "answer": 0,
+      "explanation": "Por eso los efectos secundarios que no deben afectar la operación principal deberían ser AFTER_COMMIT y/o asíncronos."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál es un problema de memoria común con el Observer clásico?",
+      "options": [
+        "Listeners olvidados: observadores que nunca se dan de baja se quedan en memoria",
+        "Muy pocos objetos",
+        "Desbordamiento de pila al crear",
+        "Clases duplicadas"
+      ],
+      "answer": 0,
+      "explanation": "El sujeto guarda una referencia fuerte a cada observador. Siempre ofrece (y llama a) unsubscribe."
+    },
+    {
+      "id": 8,
+      "question": "¿Cómo se relaciona un broker de mensajes como Kafka con Observer?",
+      "options": [
+        "Es una versión distribuida de publicar/suscribir: los productores publican, los consumidores se suscriben entre servicios",
+        "No tiene relación",
+        "Es un Singleton",
+        "Es un Builder"
+      ],
+      "answer": 0,
+      "explanation": "La misma idea, pero el sujeto y los observadores ni siquiera comparten JVM, y los eventos sobreviven a reinicios."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué afirmación sobre el orden de las notificaciones es verdadera?",
+      "options": [
+        "Los observadores no deberían depender de ser notificados en un orden específico",
+        "El orden siempre es alfabético",
+        "Java siempre garantiza el orden",
+        "Solo se permite un observador"
+      ],
+      "answer": 0,
+      "explanation": "Si B necesita que A termine primero, eso es un flujo de trabajo, no observadores independientes (usa @Order con cuidado u orquestación)."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuándo Observer es una mala elección?",
+      "options": [
+        "Cuando los pasos deben ocurrir en un orden estricto y el publicador necesita sus resultados",
+        "Cuando muchas partes reaccionan a un evento",
+        "Cuando quieres bajo acoplamiento",
+        "Cuando se agregan funcionalidades seguido"
+      ],
+      "answer": 0,
+      "explanation": "Los eventos son 'disparar y olvidar'. Si necesitas la respuesta, llama al servicio directamente (u orquesta)."
+    }
+  ]
+}

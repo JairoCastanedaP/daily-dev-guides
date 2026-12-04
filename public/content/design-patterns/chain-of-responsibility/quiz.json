@@ -1,0 +1,125 @@
+{
+  "title": "Chain of Responsibility",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of Chain of Responsibility?",
+      "options": [
+        "Pass a request along a chain of handlers; each one handles it or passes it to the next",
+        "Notify all observers at once",
+        "Create families of objects",
+        "Copy objects"
+      ],
+      "answer": 0,
+      "explanation": "The sender doesn't know which handler (if any) will deal with the request."
+    },
+    {
+      "id": 2,
+      "question": "What can a handler do with a request?",
+      "options": [
+        "Handle it and stop, reject it, or pass it to the next handler",
+        "Only pass it on",
+        "Only stop it",
+        "Change its class"
+      ],
+      "answer": 0,
+      "explanation": "The ability to stop the chain is what distinguishes it from a simple loop over listeners."
+    },
+    {
+      "id": 3,
+      "question": "What does the client know about the chain?",
+      "options": [
+        "Only the first handler",
+        "Every handler and their order",
+        "Only the last handler",
+        "Nothing at all, not even the first one"
+      ],
+      "answer": 0,
+      "explanation": "Adding, removing or reordering handlers doesn't affect the client."
+    },
+    {
+      "id": 4,
+      "question": "Which Spring feature is a chain of responsibility?",
+      "options": [
+        "The SecurityFilterChain and servlet filters",
+        "@Value",
+        "@Bean",
+        "application.yml"
+      ],
+      "answer": 0,
+      "explanation": "Each filter calls chain.doFilter(request, response) to continue, or returns early (e.g. 401) to stop."
+    },
+    {
+      "id": 5,
+      "question": "In a servlet Filter, what happens if you don't call chain.doFilter()?",
+      "options": [
+        "The request stops there and never reaches the controller",
+        "The request goes faster",
+        "Spring calls it automatically",
+        "A compilation error"
+      ],
+      "answer": 0,
+      "explanation": "That's how a security filter rejects an unauthenticated request."
+    },
+    {
+      "id": 6,
+      "question": "Why does the order of the handlers matter?",
+      "options": [
+        "Cheap or blocking checks should run first; e.g. authentication before authorization",
+        "It doesn't matter",
+        "Java sorts them alphabetically",
+        "Only the last one runs"
+      ],
+      "answer": 0,
+      "explanation": "Put fast checks (stock) before expensive ones (fraud API) to avoid wasting calls."
+    },
+    {
+      "id": 7,
+      "question": "What is a risk of Chain of Responsibility?",
+      "options": [
+        "A request may reach the end of the chain without being handled, if nobody takes care of it",
+        "It always uses too much memory",
+        "It can't be tested",
+        "It needs a database"
+      ],
+      "answer": 0,
+      "explanation": "Define what happens at the end: a default handler, an OK result or an exception."
+    },
+    {
+      "id": 8,
+      "question": "What is the difference between Chain of Responsibility and Decorator?",
+      "options": [
+        "A handler can stop the chain; a decorator always delegates to the wrapped object",
+        "They are identical",
+        "Decorators can't have a next object",
+        "Chains always change the interface"
+      ],
+      "answer": 0,
+      "explanation": "Both link objects of the same interface, but a decorator adds behavior while handlers decide whether to continue."
+    },
+    {
+      "id": 9,
+      "question": "How can Spring help you build a chain without linking handlers by hand?",
+      "options": [
+        "Inject a List<OrderCheck> ordered with @Order and loop until one rejects",
+        "With @Transactional",
+        "With @Profile",
+        "It can't"
+      ],
+      "answer": 0,
+      "explanation": "A modern 'list-based' chain: each check is a @Component, and the order comes from @Order."
+    },
+    {
+      "id": 10,
+      "question": "Which JDK API follows this pattern?",
+      "options": [
+        "java.util.logging: a Logger passes records to its parent's handlers",
+        "java.lang.Math",
+        "java.time.LocalDate",
+        "java.util.UUID"
+      ],
+      "answer": 0,
+      "explanation": "Also exception handling itself: an exception travels up the call stack until a catch handles it."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Inter, system-ui, sans-serif">
+  <title>Chain of Responsibility: un pedido pasa tres puntos de control; otro se detiene en la verificación de fraude</title>
+  <style>
+    .t { fill: #e4e7ee; font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .s { fill: #98a1b3; font-size: 11.5px; text-anchor: middle; }
+    .lamp { fill: #3a4560; }
+    .l0 { animation: l0 10s infinite; } .l1 { animation: l1 10s infinite; } .l2 { animation: l2 10s infinite; }
+    .p1 { animation: p1 10s ease-in-out infinite; }
+    .p2 { animation: p2 10s ease-in-out infinite; opacity: 0; }
+    .bar { transform-origin: 318px 214px; animation: bar 10s infinite; }
+    .rej { opacity: 0; animation: rej 10s infinite; }
+    .ok { opacity: 0; animation: ok 10s infinite; }
+    @keyframes p1 { 0% { transform: translateX(0); opacity: 1; } 40% { transform: translateX(480px); opacity: 1; } 45%, 100% { transform: translateX(480px); opacity: 0; } }
+    @keyframes p2 { 0%, 48% { transform: translateX(0); opacity: 0; } 50% { opacity: 1; transform: translateX(0); } 70%, 92% { transform: translateX(220px); opacity: 1; } 96%, 100% { opacity: 0; transform: translateX(220px); } }
+    @keyframes l0 { 0%, 12% { fill: #3a4560; } 14%, 24% { fill: #3fb950; } 26%, 58% { fill: #3a4560; } 60%, 68% { fill: #3fb950; } 70%, 100% { fill: #3a4560; } }
+    @keyframes l1 { 0%, 22% { fill: #3a4560; } 24%, 34% { fill: #3fb950; } 36%, 68% { fill: #3a4560; } 70%, 92% { fill: #e5534b; } 94%, 100% { fill: #3a4560; } }
+    @keyframes l2 { 0%, 32% { fill: #3a4560; } 34%, 42% { fill: #3fb950; } 44%, 100% { fill: #3a4560; } }
+    @keyframes bar { 0%, 66% { transform: rotate(-80deg); } 70%, 92% { transform: rotate(0deg); } 96%, 100% { transform: rotate(-80deg); } }
+    @keyframes rej { 0%, 70% { opacity: 0; } 72%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes ok { 0%, 38% { opacity: 0; } 40%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .lamp, .p1, .p2, .bar, .rej, .ok { animation: none; } .p2, .rej { opacity: 1; } .p2 { transform: translateX(220px); } }
+  </style>
+  <rect width="640" height="360" rx="16" fill="#151b27"/>
+  <text x="320" y="36" fill="#e4e7ee" font-size="17" font-weight="800" text-anchor="middle">Cada punto de control pasa el pedido… o lo detiene</text>
+  <rect x="20" y="200" width="600" height="44" rx="8" fill="#232b3d"/>
+  <line x1="30" y1="222" x2="610" y2="222" stroke="#3a4560" stroke-width="2" stroke-dasharray="14 10"/>
+  <g>
+    <rect x="138" y="88" width="84" height="62" rx="10" fill="#1d2433" stroke="#3a4560" stroke-width="2"/>
+    <text x="180" y="114" font-size="20" text-anchor="middle">📦</text>
+    <text x="180" y="138" class="t">Stock</text>
+    <line x1="180" y1="150" x2="180" y2="168" stroke="#3a4560" stroke-width="3"/>
+    <circle cx="180" cy="176" r="7" class="lamp l0"/>
+  </g>  <g>
+    <rect x="288" y="88" width="84" height="62" rx="10" fill="#1d2433" stroke="#3a4560" stroke-width="2"/>
+    <text x="330" y="114" font-size="20" text-anchor="middle">🕵️</text>
+    <text x="330" y="138" class="t">Fraude</text>
+    <line x1="330" y1="150" x2="330" y2="168" stroke="#3a4560" stroke-width="3"/>
+    <circle cx="330" cy="176" r="7" class="lamp l1"/>
+  </g>  <g>
+    <rect x="438" y="88" width="84" height="62" rx="10" fill="#1d2433" stroke="#3a4560" stroke-width="2"/>
+    <text x="480" y="114" font-size="20" text-anchor="middle">💳</text>
+    <text x="480" y="138" class="t">Crédito</text>
+    <line x1="480" y1="150" x2="480" y2="168" stroke="#3a4560" stroke-width="3"/>
+    <circle cx="480" cy="176" r="7" class="lamp l2"/>
+  </g>
+  <g class="bar"><rect x="318" y="210" width="54" height="8" rx="3" fill="#e5534b"/></g>
+  <rect x="560" y="176" width="64" height="70" rx="10" fill="#18a37a33" stroke="#18a37a" stroke-width="2"/>
+  <text x="592" y="208" font-size="20" text-anchor="middle">💰</text>
+  <text x="592" y="230" class="t" font-size="10.5">Payment</text>
+  <g class="p1"><rect x="50" y="206" width="40" height="30" rx="6" fill="#4f7df3"/><text x="70" y="226" class="t" fill="#fff">#1</text></g>
+  <g class="p2"><rect x="50" y="206" width="40" height="30" rx="6" fill="#f778ba"/><text x="70" y="226" class="t" fill="#fff">#2</text></g>
+  <g class="ok"><text x="320" y="290" class="t" fill="#7ee787" font-size="14">✓ #1: pasó todas las verificaciones → cobrado</text></g>
+  <g class="rej"><text x="320" y="290" class="t" fill="#ff8f88" font-size="14">✗ #2: rechazado por FraudCheck — la cadena se detiene aquí</text></g>
+  <text x="320" y="330" class="s">CheckoutService solo conoce el primer punto de control.</text>
+</svg>

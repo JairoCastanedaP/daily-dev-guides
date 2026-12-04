@@ -1,0 +1,70 @@
+{
+  "title": "Talking about events",
+  "groups": [
+    {
+      "title": "Explaining the idea",
+      "phrases": [
+        {
+          "en": "When the order is paid, we publish an event.",
+          "es": "Cuando el pedido se paga, publicamos un evento.",
+          "audio": "audio/when-the-order-is-paid-we-publish-an-event-f71814.mp3"
+        },
+        {
+          "en": "Each listener reacts in its own way.",
+          "es": "Cada listener reacciona a su manera.",
+          "audio": "audio/each-listener-reacts-in-its-own-way-7bfd27.mp3"
+        },
+        {
+          "en": "The order service doesn't know who is listening.",
+          "es": "El servicio de pedidos no sabe quién está escuchando.",
+          "audio": "audio/the-order-service-doesn-t-know-who-is-listening-7f87eb.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Spring details",
+      "phrases": [
+        {
+          "en": "This listener should run after the commit.",
+          "es": "Este listener debería ejecutarse después del commit.",
+          "audio": "audio/this-listener-should-run-after-the-commit-994cbe.mp3"
+        },
+        {
+          "en": "Let's make it async, so it doesn't slow down the request.",
+          "es": "Hagámoslo asíncrono, para que no haga lenta la petición.",
+          "audio": "audio/let-s-make-it-async-so-it-doesn-t-slow-down-the-re-f9023b.mp3"
+        },
+        {
+          "en": "If the listener fails, it shouldn't roll back the payment.",
+          "es": "Si el listener falla, no debería revertir el pago.",
+          "audio": "audio/if-the-listener-fails-it-shouldn-t-roll-back-the-p-49cded.mp3"
+        },
+        {
+          "en": "Adding loyalty points is just one more listener.",
+          "es": "Agregar puntos de fidelidad es solo un listener más.",
+          "audio": "audio/adding-loyalty-points-is-just-one-more-listener-224a67.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Limits",
+      "phrases": [
+        {
+          "en": "Don't rely on the order of the listeners.",
+          "es": "No dependas del orden de los listeners.",
+          "audio": "audio/don-t-rely-on-the-order-of-the-listeners-c52e75.mp3"
+        },
+        {
+          "en": "If we need the result, it's not an event, it's a call.",
+          "es": "Si necesitamos el resultado, no es un evento, es una llamada.",
+          "audio": "audio/if-we-need-the-result-it-s-not-an-event-it-s-a-cal-65e689.mp3"
+        },
+        {
+          "en": "Across services, we use Kafka instead of in-memory events.",
+          "es": "Entre servicios, usamos Kafka en lugar de eventos en memoria.",
+          "audio": "audio/across-services-we-use-kafka-instead-of-in-memory-78833a.mp3"
+        }
+      ]
+    }
+  ]
+}

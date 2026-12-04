@@ -1,0 +1,65 @@
+{
+  "title": "Hablar de estados",
+  "groups": [
+    {
+      "title": "Describir el ciclo de vida",
+      "phrases": [
+        {
+          "en": "An order goes from created to paid, then shipped and delivered.",
+          "es": "Un pedido pasa de creado a pagado, luego enviado y entregado.",
+          "audio": "audio/an-order-goes-from-created-to-paid-then-shipped-an-e06d66.mp3"
+        },
+        {
+          "en": "You can't ship an order that hasn't been paid.",
+          "es": "No puedes enviar un pedido que no ha sido pagado.",
+          "audio": "audio/you-can-t-ship-an-order-that-hasn-t-been-paid-f4cbc9.mp3"
+        },
+        {
+          "en": "Once it's shipped, it can't be cancelled.",
+          "es": "Una vez enviado, no se puede cancelar.",
+          "audio": "audio/once-it-s-shipped-it-can-t-be-cancelled-e2a066.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Proponer el patrón",
+      "phrases": [
+        {
+          "en": "We check the status in every method with a long switch.",
+          "es": "Revisamos el estado en cada método con un switch largo.",
+          "audio": "audio/we-check-the-status-in-every-method-with-a-long-sw-6f81d8.mp3"
+        },
+        {
+          "en": "Let's move the rules of each status into its own class.",
+          "es": "Movamos las reglas de cada estado a su propia clase.",
+          "audio": "audio/let-s-move-the-rules-of-each-status-into-its-own-c-ced1fd.mp3"
+        },
+        {
+          "en": "The current state decides what happens next.",
+          "es": "El estado actual decide qué pasa después.",
+          "audio": "audio/the-current-state-decides-what-happens-next-4d9d44.mp3"
+        },
+        {
+          "en": "An enum with methods is enough for this life cycle.",
+          "es": "Un enum con métodos es suficiente para este ciclo de vida.",
+          "audio": "audio/an-enum-with-methods-is-enough-for-this-life-cycle-186543.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Casos límite",
+      "phrases": [
+        {
+          "en": "Cancelling a paid order should also refund it.",
+          "es": "Cancelar un pedido pagado también debería reembolsarlo.",
+          "audio": "audio/cancelling-a-paid-order-should-also-refund-it-e83f7c.mp3"
+        },
+        {
+          "en": "Invalid transitions should throw a clear error.",
+          "es": "Las transiciones inválidas deberían lanzar un error claro.",
+          "audio": "audio/invalid-transitions-should-throw-a-clear-error-ce93b5.mp3"
+        }
+      ]
+    }
+  ]
+}

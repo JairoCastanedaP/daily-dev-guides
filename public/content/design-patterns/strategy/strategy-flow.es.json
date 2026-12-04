@@ -1,0 +1,92 @@
+{
+  "title": "Mismo pedido, el cliente elige el algoritmo",
+  "nodeWidth": 132,
+  "nodes": [
+    {
+      "id": "client",
+      "label": "CheckoutService",
+      "sub": "cliente",
+      "x": 300,
+      "y": 45
+    },
+    {
+      "id": "calc",
+      "label": "ShippingCalculator",
+      "sub": "contexto",
+      "x": 300,
+      "y": 150
+    },
+    {
+      "id": "standard",
+      "label": "Standard",
+      "sub": "por peso",
+      "x": 78,
+      "y": 275
+    },
+    {
+      "id": "express",
+      "label": "Express",
+      "sub": "recargo",
+      "x": 226,
+      "y": 275
+    },
+    {
+      "id": "pickup",
+      "label": "StorePickup",
+      "sub": "gratis",
+      "x": 374,
+      "y": 275
+    },
+    {
+      "id": "free",
+      "label": "FreeOver",
+      "sub": "promo",
+      "x": 522,
+      "y": 275
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "calc",
+      "label": "cost(order, EXPRESS)",
+      "text": "El cliente eligió entrega exprés. El checkout le pasa esa opción a la calculadora."
+    },
+    {
+      "from": "calc",
+      "to": "express",
+      "label": "cost(order)",
+      "text": "La calculadora busca la estrategia de EXPRESS y delega. Sin switch, sin if."
+    },
+    {
+      "from": "express",
+      "to": "calc",
+      "label": "$18.000",
+      "text": "El algoritmo exprés calcula su precio: recargo fijo + peso."
+    },
+    {
+      "from": "calc",
+      "to": "client",
+      "label": "$18.000",
+      "text": "El resultado vuelve al checkout."
+    },
+    {
+      "from": "client",
+      "to": "calc",
+      "label": "cost(order, PICKUP)",
+      "text": "El cliente cambia de opinión: recoger en tienda. El MISMO pedido, la MISMA calculadora…"
+    },
+    {
+      "from": "calc",
+      "to": "pickup",
+      "label": "cost(order)",
+      "text": "…pero ahora la calculadora delega en otra estrategia."
+    },
+    {
+      "from": "pickup",
+      "to": "calc",
+      "label": "$0",
+      "text": "Distinto algoritmo, distinto resultado. Intercambiar estrategias en ejecución es la esencia del patrón."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "title": "Dos pedidos por la misma cadena",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "CheckoutService",
+      "sub": "envía el pedido al primer eslabón"
+    },
+    {
+      "id": "stock",
+      "label": "① StockCheck",
+      "sub": "¿hay stock?"
+    },
+    {
+      "id": "fraud",
+      "label": "② FraudCheck",
+      "sub": "¿es sospechoso?"
+    },
+    {
+      "id": "credit",
+      "label": "③ CreditLimitCheck",
+      "sub": "límite de crédito B2B"
+    },
+    {
+      "id": "payment",
+      "label": "PaymentService",
+      "sub": "solo llegan pedidos válidos"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "stock",
+      "label": "pedido #1 check()",
+      "text": "El pedido #1 entra a la cadena. El cliente solo habla con el primer eslabón."
+    },
+    {
+      "from": "stock",
+      "to": "fraud",
+      "label": "✓ siguiente",
+      "text": "Hay stock: nada que objetar, así que pasa el pedido al siguiente eslabón."
+    },
+    {
+      "from": "fraud",
+      "to": "credit",
+      "label": "✓ siguiente",
+      "text": "Puntaje de fraude 12: bien. Siguiente."
+    },
+    {
+      "from": "credit",
+      "to": "payment",
+      "label": "✓ pasó todas",
+      "text": "Dentro del límite de crédito. Se llega al final de la cadena: el pedido se puede cobrar."
+    },
+    {
+      "from": "client",
+      "to": "stock",
+      "label": "pedido #2 check()",
+      "text": "Pedido #2: 40 unidades, enviado a un país nuevo, pagado con una tarjeta nueva."
+    },
+    {
+      "from": "stock",
+      "to": "fraud",
+      "label": "✓ siguiente",
+      "text": "El stock está bien, así que avanza…"
+    },
+    {
+      "from": "fraud",
+      "to": "client",
+      "label": "✗ rechazado (puntaje 91)",
+      "text": "…pero FraudCheck lo rechaza y DETIENE la cadena. CreditLimitCheck y PaymentService nunca ven este pedido."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Execute, remember, undo",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "admin",
+      "label": "AdminController",
+      "sub": "client"
+    },
+    {
+      "id": "bus",
+      "label": "CommandBus",
+      "sub": "invoker"
+    },
+    {
+      "id": "command",
+      "label": "ChangePriceCommand",
+      "sub": "SKU-1 → $12"
+    },
+    {
+      "id": "catalog",
+      "label": "Catalog",
+      "sub": "receiver"
+    },
+    {
+      "id": "history",
+      "label": "history",
+      "sub": "a stack of commands"
+    }
+  ],
+  "steps": [
+    {
+      "from": "admin",
+      "to": "bus",
+      "label": "run(changePrice)",
+      "text": "The admin changes the price of SKU-1 from $10 to $12. The controller wraps the request in a command object."
+    },
+    {
+      "from": "bus",
+      "to": "command",
+      "label": "execute()",
+      "text": "The bus doesn't know what the command does. It just calls execute()."
+    },
+    {
+      "from": "command",
+      "to": "catalog",
+      "label": "setPrice(\"SKU-1\", 12)",
+      "text": "The command remembers the old price ($10) and asks the receiver to apply the new one."
+    },
+    {
+      "from": "bus",
+      "to": "history",
+      "label": "push(command)",
+      "text": "The executed command is pushed onto the history. It's an object, so it can be stored."
+    },
+    {
+      "from": "admin",
+      "to": "bus",
+      "label": "undoLast()",
+      "text": "Wrong price! The admin presses 'Undo'."
+    },
+    {
+      "from": "history",
+      "to": "bus",
+      "label": "pop()",
+      "text": "The bus takes the last command from the stack…"
+    },
+    {
+      "from": "bus",
+      "to": "command",
+      "label": "undo()",
+      "text": "…and asks it to undo itself."
+    },
+    {
+      "from": "command",
+      "to": "catalog",
+      "label": "setPrice(\"SKU-1\", 10)",
+      "text": "The command restores the value it remembered. The price is $10 again."
+    }
+  ]
+}

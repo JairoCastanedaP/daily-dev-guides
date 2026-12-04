@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "tm-l1",
+      "textId": "template-method-m1",
+      "questions": [
+        {
+          "q": "What is different between the two importers?",
+          "options": [
+            "The saving",
+            "Only the parsing",
+            "The audit log",
+            "Everything"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the speaker propose?",
+          "options": [
+            "A new database",
+            "Moving the common steps to an abstract class",
+            "Deleting the Excel importer",
+            "A switch"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "tm-l2",
+      "textId": "template-method-m2",
+      "questions": [
+        {
+          "q": "Why can't a subclass skip the audit?",
+          "options": [
+            "It's private",
+            "The template method is final",
+            "It's in the database",
+            "It's a hook"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What can subclasses override if they need extra rules?",
+          "options": [
+            "The template method",
+            "The validation hook",
+            "The audit",
+            "The saving"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "tm-l3",
+      "textId": "template-method-h1",
+      "questions": [
+        {
+          "q": "Which importer was missing the audit log?",
+          "options": [
+            "CSV",
+            "Excel",
+            "JSON",
+            "XML"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "How long is each format now?",
+          "options": [
+            "About two lines",
+            "About twenty lines",
+            "About two hundred lines",
+            "One thousand lines"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How long did the XML importer take?",
+          "options": [
+            "A week",
+            "A day",
+            "Less than an hour",
+            "A month"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ]
+}

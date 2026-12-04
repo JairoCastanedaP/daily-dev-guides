@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "strategy-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "The shipping cost method has a switch with five cases, and marketing wants two more promotions this month. Each case is a different algorithm, so let's move each one into its own strategy class and let the calculator delegate.",
+      "es": "El método de costo de envío tiene un switch con cinco casos, y marketing quiere dos promociones más este mes. Cada caso es un algoritmo distinto, así que movamos cada uno a su propia clase de estrategia y dejemos que la calculadora delegue.",
+      "audio": "audio/the-shipping-cost-method-has-a-switch-with-five-ca-be3364.mp3"
+    },
+    {
+      "id": "strategy-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "We don't need a full class for every strategy. Store pickup is free, so a lambda that returns zero is enough. And since Spring injects all the beans as a map, adding a new option is just adding one component.",
+      "es": "No necesitamos una clase completa para cada estrategia. Recoger en tienda es gratis, así que un lambda que devuelve cero es suficiente. Y como Spring inyecta todos los beans como un mapa, agregar una opción nueva es solo agregar un componente.",
+      "audio": "audio/we-don-t-need-a-full-class-for-every-strategy-stor-749243.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "strategy-h1",
+      "title": "From a switch to strategies",
+      "titleEs": "De un switch a estrategias",
+      "en": "Our pricing method used to have a switch on the customer type: regular, VIP, employee, wholesale. Every month marketing asked for a new rule, and every month we edited the same method. It had more than two hundred lines, and the tests were a nightmare.\n\nWe refactored it with the strategy pattern. Now there is a pricing strategy interface with one method, and one class per rule. Spring injects all of them into a map, and the pricing service picks the right one by key. The service itself has five lines.\n\nThe best part is the tests: each strategy is tested on its own, with simple inputs and outputs. When marketing asked for a Black Friday rule last week, we added one class and one test, and we didn't touch anything else.",
+      "es": "Nuestro método de precios tenía un switch sobre el tipo de cliente: regular, VIP, empleado, mayorista. Cada mes marketing pedía una regla nueva, y cada mes editábamos el mismo método. Tenía más de doscientas líneas, y las pruebas eran una pesadilla.\n\nLo refactorizamos con el patrón strategy. Ahora hay una interfaz de estrategia de precios con un método, y una clase por regla. Spring las inyecta todas en un mapa, y el servicio de precios elige la correcta por clave. El servicio en sí tiene cinco líneas.\n\nLo mejor son las pruebas: cada estrategia se prueba por separado, con entradas y salidas simples. Cuando marketing pidió una regla de Black Friday la semana pasada, agregamos una clase y una prueba, y no tocamos nada más.",
+      "audio": "audio/our-pricing-method-used-to-have-a-switch-on-the-cu-b55bab.mp3"
+    }
+  ]
+}

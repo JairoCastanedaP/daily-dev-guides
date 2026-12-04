@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "observer",
+      "back": "Un objeto que es notificado cuando algo pasa en otro",
+      "example": "The email listener is an observer."
+    },
+    {
+      "front": "subject",
+      "back": "El objeto observado que envía notificaciones",
+      "example": "OrderService is the subject."
+    },
+    {
+      "front": "to subscribe",
+      "back": "Registrarse para recibir notificaciones",
+      "example": "Listeners subscribe to the order events."
+    },
+    {
+      "front": "to publish",
+      "back": "Enviar un evento a todos los interesados",
+      "example": "We publish OrderPaid after the payment."
+    },
+    {
+      "front": "listener",
+      "back": "Código que espera un evento y reacciona a él",
+      "example": "Add a listener for loyalty points."
+    },
+    {
+      "front": "fire-and-forget",
+      "back": "Enviar algo sin esperar una respuesta",
+      "example": "Events are fire-and-forget."
+    },
+    {
+      "front": "side effect",
+      "back": "Una acción extra causada por una operación",
+      "example": "Sending the email is a side effect of paying."
+    },
+    {
+      "front": "decoupled",
+      "back": "Que no dependen directamente unos de otros",
+      "example": "The listeners are decoupled from the service."
+    }
+  ]
+}

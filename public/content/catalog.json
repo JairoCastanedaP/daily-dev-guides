@@ -513,67 +513,109 @@
           "id": "strategy",
           "title": "Strategy",
           "summary": "Swap algorithms at runtime.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Strategy",
             "summary": "Intercambia algoritmos en tiempo de ejecución."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "observer",
           "title": "Observer",
           "summary": "Notify many objects when something happens.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Observer",
             "summary": "Notifica a muchos objetos cuando algo ocurre."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "template-method",
           "title": "Template Method",
           "summary": "Fixed algorithm skeleton with customizable steps.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Template Method",
             "summary": "Esqueleto de algoritmo fijo con pasos personalizables."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "command",
           "title": "Command",
           "summary": "Turn a request into an object.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Command",
             "summary": "Convierte una petición en un objeto."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "chain-of-responsibility",
           "title": "Chain of Responsibility",
           "summary": "Pass a request along a chain of handlers.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Chain of Responsibility",
             "summary": "Pasa una petición por una cadena de manejadores."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "state",
           "title": "State",
           "summary": "Change behavior when the internal state changes.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "State",
             "summary": "Cambia el comportamiento cuando cambia el estado interno."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         }
       ]
     },

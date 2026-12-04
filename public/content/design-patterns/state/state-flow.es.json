@@ -1,0 +1,73 @@
+{
+  "title": "El ciclo de vida de un pedido",
+  "nodeWidth": 140,
+  "nodes": [
+    {
+      "id": "created",
+      "label": "CREATED",
+      "sub": "esperando pago",
+      "x": 90,
+      "y": 70
+    },
+    {
+      "id": "paid",
+      "label": "PAID",
+      "sub": "se puede enviar",
+      "x": 300,
+      "y": 70
+    },
+    {
+      "id": "shipped",
+      "label": "SHIPPED",
+      "sub": "no se puede cancelar",
+      "x": 510,
+      "y": 70
+    },
+    {
+      "id": "cancelled",
+      "label": "CANCELLED",
+      "sub": "estado final",
+      "x": 195,
+      "y": 230
+    },
+    {
+      "id": "delivered",
+      "label": "DELIVERED",
+      "sub": "estado final",
+      "x": 510,
+      "y": 230
+    }
+  ],
+  "steps": [
+    {
+      "from": "created",
+      "to": "paid",
+      "label": "pay()",
+      "text": "CreatedState.pay() cobra al cliente y mueve el pedido a PAID."
+    },
+    {
+      "from": "paid",
+      "to": "shipped",
+      "label": "ship()",
+      "text": "PaidState.ship() crea el envío y lo mueve a SHIPPED. (En CREATED, ship() lanza error: 'Pay the order first'.)"
+    },
+    {
+      "from": "shipped",
+      "to": "delivered",
+      "label": "deliver()",
+      "text": "La transportadora confirma la entrega. DELIVERED es un estado final: ahora toda acción lanza error."
+    },
+    {
+      "from": "created",
+      "to": "cancelled",
+      "label": "cancel()",
+      "text": "Otro pedido: cancelado antes de pagar. Nada que reembolsar."
+    },
+    {
+      "from": "paid",
+      "to": "cancelled",
+      "label": "cancel() + refund",
+      "text": "Cancelar un pedido PAID además reembolsa el pago: mismo evento, comportamiento distinto según el estado. Un pedido SHIPPED no se puede cancelar."
+    }
+  ]
+}

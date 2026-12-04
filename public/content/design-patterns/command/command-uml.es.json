@@ -1,0 +1,166 @@
+{
+  "title": "Command: una petición convertida en un objeto que puedes ejecutar, guardar y deshacer",
+  "width": 720,
+  "build": true,
+  "classes": [
+    {
+      "id": "cmd",
+      "name": "Command",
+      "kind": "interface",
+      "x": 480,
+      "y": 20,
+      "methods": [
+        "+ execute()",
+        "+ undo()"
+      ]
+    },
+    {
+      "id": "price",
+      "name": "ChangePriceCommand",
+      "x": 280,
+      "y": 170,
+      "fields": [
+        "- sku: String",
+        "- newPrice: Money",
+        "- oldPrice: Money"
+      ],
+      "methods": [
+        "+ execute()",
+        "+ undo()"
+      ]
+    },
+    {
+      "id": "stock",
+      "name": "AdjustStockCommand",
+      "x": 520,
+      "y": 170,
+      "fields": [
+        "- sku: String",
+        "- delta: int"
+      ],
+      "methods": [
+        "+ execute()",
+        "+ undo()"
+      ]
+    },
+    {
+      "id": "catalog",
+      "name": "Catalog",
+      "x": 380,
+      "y": 360,
+      "methods": [
+        "+ priceOf(sku): Money",
+        "+ setPrice(sku, price)",
+        "+ addStock(sku, qty)"
+      ]
+    },
+    {
+      "id": "bus",
+      "name": "CommandBus",
+      "x": 230,
+      "y": 20,
+      "fields": [
+        "- history: Deque<Command>"
+      ],
+      "methods": [
+        "+ run(command)",
+        "+ undoLast()"
+      ]
+    },
+    {
+      "id": "client",
+      "name": "AdminController",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ changePrice(req)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "price",
+      "to": "cmd",
+      "type": "implements"
+    },
+    {
+      "from": "stock",
+      "to": "cmd",
+      "type": "implements"
+    },
+    {
+      "from": "price",
+      "to": "catalog",
+      "type": "association",
+      "label": "receiver"
+    },
+    {
+      "from": "stock",
+      "to": "catalog",
+      "type": "association"
+    },
+    {
+      "from": "bus",
+      "to": "cmd",
+      "type": "has",
+      "label": "history"
+    },
+    {
+      "from": "client",
+      "to": "bus",
+      "type": "uses"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "cmd"
+      ],
+      "text": "La interfaz COMMAND: cada acción se vuelve un objeto con execute() y, opcionalmente, undo().",
+      "code": "public interface Command {\n    void execute();\n    void undo();\n}"
+    },
+    {
+      "focus": [
+        "price",
+        "stock"
+      ],
+      "links": [
+        "price>cmd",
+        "stock>cmd"
+      ],
+      "text": "Los COMANDOS CONCRETOS guardan todo lo necesario para ejecutar la acción después: el SKU, el valor nuevo… y el valor VIEJO para deshacerla.",
+      "code": "public void execute() {\n    oldPrice = catalog.priceOf(sku);    // remember for undo\n    catalog.setPrice(sku, newPrice);\n}\n\npublic void undo() {\n    catalog.setPrice(sku, oldPrice);\n}"
+    },
+    {
+      "focus": [
+        "catalog"
+      ],
+      "links": [
+        "price>catalog",
+        "stock>catalog"
+      ],
+      "text": "El RECEPTOR hace el trabajo real. No sabe nada de comandos, historial ni deshacer."
+    },
+    {
+      "focus": [
+        "bus"
+      ],
+      "links": [
+        "bus>cmd"
+      ],
+      "text": "El INVOCADOR ejecuta comandos sin saber qué hacen. Como son objetos, puede guardar un historial, encolarlos, registrarlos o reintentarlos.",
+      "code": "public void run(Command command) {\n    command.execute();\n    history.push(command);\n}\n\npublic void undoLast() {\n    if (!history.isEmpty()) history.pop().undo();\n}"
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>bus"
+      ],
+      "text": "El cliente crea el comando y se lo entrega al invocador. 'Hazlo ahora' y 'deshaz lo último' son una línea cada uno.",
+      "code": "bus.run(new ChangePriceCommand(catalog, \"SKU-1\", Money.of(12)));\n// …oops, wrong price\nbus.undoLast();"
+    }
+  ]
+}

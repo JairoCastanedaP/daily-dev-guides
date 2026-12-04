@@ -1,0 +1,143 @@
+{
+  "title": "Observer: el sujeto notifica a todos los suscritos",
+  "width": 760,
+  "build": true,
+  "classes": [
+    {
+      "id": "client",
+      "name": "PaymentController",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ confirm(paymentId)"
+      ]
+    },
+    {
+      "id": "subject",
+      "name": "OrderService",
+      "x": 230,
+      "y": 20,
+      "fields": [
+        "- listeners: List<OrderListener>"
+      ],
+      "methods": [
+        "+ subscribe(listener)",
+        "+ markPaid(orderId)",
+        "- notifyPaid(order)"
+      ]
+    },
+    {
+      "id": "observer",
+      "name": "OrderListener",
+      "kind": "interface",
+      "x": 520,
+      "y": 30,
+      "methods": [
+        "+ onPaid(order)"
+      ]
+    },
+    {
+      "id": "email",
+      "name": "EmailListener",
+      "x": 290,
+      "y": 230,
+      "methods": [
+        "+ onPaid(order)"
+      ]
+    },
+    {
+      "id": "stock",
+      "name": "StockListener",
+      "x": 445,
+      "y": 230,
+      "methods": [
+        "+ onPaid(order)"
+      ]
+    },
+    {
+      "id": "invoice",
+      "name": "InvoiceListener",
+      "x": 600,
+      "y": 230,
+      "methods": [
+        "+ onPaid(order)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "client",
+      "to": "subject",
+      "type": "association"
+    },
+    {
+      "from": "subject",
+      "to": "observer",
+      "type": "has",
+      "label": "listeners 0..*"
+    },
+    {
+      "from": "email",
+      "to": "observer",
+      "type": "implements"
+    },
+    {
+      "from": "stock",
+      "to": "observer",
+      "type": "implements"
+    },
+    {
+      "from": "invoice",
+      "to": "observer",
+      "type": "implements"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "subject"
+      ],
+      "text": "El SUJETO (publicador): aquí pasa algo interesante, un pedido se paga. Guarda una lista de quienes quieren enterarse."
+    },
+    {
+      "focus": [
+        "observer"
+      ],
+      "links": [
+        "subject>observer"
+      ],
+      "text": "La interfaz OBSERVER: lo único que el sujeto sabe de sus listeners. No sabe que existen los correos, el stock o las facturas.",
+      "code": "public interface OrderListener {\n    void onPaid(Order order);\n}"
+    },
+    {
+      "focus": [
+        "email",
+        "stock",
+        "invoice"
+      ],
+      "links": [
+        "email>observer",
+        "stock>observer",
+        "invoice>observer"
+      ],
+      "text": "OBSERVADORES CONCRETOS: cada uno reacciona a su manera. Se suscriben solos, y pueden darse de baja."
+    },
+    {
+      "focus": [
+        "subject"
+      ],
+      "text": "Cuando el pedido se paga, el sujeto recorre sus listeners y llama a onPaid(). Un evento, muchas reacciones.",
+      "code": "public void markPaid(long orderId) {\n    Order order = orders.markPaid(orderId);\n    listeners.forEach(l -> l.onPaid(order));\n}"
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>subject"
+      ],
+      "text": "Agregar puntos de fidelidad mañana = un listener nuevo. OrderService no cambia (abierto/cerrado) y no depende de ninguno."
+    }
+  ]
+}

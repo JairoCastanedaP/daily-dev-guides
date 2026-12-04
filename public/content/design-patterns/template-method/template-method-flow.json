@@ -1,0 +1,86 @@
+{
+  "title": "The base class drives, the subclass fills the gaps",
+  "nodeWidth": 132,
+  "nodes": [
+    {
+      "id": "job",
+      "label": "ImportJob",
+      "sub": "client",
+      "x": 300,
+      "y": 45
+    },
+    {
+      "id": "template",
+      "label": "importFile()",
+      "sub": "template method, final",
+      "x": 300,
+      "y": 150
+    },
+    {
+      "id": "read",
+      "label": "① read()",
+      "sub": "fixed 🔒",
+      "x": 78,
+      "y": 275
+    },
+    {
+      "id": "parse",
+      "label": "② parse()",
+      "sub": "CsvImporter ✏️",
+      "x": 226,
+      "y": 275
+    },
+    {
+      "id": "validate",
+      "label": "③ validate()",
+      "sub": "hook (default)",
+      "x": 374,
+      "y": 275
+    },
+    {
+      "id": "save",
+      "label": "④ save()",
+      "sub": "fixed 🔒",
+      "x": 522,
+      "y": 275
+    }
+  ],
+  "steps": [
+    {
+      "from": "job",
+      "to": "template",
+      "label": "importFile(\"products.csv\")",
+      "text": "The nightly job calls the template method on a CsvImporter. It only knows ProductImporter."
+    },
+    {
+      "from": "template",
+      "to": "read",
+      "label": "read(path)",
+      "text": "Step 1, FIXED: read the file lines. Same for every format, written once in the base class."
+    },
+    {
+      "from": "template",
+      "to": "parse",
+      "label": "parse(line)",
+      "text": "Step 2, ABSTRACT: the base class calls parse(), and polymorphism runs CsvImporter's version."
+    },
+    {
+      "from": "template",
+      "to": "validate",
+      "label": "validate(product)",
+      "text": "Step 3, HOOK: CsvImporter didn't override it, so the default (accept everything) runs."
+    },
+    {
+      "from": "template",
+      "to": "save",
+      "label": "save(products)",
+      "text": "Step 4, FIXED: save in batches and audit. A new format can never forget this step."
+    },
+    {
+      "from": "template",
+      "to": "job",
+      "label": "ImportReport(1200 read, 1187 saved)",
+      "text": "The job gets the report. The order of the steps was decided by the base class, not by the subclass."
+    }
+  ]
+}

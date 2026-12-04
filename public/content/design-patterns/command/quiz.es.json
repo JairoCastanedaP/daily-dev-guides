@@ -1,0 +1,125 @@
+{
+  "title": "Command",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Command?",
+      "options": [
+        "Encapsular una petición como objeto, para poder encolarla, registrarla, reintentarla o deshacerla",
+        "Crear familias de objetos",
+        "Simplificar un subsistema",
+        "Notificar observadores"
+      ],
+      "answer": 0,
+      "explanation": "Una vez que una acción es un objeto, puedes hacer con ella todo lo que haces con objetos: guardarla, pasarla, programarla…"
+    },
+    {
+      "id": 2,
+      "question": "En el ejemplo, ¿qué clase es el 'receptor'?",
+      "options": [
+        "Catalog",
+        "CommandBus",
+        "ChangePriceCommand",
+        "AdminController"
+      ],
+      "answer": 0,
+      "explanation": "El receptor hace el trabajo real; el comando solo lo llama con los parámetros correctos."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué necesita guardar un comando para soportar deshacer?",
+      "options": [
+        "El estado anterior (p. ej. el precio viejo) capturado durante execute()",
+        "Nada",
+        "Toda la base de datos",
+        "Solo el nombre de usuario"
+      ],
+      "answer": 0,
+      "explanation": "undo() restaura lo que cambió execute(), así que execute() debe recordar el valor viejo."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué interfaces del JDK son comandos?",
+      "options": [
+        "Runnable y Callable",
+        "Comparable",
+        "Iterable",
+        "Serializable"
+      ],
+      "answer": 0,
+      "explanation": "executor.submit(task): la tarea es un objeto comando que el executor ejecuta después, en otro hilo."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué rol cumple un ExecutorService en el patrón Command?",
+      "options": [
+        "El invocador: recibe comandos (tareas) y decide cuándo y dónde ejecutarlos",
+        "El receptor",
+        "El cliente",
+        "Ninguno"
+      ],
+      "answer": 0,
+      "explanation": "Encola los comandos y los ejecuta con su pool de hilos, sin saber qué hacen."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué una pila (Deque) es una buena estructura para el historial de deshacer?",
+      "options": [
+        "El último comando ejecutado es el primero en deshacerse (LIFO)",
+        "Está ordenada alfabéticamente",
+        "Es thread-safe por defecto",
+        "Usa menos memoria que una lista"
+      ],
+      "answer": 0,
+      "explanation": "Deshacer funciona hacia atrás. Para rehacer, guarda una segunda pila."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál es la diferencia entre Command y Strategy?",
+      "options": [
+        "Un comando representa una ACCIÓN por realizar (a menudo guardada, encolada o deshecha); una estrategia es una FORMA de hacer un cálculo",
+        "Son idénticos",
+        "Strategy se puede deshacer",
+        "Command no tiene interfaz"
+      ],
+      "answer": 0,
+      "explanation": "Ambos pueden ser una interfaz con un método, pero la intención difiere: 'qué hacer' vs. 'cómo hacerlo'."
+    },
+    {
+      "id": 8,
+      "question": "En CQRS, ¿qué es un 'command'?",
+      "options": [
+        "Un objeto que expresa la intención de cambiar el estado, p. ej. PlaceOrder",
+        "Un SELECT de SQL",
+        "Un GET de REST",
+        "Una prueba unitaria"
+      ],
+      "answer": 0,
+      "explanation": "Los commands cambian el estado (los manejan command handlers); las queries solo leen."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué capacidad extra te dan gratis los comandos?",
+      "options": [
+        "Auditoría y reintento: puedes registrar cada comando y volver a ejecutar los fallidos",
+        "SQL más rápido",
+        "JARs más pequeños",
+        "UI automática"
+      ],
+      "answer": 0,
+      "explanation": "Un comando serializable se puede guardar en una tabla o una cola y ejecutarse (otra vez) después."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es un riesgo común al implementar deshacer?",
+      "options": [
+        "Deshacer un comando después de que ocurrieron otros cambios, lo que puede sobrescribir datos más recientes",
+        "Los comandos no pueden tener campos",
+        "Deshacer siempre es imposible",
+        "Deshacer necesita reflexión"
+      ],
+      "answer": 0,
+      "explanation": "Si alguien más cambió el precio mientras tanto, restaurar a ciegas el valor viejo está mal. Verifica versiones o usa comandos compensatorios."
+    }
+  ]
+}

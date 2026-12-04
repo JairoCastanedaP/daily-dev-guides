@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "tm-f1",
+      "wrong": "The base class define the order of the steps.",
+      "correct": [
+        "The base class defines the order of the steps."
+      ],
+      "explanation": "'The base class' is singular: defines.",
+      "explanationEs": "'The base class' es singular: defines.",
+      "sub": 0
+    },
+    {
+      "id": "tm-f2",
+      "wrong": "The template method is final, so nobody can changes it.",
+      "correct": [
+        "The template method is final, so nobody can change it."
+      ],
+      "explanation": "After 'can', use the base form: change.",
+      "explanationEs": "Después de 'can' se usa la forma base: change.",
+      "sub": 0
+    },
+    {
+      "id": "tm-f3",
+      "wrong": "The two importers duplicates the same code.",
+      "correct": [
+        "The two importers duplicate the same code."
+      ],
+      "explanation": "'The two importers' is plural: duplicate.",
+      "explanationEs": "'The two importers' es plural: duplicate.",
+      "sub": 1
+    },
+    {
+      "id": "tm-f4",
+      "wrong": "Validation is a hook with an implementation for default.",
+      "correct": [
+        "Validation is a hook with a default implementation."
+      ],
+      "explanation": "Say 'a default implementation' (adjective before the noun).",
+      "explanationEs": "Se dice 'a default implementation' (adjetivo antes del sustantivo).",
+      "sub": 1
+    },
+    {
+      "id": "tm-f5",
+      "wrong": "If we need to swap the whole algorithm, a strategy fits more good.",
+      "correct": [
+        "If we need to swap the whole algorithm, a strategy fits better."
+      ],
+      "explanation": "The comparative of 'well/good' is 'better'.",
+      "explanationEs": "El comparativo de 'well/good' es 'better'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "tm-g1",
+      "title": "Propose a template for reports",
+      "titleEs": "Propón una plantilla para reportes",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "You have SalesReport, StockReport and RefundReport. Each one queries data, formats it, adds the company header and footer, and emails the PDF. Only the query and the formatting differ, and the footer is out of date in one of them. Write a short proposal.",
+      "situationEs": "Tienes SalesReport, StockReport y RefundReport. Cada uno consulta datos, les da formato, agrega el encabezado y el pie de la empresa y envía el PDF por correo. Solo la consulta y el formato cambian, y el pie está desactualizado en uno de ellos. Escribe una propuesta corta.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the duplication",
+          "labelEs": "Describe la duplicación",
+          "keywords": [
+            "duplicate",
+            "same",
+            "copied",
+            "three"
+          ]
+        },
+        {
+          "label": "Propose an abstract class",
+          "labelEs": "Propón una clase abstracta",
+          "keywords": [
+            "abstract",
+            "base class"
+          ]
+        },
+        {
+          "label": "Mention a final template method",
+          "labelEs": "Menciona un método plantilla final",
+          "keywords": [
+            "final",
+            "template method"
+          ]
+        },
+        {
+          "label": "Name the variable steps",
+          "labelEs": "Nombra los pasos variables",
+          "keywords": [
+            "query",
+            "format"
+          ]
+        },
+        {
+          "label": "Mention a benefit",
+          "labelEs": "Menciona un beneficio",
+          "keywords": [
+            "forget",
+            "one place",
+            "consistent",
+            "always"
+          ]
+        }
+      ],
+      "model": "Our three report classes duplicate the same steps: query the data, format it, add the company header and footer, and email the PDF. Only the query and the formatting are different, and the footer is already out of date in RefundReport.\n\nI propose an abstract ReportGenerator with a final template method, generate(), that runs the steps in order. The subclasses would only implement query() and format(). The header, the footer and the email would live in one place, so every report would always be consistent."
+    }
+  ]
+}

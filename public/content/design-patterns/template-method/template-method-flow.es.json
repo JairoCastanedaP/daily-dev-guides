@@ -1,0 +1,86 @@
+{
+  "title": "La clase base conduce, la subclase llena los huecos",
+  "nodeWidth": 132,
+  "nodes": [
+    {
+      "id": "job",
+      "label": "ImportJob",
+      "sub": "cliente",
+      "x": 300,
+      "y": 45
+    },
+    {
+      "id": "template",
+      "label": "importFile()",
+      "sub": "método plantilla, final",
+      "x": 300,
+      "y": 150
+    },
+    {
+      "id": "read",
+      "label": "① read()",
+      "sub": "fijo 🔒",
+      "x": 78,
+      "y": 275
+    },
+    {
+      "id": "parse",
+      "label": "② parse()",
+      "sub": "CsvImporter ✏️",
+      "x": 226,
+      "y": 275
+    },
+    {
+      "id": "validate",
+      "label": "③ validate()",
+      "sub": "hook (por defecto)",
+      "x": 374,
+      "y": 275
+    },
+    {
+      "id": "save",
+      "label": "④ save()",
+      "sub": "fijo 🔒",
+      "x": 522,
+      "y": 275
+    }
+  ],
+  "steps": [
+    {
+      "from": "job",
+      "to": "template",
+      "label": "importFile(\"products.csv\")",
+      "text": "El job nocturno llama al método plantilla sobre un CsvImporter. Solo conoce ProductImporter."
+    },
+    {
+      "from": "template",
+      "to": "read",
+      "label": "read(path)",
+      "text": "Paso 1, FIJO: leer las líneas del archivo. Igual para todos los formatos, escrito una vez en la clase base."
+    },
+    {
+      "from": "template",
+      "to": "parse",
+      "label": "parse(line)",
+      "text": "Paso 2, ABSTRACTO: la clase base llama a parse(), y el polimorfismo ejecuta la versión de CsvImporter."
+    },
+    {
+      "from": "template",
+      "to": "validate",
+      "label": "validate(product)",
+      "text": "Paso 3, HOOK: CsvImporter no lo sobrescribió, así que se ejecuta el valor por defecto (aceptar todo)."
+    },
+    {
+      "from": "template",
+      "to": "save",
+      "label": "save(products)",
+      "text": "Paso 4, FIJO: guardar por lotes y auditar. Un formato nuevo nunca puede olvidar este paso."
+    },
+    {
+      "from": "template",
+      "to": "job",
+      "label": "ImportReport(1200 leídas, 1187 guardadas)",
+      "text": "El job recibe el reporte. El orden de los pasos lo decidió la clase base, no la subclase."
+    }
+  ]
+}

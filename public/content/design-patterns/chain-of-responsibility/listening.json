@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "ch-l1",
+      "textId": "chain-m1",
+      "questions": [
+        {
+          "q": "Which checks are mentioned?",
+          "options": [
+            "Stock, fraud and credit limit",
+            "Address and phone",
+            "Price and tax",
+            "Only fraud"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What happens if something is wrong?",
+          "options": [
+            "The order continues",
+            "The check rejects it and stops the chain",
+            "An email is sent",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ch-l2",
+      "textId": "chain-m2",
+      "questions": [
+        {
+          "q": "Why move the fraud check to the end?",
+          "options": [
+            "It's the fastest",
+            "It calls a paid external API",
+            "It's new",
+            "It never fails"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How big is the change?",
+          "options": [
+            "One line",
+            "A new service",
+            "A new database",
+            "A week of work"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "ch-l3",
+      "textId": "chain-h1",
+      "questions": [
+        {
+          "q": "How long was the old validation method?",
+          "options": [
+            "Thirty lines",
+            "More than three hundred lines",
+            "Ten lines",
+            "Three thousand lines"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How does Spring provide the checks?",
+          "options": [
+            "As a map",
+            "As a list, sorted with the order annotation",
+            "As a singleton",
+            "It doesn't"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they stop doing?",
+          "options": [
+            "Selling online",
+            "Calling the fraud API for orders without stock",
+            "Checking addresses",
+            "Using Spring"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

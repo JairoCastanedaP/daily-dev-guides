@@ -1,0 +1,125 @@
+{
+  "title": "Template Method",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of Template Method?",
+      "options": [
+        "Define the skeleton of an algorithm in a base class and let subclasses redefine some steps",
+        "Swap whole algorithms at runtime",
+        "Copy objects",
+        "Notify listeners"
+      ],
+      "answer": 0,
+      "explanation": "The order of the steps is fixed; only some steps vary."
+    },
+    {
+      "id": 2,
+      "question": "Why is the template method usually declared final?",
+      "options": [
+        "So subclasses can't change the order of the steps or skip mandatory ones",
+        "To make it faster",
+        "Because Java requires it",
+        "To make it static"
+      ],
+      "answer": 0,
+      "explanation": "The base class guarantees the algorithm; subclasses only fill in the gaps."
+    },
+    {
+      "id": 3,
+      "question": "What is a 'hook'?",
+      "options": [
+        "A step with a default implementation that subclasses may override",
+        "An abstract method that must be implemented",
+        "A private method",
+        "A Git hook"
+      ],
+      "answer": 0,
+      "explanation": "validate() returns true by default; ExcelImporter overrides it to skip invalid rows."
+    },
+    {
+      "id": 4,
+      "question": "What is the 'Hollywood principle'?",
+      "options": [
+        "'Don't call us, we'll call you': the framework or base class calls your code",
+        "Always use annotations",
+        "Make every class public",
+        "Never use inheritance"
+      ],
+      "answer": 0,
+      "explanation": "Subclasses don't drive the algorithm; they provide steps that are called at the right moment."
+    },
+    {
+      "id": 5,
+      "question": "Which servlet method is a template method?",
+      "options": [
+        "HttpServlet.service(), which calls doGet(), doPost()…",
+        "System.exit()",
+        "Math.max()",
+        "String.trim()"
+      ],
+      "answer": 0,
+      "explanation": "service() decides which doXxx() to call; you override only the methods you need."
+    },
+    {
+      "id": 6,
+      "question": "Why is Spring's JdbcTemplate called a 'template'?",
+      "options": [
+        "It fixes the JDBC workflow and you provide only the variable part (SQL and a RowMapper callback)",
+        "It uses HTML templates",
+        "It generates code",
+        "It's a singleton"
+      ],
+      "answer": 0,
+      "explanation": "It's the callback variant of the pattern: instead of subclassing, you pass the variable step as a lambda."
+    },
+    {
+      "id": 7,
+      "question": "Template Method vs. Strategy: which statement is true?",
+      "options": [
+        "Template Method uses inheritance to vary steps; Strategy uses composition to swap the whole algorithm",
+        "Both use only composition",
+        "Strategy fixes the order of the steps",
+        "They are identical"
+      ],
+      "answer": 0,
+      "explanation": "Template Method is decided when you choose the subclass; a strategy can be replaced at runtime."
+    },
+    {
+      "id": 8,
+      "question": "Which JDK class uses Template Method?",
+      "options": [
+        "AbstractList: you implement get() and size(), and it provides iterator(), contains(), indexOf()…",
+        "Integer",
+        "String",
+        "Objects"
+      ],
+      "answer": 0,
+      "explanation": "Also InputStream.read(byte[]), which relies on the abstract read() method."
+    },
+    {
+      "id": 9,
+      "question": "What is a disadvantage of Template Method?",
+      "options": [
+        "It relies on inheritance: subclasses are tightly coupled to the base class, and Java allows only one parent",
+        "It can't have steps",
+        "It needs a database",
+        "It's always slow"
+      ],
+      "answer": 0,
+      "explanation": "When there are many variants or combinations, Strategy or callbacks (lambdas) are often more flexible."
+    },
+    {
+      "id": 10,
+      "question": "In the importer, what can a NEW format never forget?",
+      "options": [
+        "The fixed steps like saving and auditing, because the base class always runs them",
+        "To implement validate()",
+        "To override importFile()",
+        "To call super() in every method"
+      ],
+      "answer": 0,
+      "explanation": "That's the main benefit: the invariant part is written once and always executed."
+    }
+  ]
+}

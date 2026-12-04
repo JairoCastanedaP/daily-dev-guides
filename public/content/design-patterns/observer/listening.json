@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "ob-l1",
+      "textId": "observer-m1",
+      "questions": [
+        {
+          "q": "How many events does the order service publish?",
+          "options": [
+            "One",
+            "Two",
+            "Three",
+            "None"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What does the stock listener do?",
+          "options": [
+            "Sends the email",
+            "Updates the inventory",
+            "Issues the invoice",
+            "Charges the card"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ob-l2",
+      "textId": "observer-m2",
+      "questions": [
+        {
+          "q": "What was the problem?",
+          "options": [
+            "Emails were too long",
+            "Confirmation emails for failed orders",
+            "No emails at all",
+            "Duplicated invoices"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the fix?",
+          "options": [
+            "Remove the email",
+            "A transactional event listener that runs after the commit",
+            "A bigger server",
+            "Synchronous calls"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ob-l3",
+      "textId": "observer-h1",
+      "questions": [
+        {
+          "q": "How many services did the payment method call?",
+          "options": [
+            "Two",
+            "Three",
+            "Five",
+            "Ten"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "How long is the payment code now?",
+          "options": [
+            "Five lines",
+            "Ten lines",
+            "Forty lines",
+            "One hundred lines"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why do they use Kafka for the invoice?",
+          "options": [
+            "It's cheaper",
+            "In-memory events are lost if the server crashes",
+            "It's faster",
+            "The listener is slow"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

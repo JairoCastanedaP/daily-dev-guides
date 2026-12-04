@@ -1,0 +1,75 @@
+{
+  "title": "Two orders through the same chain",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "CheckoutService",
+      "sub": "sends the order to the first link"
+    },
+    {
+      "id": "stock",
+      "label": "① StockCheck",
+      "sub": "is there stock?"
+    },
+    {
+      "id": "fraud",
+      "label": "② FraudCheck",
+      "sub": "is it suspicious?"
+    },
+    {
+      "id": "credit",
+      "label": "③ CreditLimitCheck",
+      "sub": "B2B credit limit"
+    },
+    {
+      "id": "payment",
+      "label": "PaymentService",
+      "sub": "only valid orders get here"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "stock",
+      "label": "order #1 check()",
+      "text": "Order #1 enters the chain. The client only talks to the first link."
+    },
+    {
+      "from": "stock",
+      "to": "fraud",
+      "label": "✓ next",
+      "text": "There is stock: nothing to object, so it passes the order to the next link."
+    },
+    {
+      "from": "fraud",
+      "to": "credit",
+      "label": "✓ next",
+      "text": "Fraud score 12: fine. Next."
+    },
+    {
+      "from": "credit",
+      "to": "payment",
+      "label": "✓ all checks passed",
+      "text": "Within the credit limit. The end of the chain is reached: the order can be charged."
+    },
+    {
+      "from": "client",
+      "to": "stock",
+      "label": "order #2 check()",
+      "text": "Order #2: 40 units, shipped to a new country, paid with a new card."
+    },
+    {
+      "from": "stock",
+      "to": "fraud",
+      "label": "✓ next",
+      "text": "Stock is OK, so it moves on…"
+    },
+    {
+      "from": "fraud",
+      "to": "client",
+      "label": "✗ rejected (score 91)",
+      "text": "…but FraudCheck rejects it and STOPS the chain. CreditLimitCheck and PaymentService never see this order."
+    }
+  ]
+}

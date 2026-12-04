@@ -1,0 +1,125 @@
+{
+  "title": "Chain of Responsibility",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención de Chain of Responsibility?",
+      "options": [
+        "Pasar una petición por una cadena de manejadores; cada uno la atiende o la pasa al siguiente",
+        "Notificar a todos los observadores a la vez",
+        "Crear familias de objetos",
+        "Copiar objetos"
+      ],
+      "answer": 0,
+      "explanation": "El emisor no sabe qué manejador (si alguno) atenderá la petición."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué puede hacer un manejador con una petición?",
+      "options": [
+        "Atenderla y detenerse, rechazarla o pasarla al siguiente manejador",
+        "Solo pasarla",
+        "Solo detenerla",
+        "Cambiar su clase"
+      ],
+      "answer": 0,
+      "explanation": "La capacidad de detener la cadena es lo que la distingue de un simple ciclo sobre listeners."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué sabe el cliente de la cadena?",
+      "options": [
+        "Solo el primer manejador",
+        "Todos los manejadores y su orden",
+        "Solo el último manejador",
+        "Nada, ni siquiera el primero"
+      ],
+      "answer": 0,
+      "explanation": "Agregar, quitar o reordenar manejadores no afecta al cliente."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué característica de Spring es una cadena de responsabilidad?",
+      "options": [
+        "El SecurityFilterChain y los filtros de servlet",
+        "@Value",
+        "@Bean",
+        "application.yml"
+      ],
+      "answer": 0,
+      "explanation": "Cada filtro llama a chain.doFilter(request, response) para continuar, o retorna antes (p. ej. 401) para detenerse."
+    },
+    {
+      "id": 5,
+      "question": "En un Filter de servlet, ¿qué pasa si no llamas a chain.doFilter()?",
+      "options": [
+        "La petición se detiene ahí y nunca llega al controlador",
+        "La petición va más rápido",
+        "Spring lo llama automáticamente",
+        "Un error de compilación"
+      ],
+      "answer": 0,
+      "explanation": "Así es como un filtro de seguridad rechaza una petición no autenticada."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué importa el orden de los manejadores?",
+      "options": [
+        "Las verificaciones baratas o bloqueantes deberían ir primero; p. ej. autenticación antes que autorización",
+        "No importa",
+        "Java los ordena alfabéticamente",
+        "Solo se ejecuta el último"
+      ],
+      "answer": 0,
+      "explanation": "Pon las verificaciones rápidas (stock) antes que las costosas (API de fraude) para no desperdiciar llamadas."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál es un riesgo de Chain of Responsibility?",
+      "options": [
+        "Una petición puede llegar al final de la cadena sin ser atendida, si nadie se encarga de ella",
+        "Siempre usa demasiada memoria",
+        "No se puede probar",
+        "Necesita una base de datos"
+      ],
+      "answer": 0,
+      "explanation": "Define qué pasa al final: un manejador por defecto, un resultado OK o una excepción."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué diferencia hay entre Chain of Responsibility y Decorator?",
+      "options": [
+        "Un manejador puede detener la cadena; un decorador siempre delega al objeto envuelto",
+        "Son idénticos",
+        "Los decoradores no pueden tener un objeto siguiente",
+        "Las cadenas siempre cambian la interfaz"
+      ],
+      "answer": 0,
+      "explanation": "Ambos enlazan objetos de la misma interfaz, pero un decorador agrega comportamiento mientras los manejadores deciden si continuar."
+    },
+    {
+      "id": 9,
+      "question": "¿Cómo te ayuda Spring a armar una cadena sin enlazar manejadores a mano?",
+      "options": [
+        "Inyectar una List<OrderCheck> ordenada con @Order y recorrerla hasta que una rechace",
+        "Con @Transactional",
+        "Con @Profile",
+        "No puede"
+      ],
+      "answer": 0,
+      "explanation": "Una cadena moderna 'basada en lista': cada verificación es un @Component, y el orden viene de @Order."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué API del JDK sigue este patrón?",
+      "options": [
+        "java.util.logging: un Logger pasa los registros a los handlers de su padre",
+        "java.lang.Math",
+        "java.time.LocalDate",
+        "java.util.UUID"
+      ],
+      "answer": 0,
+      "explanation": "También el manejo de excepciones: una excepción sube por la pila de llamadas hasta que un catch la atiende."
+    }
+  ]
+}

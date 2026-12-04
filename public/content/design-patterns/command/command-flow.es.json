@@ -1,0 +1,81 @@
+{
+  "title": "Ejecutar, recordar, deshacer",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "admin",
+      "label": "AdminController",
+      "sub": "cliente"
+    },
+    {
+      "id": "bus",
+      "label": "CommandBus",
+      "sub": "invocador"
+    },
+    {
+      "id": "command",
+      "label": "ChangePriceCommand",
+      "sub": "SKU-1 → $12"
+    },
+    {
+      "id": "catalog",
+      "label": "Catalog",
+      "sub": "receptor"
+    },
+    {
+      "id": "history",
+      "label": "history",
+      "sub": "una pila de comandos"
+    }
+  ],
+  "steps": [
+    {
+      "from": "admin",
+      "to": "bus",
+      "label": "run(changePrice)",
+      "text": "El admin cambia el precio de SKU-1 de $10 a $12. El controlador envuelve la petición en un objeto comando."
+    },
+    {
+      "from": "bus",
+      "to": "command",
+      "label": "execute()",
+      "text": "El bus no sabe qué hace el comando. Solo llama a execute()."
+    },
+    {
+      "from": "command",
+      "to": "catalog",
+      "label": "setPrice(\"SKU-1\", 12)",
+      "text": "El comando recuerda el precio viejo ($10) y le pide al receptor que aplique el nuevo."
+    },
+    {
+      "from": "bus",
+      "to": "history",
+      "label": "push(command)",
+      "text": "El comando ejecutado se apila en el historial. Es un objeto, así que se puede guardar."
+    },
+    {
+      "from": "admin",
+      "to": "bus",
+      "label": "undoLast()",
+      "text": "¡Precio equivocado! El admin presiona 'Deshacer'."
+    },
+    {
+      "from": "history",
+      "to": "bus",
+      "label": "pop()",
+      "text": "El bus saca el último comando de la pila…"
+    },
+    {
+      "from": "bus",
+      "to": "command",
+      "label": "undo()",
+      "text": "…y le pide que se deshaga."
+    },
+    {
+      "from": "command",
+      "to": "catalog",
+      "label": "setPrice(\"SKU-1\", 10)",
+      "text": "El comando restaura el valor que recordó. El precio vuelve a ser $10."
+    }
+  ]
+}

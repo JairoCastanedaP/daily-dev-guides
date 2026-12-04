@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "template-method-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "The CSV importer and the Excel importer duplicate almost everything: they read the file, validate the rows, save them in batches and write an audit log. Only the parsing is different, so let's move the common steps to an abstract class.",
+      "es": "El importador CSV y el importador Excel duplican casi todo: leen el archivo, validan las filas, las guardan por lotes y escriben un log de auditoría. Solo el parseo es distinto, así que movamos los pasos comunes a una clase abstracta.",
+      "audio": "audio/the-csv-importer-and-the-excel-importer-duplicate-52a35d.mp3"
+    },
+    {
+      "id": "template-method-m2",
+      "sub": [
+        0,
+        2
+      ],
+      "en": "The template method is final, so a subclass can't change the order of the steps or skip the audit. Subclasses implement the parsing, and they can override the validation hook if they need extra rules.",
+      "es": "El método plantilla es final, así que una subclase no puede cambiar el orden de los pasos ni saltarse la auditoría. Las subclases implementan el parseo, y pueden sobrescribir el hook de validación si necesitan reglas extra.",
+      "audio": "audio/the-template-method-is-final-so-a-subclass-can-t-c-71f601.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "template-method-h1",
+      "title": "Importers with a template method",
+      "titleEs": "Importadores con un método plantilla",
+      "en": "Every night we import product files from our suppliers. At first we had one importer for CSV, and then someone copied it to support Excel, and later another copy for JSON. Three classes, almost identical, and when we added an audit log, we forgot to add it to the JSON importer.\n\nWe refactored the three classes with the template method pattern. Now an abstract product importer has a final method that defines the steps: read the file, parse each line, validate it, save in batches and write the audit. Parsing is abstract, and validation is a hook with a default.\n\nEach format is now about twenty lines, and a new format can't forget any important step, because the base class runs them all. When a supplier sent us XML last month, the new importer took less than an hour.",
+      "es": "Cada noche importamos archivos de productos de nuestros proveedores. Al principio teníamos un importador para CSV, luego alguien lo copió para soportar Excel, y después otra copia para JSON. Tres clases, casi idénticas, y cuando agregamos un log de auditoría, olvidamos agregarlo al importador JSON.\n\nRefactorizamos las tres clases con el patrón template method. Ahora un importador de productos abstracto tiene un método final que define los pasos: leer el archivo, parsear cada línea, validarla, guardar por lotes y escribir la auditoría. El parseo es abstracto, y la validación es un hook con un valor por defecto.\n\nCada formato tiene ahora unas veinte líneas, y un formato nuevo no puede olvidar ningún paso importante, porque la clase base los ejecuta todos. Cuando un proveedor nos envió XML el mes pasado, el nuevo importador tomó menos de una hora.",
+      "audio": "audio/every-night-we-import-product-files-from-our-suppl-c4459f.mp3"
+    }
+  ]
+}

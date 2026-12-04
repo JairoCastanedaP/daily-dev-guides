@@ -1,0 +1,125 @@
+{
+  "title": "State",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the State pattern?",
+      "options": [
+        "Let an object change its behavior when its internal state changes, as if it changed its class",
+        "Copy objects",
+        "Create one instance",
+        "Simplify a subsystem"
+      ],
+      "answer": 0,
+      "explanation": "The same call (cancel()) does different things depending on the current state."
+    },
+    {
+      "id": 2,
+      "question": "Which code smell suggests the State pattern?",
+      "options": [
+        "if/switch on a status field repeated in many methods",
+        "A class with a builder",
+        "A long constructor",
+        "Too many interfaces"
+      ],
+      "answer": 0,
+      "explanation": "Every method asks 'what status am I in?'. With State, each status is a class that already knows."
+    },
+    {
+      "id": 3,
+      "question": "Who decides the transition to the next state?",
+      "options": [
+        "Usually the current state object itself",
+        "The database",
+        "The client always",
+        "Nobody"
+      ],
+      "answer": 0,
+      "explanation": "PaidState.ship() moves the order to ShippedState. The context just holds the current state."
+    },
+    {
+      "id": 4,
+      "question": "What should happen when an action isn't allowed in the current state?",
+      "options": [
+        "Throw a clear exception (e.g. IllegalStateException) instead of silently ignoring it",
+        "Ignore it",
+        "Delete the order",
+        "Restart the server"
+      ],
+      "answer": 0,
+      "explanation": "Shipping an unpaid order is a bug or a bad request: make it visible."
+    },
+    {
+      "id": 5,
+      "question": "What is the main difference between State and Strategy?",
+      "options": [
+        "States change themselves through transitions; strategies are chosen by the client and don't know each other",
+        "They have different structures",
+        "Strategy has no interface",
+        "There is none"
+      ],
+      "answer": 0,
+      "explanation": "Same UML shape, different dynamics: a state machine vs. an interchangeable algorithm."
+    },
+    {
+      "id": 6,
+      "question": "How can a Java enum implement the State pattern?",
+      "options": [
+        "Each constant overrides abstract methods and returns the next state",
+        "Enums can't have methods",
+        "With reflection",
+        "Only with Lombok"
+      ],
+      "answer": 0,
+      "explanation": "CREATED { OrderStatus pay() { return PAID; } } — compact and easy to persist as a string."
+    },
+    {
+      "id": 7,
+      "question": "How do you usually store the state in a database with JPA?",
+      "options": [
+        "Persist an enum or a status column and rebuild the state object from it",
+        "Serialize the state class",
+        "You can't store it",
+        "In a cookie"
+      ],
+      "answer": 0,
+      "explanation": "State objects are behavior; the persisted data is just the current status name."
+    },
+    {
+      "id": 8,
+      "question": "What is a 'final state'?",
+      "options": [
+        "A state with no outgoing transitions, like DELIVERED or CANCELLED",
+        "A state with a final keyword",
+        "The first state",
+        "A state stored in memory"
+      ],
+      "answer": 0,
+      "explanation": "Every action in a final state should be rejected."
+    },
+    {
+      "id": 9,
+      "question": "Which library helps with complex state machines in Spring?",
+      "options": [
+        "Spring Statemachine",
+        "Spring Data REST",
+        "Lombok",
+        "Jackson"
+      ],
+      "answer": 0,
+      "explanation": "For simple life cycles, an enum or a few classes are enough; for many states, guards and persistence, a library helps."
+    },
+    {
+      "id": 10,
+      "question": "Which benefit does State give for testing?",
+      "options": [
+        "Each state's rules can be tested in isolation, including the forbidden actions",
+        "It removes the need for tests",
+        "Tests run faster on the database",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "A test per state: 'in SHIPPED, cancel() throws' is easy to read and write."
+    }
+  ]
+}

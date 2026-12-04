@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "command",
+      "back": "Un objeto que representa una acción por realizar",
+      "example": "ChangePrice is a command."
+    },
+    {
+      "front": "to execute",
+      "back": "Ejecutar o llevar a cabo una acción",
+      "example": "The bus executes each command."
+    },
+    {
+      "front": "to undo",
+      "back": "Revertir el efecto de una acción",
+      "example": "Press Ctrl+Z to undo."
+    },
+    {
+      "front": "invoker",
+      "back": "El objeto que ejecuta comandos sin saber qué hacen",
+      "example": "The command bus is the invoker."
+    },
+    {
+      "front": "receiver",
+      "back": "El objeto que hace el trabajo real de un comando",
+      "example": "The catalog is the receiver."
+    },
+    {
+      "front": "queue",
+      "back": "Una lista donde los elementos esperan a ser procesados en orden",
+      "example": "The tasks wait in a queue."
+    },
+    {
+      "front": "history",
+      "back": "Un registro de acciones pasadas",
+      "example": "The history keeps the last 50 commands."
+    },
+    {
+      "front": "to retry",
+      "back": "Intentar una acción otra vez después de que falló",
+      "example": "Failed commands are retried later."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="Inter, system-ui, sans-serif">
+  <title>Strategy: same order and destination, three interchangeable shipping algorithms</title>
+  <style>
+    .route { fill: none; stroke-width: 3; opacity: .22; stroke-dasharray: 8 6; }
+    .hl { fill: none; stroke-width: 5; stroke-linecap: round; opacity: 0; stroke-dasharray: 700; animation: draw 9s ease-in-out infinite; }
+    .lab { opacity: .3; animation: lab 9s ease-in-out infinite; }
+    .h1, .h1l { animation-delay: 0s; } .h2, .h2l { animation-delay: 3s; } .h3, .h3l { animation-delay: 6s; }
+    .name { font-size: 12.5px; font-weight: 800; text-anchor: middle; }
+    .info { fill: #c9d1e3; font-size: 11.5px; text-anchor: middle; }
+    .t { fill: #e4e7ee; font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .pick { opacity: 0; animation: lab2 9s ease-in-out infinite; }
+    .p1 { animation-delay: 0s; } .p2 { animation-delay: 3s; } .p3 { animation-delay: 6s; }
+    @keyframes draw { 0% { opacity: 1; stroke-dashoffset: 700; } 20% { opacity: 1; stroke-dashoffset: 0; } 30% { opacity: 1; stroke-dashoffset: 0; } 34%, 100% { opacity: 0; stroke-dashoffset: 0; } }
+    @keyframes lab { 0%, 33% { opacity: 1; } 36%, 100% { opacity: .3; } }
+    @keyframes lab2 { 0%, 33% { opacity: 1; } 34%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .hl, .lab, .pick { animation: none; } .lab { opacity: 1; } .p2 { opacity: 1; } }
+  </style>
+  <rect width="640" height="380" rx="16" fill="#151b27"/>
+  <rect x="190" y="18" width="260" height="44" rx="10" fill="#1d2433" stroke="#a371f7" stroke-width="2"/>
+  <text x="320" y="36" class="t" fill="#d2a8ff">ShippingCalculator</text>
+  <text x="320" y="53" class="info pick p1">strategy = Standard</text>
+  <text x="320" y="53" class="info pick p2">strategy = Express</text>
+  <text x="320" y="53" class="info pick p3">strategy = StorePickup</text>
+  <path d="M90,200 C170,80 260,300 340,150 S480,90 545,190" class="route" stroke="#4f7df3"/>
+  <path d="M90,200 C170,80 260,300 340,150 S480,90 545,190" class="hl h1" stroke="#4f7df3"/>
+  <g class="lab h1l"><text x="150" y="95" class="name" fill="#4f7df3">🚚 StandardShipping</text><text x="150" y="111" class="info">3 days · $8.000</text></g>
+  <path d="M90,205 L545,205" class="route" stroke="#f778ba"/>
+  <path d="M90,205 L545,205" class="hl h2" stroke="#f778ba"/>
+  <g class="lab h2l"><text x="318" y="232" class="name" fill="#f778ba">⚡ ExpressShipping</text><text x="318" y="248" class="info">1 day · $18.000</text></g>
+  <path d="M90,215 C150,320 250,330 300,318" class="route" stroke="#18a37a"/>
+  <path d="M90,215 C150,320 250,330 300,318" class="hl h3" stroke="#18a37a"/>
+  <g class="lab h3l"><text x="200" y="345" class="name" fill="#18a37a">🏬 StorePickup</text><text x="200" y="361" class="info">today · $0</text></g>
+  <circle cx="72" cy="205" r="26" fill="#232b3d" stroke="#3a4560" stroke-width="2"/><text x="72" y="214" font-size="24" text-anchor="middle">📦</text>
+  <text x="72" y="250" class="info">warehouse</text>
+  <circle cx="568" cy="200" r="26" fill="#232b3d" stroke="#3a4560" stroke-width="2"/><text x="568" y="209" font-size="24" text-anchor="middle">🏠</text>
+  <text x="568" y="245" class="info">customer</text>
+  <text x="320" y="372" class="info">Same order, same interface: cost(order). Only the algorithm changes.</text>
+</svg>

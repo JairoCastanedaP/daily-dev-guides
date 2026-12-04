@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de estrategias",
+  "groups": [
+    {
+      "title": "Detectar la necesidad",
+      "phrases": [
+        {
+          "en": "This switch grows every time we add a shipping option.",
+          "es": "Este switch crece cada vez que agregamos una opción de envío.",
+          "audio": "audio/this-switch-grows-every-time-we-add-a-shipping-opt-4d2003.mp3"
+        },
+        {
+          "en": "Each branch is a different algorithm.",
+          "es": "Cada rama es un algoritmo distinto.",
+          "audio": "audio/each-branch-is-a-different-algorithm-381e7e.mp3"
+        },
+        {
+          "en": "We keep editing the same method for every promotion.",
+          "es": "Seguimos editando el mismo método con cada promoción.",
+          "audio": "audio/we-keep-editing-the-same-method-for-every-promotio-8f3c70.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Proponerlo",
+      "phrases": [
+        {
+          "en": "Let's move each algorithm into its own class.",
+          "es": "Movamos cada algoritmo a su propia clase.",
+          "audio": "audio/let-s-move-each-algorithm-into-its-own-class-ccee78.mp3"
+        },
+        {
+          "en": "The calculator just delegates to the chosen strategy.",
+          "es": "La calculadora solo delega en la estrategia elegida.",
+          "audio": "audio/the-calculator-just-delegates-to-the-chosen-strate-5336d2.mp3"
+        },
+        {
+          "en": "Spring can inject all the strategies as a map.",
+          "es": "Spring puede inyectar todas las estrategias como un mapa.",
+          "audio": "audio/spring-can-inject-all-the-strategies-as-a-map-245c29.mp3"
+        },
+        {
+          "en": "For a simple rule, a lambda is enough.",
+          "es": "Para una regla simple, un lambda es suficiente.",
+          "audio": "audio/for-a-simple-rule-a-lambda-is-enough-3709ba.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Comparar patrones",
+      "phrases": [
+        {
+          "en": "Strategy changes the whole algorithm at runtime.",
+          "es": "Strategy cambia todo el algoritmo en ejecución.",
+          "audio": "audio/strategy-changes-the-whole-algorithm-at-runtime-a71e3f.mp3"
+        },
+        {
+          "en": "Template method changes only some steps, through inheritance.",
+          "es": "Template method cambia solo algunos pasos, mediante herencia.",
+          "audio": "audio/template-method-changes-only-some-steps-through-in-83f790.mp3"
+        },
+        {
+          "en": "Comparator is a strategy you already use every day.",
+          "es": "Comparator es una estrategia que ya usas todos los días.",
+          "audio": "audio/comparator-is-a-strategy-you-already-use-every-day-5b728a.mp3"
+        }
+      ]
+    }
+  ]
+}

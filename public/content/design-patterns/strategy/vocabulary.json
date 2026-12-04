@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "strategy",
+      "back": "One interchangeable algorithm behind a common interface",
+      "example": "Express shipping is one strategy."
+    },
+    {
+      "front": "algorithm",
+      "back": "A set of steps to solve a problem or calculate something",
+      "example": "Each class contains one algorithm."
+    },
+    {
+      "front": "context",
+      "back": "The object that uses a strategy and delegates to it",
+      "example": "The calculator is the context."
+    },
+    {
+      "front": "interchangeable",
+      "back": "Can be replaced by another one of the same kind",
+      "example": "The strategies are interchangeable."
+    },
+    {
+      "front": "at runtime",
+      "back": "While the program is running, not when it is compiled",
+      "example": "We choose the strategy at runtime."
+    },
+    {
+      "front": "functional interface",
+      "back": "An interface with one abstract method, usable with lambdas",
+      "example": "Comparator is a functional interface."
+    },
+    {
+      "front": "to encapsulate",
+      "back": "To put something inside a unit that hides its details",
+      "example": "Each class encapsulates one rule."
+    },
+    {
+      "front": "surcharge",
+      "back": "An extra amount added to a price",
+      "example": "Express has a fixed surcharge."
+    }
+  ]
+}

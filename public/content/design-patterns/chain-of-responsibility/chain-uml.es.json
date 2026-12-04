@@ -1,0 +1,147 @@
+{
+  "title": "Chain of Responsibility: cada verificación decide, o la pasa a la siguiente",
+  "width": 700,
+  "build": true,
+  "classes": [
+    {
+      "id": "client",
+      "name": "CheckoutService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ place(order)"
+      ]
+    },
+    {
+      "id": "iface",
+      "name": "OrderCheck",
+      "kind": "interface",
+      "x": 300,
+      "y": 20,
+      "methods": [
+        "+ check(order): Result"
+      ]
+    },
+    {
+      "id": "base",
+      "name": "BaseCheck",
+      "kind": "abstract",
+      "x": 330,
+      "y": 160,
+      "fields": [
+        "- next: OrderCheck"
+      ],
+      "methods": [
+        "+ linkWith(next): OrderCheck",
+        "# passToNext(order)"
+      ]
+    },
+    {
+      "id": "stock",
+      "name": "StockCheck",
+      "x": 20,
+      "y": 330,
+      "methods": [
+        "+ check(order)"
+      ]
+    },
+    {
+      "id": "fraud",
+      "name": "FraudCheck",
+      "x": 200,
+      "y": 330,
+      "methods": [
+        "+ check(order)"
+      ]
+    },
+    {
+      "id": "credit",
+      "name": "CreditLimitCheck",
+      "x": 380,
+      "y": 330,
+      "methods": [
+        "+ check(order)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "client",
+      "to": "iface",
+      "type": "association",
+      "label": "first link"
+    },
+    {
+      "from": "base",
+      "to": "iface",
+      "type": "implements",
+      "offset": -14
+    },
+    {
+      "from": "base",
+      "to": "iface",
+      "type": "has",
+      "label": "next",
+      "offset": 14
+    },
+    {
+      "from": "stock",
+      "to": "base",
+      "type": "extends"
+    },
+    {
+      "from": "fraud",
+      "to": "base",
+      "type": "extends"
+    },
+    {
+      "from": "credit",
+      "to": "base",
+      "type": "extends"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "iface"
+      ],
+      "text": "La interfaz HANDLER: cada eslabón de la cadena puede verificar un pedido y devolver un resultado.",
+      "code": "public interface OrderCheck {\n    Result check(Order order);\n}"
+    },
+    {
+      "focus": [
+        "base"
+      ],
+      "links": [
+        "base>iface"
+      ],
+      "text": "El manejador base ES un OrderCheck y CONTIENE el siguiente. Si no tiene nada que decir, pasa el pedido adelante.",
+      "code": "protected Result passToNext(Order order) {\n    return next == null ? Result.ok() : next.check(order);\n}"
+    },
+    {
+      "focus": [
+        "stock",
+        "fraud",
+        "credit"
+      ],
+      "links": [
+        "stock>base",
+        "fraud>base",
+        "credit>base"
+      ],
+      "text": "MANEJADORES CONCRETOS: cada uno verifica UNA cosa. Puede RECHAZAR (y detener la cadena) o pasar al siguiente.",
+      "code": "public Result check(Order order) {\n    if (fraudScore.of(order) > 80) {\n        return Result.rejected(\"Suspicious order\");   // stop here\n    }\n    return passToNext(order);                          // keep going\n}"
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>iface"
+      ],
+      "text": "El cliente solo conoce el PRIMER eslabón. Reordenar, agregar o quitar verificaciones no cambia el cliente.",
+      "code": "OrderCheck chain = new StockCheck();\nchain.linkWith(new FraudCheck())\n     .linkWith(new CreditLimitCheck());\n\nResult result = chain.check(order);"
+    }
+  ]
+}

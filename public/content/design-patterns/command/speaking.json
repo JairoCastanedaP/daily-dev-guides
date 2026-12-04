@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "command-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "In the new admin panel, every action is a command object with execute and undo. When the admin changes a price, the command remembers the old one. If it was a mistake, the admin presses undo, and we restore the previous value.",
+      "es": "En el nuevo panel de administración, cada acción es un objeto comando con execute y undo. Cuando el admin cambia un precio, el comando recuerda el viejo. Si fue un error, el admin presiona deshacer, y restauramos el valor anterior.",
+      "audio": "audio/in-the-new-admin-panel-every-action-is-a-command-o-620016.mp3"
+    },
+    {
+      "id": "command-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "Since commands are objects, we can store them in a table before running them. If the stock service is down, the command stays in the queue and we retry it later. We also get a complete audit of who changed what.",
+      "es": "Como los comandos son objetos, podemos guardarlos en una tabla antes de ejecutarlos. Si el servicio de stock está caído, el comando se queda en la cola y lo reintentamos después. También obtenemos una auditoría completa de quién cambió qué.",
+      "audio": "audio/since-commands-are-objects-we-can-store-them-in-a-2a49de.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "command-h1",
+      "title": "Undo in the admin panel",
+      "titleEs": "Deshacer en el panel de administración",
+      "en": "Our product managers asked for one feature more than any other: an undo button. They change hundreds of prices a day, and a typo can cost real money in a few minutes.\n\nWe implemented it with the command pattern. Every change in the admin panel is now a command object, like change price or adjust stock. Each command knows how to execute itself and how to undo itself, because it saves the previous value before changing it. A command bus runs them and keeps a history per user.\n\nThe interesting part came later. Because commands are just objects, we started saving them in a table. That gave us a full audit for free, and the ability to schedule price changes for Black Friday. The only tricky case is when two people edit the same product, so before undoing we check that nobody changed it in the meantime.",
+      "es": "Nuestros product managers pidieron una funcionalidad más que ninguna otra: un botón de deshacer. Cambian cientos de precios al día, y un error de tipeo puede costar dinero real en pocos minutos.\n\nLo implementamos con el patrón command. Cada cambio en el panel de administración ahora es un objeto comando, como cambiar precio o ajustar stock. Cada comando sabe ejecutarse y deshacerse, porque guarda el valor anterior antes de cambiarlo. Un command bus los ejecuta y guarda un historial por usuario.\n\nLo interesante vino después. Como los comandos son solo objetos, empezamos a guardarlos en una tabla. Eso nos dio una auditoría completa gratis, y la posibilidad de programar cambios de precio para Black Friday. El único caso delicado es cuando dos personas editan el mismo producto, así que antes de deshacer verificamos que nadie lo haya cambiado mientras tanto.",
+      "audio": "audio/our-product-managers-asked-for-one-feature-more-th-c40bbb.mp3"
+    }
+  ]
+}

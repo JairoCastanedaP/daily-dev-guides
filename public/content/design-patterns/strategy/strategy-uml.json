@@ -1,0 +1,159 @@
+{
+  "title": "Strategy: interchangeable algorithms behind one interface",
+  "width": 700,
+  "build": true,
+  "classes": [
+    {
+      "id": "client",
+      "name": "CheckoutService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ quote(order, option)"
+      ]
+    },
+    {
+      "id": "context",
+      "name": "ShippingCalculator",
+      "x": 250,
+      "y": 20,
+      "fields": [
+        "- strategies: Map<Option, Strategy>"
+      ],
+      "methods": [
+        "+ cost(order, option): Money"
+      ]
+    },
+    {
+      "id": "strategy",
+      "name": "ShippingStrategy",
+      "kind": "interface",
+      "x": 270,
+      "y": 170,
+      "methods": [
+        "+ cost(order): Money"
+      ]
+    },
+    {
+      "id": "standard",
+      "name": "StandardShipping",
+      "x": 20,
+      "y": 310,
+      "methods": [
+        "+ cost(order)"
+      ]
+    },
+    {
+      "id": "express",
+      "name": "ExpressShipping",
+      "x": 200,
+      "y": 310,
+      "methods": [
+        "+ cost(order)"
+      ]
+    },
+    {
+      "id": "pickup",
+      "name": "StorePickup",
+      "x": 372,
+      "y": 310,
+      "methods": [
+        "+ cost(order)"
+      ]
+    },
+    {
+      "id": "free",
+      "name": "FreeOverThreshold",
+      "x": 512,
+      "y": 310,
+      "methods": [
+        "+ cost(order)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "client",
+      "to": "context",
+      "type": "association"
+    },
+    {
+      "from": "context",
+      "to": "strategy",
+      "type": "has",
+      "label": "chooses one"
+    },
+    {
+      "from": "standard",
+      "to": "strategy",
+      "type": "implements"
+    },
+    {
+      "from": "express",
+      "to": "strategy",
+      "type": "implements"
+    },
+    {
+      "from": "pickup",
+      "to": "strategy",
+      "type": "implements"
+    },
+    {
+      "from": "free",
+      "to": "strategy",
+      "type": "implements"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "strategy"
+      ],
+      "text": "The STRATEGY interface: one method for the thing that varies. Here: how much does shipping cost?",
+      "code": "public interface ShippingStrategy {\n    Money cost(Order order);\n}"
+    },
+    {
+      "focus": [
+        "standard",
+        "express",
+        "pickup"
+      ],
+      "links": [
+        "standard>strategy",
+        "express>strategy",
+        "pickup>strategy"
+      ],
+      "text": "CONCRETE STRATEGIES: each class is ONE algorithm. Standard by weight, express with a fixed surcharge, store pickup is free.",
+      "code": "public class ExpressShipping implements ShippingStrategy {\n    public Money cost(Order order) {\n        return Money.of(12_000).plus(order.weightKg() * 3_000);\n    }\n}"
+    },
+    {
+      "focus": [
+        "context"
+      ],
+      "links": [
+        "context>strategy"
+      ],
+      "text": "The CONTEXT holds the strategies and delegates to the chosen one. It has no if/else about shipping types.",
+      "code": "public Money cost(Order order, Option option) {\n    return strategies.get(option).cost(order);\n}"
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>context"
+      ],
+      "text": "The client (or the customer's choice) picks the strategy AT RUNTIME. Same order, different algorithm."
+    },
+    {
+      "focus": [
+        "free"
+      ],
+      "links": [
+        "free>strategy"
+      ],
+      "text": "A new promotion? A new class. The calculator and the other strategies don't change (Open/Closed)."
+    }
+  ]
+}

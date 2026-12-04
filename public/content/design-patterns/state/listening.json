@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "sa-l1",
+      "textId": "state-m1",
+      "questions": [
+        {
+          "q": "What does every method have now?",
+          "options": [
+            "A builder",
+            "A switch on the status",
+            "A cache",
+            "A lambda"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the order do after the refactor?",
+          "options": [
+            "Checks the status itself",
+            "Delegates to its current state",
+            "Calls the database",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "sa-l2",
+      "textId": "state-m2",
+      "questions": [
+        {
+          "q": "What happens when you cancel a paid order?",
+          "options": [
+            "Nothing",
+            "It's cancelled and refunded",
+            "It's shipped",
+            "It's deleted"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens when you cancel a shipped order?",
+          "options": [
+            "It's refunded",
+            "A clear error is thrown",
+            "It's delivered",
+            "It goes back to created"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "sa-l3",
+      "textId": "state-h1",
+      "questions": [
+        {
+          "q": "How many switches did they have to update?",
+          "options": [
+            "Two",
+            "Five",
+            "Eleven",
+            "Fifteen"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What happened because they forgot two?",
+          "options": [
+            "Orders were deleted",
+            "Orders on hold were shipped",
+            "Payments failed",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How do they store the state in the database?",
+          "options": [
+            "As a serialized object",
+            "As a string",
+            "As a number",
+            "They don't"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

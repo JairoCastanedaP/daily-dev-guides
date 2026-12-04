@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "cm-l1",
+      "textId": "command-m1",
+      "questions": [
+        {
+          "q": "What does the command remember?",
+          "options": [
+            "The user's name",
+            "The old price",
+            "The database",
+            "The new email"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens when the admin presses undo?",
+          "options": [
+            "Nothing",
+            "The previous value is restored",
+            "The product is deleted",
+            "An email is sent"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "cm-l2",
+      "textId": "command-m2",
+      "questions": [
+        {
+          "q": "Where can they store the commands?",
+          "options": [
+            "In a cookie",
+            "In a table",
+            "In the logs only",
+            "Nowhere"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they get besides retries?",
+          "options": [
+            "Faster queries",
+            "A complete audit",
+            "A new UI",
+            "Free hosting"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "cm-l3",
+      "textId": "command-h1",
+      "questions": [
+        {
+          "q": "What feature did product managers ask for most?",
+          "options": [
+            "Dark mode",
+            "An undo button",
+            "Reports",
+            "A mobile app"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did saving commands in a table give them?",
+          "options": [
+            "Faster prices",
+            "A full audit and scheduled price changes",
+            "Fewer users",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they check before undoing?",
+          "options": [
+            "The weather",
+            "That nobody changed the product in the meantime",
+            "The user's password",
+            "The server time"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

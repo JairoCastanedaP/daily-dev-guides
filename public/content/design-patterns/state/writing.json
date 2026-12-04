@@ -1,0 +1,119 @@
+{
+  "fix": [
+    {
+      "id": "sa-f1",
+      "wrong": "You can't ship an order that hasn't be paid.",
+      "correct": [
+        "You can't ship an order that hasn't been paid."
+      ],
+      "explanation": "Present perfect passive: has/hasn't been + past participle.",
+      "explanationEs": "Presente perfecto pasivo: has/hasn't been + participio.",
+      "sub": 0
+    },
+    {
+      "id": "sa-f2",
+      "wrong": "Once it's shipped, it can't be cancel.",
+      "correct": [
+        "Once it's shipped, it can't be cancelled.",
+        "Once it's shipped, it can't be canceled."
+      ],
+      "explanation": "After 'be', use the past participle: cancelled.",
+      "explanationEs": "Después de 'be' se usa el participio: cancelled.",
+      "sub": 0
+    },
+    {
+      "id": "sa-f3",
+      "wrong": "The current state decide what happens next.",
+      "correct": [
+        "The current state decides what happens next."
+      ],
+      "explanation": "'The current state' is singular: decides.",
+      "explanationEs": "'The current state' es singular: decides.",
+      "sub": 1
+    },
+    {
+      "id": "sa-f4",
+      "wrong": "Let's move the rules of each status in its own class.",
+      "correct": [
+        "Let's move the rules of each status into its own class."
+      ],
+      "explanation": "Use 'into' for movement to the inside of something.",
+      "explanationEs": "Usa 'into' para el movimiento hacia el interior de algo.",
+      "sub": 1
+    },
+    {
+      "id": "sa-f5",
+      "wrong": "Invalid transitions should to throw a clear error.",
+      "correct": [
+        "Invalid transitions should throw a clear error."
+      ],
+      "explanation": "After 'should', use the verb without 'to'.",
+      "explanationEs": "Después de 'should' el verbo va sin 'to'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "sa-g1",
+      "title": "Design a subscription life cycle",
+      "titleEs": "Diseña el ciclo de vida de una suscripción",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Your shop launches subscriptions with these states: TRIAL, ACTIVE, PAUSED, CANCELLED. A trial can become active or cancelled; an active one can be paused or cancelled; a paused one can be resumed or cancelled. Write a short design note for the team.",
+      "situationEs": "Tu tienda lanza suscripciones con estos estados: TRIAL, ACTIVE, PAUSED, CANCELLED. Una prueba puede volverse activa o cancelada; una activa se puede pausar o cancelar; una pausada se puede reanudar o cancelar. Escribe una nota de diseño corta para el equipo.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "List the states",
+          "labelEs": "Enumera los estados",
+          "keywords": [
+            "trial",
+            "active",
+            "paused",
+            "cancelled"
+          ]
+        },
+        {
+          "label": "Describe the transitions",
+          "labelEs": "Describe las transiciones",
+          "keywords": [
+            "can become",
+            "can be",
+            "from",
+            "to"
+          ]
+        },
+        {
+          "label": "Propose the state pattern",
+          "labelEs": "Propón el patrón state",
+          "keywords": [
+            "state pattern",
+            "state class",
+            "enum"
+          ]
+        },
+        {
+          "label": "Invalid transitions",
+          "labelEs": "Transiciones inválidas",
+          "keywords": [
+            "invalid",
+            "not allowed",
+            "exception",
+            "throw"
+          ]
+        },
+        {
+          "label": "Final state",
+          "labelEs": "Estado final",
+          "keywords": [
+            "final"
+          ]
+        }
+      ],
+      "model": "Subscriptions have four states: TRIAL, ACTIVE, PAUSED and CANCELLED. From TRIAL, a subscription can become ACTIVE or CANCELLED. An ACTIVE one can be paused or cancelled, and a PAUSED one can be resumed or cancelled. CANCELLED is a final state.\n\nI suggest the state pattern with an enum: each constant implements activate(), pause(), resume() and cancel(), and returns the next state. Any transition that is not allowed throws an IllegalStateException with a clear message.\n\nWe would store the state as a string column, and each state would have its own unit tests."
+    }
+  ]
+}

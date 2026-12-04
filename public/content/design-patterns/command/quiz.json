@@ -1,0 +1,125 @@
+{
+  "title": "Command",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Command pattern?",
+      "options": [
+        "Encapsulate a request as an object, so it can be queued, logged, retried or undone",
+        "Create families of objects",
+        "Simplify a subsystem",
+        "Notify observers"
+      ],
+      "answer": 0,
+      "explanation": "Once an action is an object, you can do with it everything you do with objects: store, pass, schedule…"
+    },
+    {
+      "id": 2,
+      "question": "In the example, which class is the 'receiver'?",
+      "options": [
+        "Catalog",
+        "CommandBus",
+        "ChangePriceCommand",
+        "AdminController"
+      ],
+      "answer": 0,
+      "explanation": "The receiver does the real work; the command just calls it with the right parameters."
+    },
+    {
+      "id": 3,
+      "question": "What does a command need to store to support undo?",
+      "options": [
+        "The previous state (e.g. the old price) captured during execute()",
+        "Nothing",
+        "The whole database",
+        "Only the user name"
+      ],
+      "answer": 0,
+      "explanation": "undo() restores what execute() changed, so execute() must remember the old value."
+    },
+    {
+      "id": 4,
+      "question": "Which JDK interfaces are commands?",
+      "options": [
+        "Runnable and Callable",
+        "Comparable",
+        "Iterable",
+        "Serializable"
+      ],
+      "answer": 0,
+      "explanation": "executor.submit(task): the task is a command object that the executor runs later, in another thread."
+    },
+    {
+      "id": 5,
+      "question": "What role does an ExecutorService play in the Command pattern?",
+      "options": [
+        "The invoker: it receives commands (tasks) and decides when and where to run them",
+        "The receiver",
+        "The client",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "It queues the commands and runs them with its thread pool, without knowing what they do."
+    },
+    {
+      "id": 6,
+      "question": "Why is a stack (Deque) a good structure for undo history?",
+      "options": [
+        "The last command executed is the first one to undo (LIFO)",
+        "It's sorted alphabetically",
+        "It's thread-safe by default",
+        "It uses less memory than a list"
+      ],
+      "answer": 0,
+      "explanation": "Undo works backwards. For redo, keep a second stack."
+    },
+    {
+      "id": 7,
+      "question": "What is the difference between Command and Strategy?",
+      "options": [
+        "A command represents an ACTION to perform (often stored, queued or undone); a strategy is a WAY of performing a computation",
+        "They are identical",
+        "Strategy can be undone",
+        "Command has no interface"
+      ],
+      "answer": 0,
+      "explanation": "Both can be an interface with one method, but the intent differs: 'what to do' vs. 'how to do it'."
+    },
+    {
+      "id": 8,
+      "question": "In CQRS, what is a 'command'?",
+      "options": [
+        "An object that expresses an intention to change state, e.g. PlaceOrder",
+        "A SQL SELECT",
+        "A REST GET",
+        "A unit test"
+      ],
+      "answer": 0,
+      "explanation": "Commands change state (handled by command handlers); queries only read."
+    },
+    {
+      "id": 9,
+      "question": "What extra capability do commands give you for free?",
+      "options": [
+        "Audit and retry: you can log every command and re-run failed ones",
+        "Faster SQL",
+        "Smaller JARs",
+        "Automatic UI"
+      ],
+      "answer": 0,
+      "explanation": "A serializable command can be stored in a table or a queue and executed (again) later."
+    },
+    {
+      "id": 10,
+      "question": "What is a common risk when implementing undo?",
+      "options": [
+        "Undoing a command after other changes happened, which may overwrite newer data",
+        "Commands can't have fields",
+        "Undo is always impossible",
+        "Undo needs reflection"
+      ],
+      "answer": 0,
+      "explanation": "If someone else changed the price meanwhile, blindly restoring the old value is wrong. Check versions or use compensating commands."
+    }
+  ]
+}

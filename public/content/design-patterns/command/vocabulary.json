@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "command",
+      "back": "An object that represents an action to perform",
+      "example": "ChangePrice is a command."
+    },
+    {
+      "front": "to execute",
+      "back": "To run or carry out an action",
+      "example": "The bus executes each command."
+    },
+    {
+      "front": "to undo",
+      "back": "To reverse the effect of an action",
+      "example": "Press Ctrl+Z to undo."
+    },
+    {
+      "front": "invoker",
+      "back": "The object that runs commands without knowing what they do",
+      "example": "The command bus is the invoker."
+    },
+    {
+      "front": "receiver",
+      "back": "The object that does the real work of a command",
+      "example": "The catalog is the receiver."
+    },
+    {
+      "front": "queue",
+      "back": "A list where items wait to be processed in order",
+      "example": "The tasks wait in a queue."
+    },
+    {
+      "front": "history",
+      "back": "A record of past actions",
+      "example": "The history keeps the last 50 commands."
+    },
+    {
+      "front": "to retry",
+      "back": "To try an action again after it failed",
+      "example": "Failed commands are retried later."
+    }
+  ]
+}

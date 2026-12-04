@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "state",
+      "back": "La situación actual de un objeto, que define lo que puede hacer",
+      "example": "The order is in the PAID state."
+    },
+    {
+      "front": "transition",
+      "back": "El cambio de un estado a otro",
+      "example": "pay() triggers the transition to PAID."
+    },
+    {
+      "front": "state machine",
+      "back": "Un modelo de los estados de algo y las transiciones entre ellos",
+      "example": "We drew the order state machine."
+    },
+    {
+      "front": "life cycle",
+      "back": "Todas las etapas por las que pasa algo, de principio a fin",
+      "example": "The life cycle of an order has five states."
+    },
+    {
+      "front": "final state",
+      "back": "Un estado sin siguiente estado posible",
+      "example": "DELIVERED is a final state."
+    },
+    {
+      "front": "to trigger",
+      "back": "Provocar que algo suceda",
+      "example": "A payment triggers the shipping."
+    },
+    {
+      "front": "allowed",
+      "back": "Permitido por las reglas",
+      "example": "Cancelling is not allowed after shipping."
+    },
+    {
+      "front": "to refund",
+      "back": "Devolverle el dinero al cliente",
+      "example": "Cancelling a paid order refunds it."
+    }
+  ]
+}

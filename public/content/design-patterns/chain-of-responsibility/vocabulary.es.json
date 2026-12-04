@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "chain",
+      "back": "Una serie de objetos enlazados, uno tras otro",
+      "example": "The checks form a chain."
+    },
+    {
+      "front": "handler",
+      "back": "Un objeto que puede procesar una petición",
+      "example": "FraudCheck is one handler."
+    },
+    {
+      "front": "to pass on",
+      "back": "Enviar algo a la siguiente persona o paso",
+      "example": "If it is fine, pass it on."
+    },
+    {
+      "front": "to reject",
+      "back": "Negarse a aceptar algo",
+      "example": "The fraud check rejected the order."
+    },
+    {
+      "front": "link",
+      "back": "Un elemento de una cadena",
+      "example": "The client only knows the first link."
+    },
+    {
+      "front": "filter",
+      "back": "Un paso que inspecciona una petición y puede detenerla",
+      "example": "The security filter returns 401."
+    },
+    {
+      "front": "to short-circuit",
+      "back": "Detener un proceso antes, saltando el resto",
+      "example": "A rejection short-circuits the chain."
+    },
+    {
+      "front": "fraud score",
+      "back": "Un número que estima qué tan riesgoso es un pedido",
+      "example": "A fraud score above 80 is rejected."
+    }
+  ]
+}

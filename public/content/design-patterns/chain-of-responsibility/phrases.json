@@ -1,0 +1,65 @@
+{
+  "title": "Talking about chains",
+  "groups": [
+    {
+      "title": "Explaining it",
+      "phrases": [
+        {
+          "en": "Each check looks at one thing and passes the order on.",
+          "es": "Cada verificación mira una cosa y pasa el pedido adelante.",
+          "audio": "audio/each-check-looks-at-one-thing-and-passes-the-order-161669.mp3"
+        },
+        {
+          "en": "If a check fails, it stops the chain.",
+          "es": "Si una verificación falla, detiene la cadena.",
+          "audio": "audio/if-a-check-fails-it-stops-the-chain-68c6b8.mp3"
+        },
+        {
+          "en": "The checkout only knows the first link.",
+          "es": "El checkout solo conoce el primer eslabón.",
+          "audio": "audio/the-checkout-only-knows-the-first-link-728292.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Designing the chain",
+      "phrases": [
+        {
+          "en": "Let's run the cheap checks first.",
+          "es": "Ejecutemos primero las verificaciones baratas.",
+          "audio": "audio/let-s-run-the-cheap-checks-first-81d726.mp3"
+        },
+        {
+          "en": "The fraud check calls an external API, so it should go later.",
+          "es": "La verificación de fraude llama a una API externa, así que debería ir después.",
+          "audio": "audio/the-fraud-check-calls-an-external-api-so-it-should-4d82bf.mp3"
+        },
+        {
+          "en": "Adding a new check doesn't change the checkout.",
+          "es": "Agregar una verificación nueva no cambia el checkout.",
+          "audio": "audio/adding-a-new-check-doesn-t-change-the-checkout-e685e5.mp3"
+        },
+        {
+          "en": "We use the order annotation to sort the checks.",
+          "es": "Usamos la anotación order para ordenar las verificaciones.",
+          "audio": "audio/we-use-the-order-annotation-to-sort-the-checks-69c930.mp3"
+        }
+      ]
+    },
+    {
+      "title": "In Spring",
+      "phrases": [
+        {
+          "en": "Spring Security is a chain of filters.",
+          "es": "Spring Security es una cadena de filtros.",
+          "audio": "audio/spring-security-is-a-chain-of-filters-8b76ba.mp3"
+        },
+        {
+          "en": "If the filter doesn't call the chain, the request never reaches the controller.",
+          "es": "Si el filtro no llama a la cadena, la petición nunca llega al controlador.",
+          "audio": "audio/if-the-filter-doesn-t-call-the-chain-the-request-n-3f984b.mp3"
+        }
+      ]
+    }
+  ]
+}

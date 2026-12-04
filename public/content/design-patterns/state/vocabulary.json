@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "state",
+      "back": "The current situation of an object, which defines what it can do",
+      "example": "The order is in the PAID state."
+    },
+    {
+      "front": "transition",
+      "back": "The change from one state to another",
+      "example": "pay() triggers the transition to PAID."
+    },
+    {
+      "front": "state machine",
+      "back": "A model of the states of something and the transitions between them",
+      "example": "We drew the order state machine."
+    },
+    {
+      "front": "life cycle",
+      "back": "All the stages something goes through, from start to end",
+      "example": "The life cycle of an order has five states."
+    },
+    {
+      "front": "final state",
+      "back": "A state with no possible next state",
+      "example": "DELIVERED is a final state."
+    },
+    {
+      "front": "to trigger",
+      "back": "To cause something to happen",
+      "example": "A payment triggers the shipping."
+    },
+    {
+      "front": "allowed",
+      "back": "Permitted by the rules",
+      "example": "Cancelling is not allowed after shipping."
+    },
+    {
+      "front": "to refund",
+      "back": "To give money back to the customer",
+      "example": "Cancelling a paid order refunds it."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "medium": [
+    {
+      "id": "observer-m1",
+      "sub": 0,
+      "en": "When an order is paid, the order service publishes one event. The email listener sends the confirmation, the stock listener updates the inventory, and the invoice listener issues the invoice. The order service doesn't know any of them.",
+      "es": "Cuando se paga un pedido, el servicio de pedidos publica un evento. El listener de correo envía la confirmación, el de stock actualiza el inventario y el de facturas emite la factura. El servicio de pedidos no conoce a ninguno.",
+      "audio": "audio/when-an-order-is-paid-the-order-service-publishes-b00fa7.mp3"
+    },
+    {
+      "id": "observer-m2",
+      "sub": 1,
+      "en": "We had customers who got a confirmation email for orders that failed. The listener ran before the commit, and then the transaction rolled back. Let's use a transactional event listener, so it only runs after the commit.",
+      "es": "Tuvimos clientes que recibieron un correo de confirmación de pedidos que fallaron. El listener se ejecutaba antes del commit, y luego la transacción se revertía. Usemos un transactional event listener, para que solo se ejecute después del commit.",
+      "audio": "audio/we-had-customers-who-got-a-confirmation-email-for-2cf15d.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "observer-h1",
+      "title": "From direct calls to events",
+      "titleEs": "De llamadas directas a eventos",
+      "en": "Our payment method used to call five services directly: email, inventory, invoicing, analytics and loyalty. Every new feature added one more line and one more dependency, and if the analytics service was slow, the customer waited at the checkout.\n\nWe changed it to the observer pattern with Spring events. Now the payment method only publishes an order paid event. Each feature has its own listener, which runs after the commit and, for the slow ones, in another thread. The payment code went from forty lines to ten.\n\nWe had to learn two lessons. First, listeners must not depend on each other's order. Second, in-memory events are lost if the server crashes, so for the invoice, which is critical, we now publish the event to Kafka instead.",
+      "es": "Nuestro método de pago llamaba directamente a cinco servicios: correo, inventario, facturación, analítica y fidelidad. Cada funcionalidad nueva agregaba una línea y una dependencia más, y si el servicio de analítica era lento, el cliente esperaba en el checkout.\n\nLo cambiamos al patrón observer con eventos de Spring. Ahora el método de pago solo publica un evento de pedido pagado. Cada funcionalidad tiene su propio listener, que se ejecuta después del commit y, para los lentos, en otro hilo. El código de pago pasó de cuarenta líneas a diez.\n\nTuvimos que aprender dos lecciones. Primero, los listeners no deben depender del orden de los demás. Segundo, los eventos en memoria se pierden si el servidor se cae, así que para la factura, que es crítica, ahora publicamos el evento en Kafka.",
+      "audio": "audio/our-payment-method-used-to-call-five-services-dire-b7bba8.mp3"
+    }
+  ]
+}

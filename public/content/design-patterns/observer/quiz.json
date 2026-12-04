@@ -1,0 +1,125 @@
+{
+  "title": "Observer",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Observer pattern?",
+      "options": [
+        "When one object changes state, all its dependents are notified automatically",
+        "Convert interfaces",
+        "Build objects step by step",
+        "Control access to an object"
+      ],
+      "answer": 0,
+      "explanation": "A one-to-many dependency: one subject, many observers that react to its events."
+    },
+    {
+      "id": 2,
+      "question": "What does the subject know about its observers?",
+      "options": [
+        "Only that they implement the observer interface",
+        "Their concrete classes",
+        "Their database tables",
+        "Everything"
+      ],
+      "answer": 0,
+      "explanation": "That's the loose coupling: the order service doesn't depend on email, stock or invoicing."
+    },
+    {
+      "id": 3,
+      "question": "How do you publish an event in Spring?",
+      "options": [
+        "With ApplicationEventPublisher.publishEvent(event)",
+        "With @Value",
+        "With @Bean",
+        "With a static method"
+      ],
+      "answer": 0,
+      "explanation": "Any bean can inject ApplicationEventPublisher and publish plain objects (records) as events."
+    },
+    {
+      "id": 4,
+      "question": "Why use @TransactionalEventListener instead of @EventListener for 'send the confirmation email'?",
+      "options": [
+        "So the email is sent only after the transaction commits, never for a rolled-back order",
+        "Because it's faster",
+        "Because @EventListener is deprecated",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "By default it runs in the AFTER_COMMIT phase. With a plain @EventListener the email could go out and then the transaction could fail."
+    },
+    {
+      "id": 5,
+      "question": "By default, are Spring @EventListener methods executed synchronously?",
+      "options": [
+        "Yes, in the same thread as the publisher, unless you add @Async",
+        "No, always in another thread",
+        "Only on Mondays",
+        "Only with Kafka"
+      ],
+      "answer": 0,
+      "explanation": "A slow listener slows down the publisher. @Async (with @EnableAsync) runs it in a thread pool."
+    },
+    {
+      "id": 6,
+      "question": "What happens if a synchronous listener throws an exception?",
+      "options": [
+        "It propagates to the publisher and can roll back its transaction",
+        "Nothing, it's ignored",
+        "The JVM stops",
+        "The event is retried forever"
+      ],
+      "answer": 0,
+      "explanation": "That's why side effects that must not affect the main operation should be AFTER_COMMIT and/or async."
+    },
+    {
+      "id": 7,
+      "question": "What is a common memory problem with the classic Observer?",
+      "options": [
+        "Lapsed listeners: observers that are never unsubscribed stay in memory",
+        "Too few objects",
+        "Stack overflow on creation",
+        "Duplicate classes"
+      ],
+      "answer": 0,
+      "explanation": "The subject keeps a strong reference to each observer. Always provide (and call) unsubscribe."
+    },
+    {
+      "id": 8,
+      "question": "How does a message broker like Kafka relate to Observer?",
+      "options": [
+        "It's a distributed publish/subscribe version: producers publish, consumers subscribe across services",
+        "It's unrelated",
+        "It's a Singleton",
+        "It's a Builder"
+      ],
+      "answer": 0,
+      "explanation": "Same idea, but the subject and observers don't even share a JVM, and events survive restarts."
+    },
+    {
+      "id": 9,
+      "question": "Which statement about the order of notifications is true?",
+      "options": [
+        "Observers should not depend on being notified in a specific order",
+        "The order is always alphabetical",
+        "The order is always guaranteed by Java",
+        "Only one observer is allowed"
+      ],
+      "answer": 0,
+      "explanation": "If B needs A to finish first, that's a workflow, not independent observers (use @Order carefully or orchestration)."
+    },
+    {
+      "id": 10,
+      "question": "When is Observer a poor choice?",
+      "options": [
+        "When the steps must happen in a strict order and the publisher needs their results",
+        "When many parts react to one event",
+        "When you want loose coupling",
+        "When features are added often"
+      ],
+      "answer": 0,
+      "explanation": "Events are fire-and-forget. If you need the answer, call the service directly (or orchestrate)."
+    }
+  ]
+}

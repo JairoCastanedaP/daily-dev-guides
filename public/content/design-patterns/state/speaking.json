@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "state-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "Right now every method in the order class has a switch on the status, and the rules are spread everywhere. Let's move them into state classes. Each state knows what is allowed, and the order just delegates to its current state.",
+      "es": "Ahora mismo cada método de la clase Order tiene un switch sobre el estado, y las reglas están repartidas por todos lados. Movámoslas a clases de estado. Cada estado sabe qué está permitido, y el pedido solo delega en su estado actual.",
+      "audio": "audio/right-now-every-method-in-the-order-class-has-a-sw-7304b5.mp3"
+    },
+    {
+      "id": "state-m2",
+      "sub": [
+        0,
+        2
+      ],
+      "en": "Cancelling works differently depending on the state. If the order is only created, we just cancel it. If it's already paid, we cancel it and refund the payment. And once it's shipped, cancelling isn't allowed, so we throw a clear error.",
+      "es": "Cancelar funciona distinto según el estado. Si el pedido solo está creado, simplemente lo cancelamos. Si ya está pagado, lo cancelamos y reembolsamos el pago. Y una vez enviado, cancelar no está permitido, así que lanzamos un error claro.",
+      "audio": "audio/cancelling-works-differently-depending-on-the-stat-bfc235.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "state-h1",
+      "title": "Taming the order status",
+      "titleEs": "Domar el estado del pedido",
+      "en": "Our order class had a status field and fifteen methods, and almost every method started with a switch on that status. When the business added a new status for orders on hold, we had to update eleven switches, and we forgot two. That caused orders on hold to be shipped.\n\nWe refactored it with the state pattern. Each status is now a small class that implements the same interface, with one method per event: pay, ship, deliver and cancel. Each class only allows the transitions that make sense, and throws a clear exception for the rest. The order simply delegates to its current state.\n\nIn the database we still store the status as a string, and we rebuild the state object when we load the order. The best part is that the life cycle is now explicit: you can read one class and know exactly what an order can do in that state.",
+      "es": "Nuestra clase Order tenía un campo status y quince métodos, y casi cada método empezaba con un switch sobre ese estado. Cuando el negocio agregó un estado nuevo para pedidos en espera, tuvimos que actualizar once switches, y olvidamos dos. Eso hizo que se enviaran pedidos que estaban en espera.\n\nLo refactorizamos con el patrón state. Cada estado ahora es una clase pequeña que implementa la misma interfaz, con un método por evento: pay, ship, deliver y cancel. Cada clase solo permite las transiciones que tienen sentido, y lanza una excepción clara para el resto. El pedido simplemente delega en su estado actual.\n\nEn la base de datos seguimos guardando el estado como texto, y reconstruimos el objeto estado al cargar el pedido. Lo mejor es que el ciclo de vida ahora es explícito: puedes leer una clase y saber exactamente qué puede hacer un pedido en ese estado.",
+      "audio": "audio/our-order-class-had-a-status-field-and-fifteen-met-93668c.mp3"
+    }
+  ]
+}

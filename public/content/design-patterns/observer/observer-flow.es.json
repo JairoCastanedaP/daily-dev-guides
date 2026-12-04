@@ -1,0 +1,75 @@
+{
+  "title": "Un evento, muchas reacciones independientes",
+  "nodeWidth": 150,
+  "nodes": [
+    {
+      "id": "client",
+      "label": "PaymentController",
+      "sub": "pago confirmado",
+      "x": 300,
+      "y": 45
+    },
+    {
+      "id": "subject",
+      "label": "OrderService",
+      "sub": "publica OrderPaid",
+      "x": 300,
+      "y": 150
+    },
+    {
+      "id": "email",
+      "label": "EmailListener",
+      "sub": "✉️ confirmación",
+      "x": 110,
+      "y": 275
+    },
+    {
+      "id": "stock",
+      "label": "StockListener",
+      "sub": "📦 reservado → vendido",
+      "x": 300,
+      "y": 275
+    },
+    {
+      "id": "invoice",
+      "label": "InvoiceListener",
+      "sub": "🧾 factura electrónica",
+      "x": 490,
+      "y": 275
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "subject",
+      "label": "markPaid(1042)",
+      "text": "El proveedor de pagos confirmó el pago. El controlador le avisa al servicio de pedidos."
+    },
+    {
+      "from": "subject",
+      "to": "email",
+      "label": "onPaid(order)",
+      "text": "El servicio de pedidos publica UN evento. El primer listener envía el correo de confirmación…",
+      "code": "@Transactional\npublic void markPaid(long orderId) {\n    Order order = orders.markPaid(orderId);\n    events.publishEvent(new OrderPaid(order.id()));   // Spring's publisher\n}"
+    },
+    {
+      "from": "subject",
+      "to": "stock",
+      "label": "onPaid(order)",
+      "text": "…otro convierte el stock reservado en vendido…"
+    },
+    {
+      "from": "subject",
+      "to": "invoice",
+      "label": "onPaid(order)",
+      "text": "…y otro emite la factura electrónica. Ninguno sabe de los demás.",
+      "code": "@Component\nclass InvoiceListener {\n    @TransactionalEventListener      // runs AFTER the commit\n    @Async                           // in another thread\n    void on(OrderPaid event) {\n        invoices.issueFor(event.orderId());\n    }\n}"
+    },
+    {
+      "from": "subject",
+      "to": "client",
+      "label": "200 OK",
+      "text": "El controlador responde. Con listeners @Async, el trabajo lento (correo, factura) no retrasa la respuesta."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Template Method",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención de Template Method?",
+      "options": [
+        "Definir el esqueleto de un algoritmo en una clase base y dejar que las subclases redefinan algunos pasos",
+        "Intercambiar algoritmos completos en ejecución",
+        "Copiar objetos",
+        "Notificar listeners"
+      ],
+      "answer": 0,
+      "explanation": "El orden de los pasos es fijo; solo algunos pasos varían."
+    },
+    {
+      "id": 2,
+      "question": "¿Por qué el método plantilla suele declararse final?",
+      "options": [
+        "Para que las subclases no puedan cambiar el orden de los pasos ni saltarse los obligatorios",
+        "Para hacerlo más rápido",
+        "Porque Java lo exige",
+        "Para hacerlo estático"
+      ],
+      "answer": 0,
+      "explanation": "La clase base garantiza el algoritmo; las subclases solo llenan los huecos."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué es un 'hook'?",
+      "options": [
+        "Un paso con una implementación por defecto que las subclases pueden sobrescribir",
+        "Un método abstracto que se debe implementar",
+        "Un método privado",
+        "Un hook de Git"
+      ],
+      "answer": 0,
+      "explanation": "validate() devuelve true por defecto; ExcelImporter lo sobrescribe para omitir filas inválidas."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué es el 'principio de Hollywood'?",
+      "options": [
+        "'No nos llames, nosotros te llamamos': el framework o la clase base llama a tu código",
+        "Usar siempre anotaciones",
+        "Hacer públicas todas las clases",
+        "Nunca usar herencia"
+      ],
+      "answer": 0,
+      "explanation": "Las subclases no conducen el algoritmo; aportan pasos que se llaman en el momento correcto."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué método de los servlets es un método plantilla?",
+      "options": [
+        "HttpServlet.service(), que llama a doGet(), doPost()…",
+        "System.exit()",
+        "Math.max()",
+        "String.trim()"
+      ],
+      "answer": 0,
+      "explanation": "service() decide qué doXxx() llamar; tú sobrescribes solo los métodos que necesitas."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué JdbcTemplate de Spring se llama 'template'?",
+      "options": [
+        "Fija el flujo de JDBC y tú aportas solo la parte variable (el SQL y un callback RowMapper)",
+        "Usa plantillas HTML",
+        "Genera código",
+        "Es un singleton"
+      ],
+      "answer": 0,
+      "explanation": "Es la variante con callbacks del patrón: en lugar de heredar, pasas el paso variable como un lambda."
+    },
+    {
+      "id": 7,
+      "question": "Template Method vs. Strategy: ¿qué afirmación es verdadera?",
+      "options": [
+        "Template Method usa herencia para variar pasos; Strategy usa composición para cambiar todo el algoritmo",
+        "Ambos usan solo composición",
+        "Strategy fija el orden de los pasos",
+        "Son idénticos"
+      ],
+      "answer": 0,
+      "explanation": "Template Method se decide al elegir la subclase; una estrategia se puede reemplazar en ejecución."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué clase del JDK usa Template Method?",
+      "options": [
+        "AbstractList: implementas get() y size(), y ella provee iterator(), contains(), indexOf()…",
+        "Integer",
+        "String",
+        "Objects"
+      ],
+      "answer": 0,
+      "explanation": "También InputStream.read(byte[]), que se apoya en el método abstracto read()."
+    },
+    {
+      "id": 9,
+      "question": "¿Cuál es una desventaja de Template Method?",
+      "options": [
+        "Se basa en herencia: las subclases quedan muy acopladas a la clase base, y Java solo permite un padre",
+        "No puede tener pasos",
+        "Necesita una base de datos",
+        "Siempre es lento"
+      ],
+      "answer": 0,
+      "explanation": "Cuando hay muchas variantes o combinaciones, Strategy o los callbacks (lambdas) suelen ser más flexibles."
+    },
+    {
+      "id": 10,
+      "question": "En el importador, ¿qué no puede olvidar NUNCA un formato nuevo?",
+      "options": [
+        "Los pasos fijos como guardar y auditar, porque la clase base siempre los ejecuta",
+        "Implementar validate()",
+        "Sobrescribir importFile()",
+        "Llamar a super() en cada método"
+      ],
+      "answer": 0,
+      "explanation": "Ese es el beneficio principal: la parte invariable se escribe una vez y siempre se ejecuta."
+    }
+  ]
+}

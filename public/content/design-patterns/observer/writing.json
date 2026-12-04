@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "ob-f1",
+      "wrong": "When the order is paid, we publish a event.",
+      "correct": [
+        "When the order is paid, we publish an event."
+      ],
+      "explanation": "Use 'an' before a vowel sound: an event.",
+      "explanationEs": "Se usa 'an' antes de un sonido vocal: an event.",
+      "sub": 0
+    },
+    {
+      "id": "ob-f2",
+      "wrong": "Each listener react in its own way.",
+      "correct": [
+        "Each listener reacts in its own way."
+      ],
+      "explanation": "'Each listener' is singular: reacts.",
+      "explanationEs": "'Each listener' es singular: reacts.",
+      "sub": 0
+    },
+    {
+      "id": "ob-f3",
+      "wrong": "The order service doesn't know who are listening.",
+      "correct": [
+        "The order service doesn't know who is listening."
+      ],
+      "explanation": "'Who' as a subject takes a singular verb here: who is listening.",
+      "explanationEs": "'Who' como sujeto lleva aquí verbo en singular: who is listening.",
+      "sub": 0
+    },
+    {
+      "id": "ob-f4",
+      "wrong": "Let's make it async, so it doesn't slows down the request.",
+      "correct": [
+        "Let's make it async, so it doesn't slow down the request."
+      ],
+      "explanation": "After 'doesn't', the verb has no -s: slow.",
+      "explanationEs": "Después de 'doesn't' el verbo no lleva -s: slow.",
+      "sub": 1
+    },
+    {
+      "id": "ob-f5",
+      "wrong": "This listener should runs after the commit.",
+      "correct": [
+        "This listener should run after the commit."
+      ],
+      "explanation": "After 'should', use the base form: run.",
+      "explanationEs": "Después de 'should' se usa la forma base: run.",
+      "sub": 1
+    }
+  ],
+  "guided": [
+    {
+      "id": "ob-g1",
+      "title": "Propose events for the checkout",
+      "titleEs": "Propón eventos para el checkout",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "CheckoutService.pay() calls EmailService, LoyaltyService and AnalyticsService directly. Analytics is slow and sometimes fails, which makes the payment fail too. Write a proposal to use events.",
+      "situationEs": "CheckoutService.pay() llama directamente a EmailService, LoyaltyService y AnalyticsService. Analítica es lenta y a veces falla, lo que hace fallar también el pago. Escribe una propuesta para usar eventos.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "Describe the coupling problem",
+          "labelEs": "Describe el problema de acoplamiento",
+          "keywords": [
+            "directly",
+            "slow",
+            "fails",
+            "depends"
+          ]
+        },
+        {
+          "label": "Propose publishing an event",
+          "labelEs": "Propón publicar un evento",
+          "keywords": [
+            "event",
+            "publish"
+          ]
+        },
+        {
+          "label": "Mention listeners",
+          "labelEs": "Menciona los listeners",
+          "keywords": [
+            "listener"
+          ]
+        },
+        {
+          "label": "After commit",
+          "labelEs": "Después del commit",
+          "keywords": [
+            "after the commit",
+            "after commit",
+            "transactional"
+          ]
+        },
+        {
+          "label": "Async for slow work",
+          "labelEs": "Asíncrono para lo lento",
+          "keywords": [
+            "async",
+            "another thread",
+            "background"
+          ]
+        }
+      ],
+      "model": "Today CheckoutService.pay() calls the email, loyalty and analytics services directly. Analytics is slow and sometimes fails, and when it fails, the whole payment fails too.\n\nI propose that pay() only publishes an OrderPaid event. Email, loyalty and analytics would each have their own listener. They should use @TransactionalEventListener, so they run after the commit, and the slow ones should be @Async, so they don't delay the response.\n\nThis way a problem in analytics can't break a payment, and adding a new reaction is just adding a new listener."
+    }
+  ]
+}

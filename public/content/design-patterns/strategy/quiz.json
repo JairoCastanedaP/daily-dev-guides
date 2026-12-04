@@ -1,0 +1,125 @@
+{
+  "title": "Strategy",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Strategy pattern?",
+      "options": [
+        "Define a family of algorithms, encapsulate each one and make them interchangeable",
+        "Notify many objects of a change",
+        "Create one instance",
+        "Simplify a subsystem"
+      ],
+      "answer": 0,
+      "explanation": "Each algorithm is a class behind one interface, and the context can swap them at runtime."
+    },
+    {
+      "id": 2,
+      "question": "Which code smell usually calls for Strategy?",
+      "options": [
+        "A switch or if/else on a 'type' that selects an algorithm and keeps growing",
+        "A class with a constructor",
+        "A record",
+        "A static constant"
+      ],
+      "answer": 0,
+      "explanation": "Every new case edits the same method. With Strategy, every case is a new class."
+    },
+    {
+      "id": 3,
+      "question": "In the shipping example, what is the 'context'?",
+      "options": [
+        "ShippingCalculator",
+        "ShippingStrategy",
+        "ExpressShipping",
+        "Order"
+      ],
+      "answer": 0,
+      "explanation": "The context holds the strategies and delegates the variable part to the chosen one."
+    },
+    {
+      "id": 4,
+      "question": "Which JDK interface is the most famous strategy?",
+      "options": [
+        "Comparator",
+        "Serializable",
+        "AutoCloseable",
+        "Cloneable"
+      ],
+      "answer": 0,
+      "explanation": "list.sort(comparator): the sorting algorithm is fixed, the comparison strategy is passed in."
+    },
+    {
+      "id": 5,
+      "question": "How can lambdas simplify Strategy in modern Java?",
+      "options": [
+        "A functional interface can be implemented with a lambda instead of a full class",
+        "Lambdas replace interfaces completely",
+        "Lambdas make strategies static",
+        "They can't"
+      ],
+      "answer": 0,
+      "explanation": "ShippingStrategy pickup = order -> Money.ZERO; is a complete strategy in one line."
+    },
+    {
+      "id": 6,
+      "question": "How do you usually get all the strategies in Spring?",
+      "options": [
+        "Inject a List or a Map<String, ShippingStrategy> of all the beans that implement the interface",
+        "With reflection",
+        "With a static registry",
+        "It's impossible"
+      ],
+      "answer": 0,
+      "explanation": "Spring collects every @Component implementing the interface; adding a strategy is adding a bean."
+    },
+    {
+      "id": 7,
+      "question": "What is the main difference between Strategy and Template Method?",
+      "options": [
+        "Strategy uses composition (swap an object); Template Method uses inheritance (override steps)",
+        "They are the same",
+        "Template Method is chosen at runtime",
+        "Strategy can't have parameters"
+      ],
+      "answer": 0,
+      "explanation": "Strategy replaces the WHOLE algorithm at runtime; Template Method fixes the skeleton and changes some steps at compile time."
+    },
+    {
+      "id": 8,
+      "question": "What is the difference between Strategy and State?",
+      "options": [
+        "In State the object changes its own behavior when its state changes; in Strategy the client chooses the algorithm",
+        "They have different structures",
+        "State has no interface",
+        "There is none"
+      ],
+      "answer": 0,
+      "explanation": "Same shape. Strategies usually don't know each other; states trigger transitions to other states."
+    },
+    {
+      "id": 9,
+      "question": "When is Strategy probably over-engineering?",
+      "options": [
+        "When there are only two simple variants that never change",
+        "When there are many algorithms",
+        "When algorithms change at runtime",
+        "When each algorithm needs tests"
+      ],
+      "answer": 0,
+      "explanation": "A simple if is clearer for two stable cases. Introduce the interface when the third case arrives."
+    },
+    {
+      "id": 10,
+      "question": "Which SOLID principles does Strategy apply?",
+      "options": [
+        "Open/Closed and Dependency Inversion",
+        "Only Liskov",
+        "None",
+        "Only Interface Segregation"
+      ],
+      "answer": 0,
+      "explanation": "New algorithms are new classes (OCP), and the context depends on the interface, not on concrete algorithms (DIP)."
+    }
+  ]
+}

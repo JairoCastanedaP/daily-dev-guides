@@ -1,0 +1,177 @@
+{
+  "title": "State: the order delegates to an object that represents its current state",
+  "width": 640,
+  "build": true,
+  "classes": [
+    {
+      "id": "client",
+      "name": "OrderController",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ ship(orderId)"
+      ]
+    },
+    {
+      "id": "order",
+      "name": "Order",
+      "x": 190,
+      "y": 20,
+      "fields": [
+        "- state: OrderState"
+      ],
+      "methods": [
+        "+ pay()",
+        "+ ship()",
+        "+ deliver()",
+        "+ cancel()"
+      ]
+    },
+    {
+      "id": "state",
+      "name": "OrderState",
+      "kind": "interface",
+      "x": 480,
+      "y": 20,
+      "methods": [
+        "+ pay(order)",
+        "+ ship(order)",
+        "+ deliver(order)",
+        "+ cancel(order)"
+      ]
+    },
+    {
+      "id": "created",
+      "name": "CreatedState",
+      "x": 20,
+      "y": 260
+    },
+    {
+      "id": "paid",
+      "name": "PaidState",
+      "x": 180,
+      "y": 260
+    },
+    {
+      "id": "shipped",
+      "name": "ShippedState",
+      "x": 330,
+      "y": 260
+    },
+    {
+      "id": "delivered",
+      "name": "DeliveredState",
+      "x": 490,
+      "y": 260
+    }
+  ],
+  "relations": [
+    {
+      "from": "client",
+      "to": "order",
+      "type": "association"
+    },
+    {
+      "from": "order",
+      "to": "state",
+      "type": "association",
+      "label": "current"
+    },
+    {
+      "from": "created",
+      "to": "state",
+      "type": "implements"
+    },
+    {
+      "from": "paid",
+      "to": "state",
+      "type": "implements"
+    },
+    {
+      "from": "shipped",
+      "to": "state",
+      "type": "implements"
+    },
+    {
+      "from": "delivered",
+      "to": "state",
+      "type": "implements"
+    },
+    {
+      "from": "created",
+      "to": "paid",
+      "type": "creates",
+      "label": "pay()"
+    },
+    {
+      "from": "paid",
+      "to": "shipped",
+      "type": "creates",
+      "label": "ship()"
+    },
+    {
+      "from": "shipped",
+      "to": "delivered",
+      "type": "creates",
+      "label": "deliver()"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "order"
+      ],
+      "text": "The CONTEXT: an Order. Instead of a status field checked with if/else everywhere, it holds a STATE OBJECT and delegates every action to it.",
+      "code": "public void ship() {\n    state.ship(this);    // the current state decides\n}"
+    },
+    {
+      "focus": [
+        "state"
+      ],
+      "links": [
+        "order>state"
+      ],
+      "text": "The STATE interface has one method per event that can happen to an order."
+    },
+    {
+      "focus": [
+        "created",
+        "paid",
+        "shipped",
+        "delivered"
+      ],
+      "links": [
+        "created>state",
+        "paid>state",
+        "shipped>state",
+        "delivered>state"
+      ],
+      "text": "CONCRETE STATES: each class knows what is allowed in that state. Everything else throws a clear error.",
+      "code": "class CreatedState implements OrderState {\n    public void pay(Order o)  { o.changeState(new PaidState()); }\n    public void ship(Order o) { throw new IllegalStateException(\"Pay the order first\"); }\n    …\n}"
+    },
+    {
+      "focus": [
+        "created",
+        "paid",
+        "shipped",
+        "delivered"
+      ],
+      "links": [
+        "created>paid",
+        "paid>shipped",
+        "shipped>delivered"
+      ],
+      "text": "TRANSITIONS: the states themselves move the order to the next state. The life cycle is written in one place per state."
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>order"
+      ],
+      "text": "The client just calls order.ship(). If the order isn't paid yet, the CreatedState refuses: no if (status == …) anywhere."
+    }
+  ]
+}

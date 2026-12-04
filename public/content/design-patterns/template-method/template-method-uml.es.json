@@ -1,0 +1,110 @@
+{
+  "title": "Template Method: un esqueleto fijo con pasos personalizables",
+  "width": 640,
+  "build": true,
+  "classes": [
+    {
+      "id": "base",
+      "name": "ProductImporter",
+      "kind": "abstract",
+      "x": 230,
+      "y": 20,
+      "methods": [
+        "+ importFile(path)  «final»",
+        "# parse(line): Product",
+        "# validate(p)  «hook»",
+        "- save(products)"
+      ]
+    },
+    {
+      "id": "csv",
+      "name": "CsvImporter",
+      "x": 120,
+      "y": 220,
+      "methods": [
+        "# parse(line)"
+      ]
+    },
+    {
+      "id": "excel",
+      "name": "ExcelImporter",
+      "x": 360,
+      "y": 220,
+      "methods": [
+        "# parse(line)",
+        "# validate(p)"
+      ]
+    },
+    {
+      "id": "client",
+      "name": "ImportJob",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ run(file)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "csv",
+      "to": "base",
+      "type": "extends"
+    },
+    {
+      "from": "excel",
+      "to": "base",
+      "type": "extends"
+    },
+    {
+      "from": "client",
+      "to": "base",
+      "type": "association"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "base"
+      ],
+      "text": "La CLASE ABSTRACTA es dueña del algoritmo. importFile() es el MÉTODO PLANTILLA: final, así nadie puede cambiar el orden de los pasos.",
+      "code": "public final ImportReport importFile(Path path) {\n    List<String> lines = read(path);          // fixed\n    List<Product> products = lines.stream()\n            .map(this::parse)                 // abstract: subclasses decide\n            .filter(this::validate)           // hook: optional override\n            .toList();\n    save(products);                           // fixed\n    return new ImportReport(lines.size(), products.size());\n}"
+    },
+    {
+      "focus": [
+        "base"
+      ],
+      "text": "Tres tipos de pasos: FIJOS (privados, siempre iguales), ABSTRACTOS (las subclases deben implementarlos) y HOOKS (un valor por defecto que las subclases PUEDEN sobrescribir).",
+      "code": "protected abstract Product parse(String line);\n\nprotected boolean validate(Product p) {   // hook with a default\n    return true;\n}"
+    },
+    {
+      "focus": [
+        "csv"
+      ],
+      "links": [
+        "csv>base"
+      ],
+      "text": "CsvImporter solo llena el paso faltante: cómo convertir una línea CSV en un Product.",
+      "code": "class CsvImporter extends ProductImporter {\n    protected Product parse(String line) {\n        String[] f = line.split(\";\");\n        return new Product(f[0], f[1], new BigDecimal(f[2]));\n    }\n}"
+    },
+    {
+      "focus": [
+        "excel"
+      ],
+      "links": [
+        "excel>base"
+      ],
+      "text": "ExcelImporter implementa parse() Y sobrescribe el hook para omitir filas sin precio. Todo lo demás se hereda."
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>base"
+      ],
+      "text": "El cliente llama al método plantilla. 'No nos llames, nosotros te llamamos': la clase base llama a los pasos de la subclase, no al revés."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Strategy",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Strategy?",
+      "options": [
+        "Definir una familia de algoritmos, encapsular cada uno y hacerlos intercambiables",
+        "Notificar a muchos objetos de un cambio",
+        "Crear una sola instancia",
+        "Simplificar un subsistema"
+      ],
+      "answer": 0,
+      "explanation": "Cada algoritmo es una clase detrás de una interfaz, y el contexto puede intercambiarlas en ejecución."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué code smell suele pedir un Strategy?",
+      "options": [
+        "Un switch o if/else sobre un 'tipo' que elige un algoritmo y no para de crecer",
+        "Una clase con constructor",
+        "Un record",
+        "Una constante estática"
+      ],
+      "answer": 0,
+      "explanation": "Cada caso nuevo edita el mismo método. Con Strategy, cada caso es una clase nueva."
+    },
+    {
+      "id": 3,
+      "question": "En el ejemplo de envíos, ¿cuál es el 'contexto'?",
+      "options": [
+        "ShippingCalculator",
+        "ShippingStrategy",
+        "ExpressShipping",
+        "Order"
+      ],
+      "answer": 0,
+      "explanation": "El contexto tiene las estrategias y delega la parte variable en la elegida."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué interfaz del JDK es el strategy más famoso?",
+      "options": [
+        "Comparator",
+        "Serializable",
+        "AutoCloseable",
+        "Cloneable"
+      ],
+      "answer": 0,
+      "explanation": "list.sort(comparator): el algoritmo de ordenamiento es fijo, la estrategia de comparación se pasa como parámetro."
+    },
+    {
+      "id": 5,
+      "question": "¿Cómo pueden los lambdas simplificar Strategy en Java moderno?",
+      "options": [
+        "Una interfaz funcional se puede implementar con un lambda en lugar de una clase completa",
+        "Los lambdas reemplazan las interfaces por completo",
+        "Los lambdas hacen estáticas las estrategias",
+        "No pueden"
+      ],
+      "answer": 0,
+      "explanation": "ShippingStrategy pickup = order -> Money.ZERO; es una estrategia completa en una línea."
+    },
+    {
+      "id": 6,
+      "question": "¿Cómo obtienes normalmente todas las estrategias en Spring?",
+      "options": [
+        "Inyectar una List o un Map<String, ShippingStrategy> de todos los beans que implementan la interfaz",
+        "Con reflexión",
+        "Con un registro estático",
+        "Es imposible"
+      ],
+      "answer": 0,
+      "explanation": "Spring reúne cada @Component que implementa la interfaz; agregar una estrategia es agregar un bean."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál es la principal diferencia entre Strategy y Template Method?",
+      "options": [
+        "Strategy usa composición (cambiar un objeto); Template Method usa herencia (sobrescribir pasos)",
+        "Son lo mismo",
+        "Template Method se elige en ejecución",
+        "Strategy no puede tener parámetros"
+      ],
+      "answer": 0,
+      "explanation": "Strategy reemplaza TODO el algoritmo en ejecución; Template Method fija el esqueleto y cambia algunos pasos en compilación."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué diferencia hay entre Strategy y State?",
+      "options": [
+        "En State el objeto cambia su propio comportamiento cuando cambia su estado; en Strategy el cliente elige el algoritmo",
+        "Tienen estructuras distintas",
+        "State no tiene interfaz",
+        "No hay ninguna"
+      ],
+      "answer": 0,
+      "explanation": "Misma forma. Las estrategias normalmente no se conocen entre sí; los estados disparan transiciones a otros estados."
+    },
+    {
+      "id": 9,
+      "question": "¿Cuándo Strategy probablemente es sobreingeniería?",
+      "options": [
+        "Cuando solo hay dos variantes simples que nunca cambian",
+        "Cuando hay muchos algoritmos",
+        "Cuando los algoritmos cambian en ejecución",
+        "Cuando cada algoritmo necesita pruebas"
+      ],
+      "answer": 0,
+      "explanation": "Un if simple es más claro para dos casos estables. Introduce la interfaz cuando llegue el tercer caso."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué principios SOLID aplica Strategy?",
+      "options": [
+        "Abierto/cerrado e inversión de dependencias",
+        "Solo Liskov",
+        "Ninguno",
+        "Solo segregación de interfaces"
+      ],
+      "answer": 0,
+      "explanation": "Los algoritmos nuevos son clases nuevas (OCP), y el contexto depende de la interfaz, no de algoritmos concretos (DIP)."
+    }
+  ]
+}

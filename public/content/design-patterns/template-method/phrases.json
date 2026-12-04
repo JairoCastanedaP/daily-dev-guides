@@ -1,0 +1,65 @@
+{
+  "title": "Talking about templates",
+  "groups": [
+    {
+      "title": "Explaining the skeleton",
+      "phrases": [
+        {
+          "en": "The base class defines the order of the steps.",
+          "es": "La clase base define el orden de los pasos.",
+          "audio": "audio/the-base-class-defines-the-order-of-the-steps-548e59.mp3"
+        },
+        {
+          "en": "The template method is final, so nobody can change it.",
+          "es": "El método plantilla es final, así que nadie puede cambiarlo.",
+          "audio": "audio/the-template-method-is-final-so-nobody-can-change-97bfe1.mp3"
+        },
+        {
+          "en": "Each importer only implements the parsing step.",
+          "es": "Cada importador solo implementa el paso de parseo.",
+          "audio": "audio/each-importer-only-implements-the-parsing-step-c774dc.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Hooks and duplication",
+      "phrases": [
+        {
+          "en": "The two importers duplicate the same reading and saving code.",
+          "es": "Los dos importadores duplican el mismo código de lectura y guardado.",
+          "audio": "audio/the-two-importers-duplicate-the-same-reading-and-s-2d6d53.mp3"
+        },
+        {
+          "en": "Let's move the common steps to an abstract class.",
+          "es": "Movamos los pasos comunes a una clase abstracta.",
+          "audio": "audio/let-s-move-the-common-steps-to-an-abstract-class-5396cc.mp3"
+        },
+        {
+          "en": "Validation is a hook with a default implementation.",
+          "es": "La validación es un hook con una implementación por defecto.",
+          "audio": "audio/validation-is-a-hook-with-a-default-implementation-67a803.mp3"
+        },
+        {
+          "en": "A new format can't forget to save the audit log.",
+          "es": "Un formato nuevo no puede olvidar guardar el log de auditoría.",
+          "audio": "audio/a-new-format-can-t-forget-to-save-the-audit-log-ecd162.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Alternatives",
+      "phrases": [
+        {
+          "en": "JdbcTemplate does the same with a callback instead of inheritance.",
+          "es": "JdbcTemplate hace lo mismo con un callback en lugar de herencia.",
+          "audio": "audio/jdbctemplate-does-the-same-with-a-callback-instead-7d11c2.mp3"
+        },
+        {
+          "en": "If we need to swap the whole algorithm, a strategy fits better.",
+          "es": "Si necesitamos cambiar todo el algoritmo, una estrategia encaja mejor.",
+          "audio": "audio/if-we-need-to-swap-the-whole-algorithm-a-strategy-839832.mp3"
+        }
+      ]
+    }
+  ]
+}

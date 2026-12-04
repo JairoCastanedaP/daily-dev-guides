@@ -1,0 +1,75 @@
+{
+  "title": "One event, many independent reactions",
+  "nodeWidth": 150,
+  "nodes": [
+    {
+      "id": "client",
+      "label": "PaymentController",
+      "sub": "payment confirmed",
+      "x": 300,
+      "y": 45
+    },
+    {
+      "id": "subject",
+      "label": "OrderService",
+      "sub": "publishes OrderPaid",
+      "x": 300,
+      "y": 150
+    },
+    {
+      "id": "email",
+      "label": "EmailListener",
+      "sub": "✉️ confirmation",
+      "x": 110,
+      "y": 275
+    },
+    {
+      "id": "stock",
+      "label": "StockListener",
+      "sub": "📦 reserve → sold",
+      "x": 300,
+      "y": 275
+    },
+    {
+      "id": "invoice",
+      "label": "InvoiceListener",
+      "sub": "🧾 electronic invoice",
+      "x": 490,
+      "y": 275
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "subject",
+      "label": "markPaid(1042)",
+      "text": "The payment provider confirmed the payment. The controller tells the order service."
+    },
+    {
+      "from": "subject",
+      "to": "email",
+      "label": "onPaid(order)",
+      "text": "The order service publishes ONE event. The first listener sends the confirmation email…",
+      "code": "@Transactional\npublic void markPaid(long orderId) {\n    Order order = orders.markPaid(orderId);\n    events.publishEvent(new OrderPaid(order.id()));   // Spring's publisher\n}"
+    },
+    {
+      "from": "subject",
+      "to": "stock",
+      "label": "onPaid(order)",
+      "text": "…another one turns the reserved stock into sold stock…"
+    },
+    {
+      "from": "subject",
+      "to": "invoice",
+      "label": "onPaid(order)",
+      "text": "…and another one issues the electronic invoice. None of them knows about the others.",
+      "code": "@Component\nclass InvoiceListener {\n    @TransactionalEventListener      // runs AFTER the commit\n    @Async                           // in another thread\n    void on(OrderPaid event) {\n        invoices.issueFor(event.orderId());\n    }\n}"
+    },
+    {
+      "from": "subject",
+      "to": "client",
+      "label": "200 OK",
+      "text": "The controller answers. With @Async listeners, slow work (email, invoice) doesn't delay the response."
+    }
+  ]
+}

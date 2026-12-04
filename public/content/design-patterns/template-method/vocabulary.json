@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "template method",
+      "back": "A method that defines the fixed order of an algorithm's steps",
+      "example": "importFile() is the template method."
+    },
+    {
+      "front": "skeleton",
+      "back": "The basic structure that stays the same",
+      "example": "The base class defines the skeleton."
+    },
+    {
+      "front": "step",
+      "back": "One part of a process",
+      "example": "Parsing is the step that changes."
+    },
+    {
+      "front": "hook",
+      "back": "A method with a default that subclasses may override",
+      "example": "validate() is a hook."
+    },
+    {
+      "front": "invariant",
+      "back": "Something that never changes",
+      "example": "Saving is the invariant part."
+    },
+    {
+      "front": "callback",
+      "back": "A function you pass so another code can call it later",
+      "example": "RowMapper is a callback."
+    },
+    {
+      "front": "to override",
+      "back": "To redefine a parent method in a subclass",
+      "example": "CsvImporter overrides parse()."
+    },
+    {
+      "front": "boilerplate",
+      "back": "Repetitive code that is the same everywhere",
+      "example": "The template removes the JDBC boilerplate."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Talking about commands",
+  "groups": [
+    {
+      "title": "Explaining the idea",
+      "phrases": [
+        {
+          "en": "Each admin action is an object with execute and undo.",
+          "es": "Cada acción del admin es un objeto con execute y undo.",
+          "audio": "audio/each-admin-action-is-an-object-with-execute-and-un-361d98.mp3"
+        },
+        {
+          "en": "The command remembers the old price, so it can undo the change.",
+          "es": "El comando recuerda el precio viejo, así que puede deshacer el cambio.",
+          "audio": "audio/the-command-remembers-the-old-price-so-it-can-undo-c284ca.mp3"
+        },
+        {
+          "en": "The bus runs commands without knowing what they do.",
+          "es": "El bus ejecuta comandos sin saber qué hacen.",
+          "audio": "audio/the-bus-runs-commands-without-knowing-what-they-do-6ff5fb.mp3"
+        }
+      ]
+    },
+    {
+      "title": "What you get",
+      "phrases": [
+        {
+          "en": "We keep a history, so the admin can undo the last change.",
+          "es": "Guardamos un historial, así el admin puede deshacer el último cambio.",
+          "audio": "audio/we-keep-a-history-so-the-admin-can-undo-the-last-c-1d4883.mp3"
+        },
+        {
+          "en": "Because commands are objects, we can queue them and retry them.",
+          "es": "Como los comandos son objetos, podemos encolarlos y reintentarlos.",
+          "audio": "audio/because-commands-are-objects-we-can-queue-them-and-e6ff8c.mp3"
+        },
+        {
+          "en": "Every command is logged for the audit.",
+          "es": "Cada comando se registra para la auditoría.",
+          "audio": "audio/every-command-is-logged-for-the-audit-d30d72.mp3"
+        },
+        {
+          "en": "A Runnable is a command you already use every day.",
+          "es": "Un Runnable es un comando que ya usas todos los días.",
+          "audio": "audio/a-runnable-is-a-command-you-already-use-every-day-54e1c9.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Careful with undo",
+      "phrases": [
+        {
+          "en": "What if someone changed the price in the meantime?",
+          "es": "¿Y si alguien cambió el precio mientras tanto?",
+          "audio": "audio/what-if-someone-changed-the-price-in-the-meantime-0a96d2.mp3"
+        },
+        {
+          "en": "Some actions can't be undone, like sending an email.",
+          "es": "Algunas acciones no se pueden deshacer, como enviar un correo.",
+          "audio": "audio/some-actions-can-t-be-undone-like-sending-an-email-e89d21.mp3"
+        }
+      ]
+    }
+  ]
+}

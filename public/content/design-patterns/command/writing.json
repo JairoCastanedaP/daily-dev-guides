@@ -1,0 +1,116 @@
+{
+  "fix": [
+    {
+      "id": "cm-f1",
+      "wrong": "Each admin action are an object with execute and undo.",
+      "correct": [
+        "Each admin action is an object with execute and undo."
+      ],
+      "explanation": "'Each admin action' is singular: is.",
+      "explanationEs": "'Each admin action' es singular: is.",
+      "sub": 0
+    },
+    {
+      "id": "cm-f2",
+      "wrong": "The command remember the old price.",
+      "correct": [
+        "The command remembers the old price."
+      ],
+      "explanation": "'The command' is third person singular: remembers.",
+      "explanationEs": "'The command' es tercera persona del singular: remembers.",
+      "sub": 0
+    },
+    {
+      "id": "cm-f3",
+      "wrong": "Because commands are objects, we can queue them and retry it.",
+      "correct": [
+        "Because commands are objects, we can queue them and retry them."
+      ],
+      "explanation": "'Commands' is plural, so both pronouns are 'them'.",
+      "explanationEs": "'Commands' es plural, así que ambos pronombres son 'them'.",
+      "sub": 1
+    },
+    {
+      "id": "cm-f4",
+      "wrong": "What if someone changed the price in the mean time?",
+      "correct": [
+        "What if someone changed the price in the meantime?"
+      ],
+      "explanation": "'Meantime' is one word: in the meantime.",
+      "explanationEs": "'Meantime' es una sola palabra: in the meantime.",
+      "sub": 2
+    },
+    {
+      "id": "cm-f5",
+      "wrong": "Some actions can't be undo, like sending an email.",
+      "correct": [
+        "Some actions can't be undone, like sending an email."
+      ],
+      "explanation": "After 'be', use the past participle: undone.",
+      "explanationEs": "Después de 'be' se usa el participio: undone.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "cm-g1",
+      "title": "Propose commands for bulk operations",
+      "titleEs": "Propón comandos para operaciones masivas",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Admins run bulk operations (update 5,000 prices, deactivate products). Sometimes the server restarts in the middle and nobody knows what was applied. There's no way to undo. Write a short proposal using the command pattern.",
+      "situationEs": "Los admins ejecutan operaciones masivas (actualizar 5.000 precios, desactivar productos). A veces el servidor se reinicia a mitad de camino y nadie sabe qué se aplicó. No hay forma de deshacer. Escribe una propuesta corta usando el patrón command.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "Describe the problem",
+          "labelEs": "Describe el problema",
+          "keywords": [
+            "restart",
+            "nobody knows",
+            "middle",
+            "no way to undo"
+          ]
+        },
+        {
+          "label": "Propose commands",
+          "labelEs": "Propón comandos",
+          "keywords": [
+            "command"
+          ]
+        },
+        {
+          "label": "Mention storing or queueing",
+          "labelEs": "Menciona guardar o encolar",
+          "keywords": [
+            "store",
+            "table",
+            "queue",
+            "save"
+          ]
+        },
+        {
+          "label": "Mention undo",
+          "labelEs": "Menciona deshacer",
+          "keywords": [
+            "undo"
+          ]
+        },
+        {
+          "label": "Mention a risk or limit",
+          "labelEs": "Menciona un riesgo o límite",
+          "keywords": [
+            "meantime",
+            "risk",
+            "careful",
+            "can't be undone"
+          ]
+        }
+      ],
+      "model": "Today, if the server restarts during a bulk operation, nobody knows which prices were applied, and there's no way to undo the changes.\n\nI propose turning each change into a command object, for example ChangePriceCommand, with execute and undo. Before running them, we would store the commands in a table with a status. A worker would execute them one by one and mark each as done, so after a restart it continues where it stopped.\n\nWe should be careful with undo: if someone changed a product in the meantime, we must not overwrite the newer value."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "title": "Same order, the customer picks the algorithm",
+  "nodeWidth": 132,
+  "nodes": [
+    {
+      "id": "client",
+      "label": "CheckoutService",
+      "sub": "client",
+      "x": 300,
+      "y": 45
+    },
+    {
+      "id": "calc",
+      "label": "ShippingCalculator",
+      "sub": "context",
+      "x": 300,
+      "y": 150
+    },
+    {
+      "id": "standard",
+      "label": "Standard",
+      "sub": "by weight",
+      "x": 78,
+      "y": 275
+    },
+    {
+      "id": "express",
+      "label": "Express",
+      "sub": "surcharge",
+      "x": 226,
+      "y": 275
+    },
+    {
+      "id": "pickup",
+      "label": "StorePickup",
+      "sub": "free",
+      "x": 374,
+      "y": 275
+    },
+    {
+      "id": "free",
+      "label": "FreeOver",
+      "sub": "promo",
+      "x": 522,
+      "y": 275
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "calc",
+      "label": "cost(order, EXPRESS)",
+      "text": "The customer chose express delivery. The checkout passes that option to the calculator."
+    },
+    {
+      "from": "calc",
+      "to": "express",
+      "label": "cost(order)",
+      "text": "The calculator looks up the strategy for EXPRESS and delegates. No switch, no if."
+    },
+    {
+      "from": "express",
+      "to": "calc",
+      "label": "$18.000",
+      "text": "The express algorithm computes its price: fixed surcharge + weight."
+    },
+    {
+      "from": "calc",
+      "to": "client",
+      "label": "$18.000",
+      "text": "The result goes back to the checkout."
+    },
+    {
+      "from": "client",
+      "to": "calc",
+      "label": "cost(order, PICKUP)",
+      "text": "The customer changes their mind: store pickup. SAME order, SAME calculator…"
+    },
+    {
+      "from": "calc",
+      "to": "pickup",
+      "label": "cost(order)",
+      "text": "…but now the calculator delegates to a different strategy."
+    },
+    {
+      "from": "pickup",
+      "to": "calc",
+      "label": "$0",
+      "text": "Different algorithm, different result. Swapping strategies at runtime is the whole point of the pattern."
+    }
+  ]
+}

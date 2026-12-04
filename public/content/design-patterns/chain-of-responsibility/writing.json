@@ -1,0 +1,119 @@
+{
+  "fix": [
+    {
+      "id": "ch-f1",
+      "wrong": "Each check look at one thing.",
+      "correct": [
+        "Each check looks at one thing."
+      ],
+      "explanation": "'Each check' is singular: looks.",
+      "explanationEs": "'Each check' es singular: looks.",
+      "sub": 0
+    },
+    {
+      "id": "ch-f2",
+      "wrong": "If a check fail, it stops the chain.",
+      "correct": [
+        "If a check fails, it stops the chain."
+      ],
+      "explanation": "'A check' is singular: fails.",
+      "explanationEs": "'A check' es singular: fails.",
+      "sub": 0
+    },
+    {
+      "id": "ch-f3",
+      "wrong": "Let's run first the cheap checks.",
+      "correct": [
+        "Let's run the cheap checks first."
+      ],
+      "explanation": "Adverbs like 'first' usually go after the object: run the cheap checks first.",
+      "explanationEs": "Adverbios como 'first' suelen ir después del objeto: run the cheap checks first.",
+      "sub": 1
+    },
+    {
+      "id": "ch-f4",
+      "wrong": "Adding a new check don't change the checkout.",
+      "correct": [
+        "Adding a new check doesn't change the checkout."
+      ],
+      "explanation": "The subject 'adding a new check' is singular: doesn't.",
+      "explanationEs": "El sujeto 'adding a new check' es singular: doesn't.",
+      "sub": 1
+    },
+    {
+      "id": "ch-f5",
+      "wrong": "If the filter doesn't call the chain, the request never arrives to the controller.",
+      "correct": [
+        "If the filter doesn't call the chain, the request never reaches the controller.",
+        "If the filter doesn't call the chain, the request never arrives at the controller."
+      ],
+      "explanation": "Use 'reach' (no preposition) or 'arrive at', not 'arrive to'.",
+      "explanationEs": "Usa 'reach' (sin preposición) o 'arrive at', no 'arrive to'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "ch-g1",
+      "title": "Propose a chain for API requests",
+      "titleEs": "Propón una cadena para peticiones a la API",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "Your public API needs, in this order: rate limiting, API-key authentication, tenant resolution and request logging. Today all of it is copied at the beginning of every controller method. Write a short proposal.",
+      "situationEs": "Tu API pública necesita, en este orden: límite de frecuencia, autenticación con API key, resolución del tenant y registro de la petición. Hoy todo eso está copiado al inicio de cada método de controlador. Escribe una propuesta corta.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the duplication",
+          "labelEs": "Describe la duplicación",
+          "keywords": [
+            "copied",
+            "every controller",
+            "duplicated",
+            "repeated"
+          ]
+        },
+        {
+          "label": "Propose a chain or filters",
+          "labelEs": "Propón una cadena o filtros",
+          "keywords": [
+            "chain",
+            "filter"
+          ]
+        },
+        {
+          "label": "Explain stopping the request",
+          "labelEs": "Explica detener la petición",
+          "keywords": [
+            "stop",
+            "reject",
+            "401",
+            "429"
+          ]
+        },
+        {
+          "label": "Explain the order",
+          "labelEs": "Explica el orden",
+          "keywords": [
+            "order",
+            "first",
+            "before"
+          ]
+        },
+        {
+          "label": "Mention a benefit",
+          "labelEs": "Menciona un beneficio",
+          "keywords": [
+            "controller",
+            "one place",
+            "add",
+            "clean"
+          ]
+        }
+      ],
+      "model": "Today every controller method starts with the same copied code: rate limiting, API-key authentication, tenant resolution and logging.\n\nI propose moving each concern into its own servlet filter, which is a chain of responsibility. The rate limiter would go first and return 429 when the limit is exceeded; the authentication filter would return 401 for a missing key and stop the chain. Only valid requests would reach the tenant filter and the controllers.\n\nThe controllers would be clean, and adding a new rule would be one new filter."
+    }
+  ]
+}

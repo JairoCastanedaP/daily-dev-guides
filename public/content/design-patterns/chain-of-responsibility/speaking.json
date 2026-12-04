@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "chain-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "Before we charge an order, it goes through a chain of checks: stock, fraud and credit limit. Each check looks at one thing. If everything is fine, it passes the order on. If something is wrong, it rejects the order and stops the chain.",
+      "es": "Antes de cobrar un pedido, pasa por una cadena de verificaciones: stock, fraude y límite de crédito. Cada verificación mira una cosa. Si todo está bien, pasa el pedido adelante. Si algo está mal, rechaza el pedido y detiene la cadena.",
+      "audio": "audio/before-we-charge-an-order-it-goes-through-a-chain-23213b.mp3"
+    },
+    {
+      "id": "chain-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "I'd move the fraud check to the end. It calls an external API and costs money, so we should only call it for orders that already passed the cheap checks. With the order annotation, it's a one-line change.",
+      "es": "Movería la verificación de fraude al final. Llama a una API externa y cuesta dinero, así que solo deberíamos llamarla para pedidos que ya pasaron las verificaciones baratas. Con la anotación order, es un cambio de una línea.",
+      "audio": "audio/i-d-move-the-fraud-check-to-the-end-it-calls-an-ex-b5a5e9.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "chain-h1",
+      "title": "A chain of order checks",
+      "titleEs": "Una cadena de verificaciones de pedidos",
+      "en": "Our checkout used to have one long method with all the validations: stock, address, fraud, credit limit for business customers and a few special rules for promotions. It had more than three hundred lines, and every new rule made it harder to read.\n\nWe split it with the chain of responsibility pattern. Now each validation is a small class that implements an order check interface. It either rejects the order with a clear reason or lets it continue. Spring injects all the checks as a list, sorted with the order annotation, and the checkout simply runs them until one of them says no.\n\nThere were two nice side effects. We put the cheap checks first, so we stopped calling the paid fraud API for orders without stock. And when the business asked for a new rule for international orders, we added one class without touching the checkout.",
+      "es": "Nuestro checkout tenía un método largo con todas las validaciones: stock, dirección, fraude, límite de crédito para clientes empresariales y algunas reglas especiales para promociones. Tenía más de trescientas líneas, y cada regla nueva lo hacía más difícil de leer.\n\nLo dividimos con el patrón chain of responsibility. Ahora cada validación es una clase pequeña que implementa una interfaz de verificación de pedidos. O rechaza el pedido con una razón clara, o lo deja continuar. Spring inyecta todas las verificaciones como una lista, ordenada con la anotación order, y el checkout simplemente las ejecuta hasta que una dice que no.\n\nHubo dos efectos secundarios buenos. Pusimos primero las verificaciones baratas, así dejamos de llamar a la API de fraude pagada para pedidos sin stock. Y cuando el negocio pidió una regla nueva para pedidos internacionales, agregamos una clase sin tocar el checkout.",
+      "audio": "audio/our-checkout-used-to-have-one-long-method-with-all-1780df.mp3"
+    }
+  ]
+}

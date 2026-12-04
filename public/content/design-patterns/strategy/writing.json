@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "st-f1",
+      "wrong": "This switch grow every time we add a shipping option.",
+      "correct": [
+        "This switch grows every time we add a shipping option."
+      ],
+      "explanation": "'This switch' is third person singular: grows.",
+      "explanationEs": "'This switch' es tercera persona del singular: grows.",
+      "sub": 0
+    },
+    {
+      "id": "st-f2",
+      "wrong": "Each branch are a different algorithm.",
+      "correct": [
+        "Each branch is a different algorithm."
+      ],
+      "explanation": "'Each branch' is singular: is.",
+      "explanationEs": "'Each branch' es singular: is.",
+      "sub": 0
+    },
+    {
+      "id": "st-f3",
+      "wrong": "Let's move each algorithm to inside its own class.",
+      "correct": [
+        "Let's move each algorithm into its own class."
+      ],
+      "explanation": "Use 'into' for movement to the inside of something.",
+      "explanationEs": "Usa 'into' para el movimiento hacia el interior de algo.",
+      "sub": 1
+    },
+    {
+      "id": "st-f4",
+      "wrong": "For a simple rule, a lambda is enough good.",
+      "correct": [
+        "For a simple rule, a lambda is good enough.",
+        "For a simple rule, a lambda is enough."
+      ],
+      "explanation": "'Enough' goes after the adjective: good enough.",
+      "explanationEs": "'Enough' va después del adjetivo: good enough.",
+      "sub": 1
+    },
+    {
+      "id": "st-f5",
+      "wrong": "Comparator is a strategy that you already use it every day.",
+      "correct": [
+        "Comparator is a strategy that you already use every day.",
+        "Comparator is a strategy you already use every day."
+      ],
+      "explanation": "Don't repeat the object ('it') in a relative clause.",
+      "explanationEs": "No repitas el objeto ('it') en una oración relativa.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "st-g1",
+      "title": "Propose strategies for payment fees",
+      "titleEs": "Propón estrategias para comisiones de pago",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "FeeService.calculate() has an if/else chain for card, PSE, cash and crypto payments, each with a different fee formula. Finance wants to add two new methods. Write a short proposal for the team.",
+      "situationEs": "FeeService.calculate() tiene una cadena if/else para pagos con tarjeta, PSE, efectivo y cripto, cada uno con una fórmula de comisión distinta. Finanzas quiere agregar dos métodos nuevos. Escribe una propuesta corta para el equipo.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the if/else problem",
+          "labelEs": "Describe el problema del if/else",
+          "keywords": [
+            "if/else",
+            "if",
+            "switch",
+            "chain"
+          ]
+        },
+        {
+          "label": "Propose the strategy pattern",
+          "labelEs": "Propón el patrón strategy",
+          "keywords": [
+            "strategy"
+          ]
+        },
+        {
+          "label": "One class per formula",
+          "labelEs": "Una clase por fórmula",
+          "keywords": [
+            "class",
+            "each"
+          ]
+        },
+        {
+          "label": "Mention Spring injection",
+          "labelEs": "Menciona la inyección de Spring",
+          "keywords": [
+            "spring",
+            "inject",
+            "map",
+            "bean"
+          ]
+        },
+        {
+          "label": "Mention tests",
+          "labelEs": "Menciona las pruebas",
+          "keywords": [
+            "test"
+          ]
+        }
+      ],
+      "model": "Today FeeService.calculate() has a long if/else chain with one formula per payment method, and finance wants two more. Every new method means editing the same code.\n\nI propose the strategy pattern: a FeeStrategy interface with one method, and one class per payment method. Spring can inject all of them into a map, so FeeService just picks the strategy by payment type and delegates.\n\nAdding a new payment method would be one new class, and each formula could be tested on its own."
+    }
+  ]
+}

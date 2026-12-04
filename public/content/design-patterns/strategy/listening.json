@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "st-l1",
+      "textId": "strategy-m1",
+      "questions": [
+        {
+          "q": "How many cases does the switch have?",
+          "options": [
+            "Two",
+            "Three",
+            "Five",
+            "Seven"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What does the speaker propose?",
+          "options": [
+            "A bigger switch",
+            "One strategy class per case",
+            "Removing promotions",
+            "A new database"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "st-l2",
+      "textId": "strategy-m2",
+      "questions": [
+        {
+          "q": "What is enough for store pickup?",
+          "options": [
+            "A full class",
+            "A lambda that returns zero",
+            "A database table",
+            "A switch"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How does Spring inject the strategies?",
+          "options": [
+            "As a list of strings",
+            "As a map",
+            "As a singleton",
+            "It doesn't"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "st-l3",
+      "textId": "strategy-h1",
+      "questions": [
+        {
+          "q": "What was the switch based on?",
+          "options": [
+            "The country",
+            "The customer type",
+            "The payment method",
+            "The day"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How long is the pricing service now?",
+          "options": [
+            "Five lines",
+            "Fifty lines",
+            "Two hundred lines",
+            "One line"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What did they add for Black Friday?",
+          "options": [
+            "A new service",
+            "One class and one test",
+            "A new switch case",
+            "A database column"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

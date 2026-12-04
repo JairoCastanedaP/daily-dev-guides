@@ -1,0 +1,73 @@
+{
+  "title": "The life cycle of an order",
+  "nodeWidth": 140,
+  "nodes": [
+    {
+      "id": "created",
+      "label": "CREATED",
+      "sub": "waiting for payment",
+      "x": 90,
+      "y": 70
+    },
+    {
+      "id": "paid",
+      "label": "PAID",
+      "sub": "can be shipped",
+      "x": 300,
+      "y": 70
+    },
+    {
+      "id": "shipped",
+      "label": "SHIPPED",
+      "sub": "can't be cancelled",
+      "x": 510,
+      "y": 70
+    },
+    {
+      "id": "cancelled",
+      "label": "CANCELLED",
+      "sub": "final state",
+      "x": 195,
+      "y": 230
+    },
+    {
+      "id": "delivered",
+      "label": "DELIVERED",
+      "sub": "final state",
+      "x": 510,
+      "y": 230
+    }
+  ],
+  "steps": [
+    {
+      "from": "created",
+      "to": "paid",
+      "label": "pay()",
+      "text": "CreatedState.pay() charges the customer and moves the order to PAID."
+    },
+    {
+      "from": "paid",
+      "to": "shipped",
+      "label": "ship()",
+      "text": "PaidState.ship() creates the shipment and moves it to SHIPPED. (In CREATED, ship() throws: 'Pay the order first'.)"
+    },
+    {
+      "from": "shipped",
+      "to": "delivered",
+      "label": "deliver()",
+      "text": "The carrier confirms the delivery. DELIVERED is a final state: every action now throws."
+    },
+    {
+      "from": "created",
+      "to": "cancelled",
+      "label": "cancel()",
+      "text": "Another order: cancelled before paying. Nothing to refund."
+    },
+    {
+      "from": "paid",
+      "to": "cancelled",
+      "label": "cancel() + refund",
+      "text": "Cancelling a PAID order also refunds the payment: same event, different behavior depending on the state. A SHIPPED order can't be cancelled at all."
+    }
+  ]
+}
