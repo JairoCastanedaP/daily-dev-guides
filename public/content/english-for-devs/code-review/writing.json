@@ -1,0 +1,123 @@
+{
+  "fix": [
+    {
+      "id": "cr-f1",
+      "wrong": "Could we to extract this logic into a separate method?",
+      "correct": [
+        "Could we extract this logic into a separate method?"
+      ],
+      "explanation": "After 'could', the verb goes without 'to'.",
+      "explanationEs": "Después de 'could' el verbo va sin 'to'."
+    },
+    {
+      "id": "cr-f2",
+      "wrong": "This logic is repeated in three place.",
+      "correct": [
+        "This logic is repeated in three places."
+      ],
+      "explanation": "After a number bigger than one, the noun is plural: places.",
+      "explanationEs": "Después de un número mayor que uno el sustantivo va en plural: places."
+    },
+    {
+      "id": "cr-f3",
+      "wrong": "I think this query might be open to SQL injection, because it concatenate user input.",
+      "correct": [
+        "I think this query might be open to SQL injection, because it concatenates user input."
+      ],
+      "explanation": "'It' is third person singular: concatenates.",
+      "explanationEs": "'It' es tercera persona del singular: concatenates."
+    },
+    {
+      "id": "cr-f4",
+      "wrong": "Why you chose a list here?",
+      "correct": [
+        "Why did you choose a list here?"
+      ],
+      "explanation": "Questions in the past simple need 'did', and then the base form: did you choose.",
+      "explanationEs": "Las preguntas en pasado simple necesitan 'did' y luego la forma base: did you choose."
+    },
+    {
+      "id": "cr-f5",
+      "wrong": "A set would be more fast than a list.",
+      "correct": [
+        "A set would be faster than a list."
+      ],
+      "explanation": "Short adjectives make the comparative with -er: faster.",
+      "explanationEs": "Los adjetivos cortos forman el comparativo con -er: faster."
+    },
+    {
+      "id": "cr-f6",
+      "wrong": "Once that's fixed, I'm happy for approve it.",
+      "correct": [
+        "Once that's fixed, I'm happy to approve it."
+      ],
+      "explanation": "The structure is 'happy to' + verb.",
+      "explanationEs": "La estructura es 'happy to' + verbo."
+    }
+  ],
+  "guided": [
+    {
+      "id": "cr-g1",
+      "title": "A kind but clear review",
+      "titleEs": "Un review amable pero claro",
+      "situation": "You are reviewing a teammate's PR. The code is well organized and has good tests. But a password is written in a log message (blocking), and a method name, doStuff(), is not clear (non-blocking). Write your review comment.",
+      "situationEs": "Estás revisando el PR de un compañero. El código está bien organizado y tiene buenas pruebas. Pero se escribe una contraseña en un mensaje de log (bloqueante) y el nombre de un método, doStuff(), no es claro (no bloqueante). Escribe tu comentario.",
+      "minWords": 45,
+      "checklist": [
+        {
+          "label": "Start with something positive",
+          "labelEs": "Empieza con algo positivo",
+          "keywords": [
+            "nice",
+            "great",
+            "good",
+            "like",
+            "thanks"
+          ]
+        },
+        {
+          "label": "Mark the blocking issue",
+          "labelEs": "Marca el problema bloqueante",
+          "keywords": [
+            "blocking",
+            "must",
+            "security"
+          ]
+        },
+        {
+          "label": "Suggest instead of ordering",
+          "labelEs": "Sugiere en vez de ordenar",
+          "keywords": [
+            "could we",
+            "what about",
+            "how about",
+            "maybe",
+            "suggest"
+          ]
+        },
+        {
+          "label": "Mark the non-blocking comment",
+          "labelEs": "Marca el comentario no bloqueante",
+          "keywords": [
+            "nit",
+            "non-blocking",
+            "minor",
+            "optional",
+            "your call"
+          ]
+        },
+        {
+          "label": "Close with a positive note",
+          "labelEs": "Cierra con una nota positiva",
+          "keywords": [
+            "happy to approve",
+            "approve",
+            "otherwise",
+            "looks good"
+          ]
+        }
+      ],
+      "model": "Nice work on this pull request! The code is well organized and the tests are really clear.\n\nOne blocking issue: the password is written in the log message in the login service. That's a security risk, so could we remove it or mask it?\n\nA minor suggestion, non-blocking: doStuff() doesn't explain what the method does. What about validateAndSaveOrder()? It's your call.\n\nOnce the log is fixed, I'm happy to approve it."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "fix": [
+    {
+      "id": "la-f1",
+      "wrong": "The controller delegate the work to the service.",
+      "correct": [
+        "The controller delegates the work to the service."
+      ],
+      "explanation": "'The controller' is third person singular: delegates.",
+      "explanationEs": "'The controller' es tercera persona del singular: delegates."
+    },
+    {
+      "id": "la-f2",
+      "wrong": "Each layer only depends of the layer below it.",
+      "correct": [
+        "Each layer only depends on the layer below it."
+      ],
+      "explanation": "In English you 'depend on' something, not 'of'.",
+      "explanationEs": "En inglés se dice 'depend on', no 'depend of'."
+    },
+    {
+      "id": "la-f3",
+      "wrong": "The business rules lives in the service layer.",
+      "correct": [
+        "The business rules live in the service layer."
+      ],
+      "explanation": "'The business rules' is plural, so the verb has no -s: live.",
+      "explanationEs": "'The business rules' es plural, así que el verbo no lleva -s: live."
+    },
+    {
+      "id": "la-f4",
+      "wrong": "We shouldn't return the entity, we should to return a DTO.",
+      "correct": [
+        "We shouldn't return the entity, we should return a DTO.",
+        "We shouldn't return the entity; we should return a DTO."
+      ],
+      "explanation": "After 'should', the verb goes without 'to'.",
+      "explanationEs": "Después de 'should' el verbo va sin 'to'."
+    },
+    {
+      "id": "la-f5",
+      "wrong": "This service is too much big to maintain.",
+      "correct": [
+        "This service is too big to maintain."
+      ],
+      "explanation": "Use 'too' + adjective, without 'much': too big.",
+      "explanationEs": "Se usa 'too' + adjetivo, sin 'much': too big."
+    }
+  ],
+  "guided": [
+    {
+      "id": "la-g1",
+      "title": "Explain the layers to a new teammate",
+      "titleEs": "Explica las capas a un compañero nuevo",
+      "situation": "A new developer joins your team. Write a short message explaining the three layers of your Spring Boot application and one rule they must follow.",
+      "situationEs": "Un desarrollador nuevo se une al equipo. Escribe un mensaje corto explicando las tres capas de tu aplicación Spring Boot y una regla que debe seguir.",
+      "minWords": 45,
+      "checklist": [
+        {
+          "label": "Name the presentation layer",
+          "labelEs": "Nombra la capa de presentación",
+          "keywords": [
+            "presentation",
+            "controller"
+          ]
+        },
+        {
+          "label": "Name the business layer",
+          "labelEs": "Nombra la capa de negocio",
+          "keywords": [
+            "business",
+            "service"
+          ]
+        },
+        {
+          "label": "Name the persistence layer",
+          "labelEs": "Nombra la capa de persistencia",
+          "keywords": [
+            "persistence",
+            "repository",
+            "repositories"
+          ]
+        },
+        {
+          "label": "Explain one rule",
+          "labelEs": "Explica una regla",
+          "keywords": [
+            "only",
+            "never",
+            "don't",
+            "must",
+            "should"
+          ]
+        },
+        {
+          "label": "Mention DTOs or entities",
+          "labelEs": "Menciona DTOs o entidades",
+          "keywords": [
+            "dto",
+            "entity",
+            "entities"
+          ]
+        }
+      ],
+      "model": "Welcome to the team! Our application has three layers. The presentation layer has the REST controllers: they read the request and return a response. The business layer has the services, where the business rules live. The persistence layer has the repositories, which talk to the database.\n\nOne important rule: a controller should never call a repository directly. Always go through the service. Also, never return entities to the client; map them to DTOs first."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "medium": [
+    {
+      "id": "hexagonal-m1",
+      "en": "In hexagonal architecture, the domain is at the center. It defines ports, which are just interfaces. The adapters, like the REST controller or the JPA repository, live outside and implement or use those ports.",
+      "es": "En la arquitectura hexagonal, el dominio está en el centro. Define puertos, que son solo interfaces. Los adaptadores, como el controlador REST o el repositorio JPA, viven afuera e implementan o usan esos puertos.",
+      "audio": "audio/in-hexagonal-architecture-the-domain-is-at-the-cen-cdea90.mp3"
+    },
+    {
+      "id": "hexagonal-m2",
+      "en": "The biggest win for us was testing. We can test the whole use case with a fake repository in memory, without starting Spring or a database. Our unit tests now run in less than two seconds.",
+      "es": "La mayor ganancia para nosotros fueron las pruebas. Podemos probar todo el caso de uso con un repositorio falso en memoria, sin levantar Spring ni una base de datos. Nuestras pruebas unitarias ahora corren en menos de dos segundos.",
+      "audio": "audio/the-biggest-win-for-us-was-testing-we-can-test-the-712b3a.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "hexagonal-h1",
+      "en": "Last year we migrated our order service from layers to a hexagonal architecture, and I'd like to share why.\n\nIn the old design, the business rules depended on JPA and Spring, so every test needed a database. Now the domain is plain Java. It defines a port called OrderRepository, and the JPA adapter implements it outside the core. The REST controller is a driving adapter that calls the use case.\n\nThe result is that our tests are much faster, and we replaced the database for one feature without touching the domain. The downside is that there is more code: more interfaces and more mapping. For a simple CRUD, I wouldn't recommend it.",
+      "es": "El año pasado migramos nuestro servicio de pedidos de capas a una arquitectura hexagonal, y me gustaría compartir por qué.\n\nEn el diseño anterior, las reglas de negocio dependían de JPA y Spring, así que cada prueba necesitaba una base de datos. Ahora el dominio es Java puro. Define un puerto llamado OrderRepository, y el adaptador JPA lo implementa fuera del núcleo. El controlador REST es un adaptador de entrada que llama al caso de uso.\n\nEl resultado es que nuestras pruebas son mucho más rápidas, y reemplazamos la base de datos de una funcionalidad sin tocar el dominio. La desventaja es que hay más código: más interfaces y más mapeo. Para un CRUD simple, no lo recomendaría.",
+      "title": "Why we moved to hexagonal",
+      "titleEs": "Por qué pasamos a hexagonal",
+      "audio": "audio/last-year-we-migrated-our-order-service-from-layer-0a3af5.mp3"
+    }
+  ]
+}

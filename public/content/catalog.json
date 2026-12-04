@@ -18,7 +18,14 @@
           "es": {
             "title": "La daily",
             "summary": "Habla de ayer, hoy y bloqueos."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "explaining-bugs",
@@ -29,7 +36,14 @@
           "es": {
             "title": "Explicar un bug",
             "summary": "Describe el problema, la causa y la solución."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "pull-requests",
@@ -40,7 +54,14 @@
           "es": {
             "title": "Escribir pull requests",
             "summary": "Títulos, descripciones y mensajes de commit."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "code-review",
@@ -51,7 +72,14 @@
           "es": {
             "title": "Comentarios de code review",
             "summary": "Da y recibe feedback con cortesía."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "tech-interviews",
@@ -62,7 +90,14 @@
           "es": {
             "title": "Entrevistas técnicas",
             "summary": "Preséntate y explica tus decisiones."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         }
       ]
     },
@@ -84,7 +119,10 @@
           "es": {
             "title": "Historia y qué es Java",
             "summary": "JDK, JRE, JVM, bytecode y las versiones LTS."
-          }
+          },
+          "practice": [
+            "vocabulary"
+          ]
         },
         {
           "id": "variables-types",
@@ -678,7 +716,14 @@
           "es": {
             "title": "Arquitectura por capas",
             "summary": "El estilo clásico N-tier: capas controller, service y repository con dependencias de arriba hacia abajo."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "hexagonal",
@@ -689,7 +734,14 @@
           "es": {
             "title": "Arquitectura hexagonal",
             "summary": "Puertos y adaptadores: el dominio en el centro y el mundo exterior conectado a su alrededor."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "clean",
@@ -700,7 +752,14 @@
           "es": {
             "title": "Clean Architecture",
             "summary": "Entidades, casos de uso y la regla de dependencias apuntando hacia adentro."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "microservices",
@@ -711,7 +770,14 @@
           "es": {
             "title": "Microservicios",
             "summary": "Servicios pequeños, desplegables de forma independiente y organizados por capacidades de negocio."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         }
       ]
     },

@@ -7,12 +7,17 @@ export interface Localized {
 
 export type TopicLevel = 'basic' | 'intermediate' | 'advanced';
 
+/** English practice material a topic provides (files in its folder). */
+export type PracticeKind = 'phrases' | 'speaking' | 'vocabulary' | 'writing' | 'listening';
+
 export interface Topic extends Localized {
   id: string;
   title: string;
   summary: string;
   status: TopicStatus;
   level?: TopicLevel;
+  /** Files available for English Practice: phrases.json, speaking.json, vocabulary.json… */
+  practice?: PracticeKind[];
 }
 
 export interface Section extends Localized {

@@ -1,0 +1,26 @@
+{
+  "medium": [
+    {
+      "id": "layered-m1",
+      "en": "Our order API uses a layered architecture. The controller receives the HTTP request and delegates the work to the service. The service applies the business rules, and the repository saves the order in the database.",
+      "es": "Nuestra API de pedidos usa una arquitectura en capas. El controlador recibe la petición HTTP y delega el trabajo al servicio. El servicio aplica las reglas de negocio y el repositorio guarda el pedido en la base de datos.",
+      "audio": "audio/our-order-api-uses-a-layered-architecture-the-cont-622ba7.mp3"
+    },
+    {
+      "id": "layered-m2",
+      "en": "I noticed that this controller calls the repository directly. It works, but it skips the business layer, so the validation never runs. Could we move this call to the order service?",
+      "es": "Noté que este controlador llama directamente al repositorio. Funciona, pero se salta la capa de negocio, así que la validación nunca se ejecuta. ¿Podríamos mover esta llamada al servicio de pedidos?",
+      "audio": "audio/i-noticed-that-this-controller-calls-the-repositor-e3b0f4.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "layered-h1",
+      "en": "Let me explain how our application is organized. We use a classic layered architecture with three layers. The presentation layer has the REST controllers, which only read the request and return a response. The business layer has the services, where all the rules live. The persistence layer has the repositories that talk to the database.\n\nThe main rule is simple: each layer only depends on the layer below it. We also never return entities to the client. Instead, we map them to DTOs, so the database model doesn't leak into the API.\n\nThis works well for us because the application is mostly CRUD. However, the order service is getting too big, so we're thinking about splitting it by feature.",
+      "es": "Déjenme explicar cómo está organizada nuestra aplicación. Usamos una arquitectura en capas clásica con tres capas. La capa de presentación tiene los controladores REST, que solo leen la petición y devuelven una respuesta. La capa de negocio tiene los servicios, donde viven todas las reglas. La capa de persistencia tiene los repositorios que hablan con la base de datos.\n\nLa regla principal es simple: cada capa solo depende de la capa de abajo. Además, nunca devolvemos entidades al cliente. En cambio, las mapeamos a DTOs, para que el modelo de la base de datos no se filtre en la API.\n\nEsto nos funciona bien porque la aplicación es principalmente CRUD. Sin embargo, el servicio de pedidos se está volviendo muy grande, así que estamos pensando en dividirlo por funcionalidad.",
+      "title": "Explaining our layers",
+      "titleEs": "Explicar nuestras capas",
+      "audio": "audio/let-me-explain-how-our-application-is-organized-we-9e3bb3.mp3"
+    }
+  ]
+}

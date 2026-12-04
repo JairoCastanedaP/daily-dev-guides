@@ -1,0 +1,175 @@
+{
+  "fix": [
+    {
+      "id": "bg-f1",
+      "wrong": "The endpoint return a 500 error when the cart is empty.",
+      "correct": [
+        "The endpoint returns a 500 error when the cart is empty."
+      ],
+      "explanation": "Third person singular in the present simple needs -s: returns.",
+      "explanationEs": "La tercera persona del singular en presente simple lleva -s: returns."
+    },
+    {
+      "id": "bg-f2",
+      "wrong": "I can reproduce it every times on staging.",
+      "correct": [
+        "I can reproduce it every time on staging."
+      ],
+      "explanation": "'Every' goes with a singular noun: every time.",
+      "explanationEs": "'Every' va con un sustantivo en singular: every time."
+    },
+    {
+      "id": "bg-f3",
+      "wrong": "The root cause was that the cache didn't invalidated.",
+      "correct": [
+        "The root cause was that the cache wasn't invalidated.",
+        "The root cause was that the cache was not invalidated."
+      ],
+      "explanation": "The cache doesn't act; something acts on it, so use the passive: wasn't invalidated.",
+      "explanationEs": "El caché no hace la acción; la recibe, así que va en pasiva: wasn't invalidated."
+    },
+    {
+      "id": "bg-f4",
+      "wrong": "We are adding a test so it doesn't happens again.",
+      "correct": [
+        "We are adding a test so that it doesn't happen again.",
+        "We are adding a test so it doesn't happen again."
+      ],
+      "explanation": "After 'doesn't', the verb goes in the base form: happen.",
+      "explanationEs": "Después de 'doesn't' el verbo va en forma base: happen."
+    },
+    {
+      "id": "bg-f5",
+      "wrong": "The users can't to complete the payment.",
+      "correct": [
+        "The users can't complete the payment.",
+        "Users can't complete the payment."
+      ],
+      "explanation": "Modal verbs like 'can' are followed by the verb without 'to'.",
+      "explanationEs": "Los verbos modales como 'can' van seguidos del verbo sin 'to'."
+    },
+    {
+      "id": "bg-f6",
+      "wrong": "Since this morning the API is failing.",
+      "correct": [
+        "Since this morning the API has been failing."
+      ],
+      "explanation": "With 'since', use the present perfect continuous: has been failing.",
+      "explanationEs": "Con 'since' se usa el present perfect continuous: has been failing."
+    }
+  ],
+  "guided": [
+    {
+      "id": "bg-g1",
+      "title": "Report a bug",
+      "titleEs": "Reporta un bug",
+      "situation": "Write a bug report for your team. When a user uploads a profile picture bigger than 5 MB, the app shows a blank page. It happens every time in the test environment. Expected: a clear error message.",
+      "situationEs": "Escribe un reporte de bug para tu equipo. Cuando un usuario sube una foto de perfil de más de 5 MB, la app muestra una página en blanco. Pasa siempre en el ambiente de pruebas. Lo esperado: un mensaje de error claro.",
+      "minWords": 45,
+      "checklist": [
+        {
+          "label": "Describe the problem",
+          "labelEs": "Describe el problema",
+          "keywords": [
+            "blank page",
+            "shows",
+            "error"
+          ]
+        },
+        {
+          "label": "Give the steps to reproduce",
+          "labelEs": "Da los pasos para reproducirlo",
+          "keywords": [
+            "steps",
+            "reproduce",
+            "upload"
+          ]
+        },
+        {
+          "label": "Say the expected behavior",
+          "labelEs": "Di el comportamiento esperado",
+          "keywords": [
+            "expected",
+            "should"
+          ]
+        },
+        {
+          "label": "Say the actual behavior",
+          "labelEs": "Di el comportamiento actual",
+          "keywords": [
+            "actual",
+            "instead",
+            "but"
+          ]
+        },
+        {
+          "label": "Say how often it happens",
+          "labelEs": "Di con qué frecuencia pasa",
+          "keywords": [
+            "every time",
+            "always",
+            "sometimes"
+          ]
+        }
+      ],
+      "model": "Title: Blank page when uploading a large profile picture\n\nSteps to reproduce: log in, go to the profile page and upload a picture bigger than 5 MB.\n\nExpected behavior: the app should show a clear message, for example \"The file is too large. The maximum size is 5 MB.\"\n\nActual behavior: the app shows a blank page instead. I can reproduce it every time in the test environment."
+    },
+    {
+      "id": "bg-g2",
+      "title": "Incident summary for your manager",
+      "titleEs": "Resumen de incidente para tu jefe",
+      "situation": "Yesterday from 2 pm to 3 pm the search was down. The root cause was an expired certificate in the search server. You renewed it and added an alert 30 days before expiration. Write a short summary for your manager.",
+      "situationEs": "Ayer de 2 a 3 pm la búsqueda estuvo caída. La causa raíz fue un certificado vencido en el servidor de búsqueda. Lo renovaste y agregaste una alerta 30 días antes del vencimiento. Escribe un resumen corto para tu jefe.",
+      "minWords": 45,
+      "checklist": [
+        {
+          "label": "Say what happened and when",
+          "labelEs": "Di qué pasó y cuándo",
+          "keywords": [
+            "yesterday",
+            "between",
+            "from"
+          ]
+        },
+        {
+          "label": "Explain the impact",
+          "labelEs": "Explica el impacto",
+          "keywords": [
+            "users",
+            "customers",
+            "couldn't",
+            "down"
+          ]
+        },
+        {
+          "label": "Explain the root cause",
+          "labelEs": "Explica la causa raíz",
+          "keywords": [
+            "root cause",
+            "because",
+            "caused"
+          ]
+        },
+        {
+          "label": "Explain the fix",
+          "labelEs": "Explica la solución",
+          "keywords": [
+            "renewed",
+            "fixed",
+            "fix"
+          ]
+        },
+        {
+          "label": "Explain how you will prevent it",
+          "labelEs": "Explica cómo lo prevendrás",
+          "keywords": [
+            "alert",
+            "prevent",
+            "again"
+          ]
+        }
+      ],
+      "model": "Hi Ana, here is a short summary of yesterday's incident. Between 2 pm and 3 pm the search was down, so users couldn't find any products.\n\nThe root cause was an expired SSL certificate on the search server. We renewed the certificate and the search is working again. To prevent this in the future, we added an alert that warns us 30 days before a certificate expires."
+    }
+  ]
+}

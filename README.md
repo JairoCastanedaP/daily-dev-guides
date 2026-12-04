@@ -7,7 +7,7 @@ Bite-sized daily study guides on systems engineering, written in English, with e
 - Guides organized by **sections** and **topics**, one folder per topic.
 - Guides written in **Markdown** with Java syntax highlighting.
 - **English / Spanish** with a floating one-click language button.
-- **English Practice:** speaking trainer with an in-browser AI score (Whisper), plus phrases with natural audio (Piper neural voice, browser speech as fallback) and dialogues for daily work situations.
+- **English Practice:** speaking trainer with an in-browser AI score (Whisper), listening comprehension, writing exercises and games, fed by every topic that declares practice material. Phrases have natural audio (Piper neural voice, browser speech as fallback).
 - **Visual learning:** animated SVG illustrations, step-by-step flow animations and vocabulary flashcards.
 - A **10-question quiz** per topic: score, grade and a justification for every answer.
 - Best and last score saved in the browser (localStorage).
@@ -57,7 +57,7 @@ Notes:
 
 ## English Practice (games)
 
-The **Games** tab reuses the phrases and vocabulary of the English topics (no extra content needed):
+The **Games** tab reuses the phrases and vocabulary of the topics (no extra content needed):
 
 | Game | What you do |
 | --- | --- |
@@ -70,6 +70,61 @@ The **Games** tab reuses the phrases and vocabulary of the English topics (no ex
 
 Every activity (including speaking) gives **XP**. The page shows your **level**, **day streak** and **daily goal** (50 XP).
 Progress is stored in the browser (`localStorage`, key `ddg.practice.v1`).
+
+## English Practice (listening and writing)
+
+| Tab | Activity | Source |
+| --- | --- | --- |
+| 🎧 Listening | **Comprehension:** listen to a text (normal or slow) without reading it, answer the questions, then reveal the transcript and its translation. | `listening.json` + the texts of `speaking.json` |
+| 🎧 Listening | **Which phrase did you hear?** Pick the phrase among similar ones (8 rounds). | `phrases.json` |
+| ✍️ Writing | **Fix the sentence:** rewrite a sentence with a typical Spanish-speaker mistake; the explanation shows why. | `writing.json` → `fix` |
+| ✍️ Writing | **Guided writing:** a real work situation, a checklist that ticks itself as you write, and a model answer. Drafts are saved in the browser (`ddg.writing.v1`). | `writing.json` → `guided` |
+
+## English practice in every topic
+
+Any topic (not only the English section) can feed English Practice. Declare the files it has in `catalog.json`:
+
+```json
+{ "id": "hexagonal", "status": "ready", "practice": ["phrases", "speaking", "vocabulary", "writing", "listening"] }
+```
+
+| File | Used by |
+| --- | --- |
+| `phrases.json` | Speaking (easy), dictation, builder, gap, "which phrase did you hear?" |
+| `speaking.json` | Speaking (medium / hard) and listening comprehension |
+| `vocabulary.json` | Daily review, quick quiz, memory match |
+| `writing.json` | Fix the sentence and guided writing |
+| `listening.json` | Comprehension questions (`textId` points to a text in `speaking.json`) |
+
+`writing.json`:
+
+```json
+{
+  "fix": [
+    { "id": "hx-f1", "wrong": "The domain don't depend on any framework.",
+      "correct": ["The domain doesn't depend on any framework."],
+      "explanation": "Third person singular: doesn't.", "explanationEs": "Tercera persona: doesn't." }
+  ],
+  "guided": [
+    { "id": "hx-g1", "title": "Propose hexagonal architecture", "situation": "…", "minWords": 50,
+      "checklist": [{ "label": "Explain ports", "keywords": ["port", "interface"] }],
+      "model": "Paragraph one.\n\nParagraph two." }
+  ]
+}
+```
+
+`listening.json`:
+
+```json
+{
+  "items": [
+    { "id": "hx-l1", "textId": "hexagonal-m1",
+      "questions": [{ "q": "What is a port?", "options": ["A network port", "An interface"], "answer": 1, "explain": "optional" }] }
+  ]
+}
+```
+
+The practice page groups the topic filter by section, so new topics appear automatically.
 
 ## Content structure
 

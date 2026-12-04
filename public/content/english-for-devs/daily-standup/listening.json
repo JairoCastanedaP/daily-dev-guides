@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "id": "su-l1",
+      "textId": "standup-m1",
+      "questions": [
+        {
+          "q": "What did the speaker finish yesterday?",
+          "options": [
+            "The error handling",
+            "The validation for the orders endpoint",
+            "The tests",
+            "A code review"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the speaker going to do today?",
+          "options": [
+            "Write the documentation",
+            "Fix the tests",
+            "Work on the error handling",
+            "Deploy to production"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Does the speaker have any blockers?",
+          "options": [
+            "Yes, they need access to the database",
+            "No, but they might need help with the tests later",
+            "Yes, the pull request was rejected",
+            "No, and they don't need any help"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "su-l2",
+      "textId": "standup-m2",
+      "questions": [
+        {
+          "q": "What problem did the speaker investigate?",
+          "options": [
+            "A memory leak",
+            "A timeout in the payment service",
+            "A broken test",
+            "A slow front end"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What seems to be the cause?",
+          "options": [
+            "The connection pool is too small",
+            "The server is down",
+            "A missing index",
+            "A wrong password"
+          ],
+          "answer": 0,
+          "explain": "\"It looks like the database connection pool is too small.\""
+        },
+        {
+          "q": "Where will the speaker test the solution?",
+          "options": [
+            "On production",
+            "On their laptop",
+            "On staging",
+            "On the CI server"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "su-l3",
+      "textId": "standup-h1",
+      "questions": [
+        {
+          "q": "Who left comments on the pull request?",
+          "options": [
+            "Luis",
+            "Laura",
+            "The tech lead",
+            "Nobody yet"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which service will the speaker integrate with?",
+          "options": [
+            "The payment service",
+            "The inventory service",
+            "The email service",
+            "The user service"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why does the speaker want to talk to Luis?",
+          "options": [
+            "To review a pull request",
+            "To ask about the error codes",
+            "To plan the release",
+            "To fix a blocker"
+          ],
+          "answer": 1,
+          "explain": "\"I still have a couple of questions about the error codes.\""
+        },
+        {
+          "q": "How long is the meeting with Luis?",
+          "options": [
+            "Five minutes",
+            "Ten minutes",
+            "Thirty minutes",
+            "One hour"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

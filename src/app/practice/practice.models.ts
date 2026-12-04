@@ -41,3 +41,82 @@ export interface PracticeCard {
 }
 
 export type GameId = 'quiz' | 'dictation' | 'builder' | 'gap' | 'memory' | 'review';
+
+/* ---------- Writing (writing.json) ---------- */
+
+/** "Fix the sentence": a typical mistake and its accepted corrections. */
+export interface FixItem {
+  id: string;
+  wrong: string;
+  /** Accepted answers (the first one is shown as the model). */
+  correct: string[];
+  explanation: string;
+  explanationEs?: string;
+}
+
+export interface ChecklistItem {
+  label: string;
+  labelEs?: string;
+  /** Lowercase words/expressions; the item is ticked when the text contains any of them. */
+  keywords: string[];
+}
+
+/** Guided writing: a real work situation, a checklist and a model answer. */
+export interface GuidedPrompt {
+  id: string;
+  title: string;
+  titleEs?: string;
+  situation: string;
+  situationEs?: string;
+  minWords: number;
+  checklist: ChecklistItem[];
+  model: string;
+}
+
+export interface WritingBook {
+  fix: FixItem[];
+  guided: GuidedPrompt[];
+}
+
+export interface PracticeFix extends FixItem {
+  topicId: string;
+  topicTitle: string;
+}
+
+export interface PracticeGuided extends GuidedPrompt {
+  topicId: string;
+  topicTitle: string;
+}
+
+/* ---------- Listening (listening.json) ---------- */
+
+export interface ListeningQuestion {
+  q: string;
+  options: string[];
+  /** Index of the correct option. */
+  answer: number;
+  explain?: string;
+}
+
+/** Comprehension questions about one of the topic's speaking texts (by id). */
+export interface ListeningItem {
+  id: string;
+  textId: string;
+  questions: ListeningQuestion[];
+}
+
+export interface ListeningBook {
+  items: ListeningItem[];
+}
+
+/** A listening exercise ready to play: text + audio + questions. */
+export interface PracticeListening {
+  id: string;
+  topicId: string;
+  topicTitle: string;
+  title?: string;
+  en: string;
+  es: string;
+  audioUrl?: string;
+  questions: ListeningQuestion[];
+}

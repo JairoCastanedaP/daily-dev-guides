@@ -1,0 +1,122 @@
+{
+  "items": [
+    {
+      "id": "bg-l1",
+      "textId": "bugs-m1",
+      "questions": [
+        {
+          "q": "Which endpoint returns the error?",
+          "options": [
+            "The login endpoint",
+            "The payment endpoint",
+            "The search endpoint",
+            "The orders endpoint"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When does the error happen?",
+          "options": [
+            "When the cart is empty",
+            "When the cart has an expired discount code",
+            "When the user is not logged in",
+            "When the server restarts"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What seems to be the problem?",
+          "options": [
+            "The discount is null and that case isn't handled",
+            "The database is down",
+            "The price is negative",
+            "The token expired"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "bg-l2",
+      "textId": "bugs-m2",
+      "questions": [
+        {
+          "q": "What did some customers see?",
+          "options": [
+            "Error pages",
+            "Old prices",
+            "Other customers' orders",
+            "Duplicated products"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "For how long?",
+          "options": [
+            "About ten minutes",
+            "About two hours",
+            "A whole day",
+            "A week"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What are they doing so it doesn't happen again?",
+          "options": [
+            "Removing the cache",
+            "Adding a test",
+            "Rolling back",
+            "Adding more servers"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "bg-l3",
+      "textId": "bugs-h1",
+      "questions": [
+        {
+          "q": "When did the incident happen?",
+          "options": [
+            "Between nine and eleven",
+            "Between two and four",
+            "All night",
+            "Yesterday afternoon"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "How many orders failed?",
+          "options": [
+            "About four",
+            "About fourteen",
+            "About forty",
+            "About four hundred"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What was the root cause?",
+          "options": [
+            "A slow query",
+            "A missing null check",
+            "A wrong configuration",
+            "An expired certificate"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why didn't they roll back?",
+          "options": [
+            "Rolling back was too slow",
+            "The release had other important fixes",
+            "Nobody knew how",
+            "The manager said no"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

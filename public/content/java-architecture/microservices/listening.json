@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "ms-l1",
+      "textId": "microservices-m1",
+      "questions": [
+        {
+          "q": "How many microservices does the platform have?",
+          "options": [
+            "Three",
+            "Five",
+            "Ten",
+            "Fifteen"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How do the clients call the services?",
+          "options": [
+            "Directly",
+            "Through the API gateway",
+            "Through the database",
+            "By email"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ms-l2",
+      "textId": "microservices-m2",
+      "questions": [
+        {
+          "q": "Why can't they use one database transaction?",
+          "options": [
+            "The database is too slow",
+            "The data lives in three services",
+            "Oracle doesn't support it",
+            "The saga forbids it"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens to the stock if the payment fails?",
+          "options": [
+            "It's deleted",
+            "The inventory service releases it",
+            "Nothing",
+            "It's sent to another customer"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ms-l3",
+      "textId": "microservices-h1",
+      "questions": [
+        {
+          "q": "What does the F5 do?",
+          "options": [
+            "It stores the logs",
+            "It distributes the requests between two nodes",
+            "It runs the database",
+            "It compiles the code"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How do the services share the Oracle server?",
+          "options": [
+            "They all use the same tables",
+            "Each one has its own schema",
+            "They don't use Oracle",
+            "Only one service uses it"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which of these is NOT mentioned as a need?",
+          "options": [
+            "Correlation IDs",
+            "Circuit breakers",
+            "Good monitoring",
+            "A second database vendor"
+          ],
+          "answer": 3
+        }
+      ]
+    }
+  ]
+}

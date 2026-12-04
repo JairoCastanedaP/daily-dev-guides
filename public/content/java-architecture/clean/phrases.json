@@ -1,0 +1,70 @@
+{
+  "title": "Talking about clean architecture",
+  "groups": [
+    {
+      "title": "The circles",
+      "phrases": [
+        {
+          "en": "Entities are at the center and hold the enterprise business rules.",
+          "es": "Las entidades están en el centro y contienen las reglas de negocio de la empresa.",
+          "audio": "audio/entities-are-at-the-center-and-hold-the-enterprise-e04aac.mp3"
+        },
+        {
+          "en": "Each use case has its own interactor.",
+          "es": "Cada caso de uso tiene su propio interactor.",
+          "audio": "audio/each-use-case-has-its-own-interactor-0802f3.mp3"
+        },
+        {
+          "en": "Source code dependencies can only point inward.",
+          "es": "Las dependencias del código fuente solo pueden apuntar hacia adentro.",
+          "audio": "audio/source-code-dependencies-can-only-point-inward-ef5881.mp3"
+        },
+        {
+          "en": "The framework is a detail; it lives in the outer circle.",
+          "es": "El framework es un detalle; vive en el círculo exterior.",
+          "audio": "audio/the-framework-is-a-detail-it-lives-in-the-outer-ci-cfe60a.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Crossing boundaries",
+      "phrases": [
+        {
+          "en": "Only simple data structures cross the boundaries.",
+          "es": "Solo estructuras de datos simples cruzan los límites.",
+          "audio": "audio/only-simple-data-structures-cross-the-boundaries-6cebed.mp3"
+        },
+        {
+          "en": "The presenter formats the output for the view.",
+          "es": "El presentador da formato a la salida para la vista.",
+          "audio": "audio/the-presenter-formats-the-output-for-the-view-c81f83.mp3"
+        },
+        {
+          "en": "The gateway hides the details of the database.",
+          "es": "El gateway oculta los detalles de la base de datos.",
+          "audio": "audio/the-gateway-hides-the-details-of-the-database-9d2133.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Discussing trade-offs",
+      "phrases": [
+        {
+          "en": "Our package structure screams what the system does.",
+          "es": "Nuestra estructura de paquetes grita lo que hace el sistema.",
+          "audio": "audio/our-package-structure-screams-what-the-system-does-3ce9e8.mp3"
+        },
+        {
+          "en": "We added an ArchUnit test to enforce the dependency rule.",
+          "es": "Agregamos una prueba de ArchUnit para hacer cumplir la regla de dependencias.",
+          "audio": "audio/we-added-an-archunit-test-to-enforce-the-dependenc-01abe2.mp3"
+        },
+        {
+          "en": "For this project, it might be overkill.",
+          "es": "Para este proyecto, podría ser excesivo.",
+          "audio": "audio/for-this-project-it-might-be-overkill-8690ae.mp3"
+        }
+      ]
+    }
+  ]
+}

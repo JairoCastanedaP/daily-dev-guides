@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de arquitectura hexagonal",
+  "groups": [
+    {
+      "title": "Puertos y adaptadores",
+      "phrases": [
+        {
+          "en": "The domain is at the center, and it doesn't depend on any framework.",
+          "es": "El dominio está en el centro y no depende de ningún framework.",
+          "audio": "audio/the-domain-is-at-the-center-and-it-doesn-t-depend-ad51f1.mp3"
+        },
+        {
+          "en": "A port is an interface that the core owns.",
+          "es": "Un puerto es una interfaz que pertenece al núcleo.",
+          "audio": "audio/a-port-is-an-interface-that-the-core-owns-40514e.mp3"
+        },
+        {
+          "en": "The REST controller is a driving adapter.",
+          "es": "El controlador REST es un adaptador de entrada (driving).",
+          "audio": "audio/the-rest-controller-is-a-driving-adapter-e8c1bc.mp3"
+        },
+        {
+          "en": "The JPA repository is a driven adapter that implements the port.",
+          "es": "El repositorio JPA es un adaptador de salida (driven) que implementa el puerto.",
+          "audio": "audio/the-jpa-repository-is-a-driven-adapter-that-implem-28be9e.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Argumentar a favor",
+      "phrases": [
+        {
+          "en": "We can test the business logic without starting Spring.",
+          "es": "Podemos probar la lógica de negocio sin levantar Spring.",
+          "audio": "audio/we-can-test-the-business-logic-without-starting-sp-1367ab.mp3"
+        },
+        {
+          "en": "If we change the database, the domain stays the same.",
+          "es": "Si cambiamos la base de datos, el dominio sigue igual.",
+          "audio": "audio/if-we-change-the-database-the-domain-stays-the-sam-41336f.mp3"
+        },
+        {
+          "en": "All dependencies point inward, toward the domain.",
+          "es": "Todas las dependencias apuntan hacia adentro, hacia el dominio.",
+          "audio": "audio/all-dependencies-point-inward-toward-the-domain-503e04.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Expresar dudas",
+      "phrases": [
+        {
+          "en": "Isn't this too much ceremony for a simple CRUD?",
+          "es": "¿No es demasiada ceremonia para un CRUD simple?",
+          "audio": "audio/isn-t-this-too-much-ceremony-for-a-simple-crud-1154f9.mp3"
+        },
+        {
+          "en": "The domain shouldn't know about JPA annotations.",
+          "es": "El dominio no debería saber nada de las anotaciones de JPA.",
+          "audio": "audio/the-domain-shouldn-t-know-about-jpa-annotations-d46222.mp3"
+        },
+        {
+          "en": "We have a lot of mapping code between the layers.",
+          "es": "Tenemos mucho código de mapeo entre las capas.",
+          "audio": "audio/we-have-a-lot-of-mapping-code-between-the-layers-d98ca3.mp3"
+        }
+      ]
+    }
+  ]
+}

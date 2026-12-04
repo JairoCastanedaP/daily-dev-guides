@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "la-l1",
+      "textId": "layered-m1",
+      "questions": [
+        {
+          "q": "What does the controller do?",
+          "options": [
+            "It saves the order",
+            "It receives the request and delegates the work",
+            "It applies the business rules",
+            "It talks to the database"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which component applies the business rules?",
+          "options": [
+            "The controller",
+            "The repository",
+            "The service",
+            "The client"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "la-l2",
+      "textId": "layered-m2",
+      "questions": [
+        {
+          "q": "What problem did the speaker notice?",
+          "options": [
+            "The controller calls the repository directly",
+            "The service is too big",
+            "There are no tests",
+            "The entity has no ID"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What is the consequence?",
+          "options": [
+            "The database is slow",
+            "The validation never runs",
+            "The API returns a 500 error",
+            "The DTO is empty"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "la-l3",
+      "textId": "layered-h1",
+      "questions": [
+        {
+          "q": "Where do the business rules live?",
+          "options": [
+            "In the controllers",
+            "In the services",
+            "In the repositories",
+            "In the DTOs"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why do they map entities to DTOs?",
+          "options": [
+            "To make the API faster",
+            "So the database model doesn't leak into the API",
+            "Because Spring requires it",
+            "To save memory"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What problem are they having now?",
+          "options": [
+            "The order service is getting too big",
+            "The database is too slow",
+            "Nobody understands the layers",
+            "There are too many DTOs"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

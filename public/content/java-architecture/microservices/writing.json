@@ -1,0 +1,111 @@
+{
+  "fix": [
+    {
+      "id": "ms-f1",
+      "wrong": "Each service own its own database.",
+      "correct": [
+        "Each service owns its own database."
+      ],
+      "explanation": "'Each' takes a singular verb: owns.",
+      "explanationEs": "'Each' lleva verbo en singular: owns."
+    },
+    {
+      "id": "ms-f2",
+      "wrong": "The clients never calls the services directly.",
+      "correct": [
+        "The clients never call the services directly.",
+        "Clients never call the services directly."
+      ],
+      "explanation": "'The clients' is plural, so the verb has no -s: call.",
+      "explanationEs": "'The clients' es plural, así que el verbo no lleva -s: call."
+    },
+    {
+      "id": "ms-f3",
+      "wrong": "If one node goes down, the other one keep serving requests.",
+      "correct": [
+        "If one node goes down, the other one keeps serving requests."
+      ],
+      "explanation": "'The other one' is singular: keeps.",
+      "explanationEs": "'The other one' es singular: keeps."
+    },
+    {
+      "id": "ms-f4",
+      "wrong": "We can't use one transaction, because the data live in three services.",
+      "correct": [
+        "We can't use one transaction, because the data lives in three services."
+      ],
+      "explanation": "In software, 'data' is usually treated as uncountable and singular: the data lives.",
+      "explanationEs": "En software, 'data' normalmente se trata como incontable y singular: the data lives."
+    },
+    {
+      "id": "ms-f5",
+      "wrong": "The load balancer distribute the traffic between the two nodes.",
+      "correct": [
+        "The load balancer distributes the traffic between the two nodes."
+      ],
+      "explanation": "'The load balancer' is third person singular: distributes.",
+      "explanationEs": "'The load balancer' es tercera persona del singular: distributes."
+    }
+  ],
+  "guided": [
+    {
+      "id": "ms-g1",
+      "title": "Monolith or microservices?",
+      "titleEs": "¿Monolito o microservicios?",
+      "situation": "A startup with four developers wants to build its first product using fifteen microservices. They ask for your opinion. Write a short, honest recommendation.",
+      "situationEs": "Una startup con cuatro desarrolladores quiere construir su primer producto con quince microservicios. Te piden tu opinión. Escribe una recomendación corta y honesta.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "Give your recommendation",
+          "labelEs": "Da tu recomendación",
+          "keywords": [
+            "i recommend",
+            "i suggest",
+            "i would",
+            "i think"
+          ]
+        },
+        {
+          "label": "Mention a cost of microservices",
+          "labelEs": "Menciona un costo de los microservicios",
+          "keywords": [
+            "complex",
+            "complexity",
+            "monitoring",
+            "network",
+            "operations"
+          ]
+        },
+        {
+          "label": "Mention the team size",
+          "labelEs": "Menciona el tamaño del equipo",
+          "keywords": [
+            "team",
+            "four developers",
+            "small"
+          ]
+        },
+        {
+          "label": "Propose an alternative",
+          "labelEs": "Propón una alternativa",
+          "keywords": [
+            "monolith",
+            "modular"
+          ]
+        },
+        {
+          "label": "Say when to split later",
+          "labelEs": "Di cuándo dividir después",
+          "keywords": [
+            "later",
+            "when",
+            "once",
+            "in the future"
+          ]
+        }
+      ],
+      "model": "Thanks for asking. Honestly, I wouldn't start with fifteen microservices. With a team of four developers, you would spend most of your time on operations: deployments, monitoring, network failures and data consistency between services.\n\nI recommend starting with a modular monolith. Keep clear modules with their own boundaries, so the code stays organized. Later, when a module needs to scale on its own or a new team owns it, you can extract it into a microservice. That way you pay the complexity only when you really need it."
+    }
+  ]
+}

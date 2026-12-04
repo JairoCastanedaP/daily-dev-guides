@@ -1,0 +1,164 @@
+{
+  "fix": [
+    {
+      "id": "pr-f1",
+      "wrong": "This pull request add validation for expired discount codes.",
+      "correct": [
+        "This pull request adds validation for expired discount codes."
+      ],
+      "explanation": "'This pull request' is third person singular: adds.",
+      "explanationEs": "'This pull request' es tercera persona del singular: adds."
+    },
+    {
+      "id": "pr-f2",
+      "wrong": "Could you take a look when you have a moment.",
+      "correct": [
+        "Could you take a look when you have a moment?"
+      ],
+      "explanation": "A request that starts with 'Could you' is a question, so it ends with a question mark.",
+      "explanationEs": "Una petición que empieza con 'Could you' es una pregunta, así que termina con signo de interrogación."
+    },
+    {
+      "id": "pr-f3",
+      "wrong": "I've addressed all the comment.",
+      "correct": [
+        "I've addressed all the comments.",
+        "I have addressed all the comments."
+      ],
+      "explanation": "After 'all the', a countable noun goes in plural: comments.",
+      "explanationEs": "Después de 'all the' un sustantivo contable va en plural: comments."
+    },
+    {
+      "id": "pr-f4",
+      "wrong": "I'd prefer to handle the new class in other pull request.",
+      "correct": [
+        "I'd prefer to handle the new class in another pull request.",
+        "I'd prefer to handle the new class in a separate pull request."
+      ],
+      "explanation": "Use 'another' (one more) with a singular noun, not 'other'.",
+      "explanationEs": "Con un sustantivo singular se usa 'another' (uno más), no 'other'."
+    },
+    {
+      "id": "pr-f5",
+      "wrong": "There is no breaking changes in the API.",
+      "correct": [
+        "There are no breaking changes in the API."
+      ],
+      "explanation": "'Changes' is plural, so use 'there are'.",
+      "explanationEs": "'Changes' es plural, así que se usa 'there are'."
+    },
+    {
+      "id": "pr-f6",
+      "wrong": "Please, pay special attention in the migration script.",
+      "correct": [
+        "Please pay special attention to the migration script."
+      ],
+      "explanation": "The expression is 'pay attention to', not 'in'.",
+      "explanationEs": "La expresión es 'pay attention to', no 'in'."
+    }
+  ],
+  "guided": [
+    {
+      "id": "pr-g1",
+      "title": "Write a PR description",
+      "titleEs": "Escribe la descripción de un PR",
+      "situation": "You added pagination to the GET /products endpoint (page and size parameters, default size 20). You added two integration tests. Nothing breaks for current clients. Write the pull request description.",
+      "situationEs": "Agregaste paginación al endpoint GET /products (parámetros page y size, tamaño por defecto 20). Agregaste dos pruebas de integración. Nada se rompe para los clientes actuales. Escribe la descripción del pull request.",
+      "minWords": 45,
+      "checklist": [
+        {
+          "label": "Say what the PR does",
+          "labelEs": "Di qué hace el PR",
+          "keywords": [
+            "this pull request",
+            "this pr",
+            "adds"
+          ]
+        },
+        {
+          "label": "Explain why (the context)",
+          "labelEs": "Explica por qué (el contexto)",
+          "keywords": [
+            "because",
+            "so that",
+            "why",
+            "slow"
+          ]
+        },
+        {
+          "label": "Explain how to test it",
+          "labelEs": "Explica cómo probarlo",
+          "keywords": [
+            "to test",
+            "test it",
+            "call",
+            "run"
+          ]
+        },
+        {
+          "label": "Mention the tests you added",
+          "labelEs": "Menciona las pruebas que agregaste",
+          "keywords": [
+            "tests"
+          ]
+        },
+        {
+          "label": "Mention breaking changes",
+          "labelEs": "Menciona si rompe algo",
+          "keywords": [
+            "breaking",
+            "backward",
+            "compatible"
+          ]
+        }
+      ],
+      "model": "This pull request adds pagination to the GET /products endpoint. The endpoint returned all the products at once, and it was getting slow, so now clients can use the page and size parameters. The default size is 20.\n\nI added two integration tests for the first and the last page. There are no breaking changes: clients that don't send the parameters get the first page.\n\nTo test it, call GET /products?page=1&size=5 and check that you get five products."
+    },
+    {
+      "id": "pr-g2",
+      "title": "Answer the review comments",
+      "titleEs": "Responde los comentarios del review",
+      "situation": "A reviewer asked you to rename two variables, add a test for null input and split a big class. You did the first two, but you want to split the class in a follow-up PR. Write your reply.",
+      "situationEs": "Un revisor te pidió renombrar dos variables, agregar una prueba para entrada null y dividir una clase grande. Hiciste las dos primeras, pero quieres dividir la clase en un PR posterior. Escribe tu respuesta.",
+      "minWords": 35,
+      "checklist": [
+        {
+          "label": "Thank the reviewer",
+          "labelEs": "Agradece al revisor",
+          "keywords": [
+            "thanks",
+            "thank you"
+          ]
+        },
+        {
+          "label": "Say what you changed",
+          "labelEs": "Di qué cambiaste",
+          "keywords": [
+            "renamed",
+            "added",
+            "i've"
+          ]
+        },
+        {
+          "label": "Propose a follow-up",
+          "labelEs": "Propón un PR posterior",
+          "keywords": [
+            "follow-up",
+            "separate",
+            "another pull request"
+          ]
+        },
+        {
+          "label": "Give a reason",
+          "labelEs": "Da una razón",
+          "keywords": [
+            "so that",
+            "because",
+            "small"
+          ]
+        }
+      ],
+      "model": "Thanks for the review! I've renamed the two variables and added a test for the null input.\n\nAbout splitting the class, I agree it's too big, but I'd prefer to do it in a follow-up pull request, so that this one stays small and easy to review. I've created a ticket for it. Is that OK with you?"
+    }
+  ]
+}

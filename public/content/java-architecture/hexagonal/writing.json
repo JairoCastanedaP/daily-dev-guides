@@ -1,0 +1,111 @@
+{
+  "fix": [
+    {
+      "id": "hx-f1",
+      "wrong": "The domain don't depend on any framework.",
+      "correct": [
+        "The domain doesn't depend on any framework.",
+        "The domain does not depend on any framework."
+      ],
+      "explanation": "'The domain' is third person singular: doesn't.",
+      "explanationEs": "'The domain' es tercera persona del singular: doesn't."
+    },
+    {
+      "id": "hx-f2",
+      "wrong": "We can test the business logic without start Spring.",
+      "correct": [
+        "We can test the business logic without starting Spring."
+      ],
+      "explanation": "After a preposition like 'without', use the -ing form: starting.",
+      "explanationEs": "Después de una preposición como 'without' se usa la forma -ing: starting."
+    },
+    {
+      "id": "hx-f3",
+      "wrong": "All the dependencies points inward.",
+      "correct": [
+        "All the dependencies point inward.",
+        "All dependencies point inward."
+      ],
+      "explanation": "'Dependencies' is plural, so the verb has no -s: point.",
+      "explanationEs": "'Dependencies' es plural, así que el verbo no lleva -s: point."
+    },
+    {
+      "id": "hx-f4",
+      "wrong": "The adapter implements the port who the core defines.",
+      "correct": [
+        "The adapter implements the port that the core defines.",
+        "The adapter implements the port which the core defines.",
+        "The adapter implements the port the core defines."
+      ],
+      "explanation": "Use 'that' or 'which' for things; 'who' is only for people.",
+      "explanationEs": "Para cosas se usa 'that' o 'which'; 'who' es solo para personas."
+    },
+    {
+      "id": "hx-f5",
+      "wrong": "If we will change the database, the domain stays the same.",
+      "correct": [
+        "If we change the database, the domain stays the same."
+      ],
+      "explanation": "In conditional sentences, don't use 'will' after 'if'.",
+      "explanationEs": "En oraciones condicionales no se usa 'will' después de 'if'."
+    }
+  ],
+  "guided": [
+    {
+      "id": "hx-g1",
+      "title": "Propose hexagonal architecture",
+      "titleEs": "Propón la arquitectura hexagonal",
+      "situation": "Your team's tests are slow because every test needs a database, and the business rules are mixed with JPA code. Write a short proposal to your tech lead to move the order service to hexagonal architecture.",
+      "situationEs": "Las pruebas de tu equipo son lentas porque cada prueba necesita una base de datos, y las reglas de negocio están mezcladas con código JPA. Escribe una propuesta corta a tu tech lead para pasar el servicio de pedidos a arquitectura hexagonal.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the current problem",
+          "labelEs": "Describe el problema actual",
+          "keywords": [
+            "slow",
+            "problem",
+            "mixed",
+            "currently"
+          ]
+        },
+        {
+          "label": "Explain ports",
+          "labelEs": "Explica los puertos",
+          "keywords": [
+            "port",
+            "interface"
+          ]
+        },
+        {
+          "label": "Explain adapters",
+          "labelEs": "Explica los adaptadores",
+          "keywords": [
+            "adapter"
+          ]
+        },
+        {
+          "label": "Give a benefit",
+          "labelEs": "Da un beneficio",
+          "keywords": [
+            "faster",
+            "test",
+            "without"
+          ]
+        },
+        {
+          "label": "Mention a cost or risk",
+          "labelEs": "Menciona un costo o riesgo",
+          "keywords": [
+            "downside",
+            "however",
+            "more code",
+            "cost",
+            "mapping"
+          ]
+        }
+      ],
+      "model": "Hi Marta, I'd like to propose moving the order service to a hexagonal architecture.\n\nCurrently, our business rules are mixed with JPA code, so every test needs a database and the build is slow. With hexagonal architecture, the domain would define ports, which are just interfaces, and the JPA code would live in an adapter outside the core.\n\nThe main benefit is that we could test the use cases without Spring or a database. However, it means more code and some mapping, so I suggest we start with the order service only. What do you think?"
+    }
+  ]
+}

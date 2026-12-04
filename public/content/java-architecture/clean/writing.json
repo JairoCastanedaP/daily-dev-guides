@@ -1,0 +1,112 @@
+{
+  "fix": [
+    {
+      "id": "cl-f1",
+      "wrong": "The entities is at the center of the circles.",
+      "correct": [
+        "The entities are at the center of the circles."
+      ],
+      "explanation": "'The entities' is plural: are.",
+      "explanationEs": "'The entities' es plural: are."
+    },
+    {
+      "id": "cl-f2",
+      "wrong": "The use case don't know anything about HTTP.",
+      "correct": [
+        "The use case doesn't know anything about HTTP.",
+        "The use case does not know anything about HTTP."
+      ],
+      "explanation": "'The use case' is third person singular: doesn't.",
+      "explanationEs": "'The use case' es tercera persona del singular: doesn't."
+    },
+    {
+      "id": "cl-f3",
+      "wrong": "If someone import a Spring class in the use cases, the build fails.",
+      "correct": [
+        "If someone imports a Spring class in the use cases, the build fails."
+      ],
+      "explanation": "'Someone' takes a singular verb: imports.",
+      "explanationEs": "'Someone' lleva verbo en singular: imports."
+    },
+    {
+      "id": "cl-f4",
+      "wrong": "It's more better to find the problem in the build.",
+      "correct": [
+        "It's better to find the problem in the build.",
+        "It is better to find the problem in the build."
+      ],
+      "explanation": "'Better' is already a comparative; don't add 'more'.",
+      "explanationEs": "'Better' ya es comparativo; no se le agrega 'more'."
+    },
+    {
+      "id": "cl-f5",
+      "wrong": "The frameworks are details, so we can replace it.",
+      "correct": [
+        "The frameworks are details, so we can replace them."
+      ],
+      "explanation": "'The frameworks' is plural, so the pronoun is 'them'.",
+      "explanationEs": "'The frameworks' es plural, así que el pronombre es 'them'."
+    }
+  ],
+  "guided": [
+    {
+      "id": "cl-g1",
+      "title": "Compare layered and clean",
+      "titleEs": "Compara capas y clean",
+      "situation": "Your manager asks: \"What's the difference between our current layered architecture and clean architecture? Should we change?\" Write a short, balanced answer.",
+      "situationEs": "Tu jefe pregunta: \"¿Cuál es la diferencia entre nuestra arquitectura en capas actual y clean architecture? ¿Deberíamos cambiar?\" Escribe una respuesta corta y equilibrada.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "Describe the layered approach",
+          "labelEs": "Describe el enfoque en capas",
+          "keywords": [
+            "layered",
+            "layers"
+          ]
+        },
+        {
+          "label": "Explain the dependency rule",
+          "labelEs": "Explica la regla de dependencias",
+          "keywords": [
+            "inward",
+            "dependency rule",
+            "depend"
+          ]
+        },
+        {
+          "label": "Compare with a connector",
+          "labelEs": "Compara con un conector",
+          "keywords": [
+            "while",
+            "whereas",
+            "however",
+            "on the other hand",
+            "instead"
+          ]
+        },
+        {
+          "label": "Give an advantage",
+          "labelEs": "Da una ventaja",
+          "keywords": [
+            "easier",
+            "test",
+            "replace",
+            "independent"
+          ]
+        },
+        {
+          "label": "Give your recommendation",
+          "labelEs": "Da tu recomendación",
+          "keywords": [
+            "i recommend",
+            "i suggest",
+            "i think",
+            "i would"
+          ]
+        }
+      ],
+      "model": "In our layered architecture, the business layer depends on the persistence layer, so the business rules know about the database. In clean architecture, the dependencies only point inward: the use cases define interfaces, and the database code implements them in an outer circle.\n\nThe main advantage is that the business rules are independent, so they are easier to test and we can replace the frameworks. On the other hand, it adds more classes and more mapping.\n\nI think we should keep layers for the small services and only use clean architecture for the billing service, which has the most complex rules."
+    }
+  ]
+}

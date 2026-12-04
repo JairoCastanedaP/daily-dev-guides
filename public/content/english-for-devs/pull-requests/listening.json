@@ -1,0 +1,123 @@
+{
+  "items": [
+    {
+      "id": "pr-l1",
+      "textId": "pr-m1",
+      "questions": [
+        {
+          "q": "What does the pull request add?",
+          "options": [
+            "Pagination",
+            "Validation for expired discount codes",
+            "A new endpoint",
+            "A migration to Kafka"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many unit tests were added?",
+          "options": [
+            "One",
+            "Two",
+            "Three",
+            "None"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What should the reviewer pay special attention to?",
+          "options": [
+            "The unit tests",
+            "The migration script",
+            "The API documentation",
+            "The variable names"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "pr-l2",
+      "textId": "pr-m2",
+      "questions": [
+        {
+          "q": "What is the speaker doing?",
+          "options": [
+            "Reviewing someone's code",
+            "Answering review comments",
+            "Reporting a bug",
+            "Giving a stand-up update"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which of these did the speaker NOT do?",
+          "options": [
+            "Rename the variables",
+            "Add a test for the empty list",
+            "Create the new class",
+            "Remove the unused imports"
+          ],
+          "answer": 2,
+          "explain": "The new class will go in a follow-up pull request."
+        },
+        {
+          "q": "Why does the speaker want a follow-up pull request?",
+          "options": [
+            "To keep this one small",
+            "Because the tests fail",
+            "Because the reviewer asked",
+            "To save time in the release"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "pr-l3",
+      "textId": "pr-h1",
+      "questions": [
+        {
+          "q": "What problem did customers have?",
+          "options": [
+            "They got a 500 error and couldn't pay",
+            "They saw old prices",
+            "They couldn't log in",
+            "They got duplicated emails"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Where was the expiration rule moved?",
+          "options": [
+            "To the controller",
+            "To the Discount class",
+            "To the database",
+            "To the front end"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the service return now for an expired code?",
+          "options": [
+            "A 500 error",
+            "A 404 error",
+            "A 400 error with a clear message",
+            "A 201 response"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Which profile do you use to test it?",
+          "options": [
+            "The local profile",
+            "The production profile",
+            "The test profile",
+            "The staging profile"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

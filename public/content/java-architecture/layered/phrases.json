@@ -1,0 +1,70 @@
+{
+  "title": "Talking about layered architecture",
+  "groups": [
+    {
+      "title": "Describing the layers",
+      "phrases": [
+        {
+          "en": "The application is split into three layers: presentation, business and persistence.",
+          "es": "La aplicación está dividida en tres capas: presentación, negocio y persistencia.",
+          "audio": "audio/the-application-is-split-into-three-layers-present-b31490.mp3"
+        },
+        {
+          "en": "The controller delegates the work to the service.",
+          "es": "El controlador delega el trabajo al servicio.",
+          "audio": "audio/the-controller-delegates-the-work-to-the-service-190b5a.mp3"
+        },
+        {
+          "en": "Each layer only talks to the layer below it.",
+          "es": "Cada capa solo habla con la capa de abajo.",
+          "audio": "audio/each-layer-only-talks-to-the-layer-below-it-b65131.mp3"
+        },
+        {
+          "en": "The business rules live in the service layer.",
+          "es": "Las reglas de negocio viven en la capa de servicio.",
+          "audio": "audio/the-business-rules-live-in-the-service-layer-0776db.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Pointing out problems",
+      "phrases": [
+        {
+          "en": "This controller is skipping the service layer.",
+          "es": "Este controlador se está saltando la capa de servicio.",
+          "audio": "audio/this-controller-is-skipping-the-service-layer-6a52d0.mp3"
+        },
+        {
+          "en": "We're leaking the entity to the client.",
+          "es": "Estamos filtrando la entidad hacia el cliente.",
+          "audio": "audio/we-re-leaking-the-entity-to-the-client-a69b53.mp3"
+        },
+        {
+          "en": "This service has become too big to maintain.",
+          "es": "Este servicio se volvió demasiado grande para mantenerlo.",
+          "audio": "audio/this-service-has-become-too-big-to-maintain-cbcd7c.mp3"
+        },
+        {
+          "en": "Could we return a DTO instead of the entity?",
+          "es": "¿Podríamos devolver un DTO en lugar de la entidad?",
+          "audio": "audio/could-we-return-a-dto-instead-of-the-entity-a0b03a.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Making the case",
+      "phrases": [
+        {
+          "en": "It's simple and everybody on the team already knows it.",
+          "es": "Es simple y todo el equipo ya lo conoce.",
+          "audio": "audio/it-s-simple-and-everybody-on-the-team-already-know-6ba83a.mp3"
+        },
+        {
+          "en": "For a small CRUD application, layers are good enough.",
+          "es": "Para una aplicación CRUD pequeña, las capas son suficientes.",
+          "audio": "audio/for-a-small-crud-application-layers-are-good-enoug-90930c.mp3"
+        }
+      ]
+    }
+  ]
+}

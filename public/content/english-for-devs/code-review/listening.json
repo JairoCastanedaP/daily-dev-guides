@@ -1,0 +1,112 @@
+{
+  "items": [
+    {
+      "id": "cr-l1",
+      "textId": "review-m1",
+      "questions": [
+        {
+          "q": "What does the reviewer like?",
+          "options": [
+            "The documentation",
+            "The tests",
+            "The performance",
+            "The variable names"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the reviewer suggest?",
+          "options": [
+            "Deleting the logic",
+            "Extracting the logic into a separate method",
+            "Adding more tests",
+            "Using a set"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why?",
+          "options": [
+            "Because the logic is repeated in three places",
+            "Because it's too slow",
+            "Because it's not tested",
+            "Because it's insecure"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "cr-l2",
+      "textId": "review-m2",
+      "questions": [
+        {
+          "q": "What problem does the reviewer see?",
+          "options": [
+            "A slow query",
+            "A possible SQL injection",
+            "A memory leak",
+            "A missing test"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the reviewer propose?",
+          "options": [
+            "Using a bind parameter",
+            "Removing the query",
+            "Adding a cache",
+            "Using a set"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Is it a blocking comment?",
+          "options": [
+            "Yes",
+            "No",
+            "The reviewer doesn't say",
+            "Only for production"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "cr-l3",
+      "textId": "review-h1",
+      "questions": [
+        {
+          "q": "What does the reviewer like about Luis's code?",
+          "options": [
+            "He split the service into small methods",
+            "He used Kafka",
+            "He wrote documentation",
+            "He removed the tests"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Why would a set be better than a list?",
+          "options": [
+            "It keeps the order",
+            "It's faster for checking if an ID exists",
+            "It uses less code",
+            "It's thread safe"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the blocking issue?",
+          "options": [
+            "A slow loop",
+            "The query is open to SQL injection",
+            "Missing tests",
+            "A wrong variable name"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

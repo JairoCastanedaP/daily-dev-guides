@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "hx-l1",
+      "textId": "hexagonal-m1",
+      "questions": [
+        {
+          "q": "What is at the center of the hexagon?",
+          "options": [
+            "The database",
+            "The domain",
+            "The controller",
+            "Spring"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is a port?",
+          "options": [
+            "A network port",
+            "An interface",
+            "A database table",
+            "A REST endpoint"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "hx-l2",
+      "textId": "hexagonal-m2",
+      "questions": [
+        {
+          "q": "What was the biggest win for the team?",
+          "options": [
+            "Performance",
+            "Testing",
+            "Security",
+            "Deployment"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How long do the unit tests take now?",
+          "options": [
+            "Less than two seconds",
+            "About two minutes",
+            "Twenty seconds",
+            "Ten minutes"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "hx-l3",
+      "textId": "hexagonal-h1",
+      "questions": [
+        {
+          "q": "What was the problem with the old design?",
+          "options": [
+            "Every test needed a database",
+            "It had no controllers",
+            "It was written in Kotlin",
+            "It used too many microservices"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What implements the OrderRepository port?",
+          "options": [
+            "The REST controller",
+            "The JPA adapter",
+            "The domain",
+            "The use case"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When wouldn't the speaker recommend it?",
+          "options": [
+            "For a big domain",
+            "For a simple CRUD",
+            "For a payment system",
+            "For microservices"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

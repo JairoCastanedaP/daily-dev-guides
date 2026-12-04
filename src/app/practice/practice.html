@@ -23,34 +23,50 @@
   </div>
 
   <div class="practice-tabs" role="tablist">
-    <button type="button" role="tab" [class.on]="tab() === 'speaking'" [attr.aria-selected]="tab() === 'speaking'" (click)="selectTab('speaking')">
-      🎤 {{ t.practiceSpeaking }}
-    </button>
-    <button type="button" role="tab" [class.on]="tab() === 'games'" [attr.aria-selected]="tab() === 'games'" (click)="selectTab('games')">
-      🎮 {{ t.practiceGames }}
-    </button>
-    <button type="button" role="tab" disabled [attr.aria-selected]="false">
-      ✍️ {{ t.practiceWriting }} <small>{{ t.comingSoonPractice }}</small>
-    </button>
+    @for (item of tabs; track item.id) {
+      <button
+        type="button"
+        role="tab"
+        [class.on]="tab() === item.id"
+        [attr.aria-selected]="tab() === item.id"
+        (click)="selectTab(item.id)"
+      >
+        {{ item.icon }} {{ t[item.label] }}
+      </button>
+    }
   </div>
 
+  <!-- Topic filter, grouped by section -->
   <div class="chip-filter" role="group">
     <button type="button" class="chip-btn" [class.on]="filter() === 'all'" (click)="selectTopic('all')">
       {{ t.practiceAll }}
     </button>
-    @for (topic of topics(); track topic.id) {
-      <button type="button" class="chip-btn" [class.on]="filter() === topic.id" (click)="selectTopic(topic.id)">
-        {{ content.text(topic, 'title') }}
-      </button>
-    }
   </div>
+  @for (group of groups(); track group.section.id) {
+    <div class="chip-group">
+      <span class="chip-group-label">{{ content.text(group.section, 'title') }}</span>
+      <div class="chip-filter" role="group">
+        @for (topic of group.topics; track topic.id) {
+          <button type="button" class="chip-btn" [class.on]="filter() === topic.id" (click)="selectTopic(topic.id)">
+            {{ content.text(topic, 'title') }}
+          </button>
+        }
+      </div>
+    </div>
+  }
 
   @switch (tab()) {
     @case ('speaking') {
       <app-speaking [phrases]="phrases()" [mediumTexts]="mediumTexts()" [hardTexts]="hardTexts()" />
     }
+    @case ('listening') {
+      <app-listening [items]="listening()" [phrases]="phrases()" />
+    }
     @case ('games') {
       <app-games [phrases]="phrases()" [cards]="cards()" />
+    }
+    @case ('writing') {
+      <app-writing [fixes]="fixes()" [guided]="guided()" />
     }
   }
 </section>

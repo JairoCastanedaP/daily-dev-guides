@@ -1,0 +1,113 @@
+{
+  "items": [
+    {
+      "id": "in-l1",
+      "textId": "interview-m1",
+      "questions": [
+        {
+          "q": "How many years of experience does the speaker have?",
+          "options": [
+            "Three",
+            "Five",
+            "Six",
+            "Ten"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What does the speaker build now?",
+          "options": [
+            "Mobile apps",
+            "Payment microservices",
+            "Data pipelines",
+            "Web pages"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the speaker looking for?",
+          "options": [
+            "A higher salary",
+            "More ownership of the architecture",
+            "Remote work",
+            "A management role"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "in-l2",
+      "textId": "interview-m2",
+      "questions": [
+        {
+          "q": "Which tool is simpler for task queues, according to the speaker?",
+          "options": [
+            "Kafka",
+            "RabbitMQ",
+            "Redis",
+            "Oracle"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did they choose Kafka?",
+          "options": [
+            "It's cheaper",
+            "They needed to replay events",
+            "It's faster to install",
+            "The client asked for it"
+          ],
+          "answer": 1,
+          "explain": "\"We needed to replay events, and Kafka keeps the history.\""
+        },
+        {
+          "q": "What other reason does the speaker give?",
+          "options": [
+            "Kafka was already in the platform",
+            "Nobody knew RabbitMQ",
+            "It's open source",
+            "It has better documentation"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "in-l3",
+      "textId": "interview-h1",
+      "questions": [
+        {
+          "q": "Which technologies does the speaker mention?",
+          "options": [
+            "Java, Spring Boot and Kafka",
+            "Python and Django",
+            "Node.js and React",
+            "C# and .NET"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What kind of company did the speaker work for before?",
+          "options": [
+            "A bank",
+            "An insurance company",
+            "A startup",
+            "A government agency"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the speaker's biggest achievement?",
+          "options": [
+            "Leading the migration to a hexagonal architecture",
+            "Reducing costs by half",
+            "Hiring a new team",
+            "Building a mobile app"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

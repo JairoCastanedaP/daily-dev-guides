@@ -4,21 +4,50 @@ import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { Observable, catchError, combineLatest, forkJoin, map, of, switchMap } from 'rxjs';
 import { ContentService } from '../core/content.service';
-import { Lang, LanguageService } from '../core/language.service';
-import { FlashcardDeck, PhraseBook, Topic } from '../core/models';
+import { Lang, LanguageService, TextKey } from '../core/language.service';
+import { FlashcardDeck, PhraseBook, PracticeKind, Section, Topic } from '../core/models';
 import { GamesHub } from './games/games';
+import { ListeningPractice } from './listening/listening';
 import { PracticeProgressService } from './practice-progress.service';
-import { PracticeCard, PracticePhrase, SpeakingBook, SpeakingLevel } from './practice.models';
+import {
+  ListeningBook,
+  PracticeCard,
+  PracticeFix,
+  PracticeGuided,
+  PracticeListening,
+  PracticePhrase,
+  SpeakingBook,
+  SpeakingLevel,
+  WritingBook,
+} from './practice.models';
 import { SpeakingTrainer } from './speaking/speaking';
+import { WritingPractice } from './writing/writing';
 
-const ENGLISH_SECTION = 'english-for-devs';
+type Tab = 'speaking' | 'listening' | 'games' | 'writing';
+const TABS: Tab[] = ['speaking', 'listening', 'games', 'writing'];
 
-type Tab = 'speaking' | 'games' | 'writing';
+type LeveledText = PracticePhrase & { level: SpeakingLevel; id: string };
 
-/** English Practice hub: speaking, games and (soon) writing. */
+/** Everything one topic offers for English practice. */
+interface TopicMaterial {
+  phrases: PracticePhrase[];
+  texts: LeveledText[];
+  cards: PracticeCard[];
+  fixes: PracticeFix[];
+  guided: PracticeGuided[];
+  listening: PracticeListening[];
+}
+
+const EMPTY: TopicMaterial = { phrases: [], texts: [], cards: [], fixes: [], guided: [], listening: [] };
+
+/**
+ * English Practice hub. It collects the practice material of EVERY ready topic in the
+ * catalog that declares it (topic.practice), so each new technical topic can bring its
+ * own phrases, texts, vocabulary, writing and listening exercises.
+ */
 @Component({
   selector: 'app-practice',
-  imports: [SpeakingTrainer, GamesHub],
+  imports: [SpeakingTrainer, GamesHub, WritingPractice, ListeningPractice],
   templateUrl: './practice.html',
 })
 export class PracticePage {
@@ -31,41 +60,44 @@ export class PracticePage {
   protected readonly progress = inject(PracticeProgressService);
   private readonly router = inject(Router);
 
+  protected readonly tabs: { id: Tab; icon: string; label: TextKey }[] = [
+    { id: 'speaking', icon: '🎤', label: 'practiceSpeaking' },
+    { id: 'listening', icon: '🎧', label: 'practiceListening' },
+    { id: 'games', icon: '🎮', label: 'practiceGames' },
+    { id: 'writing', icon: '✍️', label: 'practiceWriting' },
+  ];
   protected readonly tab = signal<Tab>('speaking');
   protected readonly filter = signal<string>('all');
 
-  protected readonly topics = computed<Topic[]>(
-    () =>
-      this.content
-        .catalog()
-        .sections.find((s) => s.id === ENGLISH_SECTION)
-        ?.topics.filter((t) => t.status === 'ready') ?? [],
+  /** Sections with at least one ready topic that has practice material. */
+  protected readonly groups = computed(() =>
+    this.content
+      .catalog()
+      .sections.map((section) => ({
+        section,
+        topics: section.topics.filter((t) => t.status === 'ready' && t.practice?.length),
+      }))
+      .filter((g) => g.topics.length),
   );
 
-  private readonly source = combineLatest([toObservable(this.topics), toObservable(this.i18n.lang)]);
-
-  /** Every phrase of every ready English topic, in the current language. */
-  private readonly allPhrases = toSignal(
-    this.source.pipe(switchMap(([topics, lang]) => this.loadAll(topics, (t) => this.loadPhrases(t, lang)))),
-    { initialValue: [] as PracticePhrase[] },
+  private readonly material = toSignal(
+    combineLatest([toObservable(this.groups), toObservable(this.i18n.lang)]).pipe(
+      switchMap(([groups, lang]) => {
+        const loads = groups.flatMap((g) => g.topics.map((t) => this.loadTopic(g.section, t, lang)));
+        return loads.length ? forkJoin(loads) : of([] as TopicMaterial[]);
+      }),
+      map((list) => list.reduce((all, m) => this.merge(all, m), EMPTY)),
+    ),
+    { initialValue: EMPTY },
   );
 
-  /** Every vocabulary card of every ready English topic. */
-  private readonly allCards = toSignal(
-    this.source.pipe(switchMap(([topics, lang]) => this.loadAll(topics, (t) => this.loadCards(t, lang)))),
-    { initialValue: [] as PracticeCard[] },
-  );
-
-  /** Longer speaking texts (medium and hard levels) of every ready English topic. */
-  private readonly allTexts = toSignal(
-    this.source.pipe(switchMap(([topics, lang]) => this.loadAll(topics, (t) => this.loadTexts(t, lang)))),
-    { initialValue: [] as (PracticePhrase & { level: SpeakingLevel })[] },
-  );
-
-  protected readonly phrases = computed(() => this.byTopic(this.allPhrases()));
-  protected readonly cards = computed(() => this.byTopic(this.allCards()));
-  protected readonly mediumTexts = computed(() => this.byTopic(this.allTexts()).filter((t) => t.level === 'medium'));
-  protected readonly hardTexts = computed(() => this.byTopic(this.allTexts()).filter((t) => t.level === 'hard'));
+  protected readonly phrases = computed(() => this.byTopic(this.material().phrases));
+  protected readonly cards = computed(() => this.byTopic(this.material().cards));
+  protected readonly mediumTexts = computed(() => this.byTopic(this.material().texts).filter((t) => t.level === 'medium'));
+  protected readonly hardTexts = computed(() => this.byTopic(this.material().texts).filter((t) => t.level === 'hard'));
+  protected readonly fixes = computed(() => this.byTopic(this.material().fixes));
+  protected readonly guided = computed(() => this.byTopic(this.material().guided));
+  protected readonly listening = computed(() => this.byTopic(this.material().listening));
 
   constructor() {
     inject(Title).setTitle('English Practice · Daily Dev Guides');
@@ -74,8 +106,8 @@ export class PracticePage {
       if (topic) this.filter.set(topic);
     });
     effect(() => {
-      const tab = this.tabParam();
-      if (tab === 'games' || tab === 'speaking') this.tab.set(tab);
+      const tab = this.tabParam() as Tab;
+      if (TABS.includes(tab)) this.tab.set(tab);
     });
   }
 
@@ -102,63 +134,81 @@ export class PracticePage {
     return filter === 'all' ? items : items.filter((i) => i.topicId === filter);
   }
 
-  private loadAll<T>(topics: Topic[], load: (topic: Topic) => Observable<T[]>): Observable<T[]> {
-    if (!topics.length) return of([]);
-    return forkJoin(topics.map((t) => load(t).pipe(catchError(() => of<T[]>([]))))).pipe(
-      map((lists) => lists.flat()),
-    );
+  private merge(a: TopicMaterial, b: TopicMaterial): TopicMaterial {
+    return {
+      phrases: [...a.phrases, ...b.phrases],
+      texts: [...a.texts, ...b.texts],
+      cards: [...a.cards, ...b.cards],
+      fixes: [...a.fixes, ...b.fixes],
+      guided: [...a.guided, ...b.guided],
+      listening: [...a.listening, ...b.listening],
+    };
   }
 
-  private loadPhrases(topic: Topic, lang: Lang): Observable<PracticePhrase[]> {
-    const base = this.content.topicPath(ENGLISH_SECTION, topic.id);
-    return this.content.getJson<PhraseBook>(`${base}phrases.json`, lang).pipe(
-      map(({ data }) =>
-        data.groups.flatMap((g) =>
-          g.phrases.map<PracticePhrase>((p) => ({
-            topicId: topic.id,
-            topicTitle: this.content.text(topic, 'title'),
-            en: p.en,
-            es: p.es,
-            note: p.note,
-            audioUrl: p.audio ? base + p.audio : undefined,
-          })),
-        ),
-      ),
-    );
-  }
-
-  private loadTexts(topic: Topic, lang: Lang): Observable<(PracticePhrase & { level: SpeakingLevel })[]> {
-    const base = this.content.topicPath(ENGLISH_SECTION, topic.id);
+  /** Loads only the files the topic declares in catalog.json (topic.practice). */
+  private loadTopic(section: Section, topic: Topic, lang: Lang): Observable<TopicMaterial> {
+    const kinds = new Set<PracticeKind>(topic.practice ?? []);
+    const base = this.content.topicPath(section.id, topic.id);
     const topicTitle = this.content.text(topic, 'title');
-    return this.content.getJson<SpeakingBook>(`${base}speaking.json`, lang).pipe(
-      map(({ data }) =>
-        (['medium', 'hard'] as const).flatMap((level) =>
-          (data[level] ?? []).map((t) => ({
+    const get = <T>(kind: PracticeKind, file: string): Observable<T | null> =>
+      kinds.has(kind)
+        ? this.content.getJson<T>(base + file, lang).pipe(
+            map((r) => r.data),
+            catchError(() => of(null)),
+          )
+        : of(null);
+
+    return forkJoin({
+      phrases: get<PhraseBook>('phrases', 'phrases.json'),
+      speaking: get<SpeakingBook>('speaking', 'speaking.json'),
+      vocabulary: get<FlashcardDeck>('vocabulary', 'vocabulary.json'),
+      writing: get<WritingBook>('writing', 'writing.json'),
+      listening: get<ListeningBook>('listening', 'listening.json'),
+    }).pipe(
+      map(({ phrases, speaking, vocabulary, writing, listening }) => {
+        const audio = (file?: string) => (file ? base + file : undefined);
+        const texts: LeveledText[] = (['medium', 'hard'] as const).flatMap((level) =>
+          (speaking?.[level] ?? []).map((t) => ({
+            id: t.id,
             level,
             topicId: topic.id,
             topicTitle,
             en: t.en,
             es: t.es,
             title: lang === 'es' ? (t.titleEs ?? t.title) : t.title,
-            audioUrl: t.audio ? base + t.audio : undefined,
+            audioUrl: audio(t.audio),
           })),
-        ),
-      ),
-    );
-  }
-
-  private loadCards(topic: Topic, lang: Lang): Observable<PracticeCard[]> {
-    const base = this.content.topicPath(ENGLISH_SECTION, topic.id);
-    return this.content.getJson<FlashcardDeck>(`${base}vocabulary.json`, lang).pipe(
-      map(({ data }) =>
-        data.cards.map<PracticeCard>((c) => ({
-          key: `${topic.id}/${c.front}`,
-          topicId: topic.id,
-          front: c.front,
-          back: c.back,
-          example: c.example,
-        })),
-      ),
+        );
+        return {
+          phrases: (phrases?.groups ?? []).flatMap((g) =>
+            g.phrases.map<PracticePhrase>((p) => ({
+              topicId: topic.id,
+              topicTitle,
+              en: p.en,
+              es: p.es,
+              note: p.note,
+              audioUrl: audio(p.audio),
+            })),
+          ),
+          texts,
+          cards: (vocabulary?.cards ?? []).map<PracticeCard>((c) => ({
+            key: `${topic.id}/${c.front}`,
+            topicId: topic.id,
+            front: c.front,
+            back: c.back,
+            example: c.example,
+          })),
+          fixes: (writing?.fix ?? []).map((f) => ({ ...f, topicId: topic.id, topicTitle })),
+          guided: (writing?.guided ?? []).map((g) => ({ ...g, topicId: topic.id, topicTitle })),
+          listening: (listening?.items ?? []).flatMap<PracticeListening>((item) => {
+            const text = texts.find((t) => t.id === item.textId);
+            return text
+              ? [{ id: item.id, topicId: topic.id, topicTitle, title: text.title, en: text.en, es: text.es, audioUrl: text.audioUrl, questions: item.questions }]
+              : [];
+          }),
+        };
+      }),
+      catchError(() => of(EMPTY)),
     );
   }
 }

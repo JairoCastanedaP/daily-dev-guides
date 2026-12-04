@@ -1,0 +1,70 @@
+{
+  "title": "Talking about microservices",
+  "groups": [
+    {
+      "title": "Describing the system",
+      "phrases": [
+        {
+          "en": "Each service owns its own database.",
+          "es": "Cada servicio es dueño de su propia base de datos.",
+          "audio": "audio/each-service-owns-its-own-database-a6a585.mp3"
+        },
+        {
+          "en": "The services communicate through REST and events.",
+          "es": "Los servicios se comunican por REST y eventos.",
+          "audio": "audio/the-services-communicate-through-rest-and-events-4ccf53.mp3"
+        },
+        {
+          "en": "The API gateway is the single entry point for the clients.",
+          "es": "El API gateway es el único punto de entrada para los clientes.",
+          "audio": "audio/the-api-gateway-is-the-single-entry-point-for-the-dea798.mp3"
+        },
+        {
+          "en": "We can deploy the payment service independently.",
+          "es": "Podemos desplegar el servicio de pagos de forma independiente.",
+          "audio": "audio/we-can-deploy-the-payment-service-independently-eac267.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Infrastructure",
+      "phrases": [
+        {
+          "en": "The load balancer distributes the traffic between the two nodes.",
+          "es": "El balanceador de carga distribuye el tráfico entre los dos nodos.",
+          "audio": "audio/the-load-balancer-distributes-the-traffic-between-0b24d6.mp3"
+        },
+        {
+          "en": "Each service runs in its own WebLogic managed server.",
+          "es": "Cada servicio corre en su propio servidor administrado de WebLogic.",
+          "audio": "audio/each-service-runs-in-its-own-weblogic-managed-serv-f55c1c.mp3"
+        },
+        {
+          "en": "If one node goes down, the other one keeps serving requests.",
+          "es": "Si un nodo se cae, el otro sigue atendiendo peticiones.",
+          "audio": "audio/if-one-node-goes-down-the-other-one-keeps-serving-98e3df.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Distributed problems",
+      "phrases": [
+        {
+          "en": "We use a saga to keep the data consistent across services.",
+          "es": "Usamos una saga para mantener los datos consistentes entre servicios.",
+          "audio": "audio/we-use-a-saga-to-keep-the-data-consistent-across-s-ccf496.mp3"
+        },
+        {
+          "en": "If the payment fails, we run a compensating action.",
+          "es": "Si el pago falla, ejecutamos una acción compensatoria.",
+          "audio": "audio/if-the-payment-fails-we-run-a-compensating-action-09609b.mp3"
+        },
+        {
+          "en": "We need a circuit breaker so one slow service doesn't take everything down.",
+          "es": "Necesitamos un circuit breaker para que un servicio lento no tumbe todo.",
+          "audio": "audio/we-need-a-circuit-breaker-so-one-slow-service-does-7037ab.mp3"
+        }
+      ]
+    }
+  ]
+}

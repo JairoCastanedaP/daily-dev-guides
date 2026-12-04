@@ -1,0 +1,172 @@
+{
+  "fix": [
+    {
+      "id": "in-f1",
+      "wrong": "I have six years of experience working in Java.",
+      "correct": [
+        "I have six years of experience working with Java."
+      ],
+      "explanation": "You work 'with' a technology (with Java, with Spring Boot).",
+      "explanationEs": "Se trabaja 'with' una tecnología (with Java, with Spring Boot)."
+    },
+    {
+      "id": "in-f2",
+      "wrong": "Currently I'm working in a fintech company since 2022.",
+      "correct": [
+        "I've been working at a fintech company since 2022.",
+        "I have been working at a fintech company since 2022.",
+        "I've been working for a fintech company since 2022."
+      ],
+      "explanation": "With 'since', use the present perfect continuous. You work 'at' or 'for' a company.",
+      "explanationEs": "Con 'since' se usa el present perfect continuous. Se trabaja 'at' o 'for' una empresa."
+    },
+    {
+      "id": "in-f3",
+      "wrong": "I am looking for a role with more ownership of the architecture, for that I applied.",
+      "correct": [
+        "I am looking for a role with more ownership of the architecture, and that's why I applied.",
+        "I'm looking for a role with more ownership of the architecture, and that's why I applied."
+      ],
+      "explanation": "'For that' is a literal translation of 'por eso'. In English, say 'that's why'.",
+      "explanationEs": "'For that' es una traducción literal de 'por eso'. En inglés se dice 'that's why'."
+    },
+    {
+      "id": "in-f4",
+      "wrong": "My biggest achievement was lead the migration to hexagonal architecture.",
+      "correct": [
+        "My biggest achievement was leading the migration to hexagonal architecture."
+      ],
+      "explanation": "After 'was', use the -ing form to talk about an activity as a noun: leading.",
+      "explanationEs": "Después de 'was' se usa la forma -ing para hablar de una actividad como sustantivo: leading."
+    },
+    {
+      "id": "in-f5",
+      "wrong": "In my last job I was responsible of the payment service.",
+      "correct": [
+        "In my last job I was responsible for the payment service."
+      ],
+      "explanation": "The correct preposition is 'responsible for'.",
+      "explanationEs": "La preposición correcta es 'responsible for'."
+    },
+    {
+      "id": "in-f6",
+      "wrong": "Kafka was more better for us because it keeps the history.",
+      "correct": [
+        "Kafka was better for us because it keeps the history."
+      ],
+      "explanation": "'Better' is already a comparative; don't add 'more'.",
+      "explanationEs": "'Better' ya es comparativo; no se le agrega 'more'."
+    }
+  ],
+  "guided": [
+    {
+      "id": "in-g1",
+      "title": "Tell me about yourself",
+      "titleEs": "Háblame de ti",
+      "situation": "Write your own answer to \"Tell me about yourself\" for a backend developer interview. Talk about your present, your past and your future (why this role).",
+      "situationEs": "Escribe tu propia respuesta a \"Tell me about yourself\" para una entrevista de backend developer. Habla de tu presente, tu pasado y tu futuro (por qué este rol).",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Present: your current role",
+          "labelEs": "Presente: tu rol actual",
+          "keywords": [
+            "currently",
+            "i'm a",
+            "i am a",
+            "right now"
+          ]
+        },
+        {
+          "label": "Years of experience",
+          "labelEs": "Años de experiencia",
+          "keywords": [
+            "years of experience",
+            "years"
+          ]
+        },
+        {
+          "label": "Past: previous experience",
+          "labelEs": "Pasado: experiencia previa",
+          "keywords": [
+            "before that",
+            "previously",
+            "worked"
+          ]
+        },
+        {
+          "label": "An achievement",
+          "labelEs": "Un logro",
+          "keywords": [
+            "achievement",
+            "led",
+            "leading",
+            "improved",
+            "reduced"
+          ]
+        },
+        {
+          "label": "Future: why this role",
+          "labelEs": "Futuro: por qué este rol",
+          "keywords": [
+            "that's why",
+            "looking for",
+            "caught my attention"
+          ]
+        }
+      ],
+      "model": "I'm a backend developer with five years of experience, mainly with Java and Spring Boot. Currently, I work at a bank, where I build REST APIs for the mobile app.\n\nBefore that, I worked for two years at a software consultancy. My biggest achievement there was reducing the response time of a report service from ten seconds to one second, by adding indexes and a cache.\n\nNow I'm looking for a role in a product company, where I can work with microservices and grow as an engineer. That's why this position caught my attention."
+    },
+    {
+      "id": "in-g2",
+      "title": "A STAR answer",
+      "titleEs": "Una respuesta STAR",
+      "situation": "The interviewer asks: \"Tell me about a time you solved a difficult bug.\" Answer with the STAR method: Situation, Task, Action, Result.",
+      "situationEs": "El entrevistador pregunta: \"Tell me about a time you solved a difficult bug.\" Responde con el método STAR: Situación, Tarea, Acción, Resultado.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Situation: the context",
+          "labelEs": "Situación: el contexto",
+          "keywords": [
+            "we had",
+            "there was",
+            "in my last",
+            "at my"
+          ]
+        },
+        {
+          "label": "Task: your responsibility",
+          "labelEs": "Tarea: tu responsabilidad",
+          "keywords": [
+            "my task",
+            "i had to",
+            "i was responsible"
+          ]
+        },
+        {
+          "label": "Action: what YOU did",
+          "labelEs": "Acción: lo que TÚ hiciste",
+          "keywords": [
+            "i found",
+            "i added",
+            "i analyzed",
+            "i checked",
+            "i decided"
+          ]
+        },
+        {
+          "label": "Result: with a number",
+          "labelEs": "Resultado: con un número",
+          "keywords": [
+            "%",
+            "percent",
+            "result",
+            "reduced"
+          ]
+        }
+      ],
+      "model": "In my last job, we had a bug in production: some payments were charged twice, and customers were complaining.\n\nMy task was to find the root cause and fix it quickly.\n\nI analyzed the logs and found that the client retried the request after a timeout, and our service didn't detect duplicates. I added an idempotency key to the payment request and a unique constraint in the database.\n\nAs a result, duplicated payments dropped to zero, and the complaints were reduced by 90 percent in the next month."
+    }
+  ]
+}

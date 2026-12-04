@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "cl-l1",
+      "textId": "clean-m1",
+      "questions": [
+        {
+          "q": "What is at the center of the circles?",
+          "options": [
+            "The frameworks",
+            "The use cases",
+            "The entities",
+            "The controllers"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What is the most important rule?",
+          "options": [
+            "Use Spring everywhere",
+            "Dependencies only point inward",
+            "Every class needs a test",
+            "Entities must be JPA classes"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "cl-l2",
+      "textId": "clean-m2",
+      "questions": [
+        {
+          "q": "What tool do they use to protect the rule?",
+          "options": [
+            "SonarQube",
+            "ArchUnit",
+            "Checkstyle",
+            "JUnit only"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens if someone imports Spring inside the use cases?",
+          "options": [
+            "Nothing",
+            "A warning appears",
+            "The build fails",
+            "The code review starts"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "cl-l3",
+      "textId": "clean-h1",
+      "questions": [
+        {
+          "q": "What does the controller convert the HTTP request into?",
+          "options": [
+            "An entity",
+            "A simple request model",
+            "A JSON file",
+            "A database row"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What implements the input boundary?",
+          "options": [
+            "The presenter",
+            "The gateway",
+            "The interactor",
+            "The controller"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What does the presenter do?",
+          "options": [
+            "Saves the data",
+            "Formats the data for the view",
+            "Validates the request",
+            "Runs the business rules"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

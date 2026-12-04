@@ -924,3 +924,119 @@
     color: var(--muted);
   }
 }
+
+/* ---------- Topic filter grouped by section ---------- */
+.chip-group {
+  margin: -8px 0 14px;
+
+  .chip-filter {
+    margin-bottom: 0;
+  }
+}
+.chip-group-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Writing ---------- */
+.fix-wrong {
+  padding: 12px 14px;
+  border-left: 4px solid var(--danger);
+  border-radius: 8px;
+  background: var(--danger-soft);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: line-through wavy color-mix(in srgb, var(--danger) 45%, transparent);
+}
+.fix-answer {
+  margin: 4px 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+.prompt-list {
+  display: grid;
+  gap: 10px;
+}
+.prompt-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+.situation {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+
+  p {
+    margin: 4px 0 0;
+  }
+}
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 0;
+
+  .check-item {
+    color: var(--muted);
+    transition: color 0.2s ease;
+
+    &.done {
+      color: var(--success);
+      font-weight: 600;
+    }
+  }
+}
+.writing-area {
+  min-height: 180px;
+  line-height: 1.6;
+}
+.writing-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 10px;
+  font-size: 0.9rem;
+
+  .ok-text {
+    color: var(--success);
+    font-weight: 700;
+  }
+}
+
+/* ---------- Listening ---------- */
+.listen-questions {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+  padding-left: 1.3em;
+
+  p {
+    margin: 0 0 8px;
+  }
+}
+.game-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
