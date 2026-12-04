@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "variable",
+      "back": "A named box that stores a value",
+      "example": "The variable age stores 30."
+    },
+    {
+      "front": "primitive type",
+      "back": "A basic built-in type that stores the value directly",
+      "example": "int and boolean are primitive types."
+    },
+    {
+      "front": "reference",
+      "back": "A value that points to an object in memory",
+      "example": "The variable holds a reference to the object."
+    },
+    {
+      "front": "to declare",
+      "back": "To create a variable by giving its type and name",
+      "example": "Declare the variable before you use it."
+    },
+    {
+      "front": "to initialize",
+      "back": "To give a variable its first value",
+      "example": "Local variables must be initialized."
+    },
+    {
+      "front": "cast",
+      "back": "An explicit conversion from one type to another",
+      "example": "You need a cast to convert a double to an int."
+    },
+    {
+      "front": "overflow",
+      "back": "When a number is too big for its type and wraps around",
+      "example": "Adding one to the max int causes an overflow."
+    },
+    {
+      "front": "wrapper class",
+      "back": "A class that wraps a primitive in an object, like Integer",
+      "example": "Collections need wrapper classes."
+    }
+  ]
+}

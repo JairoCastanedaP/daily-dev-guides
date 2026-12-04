@@ -1,0 +1,132 @@
+{
+  "title": "Strings y texto",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "true true",
+        "true false",
+        "false true",
+        "false false"
+      ],
+      "answer": 1,
+      "explanation": "s1 y s2 son literales: el mismo objeto del pool, así que == es true. new String crea otro objeto: == es false.",
+      "code": "String s1 = \"hello\";\nString s2 = \"hello\";\nString s3 = new String(\"hello\");\nSystem.out.println((s1 == s2) + \" \" + (s1 == s3));"
+    },
+    {
+      "id": 2,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "java",
+        "JAVA",
+        "Java",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "Los Strings son inmutables: toUpperCase() devuelve un String NUEVO, que aquí se ignora. s no cambia.",
+      "code": "String s = \"java\";\ns.toUpperCase();\nSystem.out.println(s);"
+    },
+    {
+      "id": 3,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "ava",
+        "av",
+        "Jav",
+        "java"
+      ],
+      "answer": 0,
+      "explanation": "substring(1, 4): desde el índice 1 (incluido) hasta el 4 (excluido) → caracteres en 1, 2, 3.",
+      "code": "System.out.println(\"Java\".substring(1, 4));"
+    },
+    {
+      "id": 4,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "33 15",
+        "123 33",
+        "6 123",
+        "33 123"
+      ],
+      "answer": 3,
+      "explanation": "+ trabaja de izquierda a derecha. 1 + 2 = 3, luego 3 + \"3\" = \"33\". En la segunda, \"1\" + 2 = \"12\", luego \"12\" + 3 = \"123\". Una vez aparece un String, + concatena.",
+      "code": "System.out.println(1 + 2 + \"3\");\nSystem.out.println(\"1\" + 2 + 3);"
+    },
+    {
+      "id": 5,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "aXde",
+        "aXbde",
+        "aXcde",
+        "abXde"
+      ],
+      "answer": 0,
+      "explanation": "append → abcde, insert(1,\"X\") → aXbcde, delete(2,4) borra los índices 2 y 3 → aXde.",
+      "code": "var sb = new StringBuilder(\"abc\");\nsb.append(\"de\").insert(1, \"X\").delete(2, 4);\nSystem.out.println(sb);"
+    },
+    {
+      "id": 6,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "true",
+        "false",
+        "No compila",
+        "NullPointerException"
+      ],
+      "answer": 1,
+      "explanation": "StringBuilder NO sobrescribe equals(): compara referencias. Usa sb1.toString().equals(sb2.toString()) o sb1.compareTo(sb2) == 0.",
+      "code": "var sb1 = new StringBuilder(\"hi\");\nvar sb2 = new StringBuilder(\"hi\");\nSystem.out.println(sb1.equals(sb2));"
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál es la diferencia entre isEmpty() e isBlank()?",
+      "options": [
+        "isEmpty: la longitud es 0; isBlank: vacío o solo espacios en blanco",
+        "Son iguales",
+        "isBlank verifica null",
+        "isEmpty ignora los espacios"
+      ],
+      "answer": 0,
+      "explanation": "\"   \".isEmpty() es false, \"   \".isBlank() es true. Ninguno funciona con null (NullPointerException)."
+    },
+    {
+      "id": 8,
+      "question": "¿Cuántas líneas contiene este text block, y termina con salto de línea?",
+      "options": [
+        "2 líneas, terminando en salto de línea",
+        "2 líneas, sin salto final",
+        "3 líneas",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "El \"\"\" de cierre está en su propia línea, así que el texto termina con \\n. La indentación común se elimina (espacios incidentales).",
+      "code": "String json = \"\"\"\n    {\n      \"id\": 1 }\n    \"\"\";"
+    },
+    {
+      "id": 9,
+      "question": "¿Qué método quita los espacios en blanco Unicode de ambos extremos?",
+      "options": [
+        "strip()",
+        "trim()",
+        "clean()",
+        "removeSpaces()"
+      ],
+      "answer": 0,
+      "explanation": "trim() solo quita caracteres <= U+0020. strip(), stripLeading() y stripTrailing() entienden todos los espacios en blanco Unicode."
+    },
+    {
+      "id": 10,
+      "question": "¿Por qué usar + dentro de un ciclo para armar un String largo es mala idea?",
+      "options": [
+        "Cada + crea un nuevo objeto String; StringBuilder cambia un solo objeto",
+        "+ no funciona en ciclos",
+        "Lanza una excepción después de 100 iteraciones",
+        "No hay problema"
+      ],
+      "answer": 0,
+      "explanation": "Con 10.000 iteraciones creas 10.000 Strings temporales. StringBuilder (o String.join / Collectors.joining) es la herramienta correcta."
+    }
+  ]
+}

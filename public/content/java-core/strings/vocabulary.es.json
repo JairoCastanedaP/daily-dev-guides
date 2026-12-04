@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "string",
+      "back": "Una secuencia de caracteres, como una palabra o una frase",
+      "example": "The name is stored as a string."
+    },
+    {
+      "front": "immutable",
+      "back": "Que no se puede cambiar después de crearse",
+      "example": "Strings are immutable in Java."
+    },
+    {
+      "front": "to concatenate",
+      "back": "Unir textos uno tras otro",
+      "example": "The plus sign concatenates two strings."
+    },
+    {
+      "front": "index",
+      "back": "La posición de un elemento, empezando en cero",
+      "example": "The first character is at index zero."
+    },
+    {
+      "front": "substring",
+      "back": "Una parte de un string",
+      "example": "substring returns a piece of the text."
+    },
+    {
+      "front": "whitespace",
+      "back": "Espacios, tabulaciones y saltos de línea",
+      "example": "strip removes the whitespace at both ends."
+    },
+    {
+      "front": "literal",
+      "back": "Un valor escrito directamente en el código",
+      "example": "\"Java\" is a string literal."
+    },
+    {
+      "front": "to chain",
+      "back": "Llamar varios métodos uno tras otro sobre el resultado",
+      "example": "StringBuilder lets you chain calls."
+    }
+  ]
+}

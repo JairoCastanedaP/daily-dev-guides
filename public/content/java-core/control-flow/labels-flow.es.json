@@ -1,0 +1,75 @@
+{
+  "title": "Rastreando ciclos anidados con continue outer y break outer",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "outer",
+      "label": "outer: for i = 1..3",
+      "sub": "ciclo externo"
+    },
+    {
+      "id": "inner",
+      "label": "for j = 1..3",
+      "sub": "ciclo interno"
+    },
+    {
+      "id": "brk",
+      "label": "if (i == 3) break outer;",
+      "sub": "sale de AMBOS ciclos"
+    },
+    {
+      "id": "cont",
+      "label": "if (j == 2) continue outer;",
+      "sub": "siguiente i"
+    },
+    {
+      "id": "print",
+      "label": "print(i + \"\" + j)",
+      "sub": "salida"
+    }
+  ],
+  "steps": [
+    {
+      "from": "outer",
+      "to": "inner",
+      "label": "i = 1, j = 1",
+      "text": "El ciclo externo empieza con i = 1, y el interno con j = 1."
+    },
+    {
+      "from": "inner",
+      "to": "print",
+      "label": "imprime 11",
+      "text": "i no es 3 y j no es 2, así que nada salta: imprime \"11\"."
+    },
+    {
+      "from": "inner",
+      "to": "cont",
+      "label": "j = 2",
+      "text": "Luego, j = 2. La condición j == 2 es verdadera…"
+    },
+    {
+      "from": "cont",
+      "to": "outer",
+      "label": "continue outer → i = 2",
+      "text": "…continue outer se salta el resto del ciclo INTERNO (j = 3 nunca corre) y sigue con la siguiente iteración del ciclo EXTERNO: i = 2."
+    },
+    {
+      "from": "inner",
+      "to": "print",
+      "label": "i = 2, j = 1 → imprime 21",
+      "text": "El ciclo interno vuelve a empezar desde j = 1: imprime \"21\". Luego j = 2 salta otra vez a i = 3."
+    },
+    {
+      "from": "outer",
+      "to": "brk",
+      "label": "i = 3, j = 1",
+      "text": "Con i = 3, la primera verificación es verdadera…"
+    },
+    {
+      "from": "brk",
+      "to": "outer",
+      "label": "break outer → FIN",
+      "text": "…break outer termina AMBOS ciclos. Salida final: 11 21. Un break simple solo saldría del ciclo interno. 🎯 Rastrea i y j en papel."
+    }
+  ]
+}

@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "The readiness probe is failing because the database is down.",
-          "es": "El readiness probe está fallando porque la base de datos está caída."
+          "es": "El readiness probe está fallando porque la base de datos está caída.",
+          "audio": "audio/the-readiness-probe-is-failing-because-the-databas-e33111.mp3"
         },
         {
           "en": "Kubernetes stopped sending traffic to that pod.",
-          "es": "Kubernetes dejó de enviar tráfico a ese pod."
+          "es": "Kubernetes dejó de enviar tráfico a ese pod.",
+          "audio": "audio/kubernetes-stopped-sending-traffic-to-that-pod-4f102c.mp3"
         },
         {
           "en": "We shouldn't check the database in the liveness probe.",
-          "es": "No deberíamos revisar la base de datos en el liveness probe."
+          "es": "No deberíamos revisar la base de datos en el liveness probe.",
+          "audio": "audio/we-shouldn-t-check-the-database-in-the-liveness-pr-7f5766.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "The p99 latency doubled after the last release.",
-          "es": "La latencia p99 se duplicó después del último release."
+          "es": "La latencia p99 se duplicó después del último release.",
+          "audio": "audio/the-p99-latency-doubled-after-the-last-release-b52077.mp3"
         },
         {
           "en": "The error rate is above five percent.",
-          "es": "La tasa de errores está por encima del cinco por ciento."
+          "es": "La tasa de errores está por encima del cinco por ciento.",
+          "audio": "audio/the-error-rate-is-above-five-percent-54c8a6.mp3"
         },
         {
           "en": "Let's add a counter for failed payments.",
-          "es": "Agreguemos un contador para los pagos fallidos."
+          "es": "Agreguemos un contador para los pagos fallidos.",
+          "audio": "audio/let-s-add-a-counter-for-failed-payments-081093.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "I'm on call this week.",
-          "es": "Estoy de guardia esta semana."
+          "es": "Estoy de guardia esta semana.",
+          "audio": "audio/i-m-on-call-this-week-202c50.mp3"
         },
         {
           "en": "The trace shows that the payment call takes three seconds.",
-          "es": "La traza muestra que la llamada al pago tarda tres segundos."
+          "es": "La traza muestra que la llamada al pago tarda tres segundos.",
+          "audio": "audio/the-trace-shows-that-the-payment-call-takes-three-5c73cf.mp3"
         },
         {
           "en": "I turned on debug logs for the orders package.",
-          "es": "Activé los logs de debug para el paquete de órdenes."
+          "es": "Activé los logs de debug para el paquete de órdenes.",
+          "audio": "audio/i-turned-on-debug-logs-for-the-orders-package-51edc1.mp3"
         },
         {
           "en": "Let's search the logs by trace id.",
-          "es": "Busquemos en los logs por el trace id."
+          "es": "Busquemos en los logs por el trace id.",
+          "audio": "audio/let-s-search-the-logs-by-trace-id-40425c.mp3"
         }
       ]
     }

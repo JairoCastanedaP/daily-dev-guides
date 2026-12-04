@@ -1,0 +1,60 @@
+{
+  "title": "Talking about control flow",
+  "groups": [
+    {
+      "title": "Describing loops",
+      "phrases": [
+        {
+          "en": "The loop runs once for each order.",
+          "es": "El ciclo corre una vez por cada orden."
+        },
+        {
+          "en": "This loop never ends, because the counter never changes.",
+          "es": "Este ciclo nunca termina, porque el contador nunca cambia."
+        },
+        {
+          "en": "We break out of the loop when we find the customer.",
+          "es": "Salimos del ciclo cuando encontramos al cliente."
+        }
+      ]
+    },
+    {
+      "title": "Explaining switch",
+      "phrases": [
+        {
+          "en": "Without a break, the case falls through to the next one.",
+          "es": "Sin un break, el caso cae al siguiente."
+        },
+        {
+          "en": "The switch expression returns a value.",
+          "es": "El switch expression devuelve un valor."
+        },
+        {
+          "en": "The compiler says the switch isn't exhaustive.",
+          "es": "El compilador dice que el switch no es exhaustivo."
+        }
+      ]
+    },
+    {
+      "title": "Reading tricky code",
+      "phrases": [
+        {
+          "en": "Let's trace the values of i and j step by step.",
+          "es": "Rastreemos los valores de i y j paso a paso."
+        },
+        {
+          "en": "This case is unreachable, so the code doesn't compile.",
+          "es": "Este caso es inalcanzable, así que el código no compila."
+        },
+        {
+          "en": "The pattern variable is only in scope after the double ampersand.",
+          "es": "La variable de patrón solo está en alcance después del doble ampersand."
+        },
+        {
+          "en": "We should put the more specific case first.",
+          "es": "Deberíamos poner primero el caso más específico."
+        }
+      ]
+    }
+  ]
+}

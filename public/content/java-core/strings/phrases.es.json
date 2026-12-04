@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de strings",
+  "groups": [
+    {
+      "title": "Explicar strings",
+      "phrases": [
+        {
+          "en": "Strings are immutable, so this method returns a new string.",
+          "es": "Los strings son inmutables, así que este método devuelve un string nuevo.",
+          "audio": "audio/strings-are-immutable-so-this-method-returns-a-new-092bc0.mp3"
+        },
+        {
+          "en": "Indexes start at zero.",
+          "es": "Los índices empiezan en cero.",
+          "audio": "audio/indexes-start-at-zero-e80727.mp3"
+        },
+        {
+          "en": "The end index is not included.",
+          "es": "El índice final no se incluye.",
+          "audio": "audio/the-end-index-is-not-included-fd1c0f.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Comparar texto",
+      "phrases": [
+        {
+          "en": "We should compare strings with equals, not with the double equals sign.",
+          "es": "Deberíamos comparar strings con equals, no con el doble signo igual.",
+          "audio": "audio/we-should-compare-strings-with-equals-not-with-the-ca7a55.mp3"
+        },
+        {
+          "en": "Let's ignore the case when we compare the emails.",
+          "es": "Ignoremos mayúsculas y minúsculas cuando comparemos los correos.",
+          "audio": "audio/let-s-ignore-the-case-when-we-compare-the-emails-aa5ed9.mp3"
+        },
+        {
+          "en": "This check fails because the text has a space at the end.",
+          "es": "Esta verificación falla porque el texto tiene un espacio al final.",
+          "audio": "audio/this-check-fails-because-the-text-has-a-space-at-t-b68e67.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Construir texto",
+      "phrases": [
+        {
+          "en": "Let's use a StringBuilder inside the loop.",
+          "es": "Usemos un StringBuilder dentro del ciclo.",
+          "audio": "audio/let-s-use-a-stringbuilder-inside-the-loop-f64f2d.mp3"
+        },
+        {
+          "en": "A text block makes the JSON much easier to read.",
+          "es": "Un text block hace el JSON mucho más fácil de leer.",
+          "audio": "audio/a-text-block-makes-the-json-much-easier-to-read-cc7bd1.mp3"
+        },
+        {
+          "en": "We can join the names with a comma.",
+          "es": "Podemos unir los nombres con una coma.",
+          "audio": "audio/we-can-join-the-names-with-a-comma-e85382.mp3"
+        },
+        {
+          "en": "Don't forget to strip the input before you save it.",
+          "es": "No olvides quitar los espacios de la entrada antes de guardarla.",
+          "audio": "audio/don-t-forget-to-strip-the-input-before-you-save-it-c047b2.mp3"
+        }
+      ]
+    }
+  ]
+}

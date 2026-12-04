@@ -1,0 +1,75 @@
+{
+  "title": "Tracing nested loops with continue outer and break outer",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "outer",
+      "label": "outer: for i = 1..3",
+      "sub": "outer loop"
+    },
+    {
+      "id": "inner",
+      "label": "for j = 1..3",
+      "sub": "inner loop"
+    },
+    {
+      "id": "brk",
+      "label": "if (i == 3) break outer;",
+      "sub": "leaves BOTH loops"
+    },
+    {
+      "id": "cont",
+      "label": "if (j == 2) continue outer;",
+      "sub": "next i"
+    },
+    {
+      "id": "print",
+      "label": "print(i + \"\" + j)",
+      "sub": "output"
+    }
+  ],
+  "steps": [
+    {
+      "from": "outer",
+      "to": "inner",
+      "label": "i = 1, j = 1",
+      "text": "The outer loop starts with i = 1, and the inner loop with j = 1."
+    },
+    {
+      "from": "inner",
+      "to": "print",
+      "label": "prints 11",
+      "text": "i isn't 3 and j isn't 2, so nothing jumps: it prints \"11\"."
+    },
+    {
+      "from": "inner",
+      "to": "cont",
+      "label": "j = 2",
+      "text": "Next, j = 2. The condition j == 2 is true…"
+    },
+    {
+      "from": "cont",
+      "to": "outer",
+      "label": "continue outer → i = 2",
+      "text": "…continue outer skips the rest of the INNER loop (j = 3 never runs) and continues with the next iteration of the OUTER loop: i = 2."
+    },
+    {
+      "from": "inner",
+      "to": "print",
+      "label": "i = 2, j = 1 → prints 21",
+      "text": "The inner loop restarts from j = 1: it prints \"21\". Then j = 2 jumps again to i = 3."
+    },
+    {
+      "from": "outer",
+      "to": "brk",
+      "label": "i = 3, j = 1",
+      "text": "With i = 3, the first check is true…"
+    },
+    {
+      "from": "brk",
+      "to": "outer",
+      "label": "break outer → END",
+      "text": "…break outer ends BOTH loops. Final output: 11 21. A plain break would only exit the inner loop. 🎯 Trace i and j on paper."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Un StringBuilder, cinco cambios",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "s0",
+      "label": "\"abc\"",
+      "sub": "new StringBuilder(\"abc\")"
+    },
+    {
+      "id": "s1",
+      "label": "\"abcde\"",
+      "sub": ".append(\"de\")"
+    },
+    {
+      "id": "s2",
+      "label": "\"aXbcde\"",
+      "sub": ".insert(1, \"X\")"
+    },
+    {
+      "id": "s3",
+      "label": "\"aXde\"",
+      "sub": ".delete(2, 4)"
+    },
+    {
+      "id": "s4",
+      "label": "\"edXa\"",
+      "sub": ".reverse()"
+    },
+    {
+      "id": "s5",
+      "label": "\"edXa\" (4)",
+      "sub": ".length()"
+    }
+  ],
+  "steps": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "label": "append(\"de\")",
+      "text": "append agrega al FINAL. A diferencia de String, cambia el MISMO objeto, y el método devuelve ese mismo objeto, así que las llamadas se pueden encadenar."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "label": "insert(1, \"X\")",
+      "text": "insert(índice, texto) pone el texto ANTES del carácter en ese índice. El índice 1 es 'b', así que X va entre a y b."
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "label": "delete(2, 4)",
+      "text": "delete(inicio, fin) borra desde inicio (incluido) hasta fin (EXCLUIDO): los índices 2 y 3, es decir 'b' y 'c'."
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "label": "reverse()",
+      "text": "reverse() invierte el contenido en el mismo objeto. String ni siquiera tiene un método reverse()."
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "label": "length()",
+      "text": "4 caracteres. 🎯 Consejo de examen: escribe el contenido después de CADA llamada, y recuerda: inicio incluido, fin excluido."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "title": "Control Flow & Pattern Matching",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does this print?",
+      "options": [
+        "A",
+        "AB",
+        "ABC",
+        "It doesn't compile"
+      ],
+      "answer": 1,
+      "explanation": "Classic switch with colons: case 1 has no break, so it falls through to case 2, prints B, and stops at the break.",
+      "code": "int x = 1;\nswitch (x) {\n    case 1: System.out.print(\"A\");\n    case 2: System.out.print(\"B\"); break;\n    case 3: System.out.print(\"C\");\n}"
+    },
+    {
+      "id": 2,
+      "question": "How many times does the body run?",
+      "options": [
+        "0",
+        "1",
+        "10",
+        "Infinite"
+      ],
+      "answer": 1,
+      "explanation": "do-while checks the condition AFTER the body, so it always runs at least once.",
+      "code": "int i = 10;\ndo {\n    i++;\n} while (i < 5);"
+    },
+    {
+      "id": 3,
+      "question": "Which switch expression does NOT compile?",
+      "options": [
+        "One without default over an int",
+        "One with default over a String",
+        "One covering all constants of an enum without default",
+        "One using yield inside a block"
+      ],
+      "answer": 0,
+      "explanation": "A switch EXPRESSION must be exhaustive. An int has billions of values, so it needs default. An enum is exhaustive if every constant is covered."
+    },
+    {
+      "id": 4,
+      "question": "What does this print?",
+      "options": [
+        "11 21",
+        "11 12 21 22",
+        "11 21 31",
+        "11"
+      ],
+      "answer": 0,
+      "explanation": "j == 2 jumps to the next i (continue outer), and i == 3 ends both loops (break outer).",
+      "code": "outer:\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 3; j++) {\n        if (i == 3) break outer;\n        if (j == 2) continue outer;\n        System.out.print(i + \"\" + j + \" \");\n    }\n}"
+    },
+    {
+      "id": 5,
+      "question": "Which line compiles?",
+      "options": [
+        "if (obj instanceof String s && s.length() > 3)",
+        "if (obj instanceof String s || s.length() > 3)",
+        "if (!(obj instanceof String s)) print(s.length());",
+        "if (obj instanceof String s) {} print(s);"
+      ],
+      "answer": 0,
+      "explanation": "The pattern variable s only exists where the compiler is SURE the match succeeded: after && yes; after || no; inside the negated if no."
+    },
+    {
+      "id": 6,
+      "question": "Why doesn't this compile?",
+      "options": [
+        "The second case is unreachable (dominated by the first)",
+        "when is not a keyword",
+        "Integer can't be used in switch",
+        "It compiles"
+      ],
+      "answer": 0,
+      "explanation": "case Integer i already catches every Integer, so the guarded case below can never match. Put the more specific case first.",
+      "code": "return switch (obj) {\n    case Integer i -> \"int\";\n    case Integer i when i > 100 -> \"big\";\n    default -> \"other\";\n};"
+    },
+    {
+      "id": 7,
+      "question": "Which type can NOT be used in a classic switch (without patterns)?",
+      "options": [
+        "long",
+        "String",
+        "char",
+        "an enum"
+      ],
+      "answer": 0,
+      "explanation": "Classic switch accepts int and smaller (byte, short, char), their wrappers, String and enums. Not long, float, double or boolean."
+    },
+    {
+      "id": 8,
+      "question": "What happens with this code?",
+      "options": [
+        "Compile error: unreachable statement",
+        "It prints done",
+        "Infinite loop at runtime",
+        "It prints nothing"
+      ],
+      "answer": 0,
+      "explanation": "while (true) without a break never ends, so the compiler knows the next line can't be reached and refuses to compile.",
+      "code": "while (true) {\n    System.out.println(\"running\");\n}\nSystem.out.println(\"done\");"
+    },
+    {
+      "id": 9,
+      "question": "What does a record pattern like case Point(int x, int y) do?",
+      "options": [
+        "Checks that obj is a Point and extracts its components into x and y",
+        "Creates a new Point",
+        "Compares the memory address",
+        "Only works with classes, not records"
+      ],
+      "answer": 0,
+      "explanation": "Deconstruction: you get the fields directly. Patterns can be nested: case Line(Point(var x1, var y1), Point p) ->."
+    },
+    {
+      "id": 10,
+      "question": "What does a switch with case null do when obj is null? And without case null?",
+      "options": [
+        "With: runs that case. Without: throws NullPointerException",
+        "Both go to default",
+        "Both throw NullPointerException",
+        "null is ignored"
+      ],
+      "answer": 0,
+      "explanation": "Even default doesn't catch null unless you write case null or case null, default ->."
+    }
+  ]
+}

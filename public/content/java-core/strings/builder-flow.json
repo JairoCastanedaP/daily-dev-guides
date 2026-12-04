@@ -1,0 +1,68 @@
+{
+  "title": "One StringBuilder, five changes",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "s0",
+      "label": "\"abc\"",
+      "sub": "new StringBuilder(\"abc\")"
+    },
+    {
+      "id": "s1",
+      "label": "\"abcde\"",
+      "sub": ".append(\"de\")"
+    },
+    {
+      "id": "s2",
+      "label": "\"aXbcde\"",
+      "sub": ".insert(1, \"X\")"
+    },
+    {
+      "id": "s3",
+      "label": "\"aXde\"",
+      "sub": ".delete(2, 4)"
+    },
+    {
+      "id": "s4",
+      "label": "\"edXa\"",
+      "sub": ".reverse()"
+    },
+    {
+      "id": "s5",
+      "label": "\"edXa\" (4)",
+      "sub": ".length()"
+    }
+  ],
+  "steps": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "label": "append(\"de\")",
+      "text": "append adds at the END. Unlike String, the SAME object changes, and the method returns that same object, so calls can be chained."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "label": "insert(1, \"X\")",
+      "text": "insert(index, text) puts the text BEFORE the character at that index. Index 1 is 'b', so X goes between a and b."
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "label": "delete(2, 4)",
+      "text": "delete(start, end) removes from start (included) to end (EXCLUDED): indexes 2 and 3, that is 'b' and 'c'."
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "label": "reverse()",
+      "text": "reverse() flips the content in place. String doesn't even have a reverse() method."
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "label": "length()",
+      "text": "4 characters. 🎯 Exam tip: write the content after EACH call, and remember: start included, end excluded."
+    }
+  ]
+}

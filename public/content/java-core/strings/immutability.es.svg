@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" font-family="Inter, system-ui, sans-serif">
+  <title>Llamar a concat sobre un String crea un String nuevo y deja el original igual; StringBuilder cambia el mismo objeto</title>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5aa2ff"/></marker>
+  <marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b48cff"/></marker></defs>
+  <style>.a { opacity: 0; animation: in .4s ease-out forwards; }
+    .w { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw .6s ease-out forwards; }
+    .m { font-size: 11.5px; font-family: 'JetBrains Mono', monospace; white-space: pre; }
+    @keyframes in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; opacity: 1; } .w { animation: none; stroke-dashoffset: 0; } }</style>
+  <rect width="680" height="330" rx="16" fill="#151b27"/>
+  <text x="340" y="30" fill="#e4e7ee" font-size="16" font-weight="800" text-anchor="middle">String inmutable vs. StringBuilder mutable</text>
+  <rect x="20" y="48" width="310" height="264" rx="12" fill="none" stroke="#3a4560"/>
+  <rect x="350" y="48" width="310" height="264" rx="12" fill="none" stroke="#3a4560"/>
+  <text x="34" y="70" fill="#5aa2ff" font-size="12.5" font-weight="800">String</text>
+  <text x="364" y="70" fill="#7ee2a8" font-size="12.5" font-weight="800">StringBuilder</text>
+  <g class="a" style="animation-delay:.3s"><text x="34" y="98" class="m" fill="#e4e7ee">String s = "Hi";</text>
+  <text x="34" y="140" fill="#98a1b3" font-size="11" font-weight="700">s</text>
+  <path d="M46 136 L118 136" stroke="#5aa2ff" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="122" y="120" width="64" height="30" rx="6" fill="#2b3550" stroke="#5aa2ff"/><text x="154" y="140" class="m" fill="#fff" text-anchor="middle">"Hi"</text></g>
+  <g class="a" style="animation-delay:1.2s"><text x="34" y="186" class="m" fill="#e4e7ee">s.concat("!");</text>
+  <rect x="122" y="198" width="64" height="30" rx="6" fill="#2b3550" stroke="#56606f" stroke-dasharray="4 3"/><text x="154" y="218" class="m" fill="#98a1b3" text-anchor="middle">"Hi!"</text>
+  <text x="196" y="218" fill="#ff9b94" font-size="10.5" font-weight="700">nuevo, pero perdido 🗑</text>
+  <text x="34" y="246" fill="#ff9b94" font-size="11" font-weight="700">¡s sigue siendo "Hi"!</text></g>
+  <g class="a" style="animation-delay:2.2s"><text x="34" y="276" class="m" fill="#7ee2a8">s = s.concat("!");</text>
+  <text x="34" y="298" fill="#98a1b3" font-size="11">reasigna para quedarte con el nuevo String</text></g>
+  <g class="a" style="animation-delay:.6s"><text x="364" y="98" class="m" fill="#e4e7ee">var sb = new StringBuilder("Hi");</text>
+  <text x="364" y="140" fill="#98a1b3" font-size="11" font-weight="700">sb</text>
+  <path d="M384 136 L448 136" stroke="#3fb950" stroke-width="2"/>
+  <rect x="452" y="120" width="110" height="30" rx="6" fill="#173326" stroke="#3fb950"/></g>
+  <text class="a" style="animation-delay:.8s" x="507" y="140" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#fff" text-anchor="middle">"Hi"</text>
+  <g class="a" style="animation-delay:1.6s"><text x="364" y="186" class="m" fill="#e4e7ee">sb.append("!");</text>
+  <text x="364" y="214" fill="#7ee2a8" font-size="11" font-weight="700">mismo objeto, contenido nuevo:</text>
+  <rect x="452" y="226" width="110" height="30" rx="6" fill="#173326" stroke="#3fb950"/><text x="507" y="246" class="m" fill="#fff" text-anchor="middle">"Hi!"</text></g>
+  <g class="a" style="animation-delay:2.4s"><text x="364" y="282" fill="#98a1b3" font-size="11">No hace falta reasignar. Úsalo para armar</text>
+  <text x="364" y="298" fill="#98a1b3" font-size="11">texto en ciclos.</text></g>
+</svg>

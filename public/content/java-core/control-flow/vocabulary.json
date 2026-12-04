@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "loop",
+      "back": "Code that repeats while a condition is true",
+      "example": "The loop runs three times."
+    },
+    {
+      "front": "iteration",
+      "back": "One run of the body of a loop",
+      "example": "In the second iteration, i is one."
+    },
+    {
+      "front": "condition",
+      "back": "An expression that is true or false",
+      "example": "The condition is checked before each iteration."
+    },
+    {
+      "front": "to fall through",
+      "back": "To continue into the next case of a switch",
+      "example": "Without a break, the case falls through."
+    },
+    {
+      "front": "exhaustive",
+      "back": "Covering every possible case",
+      "example": "A switch expression must be exhaustive."
+    },
+    {
+      "front": "guard",
+      "back": "An extra condition on a case, written with when",
+      "example": "The guard checks that the number is big."
+    },
+    {
+      "front": "unreachable",
+      "back": "Code that can never be executed",
+      "example": "The compiler rejects unreachable code."
+    },
+    {
+      "front": "to nest",
+      "back": "To put one structure inside another",
+      "example": "We nested one loop inside another."
+    }
+  ]
+}

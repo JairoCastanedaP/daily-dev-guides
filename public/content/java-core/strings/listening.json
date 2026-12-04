@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "str-l1",
+      "textId": "str-m1",
+      "questions": [
+        {
+          "q": "Why was the login check failing?",
+          "options": [
+            "Wrong passwords",
+            "They compared emails with ==",
+            "The database was down",
+            "A typo"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What else do they do before comparing?",
+          "options": [
+            "Encrypt the email",
+            "Strip the spaces",
+            "Reverse it",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "str-l2",
+      "textId": "str-m2",
+      "questions": [
+        {
+          "q": "What happens when you call to upper case?",
+          "options": [
+            "The original changes",
+            "You get a new string",
+            "An error",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What should you use to build a long text in a loop?",
+          "options": [
+            "The plus sign",
+            "A StringBuilder",
+            "An array",
+            "A database"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "str-l3",
+      "textId": "str-h1",
+      "questions": [
+        {
+          "q": "What was the coupon code?",
+          "options": [
+            "WINTER",
+            "SUMMER",
+            "SALE",
+            "PROMO"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which problem did they find?",
+          "options": [
+            "The server was slow",
+            "A space at the end and lowercase letters",
+            "The coupon expired",
+            "Wrong prices"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they add?",
+          "options": [
+            "A new coupon",
+            "Unit tests with spaces and different cases",
+            "A database",
+            "A new page"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

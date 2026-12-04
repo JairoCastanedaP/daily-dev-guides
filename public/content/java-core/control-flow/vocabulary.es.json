@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "loop",
+      "back": "Código que se repite mientras una condición es verdadera",
+      "example": "The loop runs three times."
+    },
+    {
+      "front": "iteration",
+      "back": "Una ejecución del cuerpo de un ciclo",
+      "example": "In the second iteration, i is one."
+    },
+    {
+      "front": "condition",
+      "back": "Una expresión que es verdadera o falsa",
+      "example": "The condition is checked before each iteration."
+    },
+    {
+      "front": "to fall through",
+      "back": "Continuar al siguiente caso de un switch",
+      "example": "Without a break, the case falls through."
+    },
+    {
+      "front": "exhaustive",
+      "back": "Que cubre todos los casos posibles",
+      "example": "A switch expression must be exhaustive."
+    },
+    {
+      "front": "guard",
+      "back": "Una condición extra en un caso, escrita con when",
+      "example": "The guard checks that the number is big."
+    },
+    {
+      "front": "unreachable",
+      "back": "Código que nunca se puede ejecutar",
+      "example": "The compiler rejects unreachable code."
+    },
+    {
+      "front": "to nest",
+      "back": "Poner una estructura dentro de otra",
+      "example": "We nested one loop inside another."
+    }
+  ]
+}

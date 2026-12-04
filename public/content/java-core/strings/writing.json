@@ -1,0 +1,111 @@
+{
+  "fix": [
+    {
+      "id": "str-f1",
+      "wrong": "Strings is immutable.",
+      "correct": [
+        "Strings are immutable."
+      ],
+      "explanation": "'Strings' is plural: are.",
+      "explanationEs": "'Strings' es plural: are.",
+      "sub": 0
+    },
+    {
+      "id": "str-f2",
+      "wrong": "Indexes starts at zero.",
+      "correct": [
+        "Indexes start at zero."
+      ],
+      "explanation": "'Indexes' is plural: start.",
+      "explanationEs": "'Indexes' es plural: start.",
+      "sub": 0
+    },
+    {
+      "id": "str-f3",
+      "wrong": "This check fail because the text has a space.",
+      "correct": [
+        "This check fails because the text has a space."
+      ],
+      "explanation": "'This check' is singular: fails.",
+      "explanationEs": "'This check' es singular: fails.",
+      "sub": 1
+    },
+    {
+      "id": "str-f4",
+      "wrong": "Let's using a StringBuilder inside the loop.",
+      "correct": [
+        "Let's use a StringBuilder inside the loop."
+      ],
+      "explanation": "After 'let's', use the base form: use.",
+      "explanationEs": "Después de 'let's' se usa la forma base: use.",
+      "sub": 2
+    },
+    {
+      "id": "str-f5",
+      "wrong": "Don't forget strip the input.",
+      "correct": [
+        "Don't forget to strip the input."
+      ],
+      "explanation": "'Forget' + to + verb: forget to strip.",
+      "explanationEs": "'Forget' + to + verbo: forget to strip.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "str-g1",
+      "title": "Explain why == failed",
+      "titleEs": "Explica por qué falló ==",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "A new teammate wrote `if (status == \"ACTIVE\")` and it works in a unit test but fails when the value comes from the database. Write a short, friendly explanation and the fix.",
+      "situationEs": "Un compañero nuevo escribió `if (status == \"ACTIVE\")` y funciona en una prueba unitaria pero falla cuando el valor viene de la base de datos. Escribe una explicación corta y amable con la solución.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain == compares references",
+          "labelEs": "Explica que == compara referencias",
+          "keywords": [
+            "reference",
+            "same object"
+          ]
+        },
+        {
+          "label": "Mention the String pool",
+          "labelEs": "Menciona el pool de Strings",
+          "keywords": [
+            "pool",
+            "literal"
+          ]
+        },
+        {
+          "label": "Explain the database case",
+          "labelEs": "Explica el caso de la base de datos",
+          "keywords": [
+            "database",
+            "new object",
+            "different object"
+          ]
+        },
+        {
+          "label": "Give the fix with equals",
+          "labelEs": "Da la solución con equals",
+          "keywords": [
+            "equals"
+          ]
+        },
+        {
+          "label": "Mention the order to avoid null",
+          "labelEs": "Menciona el orden para evitar null",
+          "keywords": [
+            "\"active\".equals",
+            "null"
+          ]
+        }
+      ],
+      "model": "Good catch! In Java, == compares references, not the text. In your test, both values are literals, so they come from the String pool and they are the same object. That's why it works.\n\nWhen the value comes from the database, Java creates a new String object, so == returns false even if the text is the same.\n\nThe fix is to use equals: \"ACTIVE\".equals(status). Writing the literal first also avoids a NullPointerException if status is null."
+    }
+  ]
+}

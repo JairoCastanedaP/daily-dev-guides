@@ -1,0 +1,68 @@
+{
+  "title": "Tracing  int b = a++ + ++a;  when a = 10",
+  "nodes": [
+    {
+      "id": "expr",
+      "label": "a++ + ++a",
+      "sub": "left to right"
+    },
+    {
+      "id": "left",
+      "label": "a++",
+      "sub": "post-increment"
+    },
+    {
+      "id": "a",
+      "label": "variable a",
+      "sub": "starts at 10"
+    },
+    {
+      "id": "right",
+      "label": "++a",
+      "sub": "pre-increment"
+    },
+    {
+      "id": "b",
+      "label": "variable b",
+      "sub": "the result"
+    }
+  ],
+  "steps": [
+    {
+      "from": "expr",
+      "to": "left",
+      "label": "1st operand",
+      "text": "Java evaluates operands from LEFT to RIGHT. First comes a++."
+    },
+    {
+      "from": "left",
+      "to": "a",
+      "label": "use 10, THEN a = 11",
+      "text": "POST-increment: the expression's value is the OLD value (10). Right after, a becomes 11."
+    },
+    {
+      "from": "expr",
+      "to": "right",
+      "label": "2nd operand",
+      "text": "Now the right side: ++a. Remember a is ALREADY 11."
+    },
+    {
+      "from": "right",
+      "to": "a",
+      "label": "a = 12, THEN use 12",
+      "text": "PRE-increment: first add 1 (a = 12), then use the NEW value (12)."
+    },
+    {
+      "from": "right",
+      "to": "b",
+      "label": "10 + 12 = 22",
+      "text": "The sum uses the two values we got: 10 + 12. So b = 22."
+    },
+    {
+      "from": "b",
+      "to": "expr",
+      "label": "final: a = 12, b = 22",
+      "text": "🎯 Exam tip: write the value of each variable on paper after EVERY ++ or --. Don't do it in your head."
+    }
+  ]
+}

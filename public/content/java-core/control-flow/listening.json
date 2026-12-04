@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "cf-l1",
+      "textId": "cf-m1",
+      "questions": [
+        {
+          "q": "What did the old code use?",
+          "options": [
+            "A switch expression",
+            "A long chain of if and else",
+            "A loop",
+            "A database"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the compiler tell them now?",
+          "options": [
+            "The price",
+            "If they forget a case",
+            "The time",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "cf-l2",
+      "textId": "cf-m2",
+      "questions": [
+        {
+          "q": "What does the speaker write for nested loops?",
+          "options": [
+            "A program",
+            "A small table with i and j",
+            "An email",
+            "A test"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the result of doing it on paper?",
+          "options": [
+            "It's faster",
+            "Far fewer mistakes",
+            "More mistakes",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "cf-l3",
+      "textId": "cf-h1",
+      "questions": [
+        {
+          "q": "What was the bug?",
+          "options": [
+            "Customers weren't charged",
+            "Some customers were charged twice",
+            "Prices were wrong for everyone",
+            "The site was down"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was missing in the switch?",
+          "options": [
+            "A default",
+            "A break",
+            "A case for basic",
+            "A yield"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why does the compiler help now?",
+          "options": [
+            "The plan is an enum and the switch is exhaustive",
+            "They added tests",
+            "They removed the switch",
+            "They use if-else"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

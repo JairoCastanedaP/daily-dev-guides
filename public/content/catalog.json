@@ -128,34 +128,55 @@
           "id": "variables-types",
           "title": "Variables & Data Types",
           "summary": "Primitives, wrappers, var and operators.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Variables y tipos de datos",
             "summary": "Primitivos, wrappers, var y operadores."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "strings",
           "title": "Strings & Text",
           "summary": "String, StringBuilder, immutability and text blocks.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Strings y texto",
             "summary": "String, StringBuilder, inmutabilidad y text blocks."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "control-flow",
           "title": "Control Flow & Pattern Matching",
           "summary": "Loops, switch expressions and pattern matching.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Control de flujo y pattern matching",
             "summary": "Ciclos, switch expressions y pattern matching."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "oop",

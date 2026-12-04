@@ -1,0 +1,60 @@
+{
+  "title": "Hablar de variables y tipos",
+  "groups": [
+    {
+      "title": "Describir variables",
+      "phrases": [
+        {
+          "en": "This variable stores the customer's age.",
+          "es": "Esta variable guarda la edad del cliente."
+        },
+        {
+          "en": "It's an int, so it can't hold decimals.",
+          "es": "Es un int, así que no puede guardar decimales."
+        },
+        {
+          "en": "Let's use a long, because the value can be very big.",
+          "es": "Usemos un long, porque el valor puede ser muy grande."
+        }
+      ]
+    },
+    {
+      "title": "Explicar qué hace el código",
+      "phrases": [
+        {
+          "en": "Integer division drops the decimal part.",
+          "es": "La división entera descarta la parte decimal."
+        },
+        {
+          "en": "The cast converts the double into an int.",
+          "es": "El cast convierte el double en un int."
+        },
+        {
+          "en": "Both variables point to the same object.",
+          "es": "Ambas variables apuntan al mismo objeto."
+        }
+      ]
+    },
+    {
+      "title": "Estudiar para el examen",
+      "phrases": [
+        {
+          "en": "This line doesn't compile, because the variable isn't initialized.",
+          "es": "Esta línea no compila, porque la variable no está inicializada."
+        },
+        {
+          "en": "I think the answer is twenty-two.",
+          "es": "Creo que la respuesta es veintidós."
+        },
+        {
+          "en": "Let me trace the value of each variable step by step.",
+          "es": "Déjame rastrear el valor de cada variable paso a paso."
+        },
+        {
+          "en": "We should compare wrappers with equals, not with the double equals sign.",
+          "es": "Deberíamos comparar los wrappers con equals, no con el doble signo igual."
+        }
+      ]
+    }
+  ]
+}

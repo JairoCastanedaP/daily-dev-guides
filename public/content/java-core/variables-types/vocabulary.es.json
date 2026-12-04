@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "variable",
+      "back": "Una caja con nombre que guarda un valor",
+      "example": "The variable age stores 30."
+    },
+    {
+      "front": "primitive type",
+      "back": "Un tipo básico del lenguaje que guarda el valor directamente",
+      "example": "int and boolean are primitive types."
+    },
+    {
+      "front": "reference",
+      "back": "Un valor que apunta a un objeto en memoria",
+      "example": "The variable holds a reference to the object."
+    },
+    {
+      "front": "to declare",
+      "back": "Crear una variable indicando su tipo y nombre",
+      "example": "Declare the variable before you use it."
+    },
+    {
+      "front": "to initialize",
+      "back": "Darle a una variable su primer valor",
+      "example": "Local variables must be initialized."
+    },
+    {
+      "front": "cast",
+      "back": "Una conversión explícita de un tipo a otro",
+      "example": "You need a cast to convert a double to an int."
+    },
+    {
+      "front": "overflow",
+      "back": "Cuando un número es demasiado grande para su tipo y da la vuelta",
+      "example": "Adding one to the max int causes an overflow."
+    },
+    {
+      "front": "wrapper class",
+      "back": "Una clase que envuelve un primitivo en un objeto, como Integer",
+      "example": "Collections need wrapper classes."
+    }
+  ]
+}

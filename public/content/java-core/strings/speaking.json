@@ -1,0 +1,38 @@
+{
+  "medium": [
+    {
+      "id": "str-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "The login check was failing for some users. We were comparing the emails with the double equals sign, which compares references, not the text. We changed it to equals ignore case, and we also strip the spaces before we compare.",
+      "es": "La verificación del login fallaba para algunos usuarios. Comparábamos los correos con el doble signo igual, que compara referencias, no el texto. Lo cambiamos a equals ignore case, y además quitamos los espacios antes de comparar.",
+      "audio": "audio/the-login-check-was-failing-for-some-users-we-were-1eac98.mp3"
+    },
+    {
+      "id": "str-m2",
+      "sub": [
+        0,
+        2
+      ],
+      "en": "Remember that strings are immutable. When you call to upper case, you don't change the original string, you get a new one. If you need to build a long text in a loop, use a StringBuilder instead.",
+      "es": "Recuerda que los strings son inmutables. Cuando llamas a to upper case, no cambias el string original, obtienes uno nuevo. Si necesitas armar un texto largo en un ciclo, usa un StringBuilder en su lugar.",
+      "audio": "audio/remember-that-strings-are-immutable-when-you-call-4c3c7b.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "str-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The coupon that worked only sometimes",
+      "titleEs": "El cupón que solo funcionaba a veces",
+      "en": "Our online store had a promotion with the coupon code SUMMER. Some customers said it worked, and others said it was rejected. We couldn't reproduce the problem, because every time we tested it, it worked.\n\nAfter reading the logs carefully, we found two problems. First, some people copied the code from an email, and it came with a space at the end. Second, some people typed it in lowercase. Our code compared the text exactly, so summer with a space was not equal to SUMMER.\n\nThe fix was small. We strip the input, convert it to upper case, and then compare it with equals. We also added unit tests with spaces, tabs and different cases. It was a good reminder that user input is never as clean as you expect.",
+      "es": "Nuestra tienda en línea tenía una promoción con el código de cupón SUMMER. Algunos clientes decían que funcionaba, y otros que era rechazado. No podíamos reproducir el problema, porque cada vez que lo probábamos, funcionaba.\n\nDespués de leer los logs con cuidado, encontramos dos problemas. Primero, algunas personas copiaban el código de un correo, y venía con un espacio al final. Segundo, algunas personas lo escribían en minúsculas. Nuestro código comparaba el texto exacto, así que summer con un espacio no era igual a SUMMER.\n\nEl arreglo fue pequeño. Quitamos los espacios de la entrada, la convertimos a mayúsculas y luego la comparamos con equals. También agregamos pruebas unitarias con espacios, tabulaciones y distintas mayúsculas. Fue un buen recordatorio de que la entrada del usuario nunca es tan limpia como esperas.",
+      "audio": "audio/our-online-store-had-a-promotion-with-the-coupon-c-e6c227.mp3"
+    }
+  ]
+}

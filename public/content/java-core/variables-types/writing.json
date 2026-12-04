@@ -1,0 +1,117 @@
+{
+  "fix": [
+    {
+      "id": "var-f1",
+      "wrong": "This variable store the customer's age.",
+      "correct": [
+        "This variable stores the customer's age."
+      ],
+      "explanation": "'This variable' is singular: stores.",
+      "explanationEs": "'This variable' es singular: stores.",
+      "sub": 0
+    },
+    {
+      "id": "var-f2",
+      "wrong": "It's an int, so it can't holds decimals.",
+      "correct": [
+        "It's an int, so it can't hold decimals."
+      ],
+      "explanation": "After 'can't', use the base form: hold.",
+      "explanationEs": "Después de 'can't' se usa la forma base: hold.",
+      "sub": 0
+    },
+    {
+      "id": "var-f3",
+      "wrong": "Both variables points to the same object.",
+      "correct": [
+        "Both variables point to the same object."
+      ],
+      "explanation": "'Both variables' is plural: point.",
+      "explanationEs": "'Both variables' es plural: point.",
+      "sub": 1
+    },
+    {
+      "id": "var-f4",
+      "wrong": "This line don't compile.",
+      "correct": [
+        "This line doesn't compile.",
+        "This line does not compile."
+      ],
+      "explanation": "'This line' is singular: doesn't.",
+      "explanationEs": "'This line' es singular: doesn't.",
+      "sub": 2
+    },
+    {
+      "id": "var-f5",
+      "wrong": "Let me to trace the value of each variable.",
+      "correct": [
+        "Let me trace the value of each variable."
+      ],
+      "explanation": "After 'let me', use the verb without 'to'.",
+      "explanationEs": "Después de 'let me' el verbo va sin 'to'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "var-g1",
+      "title": "Explain a tricky exam question",
+      "titleEs": "Explica una pregunta difícil del examen",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "A classmate doesn't understand why `Integer a = 1000, b = 1000; a == b` is false but with 100 it's true. Write a short, clear explanation and tell them how to compare correctly.",
+      "situationEs": "Un compañero no entiende por qué `Integer a = 1000, b = 1000; a == b` es false pero con 100 es true. Escribe una explicación corta y clara y dile cómo comparar correctamente.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain that == compares references",
+          "labelEs": "Explica que == compara referencias",
+          "keywords": [
+            "reference",
+            "same object",
+            "address"
+          ]
+        },
+        {
+          "label": "Mention the cache",
+          "labelEs": "Menciona la caché",
+          "keywords": [
+            "cache",
+            "-128",
+            "127"
+          ]
+        },
+        {
+          "label": "Explain the 1000 case",
+          "labelEs": "Explica el caso de 1000",
+          "keywords": [
+            "1000",
+            "different objects",
+            "two objects",
+            "new object"
+          ]
+        },
+        {
+          "label": "Recommend equals",
+          "labelEs": "Recomienda equals",
+          "keywords": [
+            "equals"
+          ]
+        },
+        {
+          "label": "Be clear and friendly",
+          "labelEs": "Sé claro y amable",
+          "keywords": [
+            "so",
+            "because",
+            "that's why",
+            "hope"
+          ]
+        }
+      ],
+      "model": "Good question! Integer is an object, so == doesn't compare the numbers, it compares the references: are they the same object?\n\nJava keeps a cache of Integer objects from -128 to 127. When you write Integer a = 100, both variables get the same cached object, so == is true. 1000 is outside the cache, so Java creates two different objects, and == is false.\n\nThat's why you should always compare wrappers with equals(): a.equals(b) compares the values, and it's true in both cases."
+    }
+  ]
+}

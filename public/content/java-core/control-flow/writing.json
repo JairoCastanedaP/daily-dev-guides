@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "cf-f1",
+      "wrong": "The loop run once for each order.",
+      "correct": [
+        "The loop runs once for each order."
+      ],
+      "explanation": "'The loop' is singular: runs.",
+      "explanationEs": "'The loop' es singular: runs.",
+      "sub": 0
+    },
+    {
+      "id": "cf-f2",
+      "wrong": "This loop never end.",
+      "correct": [
+        "This loop never ends."
+      ],
+      "explanation": "'This loop' is singular: ends.",
+      "explanationEs": "'This loop' es singular: ends.",
+      "sub": 0
+    },
+    {
+      "id": "cf-f3",
+      "wrong": "The switch expression return a value.",
+      "correct": [
+        "The switch expression returns a value."
+      ],
+      "explanation": "'The switch expression' is singular: returns.",
+      "explanationEs": "'The switch expression' es singular: returns.",
+      "sub": 1
+    },
+    {
+      "id": "cf-f4",
+      "wrong": "Let's tracing the values of i and j.",
+      "correct": [
+        "Let's trace the values of i and j."
+      ],
+      "explanation": "After 'let's', use the base form: trace.",
+      "explanationEs": "Después de 'let's' se usa la forma base: trace.",
+      "sub": 2
+    },
+    {
+      "id": "cf-f5",
+      "wrong": "We should to put the specific case first.",
+      "correct": [
+        "We should put the specific case first."
+      ],
+      "explanation": "After 'should', use the verb without 'to'.",
+      "explanationEs": "Después de 'should' el verbo va sin 'to'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "cf-g1",
+      "title": "Suggest a switch expression",
+      "titleEs": "Sugiere un switch expression",
+      "sub": 1,
+      "situation": "In a code review you see an old switch statement with colons that calculates a discount by customer type (an enum), and one case has no break. Write a review comment that explains the risk and suggests a switch expression.",
+      "situationEs": "En una revisión de código ves un switch viejo con dos puntos que calcula un descuento por tipo de cliente (un enum), y un caso no tiene break. Escribe un comentario de revisión que explique el riesgo y sugiera un switch expression.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Mention the missing break",
+          "labelEs": "Menciona el break faltante",
+          "keywords": [
+            "break"
+          ]
+        },
+        {
+          "label": "Explain fall-through",
+          "labelEs": "Explica la caída al siguiente caso",
+          "keywords": [
+            "fall through",
+            "falls through",
+            "next case"
+          ]
+        },
+        {
+          "label": "Suggest a switch expression or arrows",
+          "labelEs": "Sugiere un switch expression o flechas",
+          "keywords": [
+            "switch expression",
+            "arrow",
+            "->"
+          ]
+        },
+        {
+          "label": "Mention exhaustiveness",
+          "labelEs": "Menciona la exhaustividad",
+          "keywords": [
+            "exhaustive",
+            "every case",
+            "all the cases",
+            "compiler"
+          ]
+        },
+        {
+          "label": "Be polite",
+          "labelEs": "Sé cortés",
+          "keywords": [
+            "could",
+            "let's",
+            "suggest",
+            "thanks"
+          ]
+        }
+      ],
+      "model": "Thanks for this change! I noticed that the GOLD case has no break, so it falls through to the next case and the discount is added twice.\n\nCould we rewrite this as a switch expression with arrows? Arrows never fall through, and the switch can return the discount directly. Since the customer type is an enum, the compiler will also check that the switch is exhaustive, so if someone adds a new type, it won't compile until they choose a discount."
+    }
+  ]
+}

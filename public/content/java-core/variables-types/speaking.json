@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "var-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "A primitive variable stores its value directly, like the number thirty. A reference variable stores an address that points to an object in the heap. That's why, when you copy a reference, both variables point to the same object.",
+      "es": "Una variable primitiva guarda su valor directamente, como el número treinta. Una variable de referencia guarda una dirección que apunta a un objeto en el heap. Por eso, cuando copias una referencia, ambas variables apuntan al mismo objeto."
+    },
+    {
+      "id": "var-m2",
+      "sub": 2,
+      "en": "I got this exam question wrong. The code divides five by two and stores the result in a double. I expected two point five, but it prints two point zero, because both numbers are integers, so Java does integer division first.",
+      "es": "Me equivoqué en esta pregunta del examen. El código divide cinco entre dos y guarda el resultado en un double. Esperaba dos punto cinco, pero imprime dos punto cero, porque ambos números son enteros, así que Java hace primero división entera."
+    }
+  ],
+  "hard": [
+    {
+      "id": "var-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The bank balance that went negative",
+      "titleEs": "El saldo bancario que se volvió negativo",
+      "en": "In my first job, we had a report that added up all the transactions of the day. One morning, the total was a huge negative number, and the finance team was very worried.\n\nThe code was simple. It used an int to accumulate the amounts in cents. Over time, the business grew, and the daily total became bigger than two point one billion cents. An int can't hold a number that big, so it overflowed and wrapped around to a negative value. Java didn't throw any exception; it just gave us the wrong number.\n\nWe changed the variable to a long, and later to BigDecimal, which is the right type for money. Since then, I always ask two questions when I choose a type: how big can this value get, and do I need exact decimals? Those two questions would have saved us a very stressful morning.",
+      "es": "En mi primer trabajo, teníamos un reporte que sumaba todas las transacciones del día. Una mañana, el total era un número negativo enorme, y el equipo de finanzas estaba muy preocupado.\n\nEl código era simple. Usaba un int para acumular los montos en centavos. Con el tiempo, el negocio creció, y el total diario superó los dos mil cien millones de centavos. Un int no puede guardar un número tan grande, así que se desbordó y dio la vuelta a un valor negativo. Java no lanzó ninguna excepción; simplemente nos dio el número equivocado.\n\nCambiamos la variable a un long, y luego a BigDecimal, que es el tipo correcto para el dinero. Desde entonces, siempre me hago dos preguntas cuando elijo un tipo: ¿qué tan grande puede llegar a ser este valor?, y ¿necesito decimales exactos? Esas dos preguntas nos habrían ahorrado una mañana muy estresante."
+    }
+  ]
+}

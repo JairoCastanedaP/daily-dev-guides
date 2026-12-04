@@ -1,0 +1,68 @@
+{
+  "title": "Rastreando  int b = a++ + ++a;  cuando a = 10",
+  "nodes": [
+    {
+      "id": "expr",
+      "label": "a++ + ++a",
+      "sub": "izquierda a derecha"
+    },
+    {
+      "id": "left",
+      "label": "a++",
+      "sub": "post-incremento"
+    },
+    {
+      "id": "a",
+      "label": "variable a",
+      "sub": "empieza en 10"
+    },
+    {
+      "id": "right",
+      "label": "++a",
+      "sub": "pre-incremento"
+    },
+    {
+      "id": "b",
+      "label": "variable b",
+      "sub": "el resultado"
+    }
+  ],
+  "steps": [
+    {
+      "from": "expr",
+      "to": "left",
+      "label": "1er operando",
+      "text": "Java evalúa los operandos de IZQUIERDA a DERECHA. Primero va a++."
+    },
+    {
+      "from": "left",
+      "to": "a",
+      "label": "usa 10, LUEGO a = 11",
+      "text": "POST-incremento: el valor de la expresión es el valor VIEJO (10). Justo después, a pasa a 11."
+    },
+    {
+      "from": "expr",
+      "to": "right",
+      "label": "2do operando",
+      "text": "Ahora el lado derecho: ++a. Recuerda que a YA vale 11."
+    },
+    {
+      "from": "right",
+      "to": "a",
+      "label": "a = 12, LUEGO usa 12",
+      "text": "PRE-incremento: primero suma 1 (a = 12) y luego usa el valor NUEVO (12)."
+    },
+    {
+      "from": "right",
+      "to": "b",
+      "label": "10 + 12 = 22",
+      "text": "La suma usa los dos valores obtenidos: 10 + 12. Así que b = 22."
+    },
+    {
+      "from": "b",
+      "to": "expr",
+      "label": "final: a = 12, b = 22",
+      "text": "🎯 Consejo de examen: anota en papel el valor de cada variable después de CADA ++ o --. No lo hagas de memoria."
+    }
+  ]
+}

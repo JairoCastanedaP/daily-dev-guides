@@ -1,0 +1,130 @@
+{
+  "title": "Control de flujo y pattern matching",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "A",
+        "AB",
+        "ABC",
+        "No compila"
+      ],
+      "answer": 1,
+      "explanation": "Switch clásico con dos puntos: case 1 no tiene break, así que cae a case 2, imprime B y se detiene en el break.",
+      "code": "int x = 1;\nswitch (x) {\n    case 1: System.out.print(\"A\");\n    case 2: System.out.print(\"B\"); break;\n    case 3: System.out.print(\"C\");\n}"
+    },
+    {
+      "id": 2,
+      "question": "¿Cuántas veces corre el cuerpo?",
+      "options": [
+        "0",
+        "1",
+        "10",
+        "Infinitas"
+      ],
+      "answer": 1,
+      "explanation": "do-while verifica la condición DESPUÉS del cuerpo, así que siempre corre al menos una vez.",
+      "code": "int i = 10;\ndo {\n    i++;\n} while (i < 5);"
+    },
+    {
+      "id": 3,
+      "question": "¿Qué switch expression NO compila?",
+      "options": [
+        "Uno sin default sobre un int",
+        "Uno con default sobre un String",
+        "Uno que cubre todas las constantes de un enum sin default",
+        "Uno que usa yield dentro de un bloque"
+      ],
+      "answer": 0,
+      "explanation": "Un switch EXPRESSION debe ser exhaustivo. Un int tiene miles de millones de valores, así que necesita default. Un enum es exhaustivo si cubre todas sus constantes."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "11 21",
+        "11 12 21 22",
+        "11 21 31",
+        "11"
+      ],
+      "answer": 0,
+      "explanation": "j == 2 salta a la siguiente i (continue outer), e i == 3 termina ambos ciclos (break outer).",
+      "code": "outer:\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 3; j++) {\n        if (i == 3) break outer;\n        if (j == 2) continue outer;\n        System.out.print(i + \"\" + j + \" \");\n    }\n}"
+    },
+    {
+      "id": 5,
+      "question": "¿Qué línea compila?",
+      "options": [
+        "if (obj instanceof String s && s.length() > 3)",
+        "if (obj instanceof String s || s.length() > 3)",
+        "if (!(obj instanceof String s)) print(s.length());",
+        "if (obj instanceof String s) {} print(s);"
+      ],
+      "answer": 0,
+      "explanation": "La variable de patrón s solo existe donde el compilador está SEGURO de que coincidió: después de && sí; después de || no; dentro del if negado no."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué no compila esto?",
+      "options": [
+        "El segundo caso es inalcanzable (dominado por el primero)",
+        "when no es una palabra reservada",
+        "Integer no se puede usar en un switch",
+        "Sí compila"
+      ],
+      "answer": 0,
+      "explanation": "case Integer i ya atrapa todos los Integer, así que el caso con guarda de abajo nunca puede coincidir. Pon primero el caso más específico.",
+      "code": "return switch (obj) {\n    case Integer i -> \"int\";\n    case Integer i when i > 100 -> \"big\";\n    default -> \"other\";\n};"
+    },
+    {
+      "id": 7,
+      "question": "¿Qué tipo NO se puede usar en un switch clásico (sin patrones)?",
+      "options": [
+        "long",
+        "String",
+        "char",
+        "un enum"
+      ],
+      "answer": 0,
+      "explanation": "El switch clásico acepta int y menores (byte, short, char), sus wrappers, String y enums. No long, float, double ni boolean."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué pasa con este código?",
+      "options": [
+        "Error de compilación: sentencia inalcanzable",
+        "Imprime done",
+        "Ciclo infinito en ejecución",
+        "No imprime nada"
+      ],
+      "answer": 0,
+      "explanation": "while (true) sin break nunca termina, así que el compilador sabe que la siguiente línea no se puede alcanzar y se niega a compilar.",
+      "code": "while (true) {\n    System.out.println(\"running\");\n}\nSystem.out.println(\"done\");"
+    },
+    {
+      "id": 9,
+      "question": "¿Qué hace un record pattern como case Point(int x, int y)?",
+      "options": [
+        "Verifica que obj sea un Point y extrae sus componentes en x e y",
+        "Crea un Point nuevo",
+        "Compara la dirección de memoria",
+        "Solo funciona con clases, no con records"
+      ],
+      "answer": 0,
+      "explanation": "Deconstrucción: obtienes los campos directamente. Los patrones se pueden anidar: case Line(Point(var x1, var y1), Point p) ->."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué hace un switch con case null cuando obj es null? ¿Y sin case null?",
+      "options": [
+        "Con: ejecuta ese caso. Sin: lanza NullPointerException",
+        "Ambos van a default",
+        "Ambos lanzan NullPointerException",
+        "null se ignora"
+      ],
+      "answer": 0,
+      "explanation": "Ni siquiera default atrapa null a menos que escribas case null o case null, default ->."
+    }
+  ]
+}

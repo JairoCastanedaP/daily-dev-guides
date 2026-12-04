@@ -1,0 +1,132 @@
+{
+  "title": "Strings & Text",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does this print?",
+      "options": [
+        "true true",
+        "true false",
+        "false true",
+        "false false"
+      ],
+      "answer": 1,
+      "explanation": "s1 and s2 are literals: the same pooled object, so == is true. new String creates another object: == is false.",
+      "code": "String s1 = \"hello\";\nString s2 = \"hello\";\nString s3 = new String(\"hello\");\nSystem.out.println((s1 == s2) + \" \" + (s1 == s3));"
+    },
+    {
+      "id": 2,
+      "question": "What does this print?",
+      "options": [
+        "java",
+        "JAVA",
+        "Java",
+        "It doesn't compile"
+      ],
+      "answer": 0,
+      "explanation": "Strings are immutable: toUpperCase() returns a NEW String, which is ignored here. s is unchanged.",
+      "code": "String s = \"java\";\ns.toUpperCase();\nSystem.out.println(s);"
+    },
+    {
+      "id": 3,
+      "question": "What does this print?",
+      "options": [
+        "ava",
+        "av",
+        "Jav",
+        "java"
+      ],
+      "answer": 0,
+      "explanation": "substring(1, 4): from index 1 (included) to 4 (excluded) → characters at 1, 2, 3.",
+      "code": "System.out.println(\"Java\".substring(1, 4));"
+    },
+    {
+      "id": 4,
+      "question": "What does this print?",
+      "options": [
+        "33 15",
+        "123 33",
+        "6 123",
+        "33 123"
+      ],
+      "answer": 3,
+      "explanation": "+ works left to right. 1 + 2 = 3, then 3 + \"3\" = \"33\". In the second, \"1\" + 2 = \"12\", then \"12\" + 3 = \"123\". Once a String appears, + concatenates.",
+      "code": "System.out.println(1 + 2 + \"3\");\nSystem.out.println(\"1\" + 2 + 3);"
+    },
+    {
+      "id": 5,
+      "question": "What does this print?",
+      "options": [
+        "aXde",
+        "aXbde",
+        "aXcde",
+        "abXde"
+      ],
+      "answer": 0,
+      "explanation": "append → abcde, insert(1,\"X\") → aXbcde, delete(2,4) removes indexes 2 and 3 → aXde.",
+      "code": "var sb = new StringBuilder(\"abc\");\nsb.append(\"de\").insert(1, \"X\").delete(2, 4);\nSystem.out.println(sb);"
+    },
+    {
+      "id": 6,
+      "question": "What does this print?",
+      "options": [
+        "true",
+        "false",
+        "It doesn't compile",
+        "NullPointerException"
+      ],
+      "answer": 1,
+      "explanation": "StringBuilder does NOT override equals(): it compares references. Use sb1.toString().equals(sb2.toString()) or sb1.compareTo(sb2) == 0.",
+      "code": "var sb1 = new StringBuilder(\"hi\");\nvar sb2 = new StringBuilder(\"hi\");\nSystem.out.println(sb1.equals(sb2));"
+    },
+    {
+      "id": 7,
+      "question": "What is the difference between isEmpty() and isBlank()?",
+      "options": [
+        "isEmpty: length is 0; isBlank: empty or only whitespace",
+        "They are the same",
+        "isBlank checks for null",
+        "isEmpty ignores spaces"
+      ],
+      "answer": 0,
+      "explanation": "\"   \".isEmpty() is false, \"   \".isBlank() is true. Neither works on null (NullPointerException)."
+    },
+    {
+      "id": 8,
+      "question": "How many lines does this text block contain, and does it end with a newline?",
+      "options": [
+        "2 lines, ending with a newline",
+        "2 lines, no final newline",
+        "3 lines",
+        "It doesn't compile"
+      ],
+      "answer": 0,
+      "explanation": "The closing \"\"\" is on its own line, so the text ends with \\n. The common indentation is removed (incidental whitespace).",
+      "code": "String json = \"\"\"\n    {\n      \"id\": 1 }\n    \"\"\";"
+    },
+    {
+      "id": 9,
+      "question": "Which method removes Unicode whitespace from both ends?",
+      "options": [
+        "strip()",
+        "trim()",
+        "clean()",
+        "removeSpaces()"
+      ],
+      "answer": 0,
+      "explanation": "trim() only removes characters <= U+0020. strip(), stripLeading() and stripTrailing() understand all Unicode whitespace."
+    },
+    {
+      "id": 10,
+      "question": "Why is using + inside a loop to build a long String a bad idea?",
+      "options": [
+        "Each + creates a new String object; StringBuilder changes one object",
+        "+ doesn't work in loops",
+        "It throws an exception after 100 iterations",
+        "There is no problem"
+      ],
+      "answer": 0,
+      "explanation": "With 10,000 iterations you create 10,000 temporary Strings. StringBuilder (or String.join / Collectors.joining) is the right tool."
+    }
+  ]
+}

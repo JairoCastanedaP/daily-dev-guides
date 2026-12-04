@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "var-l1",
+      "textId": "var-m1",
+      "questions": [
+        {
+          "q": "What does a primitive variable store?",
+          "options": [
+            "An address",
+            "Its value directly",
+            "A class",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens when you copy a reference?",
+          "options": [
+            "The object is copied",
+            "Both variables point to the same object",
+            "An error",
+            "The object is deleted"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "var-l2",
+      "textId": "var-m2",
+      "questions": [
+        {
+          "q": "What did the speaker expect?",
+          "options": [
+            "Two",
+            "Two point five",
+            "Zero",
+            "An error"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why does it print two point zero?",
+          "options": [
+            "A bug in Java",
+            "Integer division happens first",
+            "The double is wrong",
+            "The exam was wrong"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "var-l3",
+      "textId": "var-h1",
+      "questions": [
+        {
+          "q": "What was strange in the report?",
+          "options": [
+            "It was empty",
+            "The total was a huge negative number",
+            "It was late",
+            "It had duplicates"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did it happen?",
+          "options": [
+            "A database error",
+            "The int overflowed",
+            "A network error",
+            "A wrong formula"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What type is right for money?",
+          "options": [
+            "int",
+            "float",
+            "BigDecimal",
+            "String"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ]
+}
