@@ -18,6 +18,142 @@ Bite-sized daily study guides on systems engineering, written in English, with e
 - Angular 22 (standalone components, signals, new control flow)
 - [marked](https://marked.js.org/) + [highlight.js](https://highlightjs.org/) to render the guides
 
+## Architecture
+
+Daily Dev Guides is a **static single-page application**: there is no backend and no database. Angular runs in the
+browser, the study content is plain files (Markdown, JSON, SVG, MP3) served next to the app, the speech recognition
+runs on the user's device, and the progress lives in `localStorage`.
+
+### Overview
+
+```mermaid
+flowchart TB
+    subgraph AUTHOR["✍️ 1. Authoring"]
+        direction LR
+        FILES["Content files per topic<br/>guide.md · guide.es.md · quiz.json<br/>UML / flow JSON · SVG · practice JSON"]
+        PIPER["scripts/generate_audio.py<br/>Piper TTS voice"]
+        CONTENT[("public/content<br/>catalog.json + topic folders")]
+        FILES --> CONTENT
+        FILES -- "phrases and texts" --> PIPER
+        PIPER -- "MP3 files" --> CONTENT
+    end
+
+    subgraph HOST["☁️ 2. Cloudflare Pages"]
+        DIST["index.html · JS bundles · /content"]
+    end
+
+    subgraph BROWSER["🖥️ 3. Browser · Angular SPA"]
+        direction TB
+        ROUTER["Angular Router<br/>lazy-loaded routes"]
+        PAGES["Pages<br/>Home · Guide · Quiz · English Practice<br/>+ widgets: flow · uml · flashcards · phrases"]
+        CORE["Core services<br/>ContentService · MarkdownService<br/>LanguageService · Progress services"]
+        WORKER["Web Worker<br/>Whisper speech-to-text"]
+        STORE[("localStorage<br/>language · scores · XP · drafts")]
+        ROUTER --> PAGES
+        PAGES --> CORE
+        CORE <--> STORE
+        PAGES -- "your voice" --> WORKER
+    end
+
+    HF["🤗 Hugging Face Hub<br/>Whisper model, about 73 MB"]
+
+    AUTHOR -- "npm run build, git push to develop" --> HOST
+    HOST -- "HTML, JS and content files over HTTPS" --> BROWSER
+    HF -. "downloaded once, then cached" .-> WORKER
+```
+
+| Layer | Responsibility | Where |
+| --- | --- | --- |
+| **Content** | Everything you study: guides, quizzes, diagrams, practice material, audio | `public/content` |
+| **Pages** | One lazy-loaded component per route: `/`, `/:section/:topic`, `/:section/:topic/quiz`, `/practice` | `src/app/pages`, `src/app/practice` |
+| **Widgets** | Interactive blocks embedded in a guide with a ```` ```widget ```` fence | `src/app/widgets` |
+| **Core services** | Load content, render Markdown, translate the UI, save progress | `src/app/core` |
+| **Speech engine** | Whisper speech-to-text in a Web Worker, so the UI never freezes | `src/app/practice/speech.worker.ts` |
+| **Browser storage** | Language, theme, quiz scores, XP, streak, spaced repetition, drafts | `localStorage` keys `ddg.*` |
+
+### What happens when you open a guide
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant R as Angular Router
+    participant G as Guide page
+    participant C as ContentService
+    participant M as MarkdownService
+    participant W as Widget (uml / flow / …)
+    participant S as Static files (/content)
+
+    U->>R: /design-patterns/builder
+    R->>G: lazy-load + bind :section and :topic
+    G->>C: getGuide(section, topic, lang)
+    C->>S: GET guide.es.md
+    alt Spanish file missing
+        S-->>C: 404
+        C->>S: GET guide.md (English fallback)
+    end
+    S-->>C: Markdown text
+    C-->>G: { data, translated }
+    G->>M: toSegments(markdown)
+    M-->>G: HTML blocks + widget blocks
+    G->>W: render each widget with its src
+    W->>C: getJson("builder-uml.json", lang)
+    C->>S: GET builder-uml.es.json (fallback to .json)
+    S-->>W: diagram data
+    W-->>U: animated diagram, step by step
+    Note over G,U: Changing the language re-runs the same flow,<br/>everything is reactive with signals.
+```
+
+### What happens when you practice speaking
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant P as Speaking trainer
+    participant A as Audio player
+    participant Rec as AudioRecorder
+    participant SE as SpeechEngineService
+    participant WK as Web Worker (Whisper)
+    participant SC as scoring.ts
+    participant PP as PracticeProgressService
+
+    U->>A: ▶ listen to the model (MP3)
+    A-->>U: soft underline on the word being spoken
+    U->>Rec: 🎤 record
+    Rec-->>P: 16 kHz mono samples
+    P->>SE: transcribe(samples + silence padding)
+    SE->>WK: postMessage(audio)
+    WK-->>SE: "yesterday I finished the validation…"
+    SE-->>P: transcript
+    P->>SC: scoreSpeaking(target, transcript)
+    SC-->>P: score + status per word (ok / close / missed)
+    P-->>U: score ring + green / yellow / red underlines
+    P->>PP: addXp(score / 10) + best score
+    PP->>PP: save in localStorage (XP, level, streak)
+```
+
+### How English practice gets its material
+
+Every topic that declares `"practice": [...]` in `catalog.json` feeds the practice page. The page loads only the files
+each topic declares, tags every item with its topic (and subtopic), and merges everything:
+
+```mermaid
+flowchart LR
+    CAT["catalog.json<br/>topic.practice = [phrases, speaking,<br/>vocabulary, writing, listening]"] --> LOAD
+    subgraph TOPIC["One folder per topic"]
+        PH["phrases.json"]
+        SP["speaking.json"]
+        VO["vocabulary.json"]
+        WR["writing.json"]
+        LI["listening.json"]
+    end
+    TOPIC --> LOAD["PracticePage.loadTopic()<br/>forkJoin per topic"]
+    LOAD --> MERGE["merge + filter<br/>by topic and subtopic"]
+    MERGE --> T1["🎤 Speaking<br/>phrases · medium · hard"]
+    MERGE --> T2["🎧 Listening<br/>comprehension · which phrase"]
+    MERGE --> T3["🎮 Games<br/>review (SRS) · quiz · dictation…"]
+    MERGE --> T4["✍️ Writing<br/>fix the sentence · guided"]
+```
+
 ## Run locally
 
 ```bash
@@ -304,17 +440,34 @@ Requirements: the Piper binary (`piper_linux_x86_64.tar.gz` from the Piper relea
 
 ```text
 src/app
+├── app.ts / app.html          # shell: top bar, sidebar (roadmap), language button
+├── app.routes.ts              # lazy routes: home, guide, quiz, practice
 ├── core
-│   ├── models.ts             # Catalog, Topic, Quiz types
-│   ├── content.service.ts    # loads catalog, guides and quizzes (with .es fallback)
-│   ├── language.service.ts   # current language + UI texts
-│   ├── markdown.service.ts   # Markdown → HTML with highlighting
-│   └── progress.service.ts   # quiz scores in localStorage
-└── pages
-    ├── home                  # list of sections and topics
-    ├── guide                 # renders guide.md
-    └── quiz                  # quiz, score and explanations
-└── widgets
-    ├── flow-diagram          # step-by-step animated diagram
-    └── flashcards            # vocabulary flip cards
+│   ├── models.ts              # Catalog, Topic, Quiz, widget types (flow, uml…)
+│   ├── content.service.ts     # loads catalog, guides and JSON (with .es fallback)
+│   ├── language.service.ts    # current language + all UI texts (EN / ES)
+│   ├── markdown.service.ts    # Markdown → HTML segments + widget blocks
+│   ├── progress.service.ts    # quiz scores in localStorage
+│   └── section-meta.ts        # icon and color of each section
+├── pages
+│   ├── home                   # sections, progress and "today's topic"
+│   ├── guide                  # renders guide.md and its widgets
+│   └── quiz                   # quiz, score and explanations
+├── widgets
+│   ├── flow-diagram           # step-by-step animated diagram
+│   ├── uml-diagram            # animated UML class diagram
+│   ├── flashcards             # vocabulary flip cards
+│   └── phrases                # useful phrases with audio
+└── practice                   # English Practice (/practice)
+    ├── practice.ts            # loads material from every topic, filters, tabs
+    ├── speaking               # pronunciation trainer (3 levels)
+    ├── listening              # comprehension + "which phrase did you hear?"
+    ├── games                  # review (SRS), quiz, dictation, builder, gap, memory
+    ├── writing                # fix the sentence + guided writing
+    ├── audio                  # playback bar + word timing (highlight)
+    ├── speech.worker.ts       # Whisper in a Web Worker
+    ├── speech-engine.service.ts
+    ├── recorder.ts            # microphone → 16 kHz samples
+    ├── scoring.ts             # word alignment and score
+    └── practice-progress.service.ts   # XP, level, streak, spaced repetition
 ```
