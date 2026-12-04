@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "an-f1",
+      "wrong": "The ID comes of the path, so it's a path variable.",
+      "correct": [
+        "The ID comes from the path, so it's a path variable."
+      ],
+      "explanation": "Data comes FROM a place.",
+      "explanationEs": "Los datos vienen FROM (desde) un lugar.",
+      "sub": 0
+    },
+    {
+      "id": "an-f2",
+      "wrong": "Jackson bind the JSON body to a record.",
+      "correct": [
+        "Jackson binds the JSON body to a record."
+      ],
+      "explanation": "'Jackson' is third person singular: binds.",
+      "explanationEs": "'Jackson' es tercera persona del singular: binds.",
+      "sub": 0
+    },
+    {
+      "id": "an-f3",
+      "wrong": "The delete endpoint should returns 204 with no body.",
+      "correct": [
+        "The delete endpoint should return 204 with no body."
+      ],
+      "explanation": "After 'should', use the base form: return.",
+      "explanationEs": "Después de 'should' se usa la forma base: return.",
+      "sub": 1
+    },
+    {
+      "id": "an-f4",
+      "wrong": "We should return a DTO, not the entity of JPA.",
+      "correct": [
+        "We should return a DTO, not the JPA entity."
+      ],
+      "explanation": "Use the noun as an adjective before the noun: the JPA entity.",
+      "explanationEs": "Usa el sustantivo como adjetivo antes del sustantivo: the JPA entity.",
+      "sub": 1
+    },
+    {
+      "id": "an-f5",
+      "wrong": "Every request go through the DispatcherServlet first.",
+      "correct": [
+        "Every request goes through the DispatcherServlet first."
+      ],
+      "explanation": "'Every request' is singular: goes.",
+      "explanationEs": "'Every request' es singular: goes.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "an-g1",
+      "title": "Review a controller",
+      "titleEs": "Revisa un controlador",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "A teammate's controller has: @PostMapping(\"/orders\") public Order create(@RequestParam String json) { … parse JSON by hand … return orderRepository.save(order); }. It returns 200 and the JPA entity. Write a review comment with concrete improvements.",
+      "situationEs": "El controlador de un compañero tiene: @PostMapping(\"/orders\") public Order create(@RequestParam String json) { … parsea el JSON a mano … return orderRepository.save(order); }. Devuelve 200 y la entidad JPA. Escribe un comentario de review con mejoras concretas.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Suggest @RequestBody",
+          "labelEs": "Sugiere @RequestBody",
+          "keywords": [
+            "@requestbody",
+            "request body"
+          ]
+        },
+        {
+          "label": "Suggest a DTO or record",
+          "labelEs": "Sugiere un DTO o record",
+          "keywords": [
+            "dto",
+            "record"
+          ]
+        },
+        {
+          "label": "Suggest 201 Created",
+          "labelEs": "Sugiere 201 Created",
+          "keywords": [
+            "201",
+            "created"
+          ]
+        },
+        {
+          "label": "Move logic to a service",
+          "labelEs": "Mueve la lógica a un servicio",
+          "keywords": [
+            "service"
+          ]
+        },
+        {
+          "label": "Be polite",
+          "labelEs": "Sé amable",
+          "keywords": [
+            "could we",
+            "suggest",
+            "what do you think",
+            "nice"
+          ]
+        }
+      ],
+      "model": "Thanks for the endpoint! A few suggestions. Instead of receiving the JSON as a request param and parsing it by hand, could we use @RequestBody with a CreateOrderRequest record? Jackson will do the conversion for us.\n\nI'd also move the saving logic to an OrderService, so the controller only handles HTTP. For the response, let's return a DTO instead of the JPA entity, and use ResponseEntity.created(uri) so the client gets 201 Created with a Location header. What do you think?"
+    }
+  ]
+}

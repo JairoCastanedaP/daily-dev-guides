@@ -1,0 +1,125 @@
+{
+  "title": "Resource Design",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which URL follows REST conventions?",
+      "options": [
+        "GET /api/orders/42",
+        "GET /api/getOrder?id=42",
+        "POST /api/orders/get/42",
+        "GET /api/Order_42"
+      ],
+      "answer": 0,
+      "explanation": "Resources are nouns; the HTTP method is the verb."
+    },
+    {
+      "id": 2,
+      "question": "Should collection names be singular or plural?",
+      "options": [
+        "Plural, consistently: /orders, /orders/42",
+        "Singular: /order",
+        "It changes per method",
+        "Uppercase: /ORDERS"
+      ],
+      "answer": 0,
+      "explanation": "/orders is the collection and /orders/42 one element of it. Consistency matters more than the rule."
+    },
+    {
+      "id": 3,
+      "question": "Where do filters, sorting and pagination go?",
+      "options": [
+        "In the query string: ?status=PAID&sort=-createdAt&page=0&size=20",
+        "In the path: /orders/paid/sorted/page/0",
+        "In the request body of a GET",
+        "In a cookie"
+      ],
+      "answer": 0,
+      "explanation": "The path identifies the resource; the query string refines the view of a collection."
+    },
+    {
+      "id": 4,
+      "question": "What is the main advantage of cursor pagination over page/offset pagination?",
+      "options": [
+        "Stable results when data changes, and fast queries on large tables",
+        "You can jump to page 57 directly",
+        "It needs no index",
+        "It's easier to implement"
+      ],
+      "answer": 0,
+      "explanation": "OFFSET 100000 scans and skips rows, and new inserts shift pages. A cursor continues after a known key."
+    },
+    {
+      "id": 5,
+      "question": "How deep should you nest resources?",
+      "options": [
+        "Usually one level: /customers/7/orders, then /orders/43",
+        "As deep as the database model",
+        "Never nest",
+        "Always three levels"
+      ],
+      "answer": 0,
+      "explanation": "/customers/7/orders/43/items/2/discounts is hard to use and couples the URL to the data model."
+    },
+    {
+      "id": 6,
+      "question": "How should you model 'cancel an order' in REST?",
+      "options": [
+        "POST /orders/43/cancellation, or PATCH /orders/43 with {\"status\": \"CANCELLED\"}",
+        "GET /cancelOrder?id=43",
+        "DELETE /orders/43/cancel/now",
+        "POST /orders/cancelOrder"
+      ],
+      "answer": 0,
+      "explanation": "Turn the action into a noun (a sub-resource) or a state change. Never a GET that changes data."
+    },
+    {
+      "id": 7,
+      "question": "Which change is a BREAKING change that needs a new API version?",
+      "options": [
+        "Renaming or removing a field, or changing its type",
+        "Adding a new optional field to a response",
+        "Adding a new endpoint",
+        "Fixing a typo in the documentation"
+      ],
+      "answer": 0,
+      "explanation": "Additive changes are backward compatible; clients should ignore unknown fields."
+    },
+    {
+      "id": 8,
+      "question": "What does an existing customer with no orders return for GET /customers/7/orders?",
+      "options": [
+        "200 OK with an empty list",
+        "404 Not Found",
+        "204 No Content",
+        "500"
+      ],
+      "answer": 0,
+      "explanation": "The collection exists, it's just empty. 404 would mean the customer doesn't exist."
+    },
+    {
+      "id": 9,
+      "question": "Which naming convention is most common for URL paths?",
+      "options": [
+        "lowercase kebab-case: /payment-methods",
+        "camelCase: /paymentMethods",
+        "UPPER_SNAKE: /PAYMENT_METHODS",
+        "Spaces: /payment methods"
+      ],
+      "answer": 0,
+      "explanation": "Paths in kebab-case, JSON fields in camelCase is the usual combination in Java APIs."
+    },
+    {
+      "id": 10,
+      "question": "In Spring Data, which parameter gives you page, size and sort from the query string?",
+      "options": [
+        "Pageable",
+        "HttpSession",
+        "Model",
+        "Principal"
+      ],
+      "answer": 0,
+      "explanation": "A controller method with a Pageable parameter reads ?page=0&size=20&sort=createdAt,desc automatically."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Spring Web Annotations",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does @RestController add compared to @Controller?",
+      "options": [
+        "@ResponseBody on every method: return values are written to the response body (e.g. as JSON)",
+        "Database access",
+        "Security",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "@Controller returns view names (HTML templates); @RestController returns data."
+    },
+    {
+      "id": 2,
+      "question": "Which annotation reads 42 from GET /orders/42?",
+      "options": [
+        "@PathVariable",
+        "@RequestParam",
+        "@RequestBody",
+        "@RequestHeader"
+      ],
+      "answer": 0,
+      "explanation": "The path template /orders/{id} plus @PathVariable long id."
+    },
+    {
+      "id": 3,
+      "question": "Which annotation reads PAID from GET /orders?status=PAID?",
+      "options": [
+        "@RequestParam",
+        "@PathVariable",
+        "@RequestBody",
+        "@ModelAttribute only"
+      ],
+      "answer": 0,
+      "explanation": "Use required = false or defaultValue for optional parameters."
+    },
+    {
+      "id": 4,
+      "question": "What happens if a client sends POST with a JSON body but Content-Type: text/plain?",
+      "options": [
+        "415 Unsupported Media Type",
+        "200 OK",
+        "404 Not Found",
+        "500"
+      ],
+      "answer": 0,
+      "explanation": "No HttpMessageConverter can read text/plain into your record."
+    },
+    {
+      "id": 5,
+      "question": "How do you return 201 Created with a Location header?",
+      "options": [
+        "return ResponseEntity.created(uri).body(dto);",
+        "return dto;",
+        "throw new CreatedException();",
+        "@GetMapping(status = 201)"
+      ],
+      "answer": 0,
+      "explanation": "ResponseEntity gives you full control of status, headers and body."
+    },
+    {
+      "id": 6,
+      "question": "What does @ResponseStatus(HttpStatus.NO_CONTENT) on a void method do?",
+      "options": [
+        "Responds 204 without a body",
+        "Responds 200",
+        "Throws an exception",
+        "Disables the method"
+      ],
+      "answer": 0,
+      "explanation": "A simple way to set a fixed status without ResponseEntity."
+    },
+    {
+      "id": 7,
+      "question": "Which component chooses the controller method for a request?",
+      "options": [
+        "HandlerMapping (inside the DispatcherServlet)",
+        "Jackson",
+        "Hibernate",
+        "The browser"
+      ],
+      "answer": 0,
+      "explanation": "It matches method + path (+ consumes/produces/headers) against your @RequestMapping annotations."
+    },
+    {
+      "id": 8,
+      "question": "Who converts the Java object returned by the controller into JSON?",
+      "options": [
+        "An HttpMessageConverter (Jackson by default)",
+        "The database",
+        "Tomcat",
+        "You, manually"
+      ],
+      "answer": 0,
+      "explanation": "The same converters read @RequestBody and write responses, based on Content-Type and Accept."
+    },
+    {
+      "id": 9,
+      "question": "Why return DTOs (records) instead of JPA entities?",
+      "options": [
+        "To control the API contract, avoid leaking internal fields and avoid lazy-loading/serialization problems",
+        "Because entities can't be serialized",
+        "It's faster to type",
+        "Spring requires it"
+      ],
+      "answer": 0,
+      "explanation": "Changing the entity shouldn't break clients, and passwordHash should never reach the response."
+    },
+    {
+      "id": 10,
+      "question": "What does @RequestMapping(\"/api/orders\") on the class do?",
+      "options": [
+        "Sets a common path prefix for all the methods of the controller",
+        "Creates the table orders",
+        "Makes all methods GET",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "@GetMapping(\"/{id}\") inside it maps to /api/orders/{id}."
+    }
+  ]
+}

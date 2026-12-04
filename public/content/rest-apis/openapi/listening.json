@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "oa-l1",
+      "textId": "openapi-m1",
+      "questions": [
+        {
+          "q": "Who generates the OpenAPI spec?",
+          "options": [
+            "The developers by hand",
+            "springdoc",
+            "The front end",
+            "Postman"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What can anyone do in Swagger UI?",
+          "options": [
+            "Change the database",
+            "Read every endpoint and try it out",
+            "Deploy the app",
+            "Write tests"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "oa-l2",
+      "textId": "openapi-m2",
+      "questions": [
+        {
+          "q": "What does the front end generate from the spec?",
+          "options": [
+            "A database",
+            "A TypeScript client",
+            "A PDF",
+            "Unit tests"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What should the new pipeline step do?",
+          "options": [
+            "Deploy faster",
+            "Compare specs and fail on incompatible changes",
+            "Generate docs in Word",
+            "Run the app"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "oa-l3",
+      "textId": "openapi-h1",
+      "questions": [
+        {
+          "q": "What was the old documentation?",
+          "options": [
+            "A Swagger file",
+            "A wiki page nobody updated",
+            "A video",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens now if they rename a field?",
+          "options": [
+            "Nothing",
+            "The front end build fails immediately",
+            "Production breaks",
+            "The wiki updates"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they do for the public API?",
+          "options": [
+            "Code first",
+            "Write the contract first and review it with partners",
+            "No documentation",
+            "Only Postman"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

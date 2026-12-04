@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" font-family="Inter, system-ui, sans-serif">
+  <title>Familias de códigos HTTP: 1xx informativo, 2xx éxito, 3xx redirección, 4xx error del cliente, 5xx error del servidor</title>
+  <style>
+    .fam { opacity: 0; animation: up .5s cubic-bezier(.2,1.3,.4,1) forwards; }
+    .code { fill: #fff; font-size: 16px; font-weight: 900; text-anchor: middle; }
+    .name { fill: #fff; font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+    .c { fill: #e4e7ee; font-size: 10px; font-family: 'JetBrains Mono', monospace; }
+    @keyframes up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .fam { animation: none; opacity: 1; } }
+  </style>
+  <rect width="640" height="410" rx="16" fill="#151b27"/>
+  <text x="320" y="40" fill="#e4e7ee" font-size="17" font-weight="800" text-anchor="middle">El primer dígito dice quién debe actuar</text>
+  <g class="fam" style="animation-delay:0.2s">
+    <rect x="18" y="64" width="112" height="300" rx="12" fill="#1d2433" stroke="#56606f" stroke-width="2"/>
+    <rect x="18" y="64" width="112" height="62" rx="12" fill="#56606f"/>
+    <text x="74" y="92" class="code">ℹ️ 1xx</text>
+    <text x="74" y="114" class="name">Informativo</text>
+    <text x="28" y="150" class="c">100 Continue</text><text x="28" y="178" class="c">101 Switching</text>
+  </g><g class="fam" style="animation-delay:0.55s">
+    <rect x="140" y="64" width="112" height="300" rx="12" fill="#1d2433" stroke="#1a9d5b" stroke-width="2"/>
+    <rect x="140" y="64" width="112" height="62" rx="12" fill="#1a9d5b"/>
+    <text x="196" y="92" class="code">✅ 2xx</text>
+    <text x="196" y="114" class="name">Éxito</text>
+    <text x="150" y="150" class="c">200 OK</text><text x="150" y="178" class="c">201 Created</text><text x="150" y="206" class="c">204 No Content</text>
+  </g><g class="fam" style="animation-delay:0.8999999999999999s">
+    <rect x="262" y="64" width="112" height="300" rx="12" fill="#1d2433" stroke="#2f7de1" stroke-width="2"/>
+    <rect x="262" y="64" width="112" height="62" rx="12" fill="#2f7de1"/>
+    <text x="318" y="92" class="code">↪️ 3xx</text>
+    <text x="318" y="114" class="name">Redirección</text>
+    <text x="272" y="150" class="c">301 Moved</text><text x="272" y="178" class="c">304 Not Modified</text>
+  </g><g class="fam" style="animation-delay:1.2499999999999998s">
+    <rect x="384" y="64" width="112" height="300" rx="12" fill="#1d2433" stroke="#d9822b" stroke-width="2"/>
+    <rect x="384" y="64" width="112" height="62" rx="12" fill="#d9822b"/>
+    <text x="440" y="92" class="code">🙋 4xx</text>
+    <text x="440" y="114" class="name">Error del cliente</text>
+    <text x="394" y="150" class="c">400 Bad Request</text><text x="394" y="178" class="c">401 Unauthorized</text><text x="394" y="206" class="c">403 Forbidden</text><text x="394" y="234" class="c">404 Not Found</text><text x="394" y="262" class="c">409 Conflict</text><text x="394" y="290" class="c">422 Unprocessable</text><text x="394" y="318" class="c">429 Too Many</text>
+  </g><g class="fam" style="animation-delay:1.5999999999999999s">
+    <rect x="506" y="64" width="112" height="300" rx="12" fill="#1d2433" stroke="#d73a49" stroke-width="2"/>
+    <rect x="506" y="64" width="112" height="62" rx="12" fill="#d73a49"/>
+    <text x="562" y="92" class="code">💥 5xx</text>
+    <text x="562" y="114" class="name">Error del servidor</text>
+    <text x="516" y="150" class="c">500 Internal</text><text x="516" y="178" class="c">502 Bad Gateway</text><text x="516" y="206" class="c">503 Unavailable</text><text x="516" y="234" class="c">504 Timeout</text>
+  </g>
+  <text x="320" y="392" fill="#98a1b3" font-size="12.5" text-anchor="middle">4xx = "corrige tu petición" · 5xx = "es culpa nuestra, intenta más tarde"</text>
+</svg>

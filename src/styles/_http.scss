@@ -1,0 +1,171 @@
+/* ==========================================================
+   HTTP exchange widget
+   ========================================================== */
+
+.http-tag {
+  background: color-mix(in srgb, #3fb950 22%, transparent);
+  color: #3fb950;
+}
+
+.http-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 14px;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px 5px 6px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--text);
+    cursor: pointer;
+
+    &.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 650;
+    }
+  }
+}
+
+/* Method and status badges */
+.http-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  font-weight: 800;
+  color: #fff;
+  background: #56606f;
+
+  &.m-get { background: #2f7de1; }
+  &.m-post { background: #1a9d5b; }
+  &.m-put { background: #d9822b; }
+  &.m-patch { background: #8957e5; }
+  &.m-delete { background: #d73a49; }
+  &.m-head, &.m-options { background: #56606f; }
+  &.s-1xx { background: #56606f; }
+  &.s-2xx { background: #1a9d5b; }
+  &.s-3xx { background: #2f7de1; }
+  &.s-4xx { background: #d9822b; }
+  &.s-5xx { background: #d73a49; }
+}
+
+/* The wire between client and server */
+.http-stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.http-node {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 70px;
+  font-size: 1.6rem;
+
+  span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+}
+.http-wire {
+  position: relative;
+  height: 34px;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(90deg, var(--border) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;
+}
+.http-envelope {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  transition: left 0.9s cubic-bezier(0.5, 0, 0.3, 1);
+  padding: 3px 6px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+
+  .http-stage.at-server & {
+    left: calc(100% - 56px);
+  }
+}
+
+/* Raw messages */
+.http-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+.http-panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  opacity: 0.6;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+
+  &.active {
+    border-color: var(--accent);
+    opacity: 1;
+  }
+}
+.http-panel-title {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.http-raw {
+  padding: 8px 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.http-line {
+  padding: 0 12px;
+  white-space: nowrap;
+  border-left: 3px solid transparent;
+
+  > span {
+    white-space: pre;
+  }
+  transition: background 0.25s ease, opacity 0.25s ease;
+
+  &.hl {
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  &.dim {
+    opacity: 0.85;
+  }
+}
+.http-hname {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .http-envelope {
+    transition: none;
+  }
+}

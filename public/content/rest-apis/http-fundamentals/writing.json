@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "hf-f1",
+      "wrong": "GET only read; it never changes anything.",
+      "correct": [
+        "GET only reads; it never changes anything.",
+        "GET only reads, it never changes anything."
+      ],
+      "explanation": "'GET' is the subject (third person singular): reads.",
+      "explanationEs": "'GET' es el sujeto (tercera persona del singular): reads.",
+      "sub": 0
+    },
+    {
+      "id": "hf-f2",
+      "wrong": "PUT replace the whole resource.",
+      "correct": [
+        "PUT replaces the whole resource."
+      ],
+      "explanation": "Third person singular: replaces.",
+      "explanationEs": "Tercera persona del singular: replaces.",
+      "sub": 0
+    },
+    {
+      "id": "hf-f3",
+      "wrong": "It should return 201 Created with a header Location.",
+      "correct": [
+        "It should return 201 Created with a Location header."
+      ],
+      "explanation": "In English the name goes first: a Location header.",
+      "explanationEs": "En inglés el nombre va primero: a Location header.",
+      "sub": 1
+    },
+    {
+      "id": "hf-f4",
+      "wrong": "A 5xx mean the problem is on our side.",
+      "correct": [
+        "A 5xx means the problem is on our side."
+      ],
+      "explanation": "'A 5xx' is singular: means.",
+      "explanationEs": "'A 5xx' es singular: means.",
+      "sub": 1
+    },
+    {
+      "id": "hf-f5",
+      "wrong": "Let's add an idempotency key, so the retries don't create duplicateds.",
+      "correct": [
+        "Let's add an idempotency key, so the retries don't create duplicates.",
+        "Let's add an idempotency key, so retries don't create duplicates."
+      ],
+      "explanation": "The plural noun is 'duplicates'.",
+      "explanationEs": "El sustantivo plural es 'duplicates'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "hf-g1",
+      "title": "Review an endpoint design",
+      "titleEs": "Revisa el diseño de un endpoint",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "In a review you see: POST /api/getOrder?id=42 returns 200 with {\"error\": \"not found\"} when the order doesn't exist, and POST /api/deleteOrder returns 200 with an empty body. Write a polite review comment with the correct HTTP usage.",
+      "situationEs": "En un review ves: POST /api/getOrder?id=42 devuelve 200 con {\"error\": \"not found\"} cuando el pedido no existe, y POST /api/deleteOrder devuelve 200 con cuerpo vacío. Escribe un comentario de review amable con el uso correcto de HTTP.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Suggest GET for reading",
+          "labelEs": "Sugiere GET para leer",
+          "keywords": [
+            "get /api/orders",
+            "use get",
+            "get"
+          ]
+        },
+        {
+          "label": "Suggest 404 for not found",
+          "labelEs": "Sugiere 404 para no encontrado",
+          "keywords": [
+            "404"
+          ]
+        },
+        {
+          "label": "Suggest DELETE",
+          "labelEs": "Sugiere DELETE",
+          "keywords": [
+            "delete"
+          ]
+        },
+        {
+          "label": "Suggest 204",
+          "labelEs": "Sugiere 204",
+          "keywords": [
+            "204"
+          ]
+        },
+        {
+          "label": "Be polite",
+          "labelEs": "Sé amable",
+          "keywords": [
+            "could we",
+            "suggest",
+            "what do you think",
+            "nice"
+          ]
+        }
+      ],
+      "model": "Nice work on the endpoints! A few suggestions to follow HTTP conventions.\n\nTo read an order, could we use GET /api/orders/42 instead of a POST with the ID in the query? When the order doesn't exist, the API should return 404 Not Found, not a 200 with an error in the body, so clients can rely on the status code.\n\nFor the deletion, I suggest DELETE /api/orders/42 returning 204 No Content. DELETE is idempotent, so the mobile app can retry it safely. What do you think?"
+    }
+  ]
+}

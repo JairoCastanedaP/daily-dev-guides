@@ -17,7 +17,7 @@ hljs.registerLanguage('xml', xml);
 hljs.registerLanguage('bash', bash);
 hljs.registerLanguage('plaintext', plaintext);
 
-const WIDGET_TYPES: WidgetType[] = ['flow', 'flashcards', 'phrases', 'uml'];
+const WIDGET_TYPES: WidgetType[] = ['flow', 'flashcards', 'phrases', 'uml', 'http'];
 
 @Injectable({ providedIn: 'root' })
 export class MarkdownService {

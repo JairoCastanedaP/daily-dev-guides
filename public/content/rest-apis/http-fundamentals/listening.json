@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "hf-l1",
+      "textId": "http-fundamentals-m1",
+      "questions": [
+        {
+          "q": "Which method creates the order?",
+          "options": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What should the API return?",
+          "options": [
+            "200 OK",
+            "201 Created with a Location header",
+            "204 No Content",
+            "302 Found"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "hf-l2",
+      "textId": "http-fundamentals-m2",
+      "questions": [
+        {
+          "q": "Why are retries dangerous with POST?",
+          "options": [
+            "It's slow",
+            "It isn't idempotent",
+            "It has no body",
+            "It needs a token"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happened last week?",
+          "options": [
+            "The app crashed",
+            "A customer was charged twice",
+            "The API was down",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "hf-l3",
+      "textId": "http-fundamentals-h1",
+      "questions": [
+        {
+          "q": "Why must every request carry the token?",
+          "options": [
+            "Because HTTP is stateless",
+            "Because of cookies",
+            "Because GET has no body",
+            "For speed"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Which methods are idempotent according to the speaker?",
+          "options": [
+            "GET and POST",
+            "PUT and DELETE",
+            "Only POST",
+            "None"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do five hundreds mean?",
+          "options": [
+            "Success",
+            "Redirection",
+            "The server failed",
+            "The client made a mistake"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ]
+}

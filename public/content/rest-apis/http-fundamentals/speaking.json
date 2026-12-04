@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "http-fundamentals-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "When the app creates an order, it sends a POST to the orders collection with a JSON body. If everything goes well, the API should return 201 Created, with a Location header that points to the new order, not just a 200.",
+      "es": "Cuando la app crea un pedido, envía un POST a la colección de pedidos con un cuerpo JSON. Si todo sale bien, la API debería devolver 201 Created, con un encabezado Location que apunte al pedido nuevo, no solo un 200.",
+      "audio": "audio/when-the-app-creates-an-order-it-sends-a-post-to-t-b75bd1.mp3"
+    },
+    {
+      "id": "http-fundamentals-m2",
+      "sub": [
+        0,
+        2
+      ],
+      "en": "Our mobile app retries failed requests, and that's dangerous with POST, because it isn't idempotent. Last week a customer was charged twice. Let's add an idempotency key header, so the server can detect the duplicate.",
+      "es": "Nuestra app móvil reintenta las peticiones fallidas, y eso es peligroso con POST, porque no es idempotente. La semana pasada a un cliente le cobraron dos veces. Agreguemos un encabezado de llave de idempotencia, para que el servidor pueda detectar el duplicado.",
+      "audio": "audio/our-mobile-app-retries-failed-requests-and-that-s-3f9005.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "http-fundamentals-h1",
+      "title": "Explaining HTTP in an interview",
+      "titleEs": "Explicar HTTP en una entrevista",
+      "en": "HTTP is a request and response protocol. The client sends a request with a method, a path, some headers and, optionally, a body. The server answers with a status code, headers and, usually, a body. It's stateless, so every request must carry everything the server needs, like the authentication token.\n\nThe methods have different guarantees. GET is safe, because it only reads. PUT and DELETE are idempotent: doing them twice has the same effect as doing them once. POST is neither safe nor idempotent, so for payments we add an idempotency key to make retries safe.\n\nFinally, the status codes tell the client what happened. Two hundreds mean success, four hundreds mean the client made a mistake, and five hundreds mean the server failed. Using the right code, like 201 for a creation or 409 for a conflict, makes the API much easier to use.",
+      "es": "HTTP es un protocolo de petición y respuesta. El cliente envía una petición con un método, una ruta, algunos encabezados y, opcionalmente, un cuerpo. El servidor responde con un código de estado, encabezados y, normalmente, un cuerpo. No tiene estado, así que cada petición debe llevar todo lo que el servidor necesita, como el token de autenticación.\n\nLos métodos tienen garantías distintas. GET es seguro, porque solo lee. PUT y DELETE son idempotentes: hacerlos dos veces tiene el mismo efecto que hacerlos una vez. POST no es seguro ni idempotente, así que para los pagos agregamos una llave de idempotencia para que los reintentos sean seguros.\n\nPor último, los códigos de estado le dicen al cliente qué pasó. Los doscientos significan éxito, los cuatrocientos significan que el cliente cometió un error, y los quinientos significan que el servidor falló. Usar el código correcto, como 201 para una creación o 409 para un conflicto, hace la API mucho más fácil de usar.",
+      "audio": "audio/http-is-a-request-and-response-protocol-the-client-cbcd81.mp3"
+    }
+  ]
+}

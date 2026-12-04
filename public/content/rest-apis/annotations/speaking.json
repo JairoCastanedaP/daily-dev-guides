@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "annotations-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "The create endpoint receives the order as a JSON body, and Jackson binds it to a record. The tenant comes from a custom header. At the end, we return a response entity with 201 Created and a Location header.",
+      "es": "El endpoint de creación recibe el pedido como un cuerpo JSON, y Jackson lo vincula a un record. El tenant viene de un encabezado personalizado. Al final, devolvemos un response entity con 201 Created y un encabezado Location.",
+      "audio": "audio/the-create-endpoint-receives-the-order-as-a-json-b-e06e46.mp3"
+    },
+    {
+      "id": "annotations-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "The controller is returning the JPA entity directly, and the response includes the internal fields and a lazy collection. Let's map it to a DTO, so the API contract doesn't depend on the database model.",
+      "es": "El controlador está devolviendo la entidad JPA directamente, y la respuesta incluye los campos internos y una colección perezosa. Mapeémosla a un DTO, para que el contrato de la API no dependa del modelo de la base de datos.",
+      "audio": "audio/the-controller-is-returning-the-jpa-entity-directl-551a1c.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "annotations-h1",
+      "title": "What happens inside Spring MVC",
+      "titleEs": "Qué pasa dentro de Spring MVC",
+      "en": "When a request arrives, it doesn't go directly to our controller. First, it reaches the DispatcherServlet, which is the single entry point of Spring MVC. The DispatcherServlet asks the handler mappings which method matches the HTTP method and the path. If nothing matches, the client gets a 404.\n\nThen Spring prepares the arguments. The path variables come from the URL, the request params come from the query string, and the request body is converted from JSON by Jackson. Our method receives typed objects, so we never parse strings by hand.\n\nFinally, whatever we return is written back by the same message converters. If we return a DTO, it becomes JSON with a 200. If we need another status or extra headers, we return a response entity. Knowing this flow makes errors like 415 or 405 much easier to understand.",
+      "es": "Cuando llega una petición, no va directamente a nuestro controlador. Primero llega al DispatcherServlet, que es el único punto de entrada de Spring MVC. El DispatcherServlet les pregunta a los handler mappings qué método coincide con el método HTTP y la ruta. Si nada coincide, el cliente recibe un 404.\n\nLuego Spring prepara los argumentos. Las path variables vienen de la URL, los request params vienen del query string, y el cuerpo de la petición lo convierte Jackson desde JSON. Nuestro método recibe objetos tipados, así que nunca parseamos texto a mano.\n\nPor último, lo que devolvemos lo escriben los mismos message converters. Si devolvemos un DTO, se convierte en JSON con un 200. Si necesitamos otro estado o encabezados extra, devolvemos un response entity. Conocer este flujo hace mucho más fácil entender errores como 415 o 405.",
+      "audio": "audio/when-a-request-arrives-it-doesn-t-go-directly-to-o-a8c9c0.mp3"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "title": "Inside Spring MVC: from HTTP to your method and back",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "sub": "POST /api/orders + JSON"
+    },
+    {
+      "id": "dispatcher",
+      "label": "DispatcherServlet",
+      "sub": "front controller"
+    },
+    {
+      "id": "mapping",
+      "label": "HandlerMapping",
+      "sub": "which method? (@PostMapping)"
+    },
+    {
+      "id": "resolvers",
+      "label": "Argument resolvers",
+      "sub": "@PathVariable · @RequestBody → Jackson"
+    },
+    {
+      "id": "controller",
+      "label": "OrderController.create()",
+      "sub": "your code"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "dispatcher",
+      "label": "POST /api/orders",
+      "text": "Every request enters through ONE servlet: the DispatcherServlet (the Front Controller pattern)."
+    },
+    {
+      "from": "dispatcher",
+      "to": "mapping",
+      "label": "who handles it?",
+      "text": "HandlerMapping looks at the method + path and finds the matching @PostMapping. No match → 404; wrong method → 405."
+    },
+    {
+      "from": "dispatcher",
+      "to": "resolvers",
+      "label": "prepare the arguments",
+      "text": "For each parameter, a resolver fills the value: path variables, query params, headers… and @RequestBody uses Jackson (an HttpMessageConverter) to read the JSON."
+    },
+    {
+      "from": "resolvers",
+      "to": "controller",
+      "label": "create(request)",
+      "text": "Your method is called with typed, ready-to-use objects. It calls the service and returns a DTO or a ResponseEntity."
+    },
+    {
+      "from": "controller",
+      "to": "dispatcher",
+      "label": "ResponseEntity<OrderDto>",
+      "text": "The return value goes back to the DispatcherServlet…"
+    },
+    {
+      "from": "dispatcher",
+      "to": "client",
+      "label": "201 Created + JSON",
+      "text": "…and Jackson writes the DTO as JSON with the right status and headers. Exceptions on the way go to @ExceptionHandler (next block)."
+    }
+  ]
+}

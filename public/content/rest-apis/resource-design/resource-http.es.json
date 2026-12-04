@@ -1,0 +1,161 @@
+{
+  "title": "Diseñar las URLs de una API de pedidos",
+  "client": "App web",
+  "server": "Shop API",
+  "exchanges": [
+    {
+      "label": "Filtrar + paginar",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/orders?status=PAID&sort=-createdAt&page=0&size=2",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"content\": [\n    { \"id\": 98, \"status\": \"PAID\", \"total\": 99000 },\n    { \"id\": 97, \"status\": \"PAID\", \"total\": 15000 }\n  ],\n  \"page\": { \"number\": 0, \"size\": 2, \"totalElements\": 31, \"totalPages\": 16 }\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "La ruta nombra la COLECCIÓN (orders, sustantivo plural). El query string FILTRA (status=PAID), ORDENA (-createdAt = más recientes primero) y PAGINA (page, size)."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "La respuesta envuelve los ítems en 'content' y agrega los metadatos de la página, así el cliente puede dibujar '1 de 16'."
+        }
+      ]
+    },
+    {
+      "label": "Paginación por cursor",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/orders?limit=2&after=eyJpZCI6OTd9",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"data\": [\n    { \"id\": 96 }, { \"id\": 95 }\n  ],\n  \"nextCursor\": \"eyJpZCI6OTV9\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "En lugar de un número de página, el cliente envía un CURSOR opaco: 'dame los 2 ítems después de este'."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "El servidor devuelve el siguiente cursor. Es estable aunque lleguen pedidos nuevos, y rápido en tablas enormes (sin OFFSET 100000)."
+        }
+      ]
+    },
+    {
+      "label": "Sub-recurso",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/customers/7/orders",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "[ { \"id\": 43 }, { \"id\": 12 } ]"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "El anidamiento expresa pertenencia: 'los pedidos del cliente 7'. Mantenlo en UN nivel; para el pedido en sí, usa /orders/43."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "Un cliente existente sin pedidos devuelve 200 y una lista vacía, NO 404. 404 es solo para un cliente que no existe."
+        }
+      ]
+    },
+    {
+      "label": "Una acción",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/orders/43/cancellation",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"reason\": \"Customer request\" }"
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "headers": {
+          "Location": "/api/v1/orders/43/cancellation"
+        },
+        "body": "{ \"orderId\": 43, \"refund\": \"PENDING\" }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "No todo es CRUD. En lugar de POST /cancelOrder (un verbo), modela la acción como un SUSTANTIVO: una cancelación del pedido 43."
+        },
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "header:Location"
+          ],
+          "text": "La cancelación es un recurso en sí: se puede leer después (GET …/cancellation) para ver el estado del reembolso."
+        }
+      ]
+    },
+    {
+      "label": "Versionado",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/43",
+        "headers": {
+          "Accept": "application/vnd.shop.v2+json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/vnd.shop.v2+json"
+        },
+        "body": "{ \"id\": 43, \"amount\": { \"value\": 150000, \"currency\": \"COP\" } }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "header:Accept",
+          "text": "Otra forma de versionar: en el media type en lugar de la URL. URLs más limpias, pero más difícil de probar en un navegador. /v1/ en la ruta es la opción más común."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "v2 cambió 'total' por un objeto con la moneda: un cambio INCOMPATIBLE, así que necesita una versión nueva mientras v1 sigue funcionando."
+        }
+      ]
+    }
+  ]
+}

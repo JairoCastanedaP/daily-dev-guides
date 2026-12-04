@@ -1,0 +1,125 @@
+{
+  "title": "Validation",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does @Valid on a @RequestBody parameter do?",
+      "options": [
+        "Runs Bean Validation on the object before the controller method executes",
+        "Checks the database",
+        "Encrypts the body",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "If a constraint fails, the method isn't called and a MethodArgumentNotValidException is thrown."
+    },
+    {
+      "id": 2,
+      "question": "Which status code is returned by default for a request body that fails validation?",
+      "options": [
+        "400 Bad Request",
+        "500 Internal Server Error",
+        "404 Not Found",
+        "200 OK"
+      ],
+      "answer": 0,
+      "explanation": "The client sent invalid data: it's the client's fault, so 4xx."
+    },
+    {
+      "id": 3,
+      "question": "What is the difference between @NotNull, @NotEmpty and @NotBlank?",
+      "options": [
+        "@NotNull: not null; @NotEmpty: not null and size > 0; @NotBlank: a String with at least one non-whitespace character",
+        "They are identical",
+        "@NotBlank is for numbers",
+        "@NotEmpty only works with maps"
+      ],
+      "answer": 0,
+      "explanation": "\"   \" passes @NotEmpty but fails @NotBlank. Use @NotBlank for names and texts."
+    },
+    {
+      "id": 4,
+      "question": "How do you validate the objects inside a list, e.g. each order item?",
+      "options": [
+        "Put @Valid on the list field (List<@Valid ItemRequest> items)",
+        "It's automatic",
+        "With a for loop in the controller",
+        "It's impossible"
+      ],
+      "answer": 0,
+      "explanation": "Validation cascades only where you ask for it with @Valid."
+    },
+    {
+      "id": 5,
+      "question": "How do you validate @RequestParam or @PathVariable values?",
+      "options": [
+        "Add constraints like @Min/@Max on the parameter (with method validation, e.g. @Validated on the class)",
+        "With @Valid on the class only",
+        "You can't",
+        "With @RequestBody"
+      ],
+      "answer": 0,
+      "explanation": "E.g. @RequestParam @Max(100) int size. Since Spring 6.1, built-in method validation reports them as 400."
+    },
+    {
+      "id": 6,
+      "question": "Which belongs in Bean Validation annotations, and which in the service?",
+      "options": [
+        "Format rules (required, length, email, ranges) in annotations; rules that need data (stock, duplicates, credit) in the service",
+        "Everything in annotations",
+        "Everything in the controller",
+        "Everything in the database"
+      ],
+      "answer": 0,
+      "explanation": "Annotations check the SHAPE of the request; the domain checks whether it makes sense NOW."
+    },
+    {
+      "id": 7,
+      "question": "A valid order asks for 500 units but only 12 are in stock. Which status fits best?",
+      "options": [
+        "409 Conflict (or 422 Unprocessable Content)",
+        "400 Bad Request",
+        "500 Internal Server Error",
+        "201 Created"
+      ],
+      "answer": 0,
+      "explanation": "The request is well-formed; it conflicts with the current state of the system."
+    },
+    {
+      "id": 8,
+      "question": "How do you create a custom constraint like @ValidSku?",
+      "options": [
+        "An annotation with @Constraint(validatedBy = SkuValidator.class) plus a class implementing ConstraintValidator",
+        "Extend @NotNull",
+        "With a regex in application.yml",
+        "It's not possible"
+      ],
+      "answer": 0,
+      "explanation": "The validator's isValid() method contains the rule; the annotation carries the message."
+    },
+    {
+      "id": 9,
+      "question": "How do you validate that 'to' is after 'from' in the same request?",
+      "options": [
+        "A class-level (cross-field) constraint on the record",
+        "@Future on both fields",
+        "@NotNull",
+        "You can't"
+      ],
+      "answer": 0,
+      "explanation": "A field-level annotation only sees one value; a class-level validator sees the whole object."
+    },
+    {
+      "id": 10,
+      "question": "What are validation groups used for?",
+      "options": [
+        "Applying different constraints in different situations, e.g. id required on update but not on create",
+        "Grouping errors in the response",
+        "Running validation in parallel",
+        "Sorting the errors"
+      ],
+      "answer": 0,
+      "explanation": "Use @Validated(OnUpdate.class). Often, two separate request records are simpler."
+    }
+  ]
+}

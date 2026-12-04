@@ -1,0 +1,80 @@
+{
+  "title": "From code to documentation, clients and tests",
+  "nodeWidth": 150,
+  "nodes": [
+    {
+      "id": "code",
+      "label": "Your controllers",
+      "sub": "@GetMapping · records · @Valid",
+      "x": 300,
+      "y": 40
+    },
+    {
+      "id": "springdoc",
+      "label": "springdoc",
+      "sub": "scans at startup",
+      "x": 300,
+      "y": 140
+    },
+    {
+      "id": "spec",
+      "label": "openapi.json",
+      "sub": "/v3/api-docs",
+      "x": 300,
+      "y": 240
+    },
+    {
+      "id": "ui",
+      "label": "Swagger UI",
+      "sub": "humans read & try",
+      "x": 110,
+      "y": 350
+    },
+    {
+      "id": "gen",
+      "label": "openapi-generator",
+      "sub": "TS / Java clients",
+      "x": 300,
+      "y": 350
+    },
+    {
+      "id": "ci",
+      "label": "CI contract check",
+      "sub": "breaking changes?",
+      "x": 490,
+      "y": 350
+    }
+  ],
+  "steps": [
+    {
+      "from": "code",
+      "to": "springdoc",
+      "label": "reflection",
+      "text": "springdoc reads the mappings, parameters, records (field names and types), Bean Validation annotations and @Operation/@Schema docs."
+    },
+    {
+      "from": "springdoc",
+      "to": "spec",
+      "label": "builds the model",
+      "text": "It produces an OpenAPI 3 document: the CONTRACT of your API, in JSON or YAML."
+    },
+    {
+      "from": "spec",
+      "to": "ui",
+      "label": "/swagger-ui.html",
+      "text": "Swagger UI renders it as an interactive page: every endpoint, model and response, with a 'Try it out' button."
+    },
+    {
+      "from": "spec",
+      "to": "gen",
+      "label": "generate",
+      "text": "The front end generates a typed TypeScript client from the same file: no hand-written DTOs, no typos in URLs."
+    },
+    {
+      "from": "spec",
+      "to": "ci",
+      "label": "diff",
+      "text": "In CI, comparing today's spec with the published one detects breaking changes before they reach clients."
+    }
+  ]
+}

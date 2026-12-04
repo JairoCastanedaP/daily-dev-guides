@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "client",
+      "back": "The side that sends the request",
+      "example": "Our service is the client of the rates API."
+    },
+    {
+      "front": "timeout",
+      "back": "The maximum time to wait for an answer",
+      "example": "Set a two-second timeout."
+    },
+    {
+      "front": "to retry",
+      "back": "To send the same request again after a failure",
+      "example": "Retry only idempotent calls."
+    },
+    {
+      "front": "backoff",
+      "back": "Waiting a little longer between each retry",
+      "example": "Use exponential backoff."
+    },
+    {
+      "front": "circuit breaker",
+      "back": "A guard that stops calling a failing service for a while",
+      "example": "The circuit breaker opened after many errors."
+    },
+    {
+      "front": "fallback",
+      "back": "The alternative answer when the real one is not available",
+      "example": "The fallback returns the cached rate."
+    },
+    {
+      "front": "interceptor",
+      "back": "Code that runs around every outgoing request",
+      "example": "The interceptor adds the API key."
+    },
+    {
+      "front": "declarative",
+      "back": "Describing what you want, not how to do it",
+      "example": "Feign clients are declarative."
+    }
+  ]
+}

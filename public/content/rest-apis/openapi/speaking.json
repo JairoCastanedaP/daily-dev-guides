@@ -1,0 +1,31 @@
+{
+  "medium": [
+    {
+      "id": "openapi-m1",
+      "sub": 0,
+      "en": "We don't write the API documentation by hand anymore. springdoc scans our controllers at startup and generates the OpenAPI spec. Anyone on the team can open Swagger UI, read every endpoint and try it out with a real request.",
+      "es": "Ya no escribimos la documentación de la API a mano. springdoc escanea nuestros controladores al arrancar y genera la spec OpenAPI. Cualquiera del equipo puede abrir Swagger UI, leer cada endpoint y probarlo con una petición real.",
+      "audio": "audio/we-don-t-write-the-api-documentation-by-hand-anymo-f5d364.mp3"
+    },
+    {
+      "id": "openapi-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "The front end team generates their TypeScript client from our spec, so a breaking change on our side breaks their build. Let's add a step to the pipeline that compares the new spec with the published one and fails if something incompatible changed.",
+      "es": "El equipo de front end genera su cliente TypeScript a partir de nuestra spec, así que un cambio incompatible de nuestro lado rompe su build. Agreguemos un paso al pipeline que compare la spec nueva con la publicada y falle si cambió algo incompatible.",
+      "audio": "audio/the-front-end-team-generates-their-typescript-clie-1576f8.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "openapi-h1",
+      "title": "Why we use OpenAPI",
+      "titleEs": "Por qué usamos OpenAPI",
+      "en": "A year ago our API documentation was a wiki page that nobody updated. New developers called endpoints that no longer existed, and the front end team discovered our changes in production.\n\nNow the documentation comes from the code. We added springdoc, and it generates an OpenAPI spec every time the application starts. We complete it with a few annotations: a summary for each operation, examples, and the error responses. Swagger UI shows everything, and you can try any endpoint with your own token.\n\nThe biggest win was for the front end. They generate a typed client from our spec, so if we rename a field, their build fails immediately instead of breaking in production. For our public API we go one step further: we write the contract first, review it with the partners, and only then implement it.",
+      "es": "Hace un año nuestra documentación de la API era una página de wiki que nadie actualizaba. Los desarrolladores nuevos llamaban endpoints que ya no existían, y el equipo de front end descubría nuestros cambios en producción.\n\nAhora la documentación viene del código. Agregamos springdoc, y genera una spec OpenAPI cada vez que arranca la aplicación. La completamos con unas pocas anotaciones: un resumen para cada operación, ejemplos y las respuestas de error. Swagger UI lo muestra todo, y puedes probar cualquier endpoint con tu propio token.\n\nLa mayor ganancia fue para el front end. Generan un cliente tipado a partir de nuestra spec, así que si renombramos un campo, su build falla de inmediato en lugar de romperse en producción. Para nuestra API pública vamos un paso más allá: escribimos primero el contrato, lo revisamos con los socios, y solo después lo implementamos.",
+      "audio": "audio/a-year-ago-our-api-documentation-was-a-wiki-page-t-50bb06.mp3"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "title": "Our service as a CLIENT of another API",
+  "client": "Orders API (RestClient)",
+  "server": "Exchange-rate provider",
+  "exchanges": [
+    {
+      "label": "Happy path",
+      "request": {
+        "method": "GET",
+        "url": "/v1/rates?from=USD&to=COP",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer sk_live_…",
+          "traceparent": "00-4bf92f35…-01"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"from\": \"USD\", \"to\": \"COP\", \"rate\": 3950.25 }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "RestClient builds the request from a base URL configured ONCE (rates.base-url) plus the path and query parameters."
+        },
+        {
+          "side": "request",
+          "target": [
+            "header:Authorization",
+            "header:traceparent"
+          ],
+          "text": "An interceptor adds the API key and the trace header to EVERY call, so the business code never deals with them."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "body(RateResponse.class): Jackson maps the JSON into a record. Map only the fields you need."
+        }
+      ]
+    },
+    {
+      "label": "Rate limited",
+      "request": {
+        "method": "GET",
+        "url": "/v1/rates?from=EUR&to=COP",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 429,
+        "statusText": "Too Many Requests",
+        "headers": {
+          "Retry-After": "2",
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{ \"title\": \"Rate limit exceeded\", \"status\": 429 }"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "header:Retry-After"
+          ],
+          "text": "The provider says 'too many requests, try again in 2 seconds'. A GET is idempotent, so retrying after waiting is safe."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Map these cases explicitly (onStatus) instead of letting a generic exception bubble up as a 500 of YOUR API."
+        }
+      ]
+    },
+    {
+      "label": "Not found",
+      "request": {
+        "method": "GET",
+        "url": "/v1/rates?from=USD&to=XYZ",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 404,
+        "statusText": "Not Found",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{ \"title\": \"Unknown currency\", \"detail\": \"XYZ is not supported\" }"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "body"
+          ],
+          "text": "A 404 from the provider is NOT a bug in our system: translate it into a domain result (Optional.empty or UnsupportedCurrencyException → 422 for our client)."
+        }
+      ]
+    }
+  ]
+}

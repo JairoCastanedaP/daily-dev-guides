@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "constraint",
+      "back": "Una regla que un valor debe cumplir, p. ej. @NotBlank",
+      "example": "The email field has two constraints."
+    },
+    {
+      "front": "to validate",
+      "back": "Comprobar que los datos cumplen las reglas",
+      "example": "We validate the request before saving."
+    },
+    {
+      "front": "field error",
+      "back": "Un error de validación asociado a un campo",
+      "example": "Show each field error next to its input."
+    },
+    {
+      "front": "required",
+      "back": "Debe estar presente; no puede faltar",
+      "example": "The customer ID is required."
+    },
+    {
+      "front": "well-formed",
+      "back": "Escrito con la sintaxis correcta",
+      "example": "The JSON is well-formed but invalid."
+    },
+    {
+      "front": "cross-field",
+      "back": "Que involucra dos o más campos a la vez",
+      "example": "\"to after from\" is a cross-field rule."
+    },
+    {
+      "front": "business rule",
+      "back": "Una regla del dominio que puede necesitar datos para comprobarse",
+      "example": "Stock availability is a business rule."
+    },
+    {
+      "front": "to reject",
+      "back": "Rechazar una petición porque no es aceptable",
+      "example": "The API rejects negative quantities."
+    }
+  ]
+}

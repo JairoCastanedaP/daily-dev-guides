@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "specification",
+      "back": "A precise document that describes how something works",
+      "example": "The OpenAPI specification describes every endpoint."
+    },
+    {
+      "front": "contract",
+      "back": "The agreement about requests and responses between API and clients",
+      "example": "Don't break the contract."
+    },
+    {
+      "front": "schema",
+      "back": "The structure and types of a JSON object",
+      "example": "The Order schema has five fields."
+    },
+    {
+      "front": "code-first",
+      "back": "Write the code and generate the documentation from it",
+      "example": "We use a code-first approach with springdoc."
+    },
+    {
+      "front": "contract-first",
+      "back": "Agree on the specification first, then write the code",
+      "example": "The public API is contract-first."
+    },
+    {
+      "front": "to generate",
+      "back": "To produce code or files automatically",
+      "example": "We generate the TypeScript client."
+    },
+    {
+      "front": "living documentation",
+      "back": "Docs produced from the code, so they stay up to date",
+      "example": "Swagger UI is living documentation."
+    },
+    {
+      "front": "to expose",
+      "back": "To make something available to others",
+      "example": "Don't expose Swagger UI in production."
+    }
+  ]
+}

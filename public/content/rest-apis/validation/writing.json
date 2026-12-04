@@ -1,0 +1,116 @@
+{
+  "fix": [
+    {
+      "id": "va-f1",
+      "wrong": "The email is required and must to be well-formed.",
+      "correct": [
+        "The email is required and must be well-formed."
+      ],
+      "explanation": "After 'must', use the verb without 'to'.",
+      "explanationEs": "Después de 'must' el verbo va sin 'to'.",
+      "sub": 0
+    },
+    {
+      "id": "va-f2",
+      "wrong": "The quantity must be more big than zero.",
+      "correct": [
+        "The quantity must be bigger than zero.",
+        "The quantity must be greater than zero."
+      ],
+      "explanation": "Short adjectives take -er: bigger / greater.",
+      "explanationEs": "Los adjetivos cortos llevan -er: bigger / greater.",
+      "sub": 0
+    },
+    {
+      "id": "va-f3",
+      "wrong": "The controller never run if the request is invalid.",
+      "correct": [
+        "The controller never runs if the request is invalid."
+      ],
+      "explanation": "'The controller' is singular: runs.",
+      "explanationEs": "'The controller' es singular: runs.",
+      "sub": 1
+    },
+    {
+      "id": "va-f4",
+      "wrong": "Invalid data should return 400 with all the errors of fields.",
+      "correct": [
+        "Invalid data should return 400 with all the field errors."
+      ],
+      "explanation": "Use the noun as an adjective: field errors.",
+      "explanationEs": "Usa el sustantivo como adjetivo: field errors.",
+      "sub": 1
+    },
+    {
+      "id": "va-f5",
+      "wrong": "The end date must be after of the start date.",
+      "correct": [
+        "The end date must be after the start date."
+      ],
+      "explanation": "'After' is a preposition by itself; no 'of'.",
+      "explanationEs": "'After' es una preposición por sí sola; sin 'of'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "va-g1",
+      "title": "Define the validation of a sign-up",
+      "titleEs": "Define la validación de un registro",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "You're designing POST /api/customers (sign-up) with name, email, password, birthDate and acceptsTerms. The email must be unique. Write a short note for the team explaining which rules go in annotations and which in the service, and what the client receives in each case.",
+      "situationEs": "Estás diseñando POST /api/customers (registro) con name, email, password, birthDate y acceptsTerms. El email debe ser único. Escribe una nota corta para el equipo explicando qué reglas van en anotaciones y cuáles en el servicio, y qué recibe el cliente en cada caso.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "List annotation rules",
+          "labelEs": "Enumera reglas con anotaciones",
+          "keywords": [
+            "@notblank",
+            "@email",
+            "@size",
+            "@past",
+            "@asserttrue"
+          ]
+        },
+        {
+          "label": "Mention @Valid",
+          "labelEs": "Menciona @Valid",
+          "keywords": [
+            "@valid"
+          ]
+        },
+        {
+          "label": "Unique email in the service",
+          "labelEs": "Email único en el servicio",
+          "keywords": [
+            "unique",
+            "already",
+            "service",
+            "database"
+          ]
+        },
+        {
+          "label": "Explain 400",
+          "labelEs": "Explica el 400",
+          "keywords": [
+            "400"
+          ]
+        },
+        {
+          "label": "Explain 409",
+          "labelEs": "Explica el 409",
+          "keywords": [
+            "409",
+            "conflict"
+          ]
+        }
+      ],
+      "model": "The format rules go in the request record with Bean Validation: name is @NotBlank, email is @NotBlank and @Email, the password has @Size(min = 12), birthDate is @Past, and acceptsTerms is @AssertTrue. With @Valid, Spring checks them before the controller runs, and the client gets a 400 with every field error.\n\nThe unique email can't be an annotation, because it needs the database. The service checks it and throws an EmailAlreadyUsedException, which we map to a 409 Conflict, so the front end can show a specific message."
+    }
+  ]
+}

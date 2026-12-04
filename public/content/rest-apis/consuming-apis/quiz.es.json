@@ -1,0 +1,125 @@
+{
+  "title": "Consumir APIs",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué cliente HTTP se recomienda para código síncrono nuevo en Spring Boot 3.2+?",
+      "options": [
+        "RestClient",
+        "RestTemplate",
+        "HttpURLConnection",
+        "Apache HttpClient directamente"
+      ],
+      "answer": 0,
+      "explanation": "RestClient tiene una API fluida moderna; RestTemplate está en modo mantenimiento."
+    },
+    {
+      "id": 2,
+      "question": "¿Cuándo tiene sentido WebClient?",
+      "options": [
+        "En aplicaciones reactivas (WebFlux) o cuando necesitas llamadas no bloqueantes o en streaming",
+        "Siempre, reemplaza a RestClient",
+        "Solo para SOAP",
+        "Nunca"
+      ],
+      "answer": 0,
+      "explanation": "En una app Spring MVC clásica (o con hilos virtuales), RestClient es más simple."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué es una interfaz HTTP con @HttpExchange?",
+      "options": [
+        "Una interfaz Java cuyos métodos describen llamadas HTTP; Spring genera la implementación",
+        "Un controlador REST",
+        "Un driver de base de datos",
+        "Un archivo OpenAPI"
+      ],
+      "answer": 0,
+      "explanation": "Declarativa como Feign, pero integrada en Spring Framework 6 (respaldada por RestClient o WebClient)."
+    },
+    {
+      "id": 4,
+      "question": "¿Por qué toda llamada HTTP saliente debe tener un timeout?",
+      "options": [
+        "Sin uno, una dependencia lenta mantiene hilos bloqueados y puede tumbar toda tu app",
+        "Para hacer las llamadas más rápidas",
+        "Porque HTTP lo exige",
+        "No importa"
+      ],
+      "answer": 0,
+      "explanation": "Configura tanto un timeout de conexión como uno de lectura."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué llamadas es seguro reintentar automáticamente?",
+      "options": [
+        "Las idempotentes (GET, PUT, DELETE) o los POST con llave de idempotencia",
+        "Todas",
+        "Solo POST",
+        "Ninguna"
+      ],
+      "answer": 0,
+      "explanation": "Reintentar un POST simple a una API de pagos puede cobrarle dos veces al cliente."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué hace un circuit breaker cuando la tasa de fallos es muy alta?",
+      "options": [
+        "Se abre: deja de llamar al servicio que falla por un tiempo y devuelve un respaldo o falla rápido",
+        "Lo llama más seguido",
+        "Reinicia el servidor",
+        "Borra la caché"
+      ],
+      "answer": 0,
+      "explanation": "Protege tanto tu app (sin esperas) como al servicio en problemas (sin carga extra)."
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo deberías manejar un 404 de una API externa?",
+      "options": [
+        "Traducirlo a un resultado de dominio (Optional.empty o una excepción de dominio), no a un 500 de tu API",
+        "Ignorarlo",
+        "Devolver su cuerpo de respuesta a tu cliente",
+        "Reintentar para siempre"
+      ],
+      "answer": 0,
+      "explanation": "Usa onStatus(...) en RestClient para mapear códigos de estado de forma explícita."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué es OpenFeign?",
+      "options": [
+        "Un cliente HTTP declarativo de Spring Cloud, basado en interfaces anotadas",
+        "Un broker de mensajes",
+        "Una librería JSON",
+        "Una herramienta de pruebas"
+      ],
+      "answer": 0,
+      "explanation": "Popular en microservicios con Spring Cloud; @HttpExchange es la alternativa integrada."
+    },
+    {
+      "id": 9,
+      "question": "¿Dónde se deberían agregar cosas transversales como encabezados de auth y trace IDs a las llamadas salientes?",
+      "options": [
+        "En un interceptor configurado una vez en el cliente",
+        "En cada método que llama a la API",
+        "En la base de datos",
+        "En el front end"
+      ],
+      "answer": 0,
+      "explanation": "ClientHttpRequestInterceptor (RestClient) o ExchangeFilterFunction (WebClient)."
+    },
+    {
+      "id": 10,
+      "question": "¿Cómo puedes probar código que llama a una API externa sin llamar a la real?",
+      "options": [
+        "Con MockRestServiceServer (@RestClientTest) o WireMock",
+        "Solo en producción",
+        "Es imposible",
+        "Desactivando la red"
+      ],
+      "answer": 0,
+      "explanation": "WireMock también puede simular demoras y errores, perfecto para probar timeouts y reintentos."
+    }
+  ]
+}

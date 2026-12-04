@@ -1,0 +1,63 @@
+{
+  "title": "Qué pasa cuando la app llama GET /api/orders/42",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "App móvil",
+      "sub": "cliente HTTP"
+    },
+    {
+      "id": "dns",
+      "label": "DNS",
+      "sub": "shop.example.com → 203.0.113.10"
+    },
+    {
+      "id": "lb",
+      "label": "Balanceador",
+      "sub": "terminación TLS · puerto 443"
+    },
+    {
+      "id": "tomcat",
+      "label": "Tomcat + Spring",
+      "sub": "un hilo por petición"
+    },
+    {
+      "id": "db",
+      "label": "Base de datos",
+      "sub": "SELECT … WHERE id = 42"
+    }
+  ],
+  "steps": [
+    {
+      "from": "app",
+      "to": "dns",
+      "label": "¿dónde está shop.example.com?",
+      "text": "Primero, el nombre se traduce a una dirección IP (y se guarda en caché para la próxima)."
+    },
+    {
+      "from": "app",
+      "to": "lb",
+      "label": "handshake TCP + TLS",
+      "text": "Se abre una conexión TCP y TLS la cifra (HTTPS). La conexión se mantiene viva y se reutiliza para las siguientes peticiones."
+    },
+    {
+      "from": "lb",
+      "to": "tomcat",
+      "label": "GET /api/orders/42",
+      "text": "El balanceador reenvía la petición HTTP a uno de los nodos de la aplicación."
+    },
+    {
+      "from": "tomcat",
+      "to": "db",
+      "label": "SELECT",
+      "text": "Tomcat le da la petición a un hilo; Spring encuentra el método del controlador; el servicio lee el pedido."
+    },
+    {
+      "from": "tomcat",
+      "to": "app",
+      "label": "200 OK + JSON",
+      "text": "La respuesta viaja de vuelta. HTTP NO TIENE ESTADO: la siguiente petición debe llevar todo otra vez (p. ej. el token)."
+    }
+  ]
+}

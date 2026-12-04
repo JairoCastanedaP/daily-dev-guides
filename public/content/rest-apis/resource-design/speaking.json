@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "resource-design-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "I'd rename these endpoints. Get orders by status and create order are verbs. Let's use one collection called orders: a GET with a status filter in the query string, and a POST to create a new one.",
+      "es": "Yo renombraría estos endpoints. Get orders by status y create order son verbos. Usemos una colección llamada orders: un GET con un filtro de estado en el query string, y un POST para crear uno nuevo.",
+      "audio": "audio/i-d-rename-these-endpoints-get-orders-by-status-an-f35333.mp3"
+    },
+    {
+      "id": "resource-design-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "The orders endpoint returns thousands of rows, and the app is getting slow. Let's add pagination with a default size of twenty. Since the table is huge and new orders arrive all the time, I'd go with cursor pagination.",
+      "es": "El endpoint de pedidos devuelve miles de filas, y la app se está volviendo lenta. Agreguemos paginación con un tamaño por defecto de veinte. Como la tabla es enorme y llegan pedidos nuevos todo el tiempo, yo usaría paginación por cursor.",
+      "audio": "audio/the-orders-endpoint-returns-thousands-of-rows-and-8d5d32.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "resource-design-h1",
+      "title": "Designing a new API",
+      "titleEs": "Diseñar una API nueva",
+      "en": "When we designed the public API for our partners, we agreed on a few simple rules. First, resources are plural nouns, and the HTTP method is the verb. So we have orders, customers and products, and never paths like get order or create customer.\n\nSecond, everything that refines a list goes in the query string: filters, sorting and pagination. Every collection is paginated by default, with a maximum page size, so nobody can download the whole database in one call. For the biggest collections we use cursors instead of page numbers.\n\nThird, we version the API in the path, starting with v1. Adding optional fields is fine, but renaming or removing a field is a breaking change, so it goes to a new version. We keep the old version running for at least six months and tell our partners well in advance.",
+      "es": "Cuando diseñamos la API pública para nuestros socios, acordamos unas reglas simples. Primero, los recursos son sustantivos en plural, y el método HTTP es el verbo. Así que tenemos orders, customers y products, y nunca rutas como get order o create customer.\n\nSegundo, todo lo que refina una lista va en el query string: filtros, ordenamiento y paginación. Cada colección está paginada por defecto, con un tamaño máximo de página, para que nadie pueda descargar toda la base de datos en una llamada. Para las colecciones más grandes usamos cursores en lugar de números de página.\n\nTercero, versionamos la API en la ruta, empezando por v1. Agregar campos opcionales está bien, pero renombrar o eliminar un campo es un cambio incompatible, así que va a una versión nueva. Mantenemos la versión vieja funcionando al menos seis meses y avisamos a nuestros socios con bastante anticipación.",
+      "audio": "audio/when-we-designed-the-public-api-for-our-partners-w-29ac57.mp3"
+    }
+  ]
+}

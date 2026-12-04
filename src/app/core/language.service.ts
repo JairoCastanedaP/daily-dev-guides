@@ -254,6 +254,10 @@ const TEXTS = {
     umlAssociation: 'has a reference (association)',
     umlHas: 'aggregation (has, can live alone)',
     umlComposes: 'composition (owns its parts)',
+    httpRequest: 'Request',
+    httpResponse: 'Response',
+    httpClient: 'Client',
+    httpServer: 'Server',
   },
   es: {
     switchTo: 'English',
@@ -498,6 +502,10 @@ const TEXTS = {
     umlAssociation: 'tiene una referencia (asociación)',
     umlHas: 'agregación (la parte vive sola)',
     umlComposes: 'composición (es dueño de sus partes)',
+    httpRequest: 'Petición',
+    httpResponse: 'Respuesta',
+    httpClient: 'Cliente',
+    httpServer: 'Servidor',
   },
 } as const;
 

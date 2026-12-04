@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "an-l1",
+      "textId": "annotations-m1",
+      "questions": [
+        {
+          "q": "How does the order arrive?",
+          "options": [
+            "In the query string",
+            "As a JSON body",
+            "In a cookie",
+            "In the path"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where does the tenant come from?",
+          "options": [
+            "The body",
+            "A custom header",
+            "The database",
+            "The path"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "an-l2",
+      "textId": "annotations-m2",
+      "questions": [
+        {
+          "q": "What is the controller returning?",
+          "options": [
+            "A DTO",
+            "The JPA entity",
+            "A string",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why map it to a DTO?",
+          "options": [
+            "For speed",
+            "So the API contract doesn't depend on the database model",
+            "Because Spring requires it",
+            "To use XML"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "an-l3",
+      "textId": "annotations-h1",
+      "questions": [
+        {
+          "q": "What is the single entry point of Spring MVC?",
+          "options": [
+            "The controller",
+            "The DispatcherServlet",
+            "Jackson",
+            "Tomcat"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens if no method matches?",
+          "options": [
+            "500",
+            "404",
+            "201",
+            "204"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When do you return a response entity?",
+          "options": [
+            "Always",
+            "When you need another status or extra headers",
+            "Never",
+            "Only for errors"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "exception handler",
+      "back": "Un método que convierte una excepción en una respuesta",
+      "example": "The handler returns a 404."
+    },
+    {
+      "front": "to throw",
+      "back": "Lanzar una excepción",
+      "example": "The service throws OrderNotFoundException."
+    },
+    {
+      "front": "to catch",
+      "back": "Interceptar una excepción y manejarla",
+      "example": "Don't catch it in the controller."
+    },
+    {
+      "front": "stack trace",
+      "back": "La lista de llamadas a métodos cuando ocurrió un error",
+      "example": "Never return the stack trace to the client."
+    },
+    {
+      "front": "to leak",
+      "back": "Revelar información que debería quedar privada",
+      "example": "The error message leaked the SQL query."
+    },
+    {
+      "front": "trace ID",
+      "back": "Un ID único que sigue una petición en los logs y servicios",
+      "example": "Send the trace ID to support."
+    },
+    {
+      "front": "catch-all",
+      "back": "Algo que maneja todo lo que no se manejó antes",
+      "example": "Add a catch-all handler for Exception."
+    },
+    {
+      "front": "consistent",
+      "back": "Siempre con la misma forma y comportamiento",
+      "example": "Every error has a consistent format."
+    }
+  ]
+}

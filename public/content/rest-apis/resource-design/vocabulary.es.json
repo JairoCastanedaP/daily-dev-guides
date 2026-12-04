@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "resource",
+      "back": "Cualquier cosa que la API expone con una URL: un pedido, un cliente…",
+      "example": "Each order is a resource."
+    },
+    {
+      "front": "collection",
+      "back": "Un recurso que contiene una lista de ítems",
+      "example": "/orders is a collection."
+    },
+    {
+      "front": "endpoint",
+      "back": "Una URL más un método que ofrece la API",
+      "example": "We added an endpoint for refunds."
+    },
+    {
+      "front": "query string",
+      "back": "La parte de una URL después del signo de interrogación",
+      "example": "Filters go in the query string."
+    },
+    {
+      "front": "pagination",
+      "back": "Dividir una lista larga en páginas",
+      "example": "Use pagination for big collections."
+    },
+    {
+      "front": "cursor",
+      "back": "Un marcador opaco que indica dónde empieza la siguiente página",
+      "example": "Send the cursor to get the next page."
+    },
+    {
+      "front": "breaking change",
+      "back": "Un cambio que hace fallar a los clientes existentes",
+      "example": "Renaming a field is a breaking change."
+    },
+    {
+      "front": "backward compatible",
+      "back": "Funciona con clientes viejos sin cambios",
+      "example": "Adding a field is backward compatible."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Consuming APIs",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which HTTP client is recommended for new synchronous code in Spring Boot 3.2+?",
+      "options": [
+        "RestClient",
+        "RestTemplate",
+        "HttpURLConnection",
+        "Apache HttpClient directly"
+      ],
+      "answer": 0,
+      "explanation": "RestClient has a modern fluent API; RestTemplate is in maintenance mode."
+    },
+    {
+      "id": 2,
+      "question": "When does WebClient make sense?",
+      "options": [
+        "In reactive (WebFlux) applications or when you need non-blocking, streaming calls",
+        "Always, it replaces RestClient",
+        "Only for SOAP",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation": "In a classic Spring MVC app (or with virtual threads), RestClient is simpler."
+    },
+    {
+      "id": 3,
+      "question": "What is an HTTP interface with @HttpExchange?",
+      "options": [
+        "A Java interface whose methods describe HTTP calls; Spring generates the implementation",
+        "A REST controller",
+        "A database driver",
+        "An OpenAPI file"
+      ],
+      "answer": 0,
+      "explanation": "Declarative like Feign, but built into Spring Framework 6 (backed by RestClient or WebClient)."
+    },
+    {
+      "id": 4,
+      "question": "Why must every outgoing HTTP call have a timeout?",
+      "options": [
+        "Without one, a slow dependency keeps threads blocked and can bring your whole app down",
+        "To make calls faster",
+        "Because HTTP requires it",
+        "It doesn't matter"
+      ],
+      "answer": 0,
+      "explanation": "Set both a connect timeout and a read timeout."
+    },
+    {
+      "id": 5,
+      "question": "Which calls are safe to retry automatically?",
+      "options": [
+        "Idempotent ones (GET, PUT, DELETE) or POSTs with an idempotency key",
+        "Every call",
+        "Only POST",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Retrying a plain POST to a payment API can charge the customer twice."
+    },
+    {
+      "id": 6,
+      "question": "What does a circuit breaker do when the failure rate is too high?",
+      "options": [
+        "Opens: it stops calling the failing service for a while and returns a fallback or fails fast",
+        "Calls it more often",
+        "Restarts the server",
+        "Deletes the cache"
+      ],
+      "answer": 0,
+      "explanation": "It protects both your app (no waiting) and the struggling service (no extra load)."
+    },
+    {
+      "id": 7,
+      "question": "How should you handle a 404 from an external API?",
+      "options": [
+        "Translate it into a domain result (Optional.empty or a domain exception), not a 500 of your API",
+        "Ignore it",
+        "Return their response body to your client",
+        "Retry forever"
+      ],
+      "answer": 0,
+      "explanation": "Use onStatus(...) in RestClient to map status codes explicitly."
+    },
+    {
+      "id": 8,
+      "question": "What is OpenFeign?",
+      "options": [
+        "A declarative HTTP client from Spring Cloud, based on annotated interfaces",
+        "A message broker",
+        "A JSON library",
+        "A testing tool"
+      ],
+      "answer": 0,
+      "explanation": "Popular in microservices with Spring Cloud; @HttpExchange is the built-in alternative."
+    },
+    {
+      "id": 9,
+      "question": "Where should cross-cutting things like auth headers and trace IDs be added to outgoing calls?",
+      "options": [
+        "In an interceptor configured once on the client",
+        "In every method that calls the API",
+        "In the database",
+        "In the front end"
+      ],
+      "answer": 0,
+      "explanation": "ClientHttpRequestInterceptor (RestClient) or ExchangeFilterFunction (WebClient)."
+    },
+    {
+      "id": 10,
+      "question": "How can you test code that calls an external API without calling the real one?",
+      "options": [
+        "With MockRestServiceServer (@RestClientTest) or WireMock",
+        "Only in production",
+        "It's impossible",
+        "By disabling the network"
+      ],
+      "answer": 0,
+      "explanation": "WireMock can also simulate delays and errors, perfect for testing timeouts and retries."
+    }
+  ]
+}

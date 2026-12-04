@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "exception handler",
+      "back": "A method that turns an exception into a response",
+      "example": "The handler returns a 404."
+    },
+    {
+      "front": "to throw",
+      "back": "To raise an exception",
+      "example": "The service throws OrderNotFoundException."
+    },
+    {
+      "front": "to catch",
+      "back": "To intercept an exception and handle it",
+      "example": "Don't catch it in the controller."
+    },
+    {
+      "front": "stack trace",
+      "back": "The list of method calls when an error happened",
+      "example": "Never return the stack trace to the client."
+    },
+    {
+      "front": "to leak",
+      "back": "To reveal information that should stay private",
+      "example": "The error message leaked the SQL query."
+    },
+    {
+      "front": "trace ID",
+      "back": "A unique ID that follows a request through logs and services",
+      "example": "Send the trace ID to support."
+    },
+    {
+      "front": "catch-all",
+      "back": "Something that handles everything not handled before",
+      "example": "Add a catch-all handler for Exception."
+    },
+    {
+      "front": "consistent",
+      "back": "Always the same shape and behavior",
+      "example": "Every error has a consistent format."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "HTTP Fundamentals",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the parts of an HTTP request?",
+      "options": [
+        "Start line (method, path, version), headers, a blank line and an optional body",
+        "Only a URL",
+        "A JSON object",
+        "Cookies and a session"
+      ],
+      "answer": 0,
+      "explanation": "The response has the same shape, with a status line instead of the method line."
+    },
+    {
+      "id": 2,
+      "question": "Which methods are safe (they never change server state)?",
+      "options": [
+        "GET, HEAD and OPTIONS",
+        "POST and PUT",
+        "DELETE",
+        "All of them"
+      ],
+      "answer": 0,
+      "explanation": "Safe methods only read. That's why crawlers and caches can call them freely."
+    },
+    {
+      "id": 3,
+      "question": "What does 'idempotent' mean?",
+      "options": [
+        "Sending the same request many times has the same effect on the server as sending it once",
+        "The request is very fast",
+        "The response is always the same",
+        "It requires authentication"
+      ],
+      "answer": 0,
+      "explanation": "It's about the server state, not the response: a second DELETE may return 404, but the resource is still gone."
+    },
+    {
+      "id": 4,
+      "question": "Which method is NOT idempotent?",
+      "options": [
+        "POST",
+        "PUT",
+        "DELETE",
+        "GET"
+      ],
+      "answer": 0,
+      "explanation": "Two identical POSTs normally create two resources. Use an Idempotency-Key header to make retries safe."
+    },
+    {
+      "id": 5,
+      "question": "What is the difference between PUT and PATCH?",
+      "options": [
+        "PUT replaces the whole resource; PATCH changes only the fields sent",
+        "PUT creates and PATCH deletes",
+        "There is no difference",
+        "PATCH is only for files"
+      ],
+      "answer": 0,
+      "explanation": "With PUT, a missing field means 'empty'. With PATCH, a missing field means 'don't touch it'."
+    },
+    {
+      "id": 6,
+      "question": "What is the correct response to a successful POST that creates a resource?",
+      "options": [
+        "201 Created with a Location header pointing to the new resource",
+        "200 OK with an empty body",
+        "204 No Content",
+        "302 Found"
+      ],
+      "answer": 0,
+      "explanation": "In Spring: ResponseEntity.created(uri).body(dto)."
+    },
+    {
+      "id": 7,
+      "question": "Which status family means 'the client made a mistake'?",
+      "options": [
+        "4xx",
+        "5xx",
+        "3xx",
+        "2xx"
+      ],
+      "answer": 0,
+      "explanation": "4xx: fix the request (400, 401, 403, 404, 409, 422). 5xx: the server failed (500, 502, 503)."
+    },
+    {
+      "id": 8,
+      "question": "What is the difference between 401 and 403?",
+      "options": [
+        "401: we don't know who you are (not authenticated); 403: we know you, but you're not allowed",
+        "They mean the same",
+        "401 is a server error",
+        "403 means not found"
+      ],
+      "answer": 0,
+      "explanation": "401 Unauthorized is really 'unauthenticated'; 403 Forbidden is 'authenticated but unauthorized'."
+    },
+    {
+      "id": 9,
+      "question": "Which header tells the server the format of the request body?",
+      "options": [
+        "Content-Type",
+        "Accept",
+        "Authorization",
+        "Location"
+      ],
+      "answer": 0,
+      "explanation": "Content-Type describes the body you SEND; Accept describes the format you want to RECEIVE."
+    },
+    {
+      "id": 10,
+      "question": "What does 'HTTP is stateless' mean?",
+      "options": [
+        "Each request is independent; the server doesn't remember previous requests unless the client sends that information again",
+        "The server has no database",
+        "HTTP can't change data",
+        "Responses are never cached"
+      ],
+      "answer": 0,
+      "explanation": "That's why every request carries its token. Stateless servers are easy to scale horizontally."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Diseño de recursos",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué URL sigue las convenciones REST?",
+      "options": [
+        "GET /api/orders/42",
+        "GET /api/getOrder?id=42",
+        "POST /api/orders/get/42",
+        "GET /api/Order_42"
+      ],
+      "answer": 0,
+      "explanation": "Los recursos son sustantivos; el método HTTP es el verbo."
+    },
+    {
+      "id": 2,
+      "question": "¿Los nombres de colecciones deben ser singulares o plurales?",
+      "options": [
+        "Plural, de forma consistente: /orders, /orders/42",
+        "Singular: /order",
+        "Cambia según el método",
+        "En mayúsculas: /ORDERS"
+      ],
+      "answer": 0,
+      "explanation": "/orders es la colección y /orders/42 un elemento de ella. La consistencia importa más que la regla."
+    },
+    {
+      "id": 3,
+      "question": "¿Dónde van los filtros, el ordenamiento y la paginación?",
+      "options": [
+        "En el query string: ?status=PAID&sort=-createdAt&page=0&size=20",
+        "En la ruta: /orders/paid/sorted/page/0",
+        "En el cuerpo de un GET",
+        "En una cookie"
+      ],
+      "answer": 0,
+      "explanation": "La ruta identifica el recurso; el query string refina la vista de una colección."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál es la principal ventaja de la paginación por cursor sobre la de página/offset?",
+      "options": [
+        "Resultados estables cuando los datos cambian, y consultas rápidas en tablas grandes",
+        "Puedes saltar directamente a la página 57",
+        "No necesita índice",
+        "Es más fácil de implementar"
+      ],
+      "answer": 0,
+      "explanation": "OFFSET 100000 recorre y salta filas, y las inserciones nuevas desplazan las páginas. Un cursor continúa después de una llave conocida."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué tan profundo deberías anidar los recursos?",
+      "options": [
+        "Normalmente un nivel: /customers/7/orders, luego /orders/43",
+        "Tan profundo como el modelo de base de datos",
+        "Nunca anidar",
+        "Siempre tres niveles"
+      ],
+      "answer": 0,
+      "explanation": "/customers/7/orders/43/items/2/discounts es difícil de usar y acopla la URL al modelo de datos."
+    },
+    {
+      "id": 6,
+      "question": "¿Cómo deberías modelar 'cancelar un pedido' en REST?",
+      "options": [
+        "POST /orders/43/cancellation, o PATCH /orders/43 con {\"status\": \"CANCELLED\"}",
+        "GET /cancelOrder?id=43",
+        "DELETE /orders/43/cancel/now",
+        "POST /orders/cancelOrder"
+      ],
+      "answer": 0,
+      "explanation": "Convierte la acción en un sustantivo (un sub-recurso) o en un cambio de estado. Nunca un GET que cambie datos."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué cambio es INCOMPATIBLE y necesita una nueva versión de la API?",
+      "options": [
+        "Renombrar o eliminar un campo, o cambiar su tipo",
+        "Agregar un campo opcional nuevo a una respuesta",
+        "Agregar un endpoint nuevo",
+        "Corregir un error en la documentación"
+      ],
+      "answer": 0,
+      "explanation": "Los cambios aditivos son compatibles hacia atrás; los clientes deberían ignorar los campos desconocidos."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué devuelve GET /customers/7/orders para un cliente existente sin pedidos?",
+      "options": [
+        "200 OK con una lista vacía",
+        "404 Not Found",
+        "204 No Content",
+        "500"
+      ],
+      "answer": 0,
+      "explanation": "La colección existe, solo está vacía. 404 significaría que el cliente no existe."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué convención de nombres es la más común para las rutas URL?",
+      "options": [
+        "kebab-case en minúsculas: /payment-methods",
+        "camelCase: /paymentMethods",
+        "UPPER_SNAKE: /PAYMENT_METHODS",
+        "Espacios: /payment methods"
+      ],
+      "answer": 0,
+      "explanation": "Rutas en kebab-case y campos JSON en camelCase es la combinación habitual en APIs Java."
+    },
+    {
+      "id": 10,
+      "question": "En Spring Data, ¿qué parámetro te da page, size y sort desde el query string?",
+      "options": [
+        "Pageable",
+        "HttpSession",
+        "Model",
+        "Principal"
+      ],
+      "answer": 0,
+      "explanation": "Un método de controlador con un parámetro Pageable lee ?page=0&size=20&sort=createdAt,desc automáticamente."
+    }
+  ]
+}

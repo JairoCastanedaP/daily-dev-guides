@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" font-family="Inter, system-ui, sans-serif">
+  <title>Anatomy of an HTTP request and response: start line, headers, blank line and body</title>
+  <style>
+    .part { opacity: 0; animation: in .5s ease-out forwards; }
+    .mono { fill: #e4e7ee; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    .lab { fill: #c9d1e3; font-size: 12px; }
+    .h { font-size: 14px; font-weight: 800; letter-spacing: .05em; }
+    @keyframes in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .part { animation: none; opacity: 1; } }
+  </style>
+  <rect width="640" height="440" rx="16" fill="#151b27"/>
+  <text x="40" y="38" class="h" fill="#7aa2ff">➡️ REQUEST</text><g class="part" style="animation-delay:0.3s">
+      <rect x="40" y="48" width="370" height="26" rx="6" fill="#2f7de133"/>
+      <text x="52" y="65" class="mono">POST /api/orders HTTP/1.1</text>
+      <line x1="414" y1="61.0" x2="440" y2="61.0" stroke="#7aa2ff" stroke-width="1.5"/>
+      <text x="446" y="65.0" class="lab">① start line: method + path</text>
+    </g><g class="part" style="animation-delay:0.8s">
+      <rect x="40" y="78" width="370" height="56" rx="6" fill="#8957e533"/>
+      <text x="52" y="95" class="mono">Host: shop.example.com</text><text x="52" y="111" class="mono">Content-Type: application/json</text><text x="52" y="127" class="mono">Authorization: Bearer eyJ…</text>
+      <line x1="414" y1="106.0" x2="440" y2="106.0" stroke="#7aa2ff" stroke-width="1.5"/>
+      <text x="446" y="110.0" class="lab">② headers (metadata)</text>
+    </g><g class="part" style="animation-delay:1.3s">
+      <rect x="40" y="138" width="370" height="14" rx="6" fill="#ffffff10"/>
+      <text x="52" y="155" class="mono"></text>
+      <line x1="414" y1="145.0" x2="440" y2="145.0" stroke="#7aa2ff" stroke-width="1.5"/>
+      <text x="446" y="149.0" class="lab">③ blank line</text>
+    </g><g class="part" style="animation-delay:1.8s">
+      <rect x="40" y="156" width="370" height="26" rx="6" fill="#1a9d5b33"/>
+      <text x="52" y="173" class="mono">{ "customerId": 7, "items": [ … ] }</text>
+      <line x1="414" y1="169.0" x2="440" y2="169.0" stroke="#7aa2ff" stroke-width="1.5"/>
+      <text x="446" y="173.0" class="lab">④ body (optional)</text>
+    </g>
+  <text x="40" y="252" class="h" fill="#7ee787">⬅️ RESPONSE</text><g class="part" style="animation-delay:2.5s">
+      <rect x="40" y="262" width="370" height="26" rx="6" fill="#1a9d5b44"/>
+      <text x="52" y="279" class="mono">HTTP/1.1 201 Created</text>
+      <line x1="414" y1="275.0" x2="440" y2="275.0" stroke="#7ee787" stroke-width="1.5"/>
+      <text x="446" y="279.0" class="lab">① status line: code + text</text>
+    </g><g class="part" style="animation-delay:3.0s">
+      <rect x="40" y="292" width="370" height="40" rx="6" fill="#8957e533"/>
+      <text x="52" y="309" class="mono">Location: /api/orders/43</text><text x="52" y="325" class="mono">Content-Type: application/json</text>
+      <line x1="414" y1="312.0" x2="440" y2="312.0" stroke="#7ee787" stroke-width="1.5"/>
+      <text x="446" y="316.0" class="lab">② headers</text>
+    </g><g class="part" style="animation-delay:3.5s">
+      <rect x="40" y="336" width="370" height="14" rx="6" fill="#ffffff10"/>
+      <text x="52" y="353" class="mono"></text>
+      <line x1="414" y1="343.0" x2="440" y2="343.0" stroke="#7ee787" stroke-width="1.5"/>
+      <text x="446" y="347.0" class="lab">③ blank line</text>
+    </g><g class="part" style="animation-delay:4.0s">
+      <rect x="40" y="354" width="370" height="26" rx="6" fill="#1a9d5b33"/>
+      <text x="52" y="371" class="mono">{ "id": 43, "status": "CREATED" }</text>
+      <line x1="414" y1="367.0" x2="440" y2="367.0" stroke="#7ee787" stroke-width="1.5"/>
+      <text x="446" y="371.0" class="lab">④ body</text>
+    </g>
+  <text x="320" y="428" fill="#98a1b3" font-size="12" text-anchor="middle">Same shape both ways: only the first line changes.</text>
+</svg>

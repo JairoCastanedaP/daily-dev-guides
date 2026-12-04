@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "client",
+      "back": "El lado que envía la petición",
+      "example": "Our service is the client of the rates API."
+    },
+    {
+      "front": "timeout",
+      "back": "El tiempo máximo para esperar una respuesta",
+      "example": "Set a two-second timeout."
+    },
+    {
+      "front": "to retry",
+      "back": "Enviar la misma petición otra vez después de un fallo",
+      "example": "Retry only idempotent calls."
+    },
+    {
+      "front": "backoff",
+      "back": "Esperar un poco más entre cada reintento",
+      "example": "Use exponential backoff."
+    },
+    {
+      "front": "circuit breaker",
+      "back": "Un guardián que deja de llamar a un servicio que falla por un tiempo",
+      "example": "The circuit breaker opened after many errors."
+    },
+    {
+      "front": "fallback",
+      "back": "La respuesta alternativa cuando la real no está disponible",
+      "example": "The fallback returns the cached rate."
+    },
+    {
+      "front": "interceptor",
+      "back": "Código que se ejecuta alrededor de cada petición saliente",
+      "example": "The interceptor adds the API key."
+    },
+    {
+      "front": "declarative",
+      "back": "Describir lo que quieres, no cómo hacerlo",
+      "example": "Feign clients are declarative."
+    }
+  ]
+}

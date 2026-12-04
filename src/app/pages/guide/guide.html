@@ -41,6 +41,9 @@
                 @case ('uml') {
                   <app-uml-diagram [src]="segment.src" />
                 }
+                @case ('http') {
+                  <app-http-exchange [src]="segment.src" />
+                }
               }
             }
           }

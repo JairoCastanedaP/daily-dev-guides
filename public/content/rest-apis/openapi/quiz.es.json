@@ -1,0 +1,125 @@
+{
+  "title": "OpenAPI y Swagger",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué es OpenAPI?",
+      "options": [
+        "Una especificación estándar y legible por máquinas (JSON/YAML) que describe una API HTTP",
+        "Un framework de Java",
+        "Una base de datos",
+        "Una librería de pruebas"
+      ],
+      "answer": 0,
+      "explanation": "Rutas, métodos, parámetros, esquemas, respuestas y seguridad, en un solo documento."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué diferencia hay entre OpenAPI y Swagger?",
+      "options": [
+        "OpenAPI es la especificación; Swagger es una familia de herramientas (Swagger UI, Editor, Codegen) a su alrededor",
+        "Son competidores",
+        "Swagger es más nuevo",
+        "No hay ninguna"
+      ],
+      "answer": 0,
+      "explanation": "La especificación se llamaba 'Swagger' hasta la versión 2; desde la versión 3 es 'OpenAPI'."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué dependencia agrega OpenAPI + Swagger UI a una app Spring Boot 3 MVC?",
+      "options": [
+        "springdoc-openapi-starter-webmvc-ui",
+        "springfox-swagger2",
+        "spring-boot-starter-web",
+        "solo swagger-core"
+      ],
+      "answer": 0,
+      "explanation": "springfox ya no se mantiene y no soporta Spring Boot 3."
+    },
+    {
+      "id": 4,
+      "question": "¿Dónde se sirve la spec generada por defecto?",
+      "options": [
+        "/v3/api-docs (y la UI en /swagger-ui.html)",
+        "/actuator",
+        "/api/swagger.yml",
+        "En ningún lado"
+      ],
+      "answer": 0,
+      "explanation": "Ambas rutas se pueden cambiar con springdoc.api-docs.path y springdoc.swagger-ui.path."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué agrega @Operation(summary = \"…\")?",
+      "options": [
+        "Una descripción humana de un endpoint en la documentación",
+        "Seguridad",
+        "Validación",
+        "Una ruta nueva"
+      ],
+      "answer": 0,
+      "explanation": "@Tag agrupa endpoints, @Parameter describe parámetros, @Schema describe campos, @ApiResponse documenta códigos de estado."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué significa 'contract-first'?",
+      "options": [
+        "Escribir primero la spec OpenAPI, acordarla, y luego generar o implementar el código",
+        "Escribir primero el código y generar la spec",
+        "Firmar un contrato legal",
+        "Probar primero"
+      ],
+      "answer": 0,
+      "explanation": "Code-first (springdoc) es más rápido para APIs internas; contract-first encaja con APIs públicas y equipos en paralelo."
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo se puede beneficiar el front end de la spec?",
+      "options": [
+        "Generando un cliente tipado (p. ej. TypeScript) con openapi-generator",
+        "No puede",
+        "Copiando el código Java",
+        "Leyendo la base de datos"
+      ],
+      "answer": 0,
+      "explanation": "Los tipos y las URLs vienen del contrato, así los desajustes se detectan al compilar."
+    },
+    {
+      "id": 8,
+      "question": "¿Debería estar Swagger UI disponible públicamente en producción?",
+      "options": [
+        "Normalmente no: desactívala o protégela (revela toda la superficie de tu API)",
+        "Siempre",
+        "Solo los fines de semana",
+        "No importa"
+      ],
+      "answer": 0,
+      "explanation": "springdoc.swagger-ui.enabled=false en el perfil prod, o ponla detrás de autenticación."
+    },
+    {
+      "id": 9,
+      "question": "¿Cómo aparecen las anotaciones de Bean Validation en la spec generada?",
+      "options": [
+        "Como restricciones del esquema: required, minLength, maxLength, minimum, pattern…",
+        "Se ignoran",
+        "Como comentarios",
+        "Como endpoints separados"
+      ],
+      "answer": 0,
+      "explanation": "@NotBlank → required + minLength 1, @Max(100) → maximum: 100. La documentación muestra las reglas reales."
+    },
+    {
+      "id": 10,
+      "question": "¿Cómo documentas que un endpoint necesita un JWT?",
+      "options": [
+        "Declarar un esquema de seguridad (bearer JWT) con @SecurityScheme y referenciarlo con @SecurityRequirement",
+        "Escribirlo solo en la descripción",
+        "Con @PreAuthorize",
+        "No se puede documentar"
+      ],
+      "answer": 0,
+      "explanation": "Así Swagger UI muestra un botón 'Authorize' para pegar el token."
+    }
+  ]
+}

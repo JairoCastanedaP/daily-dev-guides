@@ -1,0 +1,67 @@
+{
+  "title": "Where validation happens in a request",
+  "nodeWidth": 150,
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "sub": "POST /api/orders",
+      "x": 300,
+      "y": 40
+    },
+    {
+      "id": "valid",
+      "label": "@Valid",
+      "sub": "Bean Validation",
+      "x": 300,
+      "y": 135
+    },
+    {
+      "id": "advice",
+      "label": "@RestControllerAdvice",
+      "sub": "→ 400 + field errors",
+      "x": 110,
+      "y": 245
+    },
+    {
+      "id": "controller",
+      "label": "OrderController",
+      "sub": "only valid data",
+      "x": 490,
+      "y": 245
+    },
+    {
+      "id": "service",
+      "label": "OrderService",
+      "sub": "business rules",
+      "x": 490,
+      "y": 350
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "valid",
+      "label": "JSON → record",
+      "text": "Jackson converts the JSON into the request record, and the Validator checks every annotation (@NotNull, @Email, @Positive…)."
+    },
+    {
+      "from": "valid",
+      "to": "advice",
+      "label": "MethodArgumentNotValidException",
+      "text": "Invalid? Spring throws an exception and the controller method is NEVER called. A global handler turns it into a 400 with all the field errors."
+    },
+    {
+      "from": "valid",
+      "to": "controller",
+      "label": "✓ valid",
+      "text": "Valid? The controller receives a request it can trust: no null checks for things the annotations already guarantee."
+    },
+    {
+      "from": "controller",
+      "to": "service",
+      "label": "create(request)",
+      "text": "The service applies the BUSINESS rules that need data (stock, credit limit, duplicates) and throws domain exceptions → 409 / 422."
+    }
+  ]
+}

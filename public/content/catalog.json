@@ -742,78 +742,127 @@
           "id": "http-fundamentals",
           "title": "HTTP Fundamentals",
           "summary": "Methods, status codes, headers and idempotency.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Fundamentos de HTTP",
             "summary": "Métodos, códigos de estado, headers e idempotencia."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "resource-design",
           "title": "Resource Design",
           "summary": "Naming, versioning, pagination and filtering.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Diseño de recursos",
             "summary": "Nombres, versionado, paginación y filtros."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "annotations",
           "title": "Spring Web Annotations",
           "summary": "@RestController, @GetMapping, @PathVariable, @RequestBody and more.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Anotaciones de Spring Web",
             "summary": "@RestController, @GetMapping, @PathVariable, @RequestBody y más."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "validation",
           "title": "Validation",
           "summary": "@Valid, Bean Validation and custom validators.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Validación",
             "summary": "@Valid, Bean Validation y validadores propios."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "error-handling",
           "title": "Error Handling",
           "summary": "@RestControllerAdvice, @ExceptionHandler and ProblemDetail.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Manejo de errores",
             "summary": "@RestControllerAdvice, @ExceptionHandler y ProblemDetail."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "openapi",
           "title": "OpenAPI & Swagger",
           "summary": "Document your API with springdoc.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "OpenAPI y Swagger",
             "summary": "Documenta tu API con springdoc."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "consuming-apis",
           "title": "Consuming APIs",
           "summary": "RestClient, WebClient and OpenFeign.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Consumir APIs",
             "summary": "RestClient, WebClient y OpenFeign."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         }
       ]
     },

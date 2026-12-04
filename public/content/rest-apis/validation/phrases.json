@@ -1,0 +1,65 @@
+{
+  "title": "Talking about validation",
+  "groups": [
+    {
+      "title": "Declaring rules",
+      "phrases": [
+        {
+          "en": "The email is required and must be well-formed.",
+          "es": "El email es obligatorio y debe estar bien formado.",
+          "audio": "audio/the-email-is-required-and-must-be-well-formed-ea8c0f.mp3"
+        },
+        {
+          "en": "The quantity must be greater than zero.",
+          "es": "La cantidad debe ser mayor que cero.",
+          "audio": "audio/the-quantity-must-be-greater-than-zero-e18598.mp3"
+        },
+        {
+          "en": "Let's add @Valid, so Spring validates the body.",
+          "es": "Agreguemos @Valid, para que Spring valide el cuerpo.",
+          "audio": "audio/let-s-add-valid-so-spring-validates-the-body-a8eac0.mp3"
+        },
+        {
+          "en": "We also need to validate each item in the list.",
+          "es": "También necesitamos validar cada ítem de la lista.",
+          "audio": "audio/we-also-need-to-validate-each-item-in-the-list-a5aeaa.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Error responses",
+      "phrases": [
+        {
+          "en": "Invalid data should return 400 with all the field errors.",
+          "es": "Los datos inválidos deberían devolver 400 con todos los errores por campo.",
+          "audio": "audio/invalid-data-should-return-400-with-all-the-field-db4305.mp3"
+        },
+        {
+          "en": "The controller never runs if the request is invalid.",
+          "es": "El controlador nunca se ejecuta si la petición es inválida.",
+          "audio": "audio/the-controller-never-runs-if-the-request-is-invali-05b734.mp3"
+        },
+        {
+          "en": "Out of stock is a business rule, so it returns 409.",
+          "es": "Sin stock es una regla de negocio, así que devuelve 409.",
+          "audio": "audio/out-of-stock-is-a-business-rule-so-it-returns-409-5b7272.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Custom rules",
+      "phrases": [
+        {
+          "en": "Let's write a custom validator for the SKU format.",
+          "es": "Escribamos un validador personalizado para el formato del SKU.",
+          "audio": "audio/let-s-write-a-custom-validator-for-the-sku-format-193149.mp3"
+        },
+        {
+          "en": "The end date must be after the start date.",
+          "es": "La fecha final debe ser posterior a la fecha inicial.",
+          "audio": "audio/the-end-date-must-be-after-the-start-date-2c6e2d.mp3"
+        }
+      ]
+    }
+  ]
+}

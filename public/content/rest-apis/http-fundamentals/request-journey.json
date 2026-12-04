@@ -1,0 +1,63 @@
+{
+  "title": "What happens when the app calls GET /api/orders/42",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "Mobile app",
+      "sub": "HTTP client"
+    },
+    {
+      "id": "dns",
+      "label": "DNS",
+      "sub": "shop.example.com → 203.0.113.10"
+    },
+    {
+      "id": "lb",
+      "label": "Load balancer",
+      "sub": "TLS termination · port 443"
+    },
+    {
+      "id": "tomcat",
+      "label": "Tomcat + Spring",
+      "sub": "one thread per request"
+    },
+    {
+      "id": "db",
+      "label": "Database",
+      "sub": "SELECT … WHERE id = 42"
+    }
+  ],
+  "steps": [
+    {
+      "from": "app",
+      "to": "dns",
+      "label": "where is shop.example.com?",
+      "text": "First, the name is translated into an IP address (and cached for next time)."
+    },
+    {
+      "from": "app",
+      "to": "lb",
+      "label": "TCP + TLS handshake",
+      "text": "A TCP connection is opened and TLS encrypts it (HTTPS). The connection is kept alive and reused for the next requests."
+    },
+    {
+      "from": "lb",
+      "to": "tomcat",
+      "label": "GET /api/orders/42",
+      "text": "The load balancer forwards the HTTP request to one of the application nodes."
+    },
+    {
+      "from": "tomcat",
+      "to": "db",
+      "label": "SELECT",
+      "text": "Tomcat gives the request to a thread; Spring finds the controller method; the service reads the order."
+    },
+    {
+      "from": "tomcat",
+      "to": "app",
+      "label": "200 OK + JSON",
+      "text": "The response travels back. HTTP is STATELESS: the next request must carry everything again (e.g. the token)."
+    }
+  ]
+}

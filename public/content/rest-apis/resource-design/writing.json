@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "rd-f1",
+      "wrong": "Resources should be nouns, not verbes.",
+      "correct": [
+        "Resources should be nouns, not verbs."
+      ],
+      "explanation": "The English word is 'verbs'.",
+      "explanationEs": "La palabra en inglés es 'verbs'.",
+      "sub": 0
+    },
+    {
+      "id": "rd-f2",
+      "wrong": "Let's use the plural for the collections names.",
+      "correct": [
+        "Let's use the plural for collection names.",
+        "Let's use the plural for the collection names."
+      ],
+      "explanation": "A noun used as an adjective stays singular: collection names.",
+      "explanationEs": "Un sustantivo usado como adjetivo queda en singular: collection names.",
+      "sub": 0
+    },
+    {
+      "id": "rd-f3",
+      "wrong": "Filters and sorting goes in the query string.",
+      "correct": [
+        "Filters and sorting go in the query string."
+      ],
+      "explanation": "Two subjects joined by 'and' are plural: go.",
+      "explanationEs": "Dos sujetos unidos por 'and' son plural: go.",
+      "sub": 1
+    },
+    {
+      "id": "rd-f4",
+      "wrong": "This endpoint needs pagination; it returns thousand of orders.",
+      "correct": [
+        "This endpoint needs pagination; it returns thousands of orders."
+      ],
+      "explanation": "Without a number before it, use 'thousands of'.",
+      "explanationEs": "Sin un número antes, se usa 'thousands of'.",
+      "sub": 1
+    },
+    {
+      "id": "rd-f5",
+      "wrong": "Renaming that field is a change breaking.",
+      "correct": [
+        "Renaming that field is a breaking change."
+      ],
+      "explanation": "The adjective goes before the noun: a breaking change.",
+      "explanationEs": "El adjetivo va antes del sustantivo: a breaking change.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "rd-g1",
+      "title": "Redesign some endpoints",
+      "titleEs": "Rediseña algunos endpoints",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "Your team's API has: GET /getAllProducts, POST /createProduct, GET /getProductsByCategory?cat=shoes, POST /deleteProduct?id=9. It returns all products at once (12,000). Write a short proposal with a REST redesign.",
+      "situationEs": "La API de tu equipo tiene: GET /getAllProducts, POST /createProduct, GET /getProductsByCategory?cat=shoes, POST /deleteProduct?id=9. Devuelve todos los productos de una vez (12.000). Escribe una propuesta corta con un rediseño REST.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain nouns vs verbs",
+          "labelEs": "Explica sustantivos vs verbos",
+          "keywords": [
+            "noun",
+            "verb"
+          ]
+        },
+        {
+          "label": "Propose the collection",
+          "labelEs": "Propón la colección",
+          "keywords": [
+            "/products"
+          ]
+        },
+        {
+          "label": "Use the right methods",
+          "labelEs": "Usa los métodos correctos",
+          "keywords": [
+            "delete",
+            "post",
+            "get"
+          ]
+        },
+        {
+          "label": "Filter in the query string",
+          "labelEs": "Filtra en el query string",
+          "keywords": [
+            "?category",
+            "query string",
+            "filter"
+          ]
+        },
+        {
+          "label": "Add pagination",
+          "labelEs": "Agrega paginación",
+          "keywords": [
+            "pagination",
+            "page",
+            "size",
+            "cursor"
+          ]
+        }
+      ],
+      "model": "Our product endpoints use verbs in the paths, but in REST the HTTP method is already the verb. I propose a single collection, /products.\n\nGET /products would list the products, with filters in the query string, for example GET /products?category=shoes. POST /products would create a product, and DELETE /products/9 would delete one, returning 204.\n\nSince we have 12,000 products, the list should also be paginated, with page and size parameters and a maximum size of 100. This would make the API easier to learn and much faster."
+    }
+  ]
+}

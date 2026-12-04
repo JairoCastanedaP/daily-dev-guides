@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "va-l1",
+      "textId": "validation-m1",
+      "questions": [
+        {
+          "q": "What does the endpoint accept right now?",
+          "options": [
+            "Only JSON",
+            "Anything",
+            "Nothing",
+            "Only valid orders"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What will @Valid do with bad requests?",
+          "options": [
+            "Save them",
+            "Reject them with a 400",
+            "Log them",
+            "Return 201"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "va-l2",
+      "textId": "validation-m2",
+      "questions": [
+        {
+          "q": "Why can't stock be checked with an annotation?",
+          "options": [
+            "It's too slow",
+            "It depends on the database",
+            "Annotations can't use numbers",
+            "It's a security rule"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the service return for no stock?",
+          "options": [
+            "400",
+            "409 Conflict",
+            "500",
+            "200"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "va-l3",
+      "textId": "validation-h1",
+      "questions": [
+        {
+          "q": "Where is the first layer?",
+          "options": [
+            "In the database",
+            "At the edge of the API",
+            "In the front end",
+            "In the service"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which rule is mentioned as part of the second layer?",
+          "options": [
+            "Email format",
+            "Credit limit",
+            "Field length",
+            "Required fields"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does a 409 mean for the front end?",
+          "options": [
+            "Fix the form",
+            "The situation changed",
+            "The server is down",
+            "Success"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

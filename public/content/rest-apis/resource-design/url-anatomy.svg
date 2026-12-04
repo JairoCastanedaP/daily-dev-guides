@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="Inter, system-ui, sans-serif">
+  <title>Anatomy of a REST URL: version, collection, id, sub-collection, filter, sort and pagination</title>
+  <style>
+    .seg { opacity: 0; animation: in .45s ease-out forwards; }
+    .u { fill: #e4e7ee; font-size: 15px; font-family: 'JetBrains Mono', monospace; }
+    .l { font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+    @keyframes in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .seg { animation: none; opacity: 1; } }
+  </style>
+  <rect width="640" height="380" rx="16" fill="#151b27"/>
+  <text x="320" y="40" fill="#e4e7ee" font-size="17" font-weight="800" text-anchor="middle">GET — one URL, every part has a job</text>
+  <text x="320" y="214" fill="#98a1b3" font-size="12" text-anchor="middle">PATH = which resource · QUERY STRING = how to view the collection</text>
+  <g class="seg" style="animation-delay:0.3s">
+    <rect x="130.0" y="90" width="74.0" height="30" rx="6" fill="#56606f33" stroke="#56606f" stroke-width="1.5"/>
+    <text x="131.0" y="110" class="u" textLength="70.0" lengthAdjust="spacingAndGlyphs">https://</text>
+    <line x1="167.0" y1="122" x2="167.0" y2="144" stroke="#56606f" stroke-width="1.2"/>
+    <text x="167.0" y="156" class="l" fill="#56606f">scheme</text>
+  </g><g class="seg" style="animation-delay:0.6499999999999999s">
+    <rect x="202.0" y="90" width="110.0" height="30" rx="6" fill="#56606f33" stroke="#56606f" stroke-width="1.5"/>
+    <text x="203.0" y="110" class="u" textLength="106.0" lengthAdjust="spacingAndGlyphs">api.shop.com</text>
+    <line x1="257.0" y1="122" x2="257.0" y2="166" stroke="#56606f" stroke-width="1.2"/>
+    <text x="257.0" y="178" class="l" fill="#56606f">host</text>
+  </g><g class="seg" style="animation-delay:1.0s">
+    <rect x="310.0" y="90" width="29.0" height="30" rx="6" fill="#a371f733" stroke="#a371f7" stroke-width="1.5"/>
+    <text x="311.0" y="110" class="u" textLength="25.0" lengthAdjust="spacingAndGlyphs">/v1</text>
+    <line x1="324.5" y1="122" x2="324.5" y2="144" stroke="#a371f7" stroke-width="1.2"/>
+    <text x="324.5" y="156" class="l" fill="#a371f7">version</text>
+  </g><g class="seg" style="animation-delay:1.3499999999999999s">
+    <rect x="337.0" y="90" width="92.0" height="30" rx="6" fill="#2f7de133" stroke="#2f7de1" stroke-width="1.5"/>
+    <text x="338.0" y="110" class="u" textLength="88.0" lengthAdjust="spacingAndGlyphs">/customers</text>
+    <line x1="383.0" y1="122" x2="383.0" y2="166" stroke="#2f7de1" stroke-width="1.2"/>
+    <text x="383.0" y="178" class="l" fill="#2f7de1">collection</text>
+  </g><g class="seg" style="animation-delay:1.7s">
+    <rect x="427.0" y="90" width="20.0" height="30" rx="6" fill="#d9822b33" stroke="#d9822b" stroke-width="1.5"/>
+    <text x="428.0" y="110" class="u" textLength="16.0" lengthAdjust="spacingAndGlyphs">/7</text>
+    <line x1="437.0" y1="122" x2="437.0" y2="144" stroke="#d9822b" stroke-width="1.2"/>
+    <text x="437.0" y="156" class="l" fill="#d9822b">id</text>
+  </g><g class="seg" style="animation-delay:2.05s">
+    <rect x="445.0" y="90" width="65.0" height="30" rx="6" fill="#2f7de133" stroke="#2f7de1" stroke-width="1.5"/>
+    <text x="446.0" y="110" class="u" textLength="61.0" lengthAdjust="spacingAndGlyphs">/orders</text>
+    <line x1="477.5" y1="122" x2="477.5" y2="166" stroke="#2f7de1" stroke-width="1.2"/>
+    <text x="477.5" y="178" class="l" fill="#2f7de1">sub-collection</text>
+  </g><g class="seg" style="animation-delay:2.3999999999999995s">
+    <rect x="125.5" y="230" width="110.0" height="30" rx="6" fill="#1a9d5b33" stroke="#1a9d5b" stroke-width="1.5"/>
+    <text x="126.5" y="250" class="u" textLength="106.0" lengthAdjust="spacingAndGlyphs">?status=PAID</text>
+    <line x1="180.5" y1="262" x2="180.5" y2="284" stroke="#1a9d5b" stroke-width="1.2"/>
+    <text x="180.5" y="296" class="l" fill="#1a9d5b">filter</text>
+  </g><g class="seg" style="animation-delay:2.7499999999999996s">
+    <rect x="233.5" y="230" width="146.0" height="30" rx="6" fill="#d73a4933" stroke="#d73a49" stroke-width="1.5"/>
+    <text x="234.5" y="250" class="u" textLength="142.0" lengthAdjust="spacingAndGlyphs">&amp;sort=-createdAt</text>
+    <line x1="306.5" y1="262" x2="306.5" y2="306" stroke="#d73a49" stroke-width="1.2"/>
+    <text x="306.5" y="318" class="l" fill="#d73a49">sort (desc)</text>
+  </g><g class="seg" style="animation-delay:3.0999999999999996s">
+    <rect x="377.5" y="230" width="137.0" height="30" rx="6" fill="#8957e533" stroke="#8957e5" stroke-width="1.5"/>
+    <text x="378.5" y="250" class="u" textLength="133.0" lengthAdjust="spacingAndGlyphs">&amp;page=0&amp;size=20</text>
+    <line x1="446.0" y1="262" x2="446.0" y2="284" stroke="#8957e5" stroke-width="1.2"/>
+    <text x="446.0" y="296" class="l" fill="#8957e5">pagination</text>
+  </g>
+  <text x="320" y="362" fill="#98a1b3" font-size="12" text-anchor="middle">"The PAID orders of customer 7, newest first, page 1 of 20 items"</text>
+</svg>

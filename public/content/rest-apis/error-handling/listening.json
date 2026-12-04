@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "eh-l1",
+      "textId": "error-handling-m1",
+      "questions": [
+        {
+          "q": "What does every controller have right now?",
+          "options": [
+            "Its own try catch blocks",
+            "No errors",
+            "A global advice",
+            "Tests"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What do the services do after the change?",
+          "options": [
+            "Return error codes",
+            "Throw domain exceptions",
+            "Log everything",
+            "Return 200"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "eh-l2",
+      "textId": "error-handling-m2",
+      "questions": [
+        {
+          "q": "What does the null pointer exception return?",
+          "options": [
+            "A 404",
+            "The full stack trace",
+            "Nothing",
+            "A trace ID"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What should the catch-all handler return?",
+          "options": [
+            "The stack trace",
+            "A generic 500 with a trace ID",
+            "A 200",
+            "A 404"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "eh-l3",
+      "textId": "error-handling-h1",
+      "questions": [
+        {
+          "q": "How many error formats did the API have?",
+          "options": [
+            "Two",
+            "Three",
+            "Five",
+            "Ten"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What standard format did they adopt?",
+          "options": [
+            "XML",
+            "Problem detail",
+            "Plain text",
+            "HTML"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the front end have now?",
+          "options": [
+            "A special case per endpoint",
+            "One error component",
+            "No errors",
+            "Five components"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

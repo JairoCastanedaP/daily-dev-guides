@@ -1,0 +1,69 @@
+{
+  "title": "Cuando la otra API está lenta: timeout, reintento, circuit breaker, respaldo",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "service",
+      "label": "CheckoutService",
+      "sub": "necesita la tasa USD→COP"
+    },
+    {
+      "id": "breaker",
+      "label": "Circuit breaker",
+      "sub": "CERRADO · contando fallos"
+    },
+    {
+      "id": "client",
+      "label": "RestClient",
+      "sub": "timeout: 2 s · reintentos: 2"
+    },
+    {
+      "id": "remote",
+      "label": "Proveedor de tasas",
+      "sub": "lento hoy 🐢"
+    },
+    {
+      "id": "fallback",
+      "label": "Respaldo",
+      "sub": "última tasa conocida (caché)"
+    }
+  ],
+  "steps": [
+    {
+      "from": "service",
+      "to": "breaker",
+      "label": "rate(\"USD\",\"COP\")",
+      "text": "La llamada pasa por un circuit breaker (Resilience4j). Mientras está CERRADO, las llamadas pasan normalmente."
+    },
+    {
+      "from": "breaker",
+      "to": "client",
+      "label": "llamar",
+      "text": "RestClient tiene un TIMEOUT. Sin él, un proveedor lento deja nuestros hilos esperando hasta que toda la app se congela."
+    },
+    {
+      "from": "client",
+      "to": "remote",
+      "label": "GET … (2 s, sin respuesta)",
+      "text": "El proveedor no responde en 2 segundos → timeout. Como GET es idempotente, reintentamos con backoff (esperar y volver a intentar)…"
+    },
+    {
+      "from": "client",
+      "to": "remote",
+      "label": "reintento ✗",
+      "text": "…sigue fallando. Muchas peticiones fallan igual, así que la tasa de fallos del breaker supera el umbral (p. ej. 50%)."
+    },
+    {
+      "from": "breaker",
+      "to": "fallback",
+      "label": "ABIERTO → respaldo",
+      "text": "El breaker se ABRE: durante los siguientes 30 s, las llamadas ni siquiera intentan el proveedor. Van directo al respaldo: la última tasa conocida de la caché."
+    },
+    {
+      "from": "fallback",
+      "to": "service",
+      "label": "3948.90 (caché)",
+      "text": "El checkout sigue funcionando. Luego el breaker pasa a SEMIABIERTO, deja pasar unas pocas llamadas de prueba, y se cierra otra vez cuando el proveedor se recupera."
+    }
+  ]
+}

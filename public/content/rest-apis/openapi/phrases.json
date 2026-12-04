@@ -1,0 +1,65 @@
+{
+  "title": "Talking about API docs",
+  "groups": [
+    {
+      "title": "Explaining the setup",
+      "phrases": [
+        {
+          "en": "springdoc generates the OpenAPI spec from our controllers.",
+          "es": "springdoc genera la spec OpenAPI a partir de nuestros controladores.",
+          "audio": "audio/springdoc-generates-the-openapi-spec-from-our-cont-a96838.mp3"
+        },
+        {
+          "en": "You can try every endpoint in Swagger UI.",
+          "es": "Puedes probar cada endpoint en Swagger UI.",
+          "audio": "audio/you-can-try-every-endpoint-in-swagger-ui-09c59a.mp3"
+        },
+        {
+          "en": "The docs can't get out of date, because they come from the code.",
+          "es": "La documentación no puede desactualizarse, porque viene del código.",
+          "audio": "audio/the-docs-can-t-get-out-of-date-because-they-come-f-cc27bd.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Improving the docs",
+      "phrases": [
+        {
+          "en": "Let's add a summary and the possible error codes to each endpoint.",
+          "es": "Agreguemos un resumen y los posibles códigos de error a cada endpoint.",
+          "audio": "audio/let-s-add-a-summary-and-the-possible-error-codes-t-8d2e02.mp3"
+        },
+        {
+          "en": "The front end generates its client from our spec.",
+          "es": "El front end genera su cliente a partir de nuestra spec.",
+          "audio": "audio/the-front-end-generates-its-client-from-our-spec-685a33.mp3"
+        },
+        {
+          "en": "We should document that this endpoint needs a token.",
+          "es": "Deberíamos documentar que este endpoint necesita un token.",
+          "audio": "audio/we-should-document-that-this-endpoint-needs-a-toke-951895.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Process and safety",
+      "phrases": [
+        {
+          "en": "For the public API, we agree on the contract first.",
+          "es": "Para la API pública, acordamos primero el contrato.",
+          "audio": "audio/for-the-public-api-we-agree-on-the-contract-first-992a25.mp3"
+        },
+        {
+          "en": "The pipeline fails if the spec has a breaking change.",
+          "es": "El pipeline falla si la spec tiene un cambio incompatible.",
+          "audio": "audio/the-pipeline-fails-if-the-spec-has-a-breaking-chan-152929.mp3"
+        },
+        {
+          "en": "Swagger UI is disabled in production.",
+          "es": "Swagger UI está desactivada en producción.",
+          "audio": "audio/swagger-ui-is-disabled-in-production-1dcfcb.mp3"
+        }
+      ]
+    }
+  ]
+}

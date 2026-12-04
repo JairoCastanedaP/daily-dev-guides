@@ -1,0 +1,161 @@
+{
+  "title": "Designing the URLs of an orders API",
+  "client": "Web app",
+  "server": "Shop API",
+  "exchanges": [
+    {
+      "label": "Filter + page",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/orders?status=PAID&sort=-createdAt&page=0&size=2",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"content\": [\n    { \"id\": 98, \"status\": \"PAID\", \"total\": 99000 },\n    { \"id\": 97, \"status\": \"PAID\", \"total\": 15000 }\n  ],\n  \"page\": { \"number\": 0, \"size\": 2, \"totalElements\": 31, \"totalPages\": 16 }\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "The path names the COLLECTION (orders, plural noun). The query string FILTERS (status=PAID), SORTS (-createdAt = newest first) and PAGINATES (page, size)."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "The response wraps the items in 'content' and adds the page metadata, so the client can draw '1 of 16'."
+        }
+      ]
+    },
+    {
+      "label": "Cursor pagination",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/orders?limit=2&after=eyJpZCI6OTd9",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"data\": [\n    { \"id\": 96 }, { \"id\": 95 }\n  ],\n  \"nextCursor\": \"eyJpZCI6OTV9\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "Instead of a page number, the client sends an opaque CURSOR: 'give me the 2 items after this one'."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "The server returns the next cursor. Stable even when new orders arrive, and fast on huge tables (no OFFSET 100000)."
+        }
+      ]
+    },
+    {
+      "label": "Sub-resource",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/customers/7/orders",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "[ { \"id\": 43 }, { \"id\": 12 } ]"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "Nesting expresses ownership: 'the orders of customer 7'. Keep it to ONE level; for the order itself, use /orders/43."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "An existing customer with no orders returns 200 and an empty list, NOT 404. 404 is only for a customer that doesn't exist."
+        }
+      ]
+    },
+    {
+      "label": "An action",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/orders/43/cancellation",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"reason\": \"Customer request\" }"
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "headers": {
+          "Location": "/api/v1/orders/43/cancellation"
+        },
+        "body": "{ \"orderId\": 43, \"refund\": \"PENDING\" }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "Not everything is CRUD. Instead of POST /cancelOrder (a verb), model the action as a NOUN: a cancellation of order 43."
+        },
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "header:Location"
+          ],
+          "text": "The cancellation is a resource itself: it can be read later (GET …/cancellation) to see the refund status."
+        }
+      ]
+    },
+    {
+      "label": "Versioning",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/43",
+        "headers": {
+          "Accept": "application/vnd.shop.v2+json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/vnd.shop.v2+json"
+        },
+        "body": "{ \"id\": 43, \"amount\": { \"value\": 150000, \"currency\": \"COP\" } }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "header:Accept",
+          "text": "Another way to version: in the media type instead of the URL. Cleaner URLs, but harder to test in a browser. /v1/ in the path is the most common choice."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "v2 changed 'total' into an object with the currency: a BREAKING change, so it needs a new version while v1 keeps working."
+        }
+      ]
+    }
+  ]
+}

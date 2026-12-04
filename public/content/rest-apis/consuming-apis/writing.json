@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "ca-f1",
+      "wrong": "For new code, let's use RestClient instead RestTemplate.",
+      "correct": [
+        "For new code, let's use RestClient instead of RestTemplate."
+      ],
+      "explanation": "The expression is 'instead of'.",
+      "explanationEs": "La expresión es 'instead of'.",
+      "sub": 0
+    },
+    {
+      "id": "ca-f2",
+      "wrong": "Every call to the provider need a timeout.",
+      "correct": [
+        "Every call to the provider needs a timeout."
+      ],
+      "explanation": "'Every call' is singular: needs.",
+      "explanationEs": "'Every call' es singular: needs.",
+      "sub": 1
+    },
+    {
+      "id": "ca-f3",
+      "wrong": "If the provider keep failing, the circuit breaker opens.",
+      "correct": [
+        "If the provider keeps failing, the circuit breaker opens."
+      ],
+      "explanation": "'The provider' is singular: keeps.",
+      "explanationEs": "'The provider' es singular: keeps.",
+      "sub": 1
+    },
+    {
+      "id": "ca-f4",
+      "wrong": "A 404 from their API shouldn't become in a 500 in ours.",
+      "correct": [
+        "A 404 from their API shouldn't become a 500 in ours."
+      ],
+      "explanation": "'Become' takes no preposition: become a 500.",
+      "explanationEs": "'Become' no lleva preposición: become a 500.",
+      "sub": 2
+    },
+    {
+      "id": "ca-f5",
+      "wrong": "We tested the integration with WireMock, simulating delays and errores.",
+      "correct": [
+        "We tested the integration with WireMock, simulating delays and errors."
+      ],
+      "explanation": "'Errores' is Spanish; in English it's 'errors'.",
+      "explanationEs": "'Errores' es español; en inglés es 'errors'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "ca-g1",
+      "title": "Write an integration plan",
+      "titleEs": "Escribe un plan de integración",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Your service must call a new shipping provider API to get delivery quotes during checkout. The provider's SLA says 99.5% availability and responses under 1 second. Write a short technical plan for the integration.",
+      "situationEs": "Tu servicio debe llamar a la API de un nuevo proveedor de envíos para obtener cotizaciones de entrega durante el checkout. El SLA del proveedor dice 99,5% de disponibilidad y respuestas en menos de 1 segundo. Escribe un plan técnico corto para la integración.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "Choose the client",
+          "labelEs": "Elige el cliente",
+          "keywords": [
+            "restclient",
+            "httpexchange",
+            "http interface"
+          ]
+        },
+        {
+          "label": "Set timeouts",
+          "labelEs": "Configura timeouts",
+          "keywords": [
+            "timeout"
+          ]
+        },
+        {
+          "label": "Retries with care",
+          "labelEs": "Reintentos con cuidado",
+          "keywords": [
+            "retry",
+            "idempotent"
+          ]
+        },
+        {
+          "label": "Circuit breaker / fallback",
+          "labelEs": "Circuit breaker / respaldo",
+          "keywords": [
+            "circuit breaker",
+            "fallback"
+          ]
+        },
+        {
+          "label": "Testing",
+          "labelEs": "Pruebas",
+          "keywords": [
+            "wiremock",
+            "test",
+            "mockrestserviceserver"
+          ]
+        }
+      ],
+      "model": "We'll call the shipping provider with RestClient through an HTTP interface, with the base URL and the API key configured once and added by an interceptor.\n\nSince their SLA is one second, we'll set a connect timeout of 500 ms and a read timeout of 1.5 seconds. The quote request is a GET, so it's idempotent and we can retry it once with backoff. A circuit breaker will open if the failure rate goes above 50%, and the fallback will show a standard shipping price.\n\nWe'll test the happy path, slow responses and errors with WireMock."
+    }
+  ]
+}

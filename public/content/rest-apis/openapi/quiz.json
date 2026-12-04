@@ -1,0 +1,125 @@
+{
+  "title": "OpenAPI & Swagger",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is OpenAPI?",
+      "options": [
+        "A standard, machine-readable specification (JSON/YAML) that describes an HTTP API",
+        "A Java framework",
+        "A database",
+        "A testing library"
+      ],
+      "answer": 0,
+      "explanation": "Paths, methods, parameters, schemas, responses and security, in one document."
+    },
+    {
+      "id": 2,
+      "question": "What is the difference between OpenAPI and Swagger?",
+      "options": [
+        "OpenAPI is the specification; Swagger is a family of tools (Swagger UI, Editor, Codegen) around it",
+        "They are competitors",
+        "Swagger is newer",
+        "There is none"
+      ],
+      "answer": 0,
+      "explanation": "The spec was called 'Swagger' until version 2; since version 3 it's 'OpenAPI'."
+    },
+    {
+      "id": 3,
+      "question": "Which dependency adds OpenAPI + Swagger UI to a Spring Boot 3 MVC app?",
+      "options": [
+        "springdoc-openapi-starter-webmvc-ui",
+        "springfox-swagger2",
+        "spring-boot-starter-web",
+        "swagger-core only"
+      ],
+      "answer": 0,
+      "explanation": "springfox is no longer maintained and doesn't support Spring Boot 3."
+    },
+    {
+      "id": 4,
+      "question": "Where is the generated spec served by default?",
+      "options": [
+        "/v3/api-docs (and the UI at /swagger-ui.html)",
+        "/actuator",
+        "/api/swagger.yml",
+        "Nowhere"
+      ],
+      "answer": 0,
+      "explanation": "Both paths can be changed with springdoc.api-docs.path and springdoc.swagger-ui.path."
+    },
+    {
+      "id": 5,
+      "question": "What does @Operation(summary = \"…\") add?",
+      "options": [
+        "A human description of an endpoint in the documentation",
+        "Security",
+        "Validation",
+        "A new route"
+      ],
+      "answer": 0,
+      "explanation": "@Tag groups endpoints, @Parameter describes parameters, @Schema describes fields, @ApiResponse documents status codes."
+    },
+    {
+      "id": 6,
+      "question": "What does 'contract-first' mean?",
+      "options": [
+        "Write the OpenAPI spec first, agree on it, then generate or implement the code",
+        "Write the code first and generate the spec",
+        "Sign a legal contract",
+        "Test first"
+      ],
+      "answer": 0,
+      "explanation": "Code-first (springdoc) is faster for internal APIs; contract-first suits public APIs and parallel teams."
+    },
+    {
+      "id": 7,
+      "question": "How can the front end benefit from the spec?",
+      "options": [
+        "Generating a typed client (e.g. TypeScript) with openapi-generator",
+        "It can't",
+        "By copying the Java code",
+        "By reading the database"
+      ],
+      "answer": 0,
+      "explanation": "Types and URLs come from the contract, so mismatches are detected at compile time."
+    },
+    {
+      "id": 8,
+      "question": "Should Swagger UI be publicly available in production?",
+      "options": [
+        "Usually not: disable it or protect it (it reveals your whole API surface)",
+        "Always",
+        "Only on weekends",
+        "It doesn't matter"
+      ],
+      "answer": 0,
+      "explanation": "springdoc.swagger-ui.enabled=false in the prod profile, or put it behind authentication."
+    },
+    {
+      "id": 9,
+      "question": "How do Bean Validation annotations appear in the generated spec?",
+      "options": [
+        "As schema constraints: required, minLength, maxLength, minimum, pattern…",
+        "They are ignored",
+        "As comments",
+        "As separate endpoints"
+      ],
+      "answer": 0,
+      "explanation": "@NotBlank → required + minLength 1, @Max(100) → maximum: 100. The docs show the real rules."
+    },
+    {
+      "id": 10,
+      "question": "How do you document that an endpoint needs a JWT?",
+      "options": [
+        "Declare a security scheme (bearer JWT) with @SecurityScheme and reference it with @SecurityRequirement",
+        "Write it in the description only",
+        "With @PreAuthorize",
+        "It can't be documented"
+      ],
+      "answer": 0,
+      "explanation": "Swagger UI then shows an 'Authorize' button to paste the token."
+    }
+  ]
+}

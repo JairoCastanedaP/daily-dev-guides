@@ -1,0 +1,125 @@
+{
+  "title": "Validación",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué hace @Valid en un parámetro @RequestBody?",
+      "options": [
+        "Ejecuta Bean Validation sobre el objeto antes de que se ejecute el método del controlador",
+        "Revisa la base de datos",
+        "Cifra el cuerpo",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "Si una restricción falla, el método no se llama y se lanza una MethodArgumentNotValidException."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué código de estado se devuelve por defecto para un cuerpo que no pasa la validación?",
+      "options": [
+        "400 Bad Request",
+        "500 Internal Server Error",
+        "404 Not Found",
+        "200 OK"
+      ],
+      "answer": 0,
+      "explanation": "El cliente envió datos inválidos: es culpa del cliente, así que 4xx."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué diferencia hay entre @NotNull, @NotEmpty y @NotBlank?",
+      "options": [
+        "@NotNull: no nulo; @NotEmpty: no nulo y tamaño > 0; @NotBlank: un String con al menos un carácter que no sea espacio",
+        "Son idénticas",
+        "@NotBlank es para números",
+        "@NotEmpty solo funciona con mapas"
+      ],
+      "answer": 0,
+      "explanation": "\"   \" pasa @NotEmpty pero falla @NotBlank. Usa @NotBlank para nombres y textos."
+    },
+    {
+      "id": 4,
+      "question": "¿Cómo validas los objetos dentro de una lista, p. ej. cada ítem del pedido?",
+      "options": [
+        "Poner @Valid en el campo de la lista (List<@Valid ItemRequest> items)",
+        "Es automático",
+        "Con un ciclo for en el controlador",
+        "Es imposible"
+      ],
+      "answer": 0,
+      "explanation": "La validación se propaga solo donde lo pides con @Valid."
+    },
+    {
+      "id": 5,
+      "question": "¿Cómo validas valores de @RequestParam o @PathVariable?",
+      "options": [
+        "Agregar restricciones como @Min/@Max en el parámetro (con validación de métodos, p. ej. @Validated en la clase)",
+        "Solo con @Valid en la clase",
+        "No se puede",
+        "Con @RequestBody"
+      ],
+      "answer": 0,
+      "explanation": "P. ej. @RequestParam @Max(100) int size. Desde Spring 6.1, la validación de métodos integrada las reporta como 400."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué va en las anotaciones de Bean Validation y qué en el servicio?",
+      "options": [
+        "Reglas de formato (obligatorio, longitud, email, rangos) en anotaciones; reglas que necesitan datos (stock, duplicados, crédito) en el servicio",
+        "Todo en anotaciones",
+        "Todo en el controlador",
+        "Todo en la base de datos"
+      ],
+      "answer": 0,
+      "explanation": "Las anotaciones revisan la FORMA de la petición; el dominio revisa si tiene sentido AHORA."
+    },
+    {
+      "id": 7,
+      "question": "Un pedido válido pide 500 unidades pero solo hay 12 en stock. ¿Qué estado encaja mejor?",
+      "options": [
+        "409 Conflict (o 422 Unprocessable Content)",
+        "400 Bad Request",
+        "500 Internal Server Error",
+        "201 Created"
+      ],
+      "answer": 0,
+      "explanation": "La petición está bien formada; choca con el estado actual del sistema."
+    },
+    {
+      "id": 8,
+      "question": "¿Cómo creas una restricción personalizada como @ValidSku?",
+      "options": [
+        "Una anotación con @Constraint(validatedBy = SkuValidator.class) más una clase que implementa ConstraintValidator",
+        "Extender @NotNull",
+        "Con un regex en application.yml",
+        "No es posible"
+      ],
+      "answer": 0,
+      "explanation": "El método isValid() del validador contiene la regla; la anotación lleva el mensaje."
+    },
+    {
+      "id": 9,
+      "question": "¿Cómo validas que 'to' sea posterior a 'from' en la misma petición?",
+      "options": [
+        "Una restricción a nivel de clase (entre campos) en el record",
+        "@Future en ambos campos",
+        "@NotNull",
+        "No se puede"
+      ],
+      "answer": 0,
+      "explanation": "Una anotación de campo solo ve un valor; un validador de clase ve todo el objeto."
+    },
+    {
+      "id": 10,
+      "question": "¿Para qué sirven los grupos de validación?",
+      "options": [
+        "Aplicar restricciones distintas en situaciones distintas, p. ej. id obligatorio al actualizar pero no al crear",
+        "Agrupar errores en la respuesta",
+        "Ejecutar la validación en paralelo",
+        "Ordenar los errores"
+      ],
+      "answer": 0,
+      "explanation": "Usa @Validated(OnUpdate.class). A menudo, dos records de petición separados son más simples."
+    }
+  ]
+}

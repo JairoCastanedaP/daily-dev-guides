@@ -1,0 +1,65 @@
+{
+  "title": "Talking about controllers",
+  "groups": [
+    {
+      "title": "Reading the request",
+      "phrases": [
+        {
+          "en": "The ID comes from the path, so it's a path variable.",
+          "es": "El ID viene de la ruta, así que es una path variable.",
+          "audio": "audio/the-id-comes-from-the-path-so-it-s-a-path-variable-7a3b51.mp3"
+        },
+        {
+          "en": "The filters come from the query string as request params.",
+          "es": "Los filtros vienen del query string como request params.",
+          "audio": "audio/the-filters-come-from-the-query-string-as-request-0af98f.mp3"
+        },
+        {
+          "en": "Jackson binds the JSON body to a record.",
+          "es": "Jackson vincula el cuerpo JSON a un record.",
+          "audio": "audio/jackson-binds-the-json-body-to-a-record-9cb9f3.mp3"
+        },
+        {
+          "en": "We read the tenant from a custom header.",
+          "es": "Leemos el tenant de un encabezado personalizado.",
+          "audio": "audio/we-read-the-tenant-from-a-custom-header-96d34c.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Building the response",
+      "phrases": [
+        {
+          "en": "Let's return a ResponseEntity with 201 and a Location header.",
+          "es": "Devolvamos un ResponseEntity con 201 y un encabezado Location.",
+          "audio": "audio/let-s-return-a-responseentity-with-201-and-a-locat-bd7c23.mp3"
+        },
+        {
+          "en": "The delete endpoint should return 204 with no body.",
+          "es": "El endpoint de eliminar debería devolver 204 sin cuerpo.",
+          "audio": "audio/the-delete-endpoint-should-return-204-with-no-body-1cee0f.mp3"
+        },
+        {
+          "en": "We should return a DTO, not the JPA entity.",
+          "es": "Deberíamos devolver un DTO, no la entidad JPA.",
+          "audio": "audio/we-should-return-a-dto-not-the-jpa-entity-9999e5.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Under the hood",
+      "phrases": [
+        {
+          "en": "Every request goes through the DispatcherServlet first.",
+          "es": "Cada petición pasa primero por el DispatcherServlet.",
+          "audio": "audio/every-request-goes-through-the-dispatcherservlet-f-c7ddf6.mp3"
+        },
+        {
+          "en": "If the content type is wrong, Spring returns 415.",
+          "es": "Si el content type es incorrecto, Spring devuelve 415.",
+          "audio": "audio/if-the-content-type-is-wrong-spring-returns-415-01db5b.mp3"
+        }
+      ]
+    }
+  ]
+}

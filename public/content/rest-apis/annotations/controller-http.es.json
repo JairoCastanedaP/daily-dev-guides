@@ -1,0 +1,140 @@
+{
+  "title": "Un controlador, cada anotación en acción",
+  "client": "App web",
+  "server": "OrderController",
+  "exchanges": [
+    {
+      "label": "@PathVariable",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/42",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"id\": 42, \"status\": \"PAID\", \"total\": 150000 }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "@GetMapping(\"/{id}\") coincide con esta ruta, y @PathVariable long id recibe 42, ya convertido a long."
+        },
+        {
+          "side": "response",
+          "target": [
+            "header:Content-Type",
+            "body"
+          ],
+          "text": "El método devuelve un OrderDto; @RestController + Jackson lo convierten en este JSON. Sin serialización manual."
+        }
+      ]
+    },
+    {
+      "label": "@RequestParam",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders?status=PAID&page=0",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"content\": [ … ], \"page\": { \"number\": 0 } }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "@RequestParam(required = false) OrderStatus status recibe PAID, convertido al enum. Un parámetro obligatorio faltante → 400."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "page=0 lo tomó el parámetro Pageable. El resultado es un Page serializado como JSON."
+        }
+      ]
+    },
+    {
+      "label": "@RequestBody",
+      "request": {
+        "method": "POST",
+        "url": "/api/orders",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Tenant-Id": "acme"
+        },
+        "body": "{\n  \"customerId\": 7,\n  \"items\": [{ \"sku\": \"SKU-1\", \"qty\": 2 }]\n}"
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "headers": {
+          "Location": "/api/orders/43",
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"id\": 43, \"status\": \"CREATED\" }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": [
+            "header:Content-Type",
+            "body"
+          ],
+          "text": "@RequestBody CreateOrderRequest request: Jackson lee el cuerpo JSON en un record. Content-Type debe ser application/json (si no, 415)."
+        },
+        {
+          "side": "request",
+          "target": "header:X-Tenant-Id",
+          "text": "@RequestHeader(\"X-Tenant-Id\") String tenant lee un encabezado."
+        },
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "header:Location"
+          ],
+          "text": "ResponseEntity.created(uri).body(dto) construye el 201 con su encabezado Location."
+        }
+      ]
+    },
+    {
+      "label": "@ResponseStatus",
+      "request": {
+        "method": "DELETE",
+        "url": "/api/orders/43"
+      },
+      "response": {
+        "status": 204,
+        "statusText": "No Content",
+        "headers": {
+          "Date": "Thu, 04 Dec 2026 14:00:00 GMT"
+        }
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "@DeleteMapping(\"/{id}\") la atiende."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "El método devuelve void y está anotado con @ResponseStatus(HttpStatus.NO_CONTENT): Spring responde 204 sin cuerpo."
+        }
+      ]
+    }
+  ]
+}

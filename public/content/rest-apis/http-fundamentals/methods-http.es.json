@@ -1,0 +1,251 @@
+{
+  "title": "Los métodos HTTP, un intercambio a la vez",
+  "client": "App móvil",
+  "server": "Orders API",
+  "exchanges": [
+    {
+      "label": "Leer un pedido",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/42",
+        "headers": {
+          "Host": "shop.example.com",
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOi…"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "private, max-age=60"
+        },
+        "body": "{\n  \"id\": 42,\n  \"status\": \"PAID\",\n  \"total\": 150000,\n  \"currency\": \"COP\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "La LÍNEA DE INICIO: método + ruta + versión. GET significa 'dame una representación de este recurso'. Nunca cambia nada en el servidor (seguro)."
+        },
+        {
+          "side": "request",
+          "target": [
+            "header:Accept",
+            "header:Authorization"
+          ],
+          "text": "ENCABEZADOS: metadatos. Accept dice qué formato quiere el cliente; Authorization lleva el token. Un GET no tiene cuerpo."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "La LÍNEA DE ESTADO: 200 OK, la petición fue exitosa."
+        },
+        {
+          "side": "response",
+          "target": [
+            "header:Content-Type",
+            "header:Cache-Control"
+          ],
+          "text": "Content-Type dice cómo leer el cuerpo. Cache-Control permite al cliente reutilizar esta respuesta durante 60 segundos."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Después de una línea en blanco viene el CUERPO: la representación del pedido 42 en JSON."
+        }
+      ]
+    },
+    {
+      "label": "Crear un pedido",
+      "request": {
+        "method": "POST",
+        "url": "/api/orders",
+        "headers": {
+          "Content-Type": "application/json",
+          "Idempotency-Key": "7f3c9a1e-…"
+        },
+        "body": "{\n  \"customerId\": 7,\n  \"items\": [{ \"sku\": \"SKU-1\", \"qty\": 2 }]\n}"
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "headers": {
+          "Location": "/api/orders/43",
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"id\": 43,\n  \"status\": \"CREATED\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "POST a una COLECCIÓN: 'crea un pedido nuevo aquí'. El servidor elige el ID nuevo. POST NO es idempotente: enviarlo dos veces crea dos pedidos."
+        },
+        {
+          "side": "request",
+          "target": [
+            "header:Content-Type",
+            "body"
+          ],
+          "text": "Esta vez SÍ hay cuerpo, y Content-Type le dice al servidor que es JSON."
+        },
+        {
+          "side": "request",
+          "target": "header:Idempotency-Key",
+          "text": "Idempotency-Key: si la red falla y la app reintenta, el servidor reconoce la llave y no crea un duplicado (lo usan Stripe y la mayoría de APIs de pago)."
+        },
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "header:Location"
+          ],
+          "text": "201 Created + un encabezado Location con la URL del recurso nuevo. Esa es la respuesta correcta a un POST exitoso."
+        }
+      ]
+    },
+    {
+      "label": "Reemplazar la dirección",
+      "request": {
+        "method": "PUT",
+        "url": "/api/orders/43/address",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"street\": \"Calle 10 # 5-20\",\n  \"city\": \"Tunja\",\n  \"zip\": \"150001\"\n}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"street\": \"Calle 10 # 5-20\",\n  \"city\": \"Tunja\",\n  \"zip\": \"150001\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": [
+            "start",
+            "body"
+          ],
+          "text": "PUT REEMPLAZA todo el recurso con el cuerpo. Los campos que no envías se eliminan (o se reinician)."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "PUT es IDEMPOTENTE: enviar la misma dirección 1 o 10 veces deja el servidor en el mismo estado. Se puede reintentar sin miedo."
+        }
+      ]
+    },
+    {
+      "label": "Cancelar (actualización parcial)",
+      "request": {
+        "method": "PATCH",
+        "url": "/api/orders/43",
+        "headers": {
+          "Content-Type": "application/merge-patch+json"
+        },
+        "body": "{ \"status\": \"CANCELLED\" }"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"id\": 43,\n  \"status\": \"CANCELLED\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": [
+            "start",
+            "body"
+          ],
+          "text": "PATCH cambia SOLO los campos que envías. Aquí, solo el estado; todo lo demás queda igual."
+        },
+        {
+          "side": "request",
+          "target": "header:Content-Type",
+          "text": "merge-patch+json (RFC 7396) es el formato de PATCH más simple: 'mezcla este JSON con el recurso'."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "La respuesta devuelve el recurso actualizado, así el cliente no necesita otro GET."
+        }
+      ]
+    },
+    {
+      "label": "Eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": "/api/orders/43",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOi…"
+        }
+      },
+      "response": {
+        "status": 204,
+        "statusText": "No Content",
+        "headers": {
+          "Date": "Thu, 04 Dec 2026 14:00:00 GMT"
+        }
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "DELETE elimina el recurso."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "204 No Content: listo, y no hay nada que devolver (sin cuerpo)."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "Un segundo DELETE idéntico puede devolver 404, pero el ESTADO es el mismo: el pedido ya no existe. Por eso DELETE es idempotente."
+        }
+      ]
+    },
+    {
+      "label": "GET condicional",
+      "request": {
+        "method": "GET",
+        "url": "/api/products/SKU-1",
+        "headers": {
+          "Accept": "application/json",
+          "If-None-Match": "\"v7\""
+        }
+      },
+      "response": {
+        "status": 304,
+        "statusText": "Not Modified",
+        "headers": {
+          "ETag": "\"v7\"",
+          "Cache-Control": "max-age=0, must-revalidate"
+        }
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "header:If-None-Match",
+          "text": "La app ya tiene la versión \"v7\" de este producto (de un ETag anterior). Pregunta: 'envíalo solo si cambió'."
+        },
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "header:ETag"
+          ],
+          "text": "304 Not Modified, sin cuerpo: 'tu copia sigue vigente'. Menos datos, app más rápida. Spring lo agrega con ShallowEtagHeaderFilter."
+        }
+      ]
+    }
+  ]
+}

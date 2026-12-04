@@ -33,7 +33,7 @@ export interface Catalog {
 
 /* ---------- Guide segments and widgets ---------- */
 
-export type WidgetType = 'flow' | 'flashcards' | 'phrases' | 'uml';
+export type WidgetType = 'flow' | 'flashcards' | 'phrases' | 'uml' | 'http';
 
 export type GuideSegment =
   | { kind: 'html'; html: string }
@@ -126,6 +126,41 @@ export interface UmlDiagram {
   classes: UmlClass[];
   relations: UmlRelation[];
   steps: UmlStep[];
+}
+
+/* ---------- HTTP exchange widget ---------- */
+
+export interface HttpMessage {
+  /** Request only. */
+  method?: string;
+  url?: string;
+  /** Response only. */
+  status?: number;
+  statusText?: string;
+  headers?: Record<string, string>;
+  body?: string;
+}
+
+export interface HttpStep {
+  side: 'request' | 'response';
+  /** Line(s) to highlight: "start", "header:Content-Type", "body". Empty = the whole message. */
+  target?: string | string[];
+  text: string;
+}
+
+export interface HttpExchange {
+  /** Tab label, e.g. "Create an order". */
+  label: string;
+  request: HttpMessage;
+  response: HttpMessage;
+  steps: HttpStep[];
+}
+
+export interface HttpDiagram {
+  title: string;
+  client?: string;
+  server?: string;
+  exchanges: HttpExchange[];
 }
 
 export interface Flashcard {

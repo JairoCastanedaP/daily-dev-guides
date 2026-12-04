@@ -1,0 +1,125 @@
+{
+  "title": "Fundamentos de HTTP",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuáles son las partes de una petición HTTP?",
+      "options": [
+        "Línea de inicio (método, ruta, versión), encabezados, una línea en blanco y un cuerpo opcional",
+        "Solo una URL",
+        "Un objeto JSON",
+        "Cookies y una sesión"
+      ],
+      "answer": 0,
+      "explanation": "La respuesta tiene la misma forma, con una línea de estado en lugar de la línea del método."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué métodos son seguros (nunca cambian el estado del servidor)?",
+      "options": [
+        "GET, HEAD y OPTIONS",
+        "POST y PUT",
+        "DELETE",
+        "Todos"
+      ],
+      "answer": 0,
+      "explanation": "Los métodos seguros solo leen. Por eso los crawlers y las cachés pueden llamarlos libremente."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué significa 'idempotente'?",
+      "options": [
+        "Enviar la misma petición muchas veces tiene el mismo efecto en el servidor que enviarla una vez",
+        "La petición es muy rápida",
+        "La respuesta siempre es la misma",
+        "Requiere autenticación"
+      ],
+      "answer": 0,
+      "explanation": "Se trata del estado del servidor, no de la respuesta: un segundo DELETE puede devolver 404, pero el recurso sigue sin existir."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué método NO es idempotente?",
+      "options": [
+        "POST",
+        "PUT",
+        "DELETE",
+        "GET"
+      ],
+      "answer": 0,
+      "explanation": "Dos POST idénticos normalmente crean dos recursos. Usa un encabezado Idempotency-Key para que los reintentos sean seguros."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué diferencia hay entre PUT y PATCH?",
+      "options": [
+        "PUT reemplaza todo el recurso; PATCH cambia solo los campos enviados",
+        "PUT crea y PATCH elimina",
+        "No hay diferencia",
+        "PATCH es solo para archivos"
+      ],
+      "answer": 0,
+      "explanation": "Con PUT, un campo faltante significa 'vacío'. Con PATCH, un campo faltante significa 'no lo toques'."
+    },
+    {
+      "id": 6,
+      "question": "¿Cuál es la respuesta correcta a un POST exitoso que crea un recurso?",
+      "options": [
+        "201 Created con un encabezado Location que apunta al recurso nuevo",
+        "200 OK con cuerpo vacío",
+        "204 No Content",
+        "302 Found"
+      ],
+      "answer": 0,
+      "explanation": "En Spring: ResponseEntity.created(uri).body(dto)."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué familia de estados significa 'el cliente cometió un error'?",
+      "options": [
+        "4xx",
+        "5xx",
+        "3xx",
+        "2xx"
+      ],
+      "answer": 0,
+      "explanation": "4xx: corrige la petición (400, 401, 403, 404, 409, 422). 5xx: el servidor falló (500, 502, 503)."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué diferencia hay entre 401 y 403?",
+      "options": [
+        "401: no sabemos quién eres (no autenticado); 403: sabemos quién eres, pero no tienes permiso",
+        "Significan lo mismo",
+        "401 es un error del servidor",
+        "403 significa no encontrado"
+      ],
+      "answer": 0,
+      "explanation": "401 Unauthorized en realidad es 'no autenticado'; 403 Forbidden es 'autenticado pero sin autorización'."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué encabezado le dice al servidor el formato del cuerpo de la petición?",
+      "options": [
+        "Content-Type",
+        "Accept",
+        "Authorization",
+        "Location"
+      ],
+      "answer": 0,
+      "explanation": "Content-Type describe el cuerpo que ENVÍAS; Accept describe el formato que quieres RECIBIR."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué significa 'HTTP no tiene estado'?",
+      "options": [
+        "Cada petición es independiente; el servidor no recuerda peticiones anteriores a menos que el cliente vuelva a enviar esa información",
+        "El servidor no tiene base de datos",
+        "HTTP no puede cambiar datos",
+        "Las respuestas nunca se guardan en caché"
+      ],
+      "answer": 0,
+      "explanation": "Por eso cada petición lleva su token. Los servidores sin estado son fáciles de escalar horizontalmente."
+    }
+  ]
+}

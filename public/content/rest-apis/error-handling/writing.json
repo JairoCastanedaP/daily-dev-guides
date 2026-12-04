@@ -1,0 +1,120 @@
+{
+  "fix": [
+    {
+      "id": "eh-f1",
+      "wrong": "Let's handle the exceptions in one place global.",
+      "correct": [
+        "Let's handle the exceptions in one global place."
+      ],
+      "explanation": "The adjective goes before the noun: one global place.",
+      "explanationEs": "El adjetivo va antes del sustantivo: one global place.",
+      "sub": 0
+    },
+    {
+      "id": "eh-f2",
+      "wrong": "Every error should uses the same format.",
+      "correct": [
+        "Every error should use the same format."
+      ],
+      "explanation": "After 'should', use the base form: use.",
+      "explanationEs": "Después de 'should' se usa la forma base: use.",
+      "sub": 0
+    },
+    {
+      "id": "eh-f3",
+      "wrong": "Order not found should be a 404, not an 500.",
+      "correct": [
+        "Order not found should be a 404, not a 500."
+      ],
+      "explanation": "'500' is read 'five hundred' (consonant sound): a 500.",
+      "explanationEs": "'500' se lee 'five hundred' (sonido consonante): a 500.",
+      "sub": 1
+    },
+    {
+      "id": "eh-f4",
+      "wrong": "We shouldn't to send the stack trace to the client.",
+      "correct": [
+        "We shouldn't send the stack trace to the client."
+      ],
+      "explanation": "After 'shouldn't', use the verb without 'to'.",
+      "explanationEs": "Después de 'shouldn't' el verbo va sin 'to'.",
+      "sub": 2
+    },
+    {
+      "id": "eh-f5",
+      "wrong": "Return a trace ID, so support can to find the error.",
+      "correct": [
+        "Return a trace ID, so support can find the error."
+      ],
+      "explanation": "After 'can', use the verb without 'to'.",
+      "explanationEs": "Después de 'can' el verbo va sin 'to'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "eh-g1",
+      "title": "Propose a global error format",
+      "titleEs": "Propón un formato de error global",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Your API returns errors in different ways: some 200 with {\"ok\": false}, some plain text, and 500s with stack traces. The mobile team complains. Write a proposal for a consistent error handling strategy.",
+      "situationEs": "Tu API devuelve errores de formas distintas: algunos 200 con {\"ok\": false}, otros texto plano, y 500 con trazas. El equipo móvil se queja. Escribe una propuesta para una estrategia de manejo de errores consistente.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "Describe the current mess",
+          "labelEs": "Describe el desorden actual",
+          "keywords": [
+            "different",
+            "formats",
+            "stack trace",
+            "today"
+          ]
+        },
+        {
+          "label": "Propose a global handler",
+          "labelEs": "Propón un manejador global",
+          "keywords": [
+            "controller advice",
+            "@restcontrolleradvice",
+            "global"
+          ]
+        },
+        {
+          "label": "Mention ProblemDetail",
+          "labelEs": "Menciona ProblemDetail",
+          "keywords": [
+            "problem detail",
+            "problemdetail",
+            "rfc"
+          ]
+        },
+        {
+          "label": "Use proper status codes",
+          "labelEs": "Usa códigos correctos",
+          "keywords": [
+            "404",
+            "409",
+            "400",
+            "status code"
+          ]
+        },
+        {
+          "label": "Handle unexpected errors safely",
+          "labelEs": "Maneja los errores inesperados con seguridad",
+          "keywords": [
+            "trace id",
+            "traceid",
+            "log",
+            "500"
+          ]
+        }
+      ],
+      "model": "Today our API returns errors in at least three formats: 200 with ok set to false, plain text, and 500s with the full stack trace. The mobile team needs special code for each endpoint.\n\nI propose one global @RestControllerAdvice. Services would throw domain exceptions, and the advice would map them to the right status code, like 404 for not found or 409 for conflicts, always returning a ProblemDetail (RFC 9457) with an errorCode.\n\nFor unexpected errors, a catch-all handler would log the full exception with a trace ID and return a generic 500 without internal details."
+    }
+  ]
+}

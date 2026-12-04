@@ -1,0 +1,70 @@
+{
+  "title": "Talking about HTTP",
+  "groups": [
+    {
+      "title": "Methods",
+      "phrases": [
+        {
+          "en": "GET only reads; it never changes anything.",
+          "es": "GET solo lee; nunca cambia nada.",
+          "audio": "audio/get-only-reads-it-never-changes-anything-5fdf52.mp3"
+        },
+        {
+          "en": "POST creates a new resource, and the server chooses the ID.",
+          "es": "POST crea un recurso nuevo, y el servidor elige el ID.",
+          "audio": "audio/post-creates-a-new-resource-and-the-server-chooses-4f3d78.mp3"
+        },
+        {
+          "en": "PUT replaces the whole resource, but PATCH changes only some fields.",
+          "es": "PUT reemplaza todo el recurso, pero PATCH cambia solo algunos campos.",
+          "audio": "audio/put-replaces-the-whole-resource-but-patch-changes-be9647.mp3"
+        },
+        {
+          "en": "DELETE is idempotent, so it's safe to retry.",
+          "es": "DELETE es idempotente, así que es seguro reintentarlo.",
+          "audio": "audio/delete-is-idempotent-so-it-s-safe-to-retry-ce274b.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Status codes",
+      "phrases": [
+        {
+          "en": "It should return 201 Created with a Location header.",
+          "es": "Debería devolver 201 Created con un encabezado Location.",
+          "audio": "audio/it-should-return-201-created-with-a-location-heade-c14d25.mp3"
+        },
+        {
+          "en": "A 4xx means the client sent something wrong.",
+          "es": "Un 4xx significa que el cliente envió algo mal.",
+          "audio": "audio/a-4xx-means-the-client-sent-something-wrong-ffdc4d.mp3"
+        },
+        {
+          "en": "A 5xx means the problem is on our side.",
+          "es": "Un 5xx significa que el problema está de nuestro lado.",
+          "audio": "audio/a-5xx-means-the-problem-is-on-our-side-240633.mp3"
+        },
+        {
+          "en": "401 means not logged in; 403 means not allowed.",
+          "es": "401 significa no autenticado; 403 significa sin permiso.",
+          "audio": "audio/401-means-not-logged-in-403-means-not-allowed-059128.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Headers and design",
+      "phrases": [
+        {
+          "en": "The client sends the token in the Authorization header.",
+          "es": "El cliente envía el token en el encabezado Authorization.",
+          "audio": "audio/the-client-sends-the-token-in-the-authorization-he-44eb95.mp3"
+        },
+        {
+          "en": "Let's add an idempotency key, so retries don't create duplicates.",
+          "es": "Agreguemos una llave de idempotencia, para que los reintentos no creen duplicados.",
+          "audio": "audio/let-s-add-an-idempotency-key-so-retries-don-t-crea-83439a.mp3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de diseño de APIs",
+  "groups": [
+    {
+      "title": "Nombrar recursos",
+      "phrases": [
+        {
+          "en": "Resources should be nouns, not verbs.",
+          "es": "Los recursos deberían ser sustantivos, no verbos.",
+          "audio": "audio/resources-should-be-nouns-not-verbs-50162b.mp3"
+        },
+        {
+          "en": "Let's use the plural for collections.",
+          "es": "Usemos el plural para las colecciones.",
+          "audio": "audio/let-s-use-the-plural-for-collections-9dccb6.mp3"
+        },
+        {
+          "en": "The HTTP method is the verb.",
+          "es": "El método HTTP es el verbo.",
+          "audio": "audio/the-http-method-is-the-verb-dd0848.mp3"
+        },
+        {
+          "en": "Let's keep nesting to one level.",
+          "es": "Mantengamos el anidamiento en un nivel.",
+          "audio": "audio/let-s-keep-nesting-to-one-level-f49090.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Listas y páginas",
+      "phrases": [
+        {
+          "en": "Filters and sorting go in the query string.",
+          "es": "Los filtros y el ordenamiento van en el query string.",
+          "audio": "audio/filters-and-sorting-go-in-the-query-string-7dd656.mp3"
+        },
+        {
+          "en": "This endpoint needs pagination; it returns thousands of orders.",
+          "es": "Este endpoint necesita paginación; devuelve miles de pedidos.",
+          "audio": "audio/this-endpoint-needs-pagination-it-returns-thousand-051712.mp3"
+        },
+        {
+          "en": "Cursor pagination is faster on big tables.",
+          "es": "La paginación por cursor es más rápida en tablas grandes.",
+          "audio": "audio/cursor-pagination-is-faster-on-big-tables-421270.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Versionado",
+      "phrases": [
+        {
+          "en": "Renaming that field is a breaking change.",
+          "es": "Renombrar ese campo es un cambio incompatible.",
+          "audio": "audio/renaming-that-field-is-a-breaking-change-010e6f.mp3"
+        },
+        {
+          "en": "Adding an optional field is backward compatible.",
+          "es": "Agregar un campo opcional es compatible hacia atrás.",
+          "audio": "audio/adding-an-optional-field-is-backward-compatible-e62545.mp3"
+        },
+        {
+          "en": "We'll keep v1 running until the mobile app migrates.",
+          "es": "Mantendremos v1 funcionando hasta que la app móvil migre.",
+          "audio": "audio/we-ll-keep-v1-running-until-the-mobile-app-migrate-5ac992.mp3"
+        }
+      ]
+    }
+  ]
+}

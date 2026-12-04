@@ -1,0 +1,251 @@
+{
+  "title": "The HTTP methods, one exchange at a time",
+  "client": "Mobile app",
+  "server": "Orders API",
+  "exchanges": [
+    {
+      "label": "Read an order",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/42",
+        "headers": {
+          "Host": "shop.example.com",
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOi…"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "private, max-age=60"
+        },
+        "body": "{\n  \"id\": 42,\n  \"status\": \"PAID\",\n  \"total\": 150000,\n  \"currency\": \"COP\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "The START LINE: method + path + version. GET means 'give me a representation of this resource'. It never changes anything on the server (safe)."
+        },
+        {
+          "side": "request",
+          "target": [
+            "header:Accept",
+            "header:Authorization"
+          ],
+          "text": "HEADERS: metadata. Accept says which format the client wants; Authorization carries the token. A GET has no body."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "The STATUS LINE: 200 OK, the request succeeded."
+        },
+        {
+          "side": "response",
+          "target": [
+            "header:Content-Type",
+            "header:Cache-Control"
+          ],
+          "text": "Content-Type tells how to read the body. Cache-Control lets the client reuse this answer for 60 seconds."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "After a blank line comes the BODY: the representation of order 42 in JSON."
+        }
+      ]
+    },
+    {
+      "label": "Create an order",
+      "request": {
+        "method": "POST",
+        "url": "/api/orders",
+        "headers": {
+          "Content-Type": "application/json",
+          "Idempotency-Key": "7f3c9a1e-…"
+        },
+        "body": "{\n  \"customerId\": 7,\n  \"items\": [{ \"sku\": \"SKU-1\", \"qty\": 2 }]\n}"
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "headers": {
+          "Location": "/api/orders/43",
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"id\": 43,\n  \"status\": \"CREATED\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "POST to a COLLECTION: 'create a new order here'. The server chooses the new ID. POST is NOT idempotent: sending it twice creates two orders."
+        },
+        {
+          "side": "request",
+          "target": [
+            "header:Content-Type",
+            "body"
+          ],
+          "text": "This time there IS a body, and Content-Type tells the server it's JSON."
+        },
+        {
+          "side": "request",
+          "target": "header:Idempotency-Key",
+          "text": "Idempotency-Key: if the network fails and the app retries, the server recognizes the key and doesn't create a duplicate (used by Stripe and most payment APIs)."
+        },
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "header:Location"
+          ],
+          "text": "201 Created + a Location header with the URL of the new resource. That's the correct answer to a successful POST."
+        }
+      ]
+    },
+    {
+      "label": "Replace the address",
+      "request": {
+        "method": "PUT",
+        "url": "/api/orders/43/address",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"street\": \"Calle 10 # 5-20\",\n  \"city\": \"Tunja\",\n  \"zip\": \"150001\"\n}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"street\": \"Calle 10 # 5-20\",\n  \"city\": \"Tunja\",\n  \"zip\": \"150001\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": [
+            "start",
+            "body"
+          ],
+          "text": "PUT REPLACES the whole resource with the body. Fields you don't send are removed (or reset)."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "PUT is IDEMPOTENT: sending the same address 1 or 10 times leaves the server in the same state. Safe to retry."
+        }
+      ]
+    },
+    {
+      "label": "Cancel (partial update)",
+      "request": {
+        "method": "PATCH",
+        "url": "/api/orders/43",
+        "headers": {
+          "Content-Type": "application/merge-patch+json"
+        },
+        "body": "{ \"status\": \"CANCELLED\" }"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"id\": 43,\n  \"status\": \"CANCELLED\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": [
+            "start",
+            "body"
+          ],
+          "text": "PATCH changes ONLY the fields you send. Here, just the status; everything else stays as it was."
+        },
+        {
+          "side": "request",
+          "target": "header:Content-Type",
+          "text": "merge-patch+json (RFC 7396) is the simplest PATCH format: 'merge this JSON into the resource'."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "The response returns the updated resource, so the client doesn't need another GET."
+        }
+      ]
+    },
+    {
+      "label": "Delete",
+      "request": {
+        "method": "DELETE",
+        "url": "/api/orders/43",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOi…"
+        }
+      },
+      "response": {
+        "status": 204,
+        "statusText": "No Content",
+        "headers": {
+          "Date": "Thu, 04 Dec 2026 14:00:00 GMT"
+        }
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "DELETE removes the resource."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "204 No Content: done, and there's nothing to return (no body)."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "A second identical DELETE may return 404, but the STATE is the same: the order is gone. That's why DELETE is idempotent."
+        }
+      ]
+    },
+    {
+      "label": "Conditional GET",
+      "request": {
+        "method": "GET",
+        "url": "/api/products/SKU-1",
+        "headers": {
+          "Accept": "application/json",
+          "If-None-Match": "\"v7\""
+        }
+      },
+      "response": {
+        "status": 304,
+        "statusText": "Not Modified",
+        "headers": {
+          "ETag": "\"v7\"",
+          "Cache-Control": "max-age=0, must-revalidate"
+        }
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "header:If-None-Match",
+          "text": "The app already has version \"v7\" of this product (from a previous ETag). It asks: 'send it only if it changed'."
+        },
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "header:ETag"
+          ],
+          "text": "304 Not Modified, with no body: 'your copy is still valid'. Less data, faster app. Spring adds this with ShallowEtagHeaderFilter."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "The journey of an exception",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "service",
+      "label": "OrderService",
+      "sub": "throw new OrderNotFoundException(999)"
+    },
+    {
+      "id": "controller",
+      "label": "OrderController",
+      "sub": "no try/catch here"
+    },
+    {
+      "id": "dispatcher",
+      "label": "DispatcherServlet",
+      "sub": "catches what escaped"
+    },
+    {
+      "id": "advice",
+      "label": "@RestControllerAdvice",
+      "sub": "@ExceptionHandler(OrderNotFoundException)"
+    },
+    {
+      "id": "client",
+      "label": "Client",
+      "sub": "404 + ProblemDetail"
+    }
+  ],
+  "steps": [
+    {
+      "from": "service",
+      "to": "controller",
+      "label": "exception ↑",
+      "text": "The service detects the problem and throws a DOMAIN exception. It knows nothing about HTTP or status codes."
+    },
+    {
+      "from": "controller",
+      "to": "dispatcher",
+      "label": "propagates",
+      "text": "The controller doesn't catch it. Controllers stay clean: only the happy path."
+    },
+    {
+      "from": "dispatcher",
+      "to": "advice",
+      "label": "find a handler",
+      "text": "Spring looks for the most specific @ExceptionHandler for that exception type in the controller advice.",
+      "code": "@ExceptionHandler(OrderNotFoundException.class)\nProblemDetail onNotFound(OrderNotFoundException ex) {\n    return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());\n}"
+    },
+    {
+      "from": "advice",
+      "to": "client",
+      "label": "404 application/problem+json",
+      "text": "The handler builds the ProblemDetail and Spring writes it as JSON. Every endpoint gets the same treatment for free."
+    }
+  ]
+}

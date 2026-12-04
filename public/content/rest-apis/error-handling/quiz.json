@@ -1,0 +1,125 @@
+{
+  "title": "Error Handling",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does @RestControllerAdvice do?",
+      "options": [
+        "Defines global exception handlers that apply to all controllers",
+        "Validates the request body",
+        "Creates REST controllers",
+        "Documents the API"
+      ],
+      "answer": 0,
+      "explanation": "One class with @ExceptionHandler methods replaces try/catch blocks in every controller."
+    },
+    {
+      "id": 2,
+      "question": "What is ProblemDetail?",
+      "options": [
+        "Spring's implementation of the standard error format for HTTP APIs (RFC 9457)",
+        "A logging library",
+        "A Java exception",
+        "A database table"
+      ],
+      "answer": 0,
+      "explanation": "Fields: type, title, status, detail, instance, plus any custom properties. Media type: application/problem+json."
+    },
+    {
+      "id": 3,
+      "question": "Where should the decision 'OrderNotFoundException → 404' live?",
+      "options": [
+        "In the global exception handler (web layer), not in the service",
+        "In the repository",
+        "In every controller method",
+        "In the database"
+      ],
+      "answer": 0,
+      "explanation": "The domain throws meaningful exceptions; the web layer translates them to HTTP."
+    },
+    {
+      "id": 4,
+      "question": "Why should a 500 response NOT include the stack trace?",
+      "options": [
+        "It can leak internal details (classes, SQL, data) that help attackers and confuse clients",
+        "It's too long for JSON",
+        "Browsers can't show it",
+        "It's slower"
+      ],
+      "answer": 0,
+      "explanation": "Log the full error on the server and return only a traceId to correlate."
+    },
+    {
+      "id": 5,
+      "question": "If two @ExceptionHandler methods match (RuntimeException and OrderNotFoundException), which one runs?",
+      "options": [
+        "The most specific one: OrderNotFoundException",
+        "The first one in the file",
+        "Both",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Spring picks the closest match in the exception hierarchy. Keep a generic Exception handler as a last resort."
+    },
+    {
+      "id": 6,
+      "question": "Which status fits a duplicated email when registering a customer?",
+      "options": [
+        "409 Conflict",
+        "500 Internal Server Error",
+        "404 Not Found",
+        "200 OK"
+      ],
+      "answer": 0,
+      "explanation": "The request is valid, but it conflicts with the current state (the email already exists)."
+    },
+    {
+      "id": 7,
+      "question": "How do you enable ProblemDetail responses for Spring's built-in exceptions in Spring Boot?",
+      "options": [
+        "spring.mvc.problemdetails.enabled=true (or extend ResponseEntityExceptionHandler)",
+        "@EnableProblems",
+        "It's impossible",
+        "With Lombok"
+      ],
+      "answer": 0,
+      "explanation": "Then 405, 415, 400 for malformed JSON, etc. also come back as problem+json."
+    },
+    {
+      "id": 8,
+      "question": "What is the 'type' field of a ProblemDetail for?",
+      "options": [
+        "A URI that identifies the kind of error, ideally pointing to documentation",
+        "The Java class of the exception",
+        "The HTTP method",
+        "The content type"
+      ],
+      "answer": 0,
+      "explanation": "Clients can switch on type (or a custom errorCode) instead of parsing human messages."
+    },
+    {
+      "id": 9,
+      "question": "How should 4xx and 5xx errors be logged?",
+      "options": [
+        "4xx usually at WARN/INFO without stack trace; 5xx at ERROR with the full stack trace and the traceId",
+        "Both at ERROR with stack traces",
+        "Never log errors",
+        "Only 4xx"
+      ],
+      "answer": 0,
+      "explanation": "4xx are expected client mistakes; logging them as errors floods the alerts."
+    },
+    {
+      "id": 10,
+      "question": "What is wrong with returning 200 OK and {\"success\": false} for an error?",
+      "options": [
+        "Clients, gateways, monitoring and retries rely on the status code; they will think it succeeded",
+        "Nothing",
+        "JSON doesn't allow booleans",
+        "It's slower"
+      ],
+      "answer": 0,
+      "explanation": "Use the right 4xx/5xx status and a standard error body."
+    }
+  ]
+}

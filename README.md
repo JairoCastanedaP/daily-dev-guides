@@ -400,6 +400,35 @@ and explains them, with optional code. Used by the Design Patterns topics:
 - `build: true` makes each class appear the first time a step focuses it, so the diagram assembles itself.
 - A step's `links` use the `from>to` format. Steps without `focus`/`links` show the whole diagram.
 
+**Animated HTTP exchange** — a request travels from the client to the server and the response comes back; the raw
+messages are shown side by side and each step highlights some lines. Used by the REST APIs topics:
+
+````md
+```widget
+{ "type": "http", "src": "methods-http.json" }
+```
+````
+
+```json
+{
+  "title": "The HTTP methods",
+  "client": "Mobile app",
+  "server": "Orders API",
+  "exchanges": [
+    {
+      "label": "Create an order",
+      "request": { "method": "POST", "url": "/api/orders", "headers": { "Content-Type": "application/json" }, "body": "{ \"customerId\": 7 }" },
+      "response": { "status": 201, "statusText": "Created", "headers": { "Location": "/api/orders/43" } },
+      "steps": [{ "side": "response", "target": ["start", "header:Location"], "text": "Explanation" }]
+    }
+  ]
+}
+```
+
+- Several `exchanges` become tabs (with a colored method badge).
+- `target`: `start` (first line), `header:<Name>` or `body`; one value or a list. Without `target`, the whole message is highlighted.
+- Status badges are colored by family (2xx green, 3xx blue, 4xx orange, 5xx red).
+
 **Phrases with audio** — useful sentences with a 🔊 button (browser speech synthesis, normal or slow speed) and a "Meaning" toggle. Ideal for the English module:
 
 ````md

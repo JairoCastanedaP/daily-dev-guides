@@ -1,0 +1,65 @@
+{
+  "title": "Talking about integrations",
+  "groups": [
+    {
+      "title": "Choosing a client",
+      "phrases": [
+        {
+          "en": "For new code, let's use RestClient instead of RestTemplate.",
+          "es": "Para código nuevo, usemos RestClient en lugar de RestTemplate.",
+          "audio": "audio/for-new-code-let-s-use-restclient-instead-of-restt-e36f51.mp3"
+        },
+        {
+          "en": "We only need WebClient in the reactive services.",
+          "es": "Solo necesitamos WebClient en los servicios reactivos.",
+          "audio": "audio/we-only-need-webclient-in-the-reactive-services-d6b2f9.mp3"
+        },
+        {
+          "en": "An HTTP interface keeps the calls declarative.",
+          "es": "Una interfaz HTTP mantiene las llamadas declarativas.",
+          "audio": "audio/an-http-interface-keeps-the-calls-declarative-d63796.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Making it robust",
+      "phrases": [
+        {
+          "en": "Every call to the provider needs a timeout.",
+          "es": "Cada llamada al proveedor necesita un timeout.",
+          "audio": "audio/every-call-to-the-provider-needs-a-timeout-6c6974.mp3"
+        },
+        {
+          "en": "We can retry the GET, but not the payment POST.",
+          "es": "Podemos reintentar el GET, pero no el POST del pago.",
+          "audio": "audio/we-can-retry-the-get-but-not-the-payment-post-bc8fe5.mp3"
+        },
+        {
+          "en": "If the provider keeps failing, the circuit breaker opens.",
+          "es": "Si el proveedor sigue fallando, el circuit breaker se abre.",
+          "audio": "audio/if-the-provider-keeps-failing-the-circuit-breaker-552297.mp3"
+        },
+        {
+          "en": "The fallback returns the last known rate.",
+          "es": "El respaldo devuelve la última tasa conocida.",
+          "audio": "audio/the-fallback-returns-the-last-known-rate-d33adb.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Errors and tests",
+      "phrases": [
+        {
+          "en": "A 404 from their API shouldn't become a 500 in ours.",
+          "es": "Un 404 de su API no debería convertirse en un 500 en la nuestra.",
+          "audio": "audio/a-404-from-their-api-shouldn-t-become-a-500-in-our-1acae6.mp3"
+        },
+        {
+          "en": "We test the integration with WireMock.",
+          "es": "Probamos la integración con WireMock.",
+          "audio": "audio/we-test-the-integration-with-wiremock-5ef999.mp3"
+        }
+      ]
+    }
+  ]
+}

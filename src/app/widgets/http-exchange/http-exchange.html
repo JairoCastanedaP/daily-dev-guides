@@ -1,0 +1,101 @@
+@let t = i18n.t();
+@if (diagram(); as d) {
+  <figure class="widget http">
+    <figcaption class="widget-title">
+      <span class="widget-tag http-tag">HTTP</span>
+      {{ d.title }}
+    </figcaption>
+
+    @if (d.exchanges.length > 1) {
+      <div class="http-tabs" role="tablist">
+        @for (ex of d.exchanges; track $index; let i = $index) {
+          <button type="button" role="tab" [class.on]="tab() === i" [attr.aria-selected]="tab() === i" (click)="selectTab(i)">
+            <span [class]="'http-badge ' + methodClass(ex.request.method)">{{ ex.request.method }}</span>
+            {{ ex.label }}
+          </button>
+        }
+      </div>
+    }
+
+    @if (exchange(); as ex) {
+      <!-- The wire: an envelope travels between client and server -->
+      <div class="http-stage" [class.at-server]="side() === 'request'" aria-hidden="true">
+        <div class="http-node">💻<span>{{ d.client || t.httpClient }}</span></div>
+        <div class="http-wire">
+          <div class="http-envelope" [class.response]="side() === 'response'">
+            @if (side() === 'request') {
+              <span [class]="'http-badge ' + methodClass(ex.request.method)">{{ ex.request.method }}</span>
+            } @else {
+              <span [class]="'http-badge ' + statusClass(ex.response.status)">{{ ex.response.status }}</span>
+            }
+          </div>
+        </div>
+        <div class="http-node">🖥️<span>{{ d.server || t.httpServer }}</span></div>
+      </div>
+
+      <div class="http-panels">
+        <div class="http-panel" [class.active]="side() === 'request'">
+          <div class="http-panel-title">➡️ {{ t.httpRequest }}</div>
+          <div class="http-raw">
+            @for (l of requestLines(); track $index) {
+              <div [class]="'http-line ' + lineState('request', l)">
+                @if (l.kind === 'start') {
+                  <span [class]="'http-badge ' + methodClass(ex.request.method)">{{ l.badge }}</span><span>{{ l.rest }}</span>
+                } @else if (l.kind === 'header') {
+                  <span class="http-hname">{{ l.name }}:</span><span>{{ " " + l.value }}</span>
+                } @else {
+                  <span>{{ l.text || ' ' }}</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        <div class="http-panel" [class.active]="side() === 'response'">
+          <div class="http-panel-title">⬅️ {{ t.httpResponse }}</div>
+          <div class="http-raw">
+            @for (l of responseLines(); track $index) {
+              <div [class]="'http-line ' + lineState('response', l)">
+                @if (l.kind === 'start') {
+                  <span>HTTP/1.1 </span><span [class]="'http-badge ' + statusClass(ex.response.status)">{{ l.badge }}</span>
+                } @else if (l.kind === 'header') {
+                  <span class="http-hname">{{ l.name }}:</span><span>{{ " " + l.value }}</span>
+                } @else {
+                  <span>{{ l.text || ' ' }}</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      @if (current(); as s) {
+        <div class="flow-caption" aria-live="polite">
+          <span class="flow-step">{{ t.step }} {{ step() + 1 }} {{ t.of }} {{ total() }}</span>
+          <p>{{ s.text }}</p>
+        </div>
+      }
+
+      <div class="flow-controls">
+        <button class="btn" type="button" (click)="prev()" [disabled]="step() === 0">{{ t.back }}</button>
+        <button class="btn primary" type="button" (click)="togglePlay()">
+          {{ playing() ? t.pause : isLast() ? t.replay : t.play }}
+        </button>
+        <button class="btn" type="button" (click)="next()" [disabled]="isLast()">{{ t.next }}</button>
+        <div class="flow-dots" role="tablist" aria-label="Steps">
+          @for (s of ex.steps; track $index; let i = $index) {
+            <button
+              type="button"
+              class="flow-dot"
+              [class.active]="i === step()"
+              [class.done]="i < step()"
+              [attr.aria-label]="t.goToStep + ' ' + (i + 1)"
+              (click)="goTo(i)"
+            ></button>
+          }
+        </div>
+      </div>
+    }
+  </figure>
+} @else if (diagram() === null) {
+  <p class="muted">{{ t.loadError }}</p>
+}

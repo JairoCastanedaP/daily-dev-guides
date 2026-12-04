@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "oa-f1",
+      "wrong": "springdoc generate the OpenAPI spec from our controllers.",
+      "correct": [
+        "springdoc generates the OpenAPI spec from our controllers."
+      ],
+      "explanation": "'springdoc' is the subject (singular): generates.",
+      "explanationEs": "'springdoc' es el sujeto (singular): generates.",
+      "sub": 0
+    },
+    {
+      "id": "oa-f2",
+      "wrong": "You can to try every endpoint in Swagger UI.",
+      "correct": [
+        "You can try every endpoint in Swagger UI."
+      ],
+      "explanation": "After 'can', use the verb without 'to'.",
+      "explanationEs": "Después de 'can' el verbo va sin 'to'.",
+      "sub": 0
+    },
+    {
+      "id": "oa-f3",
+      "wrong": "The docs can't get out of date, because they comes from the code.",
+      "correct": [
+        "The docs can't get out of date, because they come from the code."
+      ],
+      "explanation": "'They' is plural: come.",
+      "explanationEs": "'They' es plural: come.",
+      "sub": 0
+    },
+    {
+      "id": "oa-f4",
+      "wrong": "The front end generates its client of our spec.",
+      "correct": [
+        "The front end generates its client from our spec."
+      ],
+      "explanation": "You generate something FROM a source.",
+      "explanationEs": "Se genera algo FROM (a partir de) una fuente.",
+      "sub": 1
+    },
+    {
+      "id": "oa-f5",
+      "wrong": "The pipeline fails if the spec have a breaking change.",
+      "correct": [
+        "The pipeline fails if the spec has a breaking change."
+      ],
+      "explanation": "'The spec' is singular: has.",
+      "explanationEs": "'The spec' es singular: has.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "oa-g1",
+      "title": "Propose API documentation",
+      "titleEs": "Propón documentación para la API",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Your API docs are a Word file from 2023. The front end team copies DTOs by hand and often gets field names wrong. Write a short proposal to introduce OpenAPI.",
+      "situationEs": "La documentación de tu API es un archivo Word de 2023. El equipo de front end copia los DTOs a mano y a menudo se equivoca en los nombres de los campos. Escribe una propuesta corta para introducir OpenAPI.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the problem",
+          "labelEs": "Describe el problema",
+          "keywords": [
+            "out of date",
+            "word",
+            "by hand",
+            "wrong"
+          ]
+        },
+        {
+          "label": "Propose springdoc / OpenAPI",
+          "labelEs": "Propón springdoc / OpenAPI",
+          "keywords": [
+            "springdoc",
+            "openapi"
+          ]
+        },
+        {
+          "label": "Mention Swagger UI",
+          "labelEs": "Menciona Swagger UI",
+          "keywords": [
+            "swagger"
+          ]
+        },
+        {
+          "label": "Mention client generation",
+          "labelEs": "Menciona la generación de clientes",
+          "keywords": [
+            "generate",
+            "typed",
+            "typescript"
+          ]
+        },
+        {
+          "label": "Mention production safety",
+          "labelEs": "Menciona la seguridad en producción",
+          "keywords": [
+            "production",
+            "disable",
+            "protect"
+          ]
+        }
+      ],
+      "model": "Our API documentation is a Word file from 2023, so it's out of date, and the front end team copies the DTOs by hand, which causes wrong field names.\n\nI propose adding springdoc. It generates the OpenAPI spec from our controllers every time the app starts, so the docs are always up to date. Swagger UI would let anyone read and try the endpoints, and the front end could generate a typed TypeScript client from the spec.\n\nWe would disable Swagger UI in production and keep it in dev and staging."
+    }
+  ]
+}

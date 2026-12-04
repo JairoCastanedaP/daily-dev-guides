@@ -1,0 +1,127 @@
+{
+  "title": "Un solo formato de error para cada fallo",
+  "client": "App web",
+  "server": "Orders API",
+  "exchanges": [
+    {
+      "label": "No encontrado",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/999",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 404,
+        "statusText": "Not Found",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"type\": \"https://api.shop.com/errors/order-not-found\",\n  \"title\": \"Order not found\",\n  \"status\": 404,\n  \"detail\": \"Order 999 does not exist\",\n  \"instance\": \"/api/orders/999\"\n}"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "header:Content-Type"
+          ],
+          "text": "El servicio lanzó OrderNotFoundException; el manejador global la convirtió en 404 con el media type estándar application/problem+json."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Un ProblemDetail (RFC 9457): type (una URI que identifica el error), title (corto), status, detail (este caso) e instance (dónde)."
+        }
+      ]
+    },
+    {
+      "label": "Regla de negocio",
+      "request": {
+        "method": "POST",
+        "url": "/api/orders",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"items\": [{ \"sku\": \"SKU-1\", \"qty\": 500 }] }"
+      },
+      "response": {
+        "status": 409,
+        "statusText": "Conflict",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"type\": \"https://api.shop.com/errors/out-of-stock\",\n  \"title\": \"Not enough stock\",\n  \"status\": 409,\n  \"detail\": \"SKU-1: requested 500, available 12\",\n  \"errorCode\": \"OUT_OF_STOCK\",\n  \"available\": 12\n}"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": "start",
+          "text": "OutOfStockException → 409 Conflict. El mapeo vive en UN lugar, no en cada controlador."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Las propiedades personalizadas (errorCode, available) permiten que el front end reaccione: 'Solo quedan 12, ¿los quieres?'."
+        }
+      ]
+    },
+    {
+      "label": "Validación",
+      "request": {
+        "method": "POST",
+        "url": "/api/orders",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"email\": \"ana@\", \"items\": [] }"
+      },
+      "response": {
+        "status": 400,
+        "statusText": "Bad Request",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"title\": \"Invalid request\",\n  \"status\": 400,\n  \"errors\": {\n    \"email\": \"must be a well-formed email address\",\n    \"items\": \"must not be empty\"\n  }\n}"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Los errores de validación usan el MISMO formato, más un mapa 'errors' por campo. Un formato, todo tipo de errores."
+        }
+      ]
+    },
+    {
+      "label": "Bug inesperado",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/42/invoice",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 500,
+        "statusText": "Internal Server Error",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"title\": \"Unexpected error\",\n  \"status\": 500,\n  \"detail\": \"Something went wrong. Please contact support.\",\n  \"traceId\": \"4bf92f3577b34da6\"\n}"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": "start",
+          "text": "Una NullPointerException que nadie esperaba. El manejador comodín responde 500…"
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "…SIN la traza ni el mensaje de la excepción (pueden filtrar nombres de clases, SQL o datos). Solo un traceId para encontrar el error completo en los logs."
+        }
+      ]
+    }
+  ]
+}

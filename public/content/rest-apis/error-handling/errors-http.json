@@ -1,0 +1,127 @@
+{
+  "title": "One error format for every failure",
+  "client": "Web app",
+  "server": "Orders API",
+  "exchanges": [
+    {
+      "label": "Not found",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/999",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 404,
+        "statusText": "Not Found",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"type\": \"https://api.shop.com/errors/order-not-found\",\n  \"title\": \"Order not found\",\n  \"status\": 404,\n  \"detail\": \"Order 999 does not exist\",\n  \"instance\": \"/api/orders/999\"\n}"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "header:Content-Type"
+          ],
+          "text": "The service threw OrderNotFoundException; the global handler turned it into 404 with the standard media type application/problem+json."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "A ProblemDetail (RFC 9457): type (a URI that identifies the error), title (short), status, detail (this case) and instance (where)."
+        }
+      ]
+    },
+    {
+      "label": "Business rule",
+      "request": {
+        "method": "POST",
+        "url": "/api/orders",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"items\": [{ \"sku\": \"SKU-1\", \"qty\": 500 }] }"
+      },
+      "response": {
+        "status": 409,
+        "statusText": "Conflict",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"type\": \"https://api.shop.com/errors/out-of-stock\",\n  \"title\": \"Not enough stock\",\n  \"status\": 409,\n  \"detail\": \"SKU-1: requested 500, available 12\",\n  \"errorCode\": \"OUT_OF_STOCK\",\n  \"available\": 12\n}"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": "start",
+          "text": "OutOfStockException → 409 Conflict. The mapping lives in ONE place, not in every controller."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Custom properties (errorCode, available) let the front end react: 'Only 12 left, do you want them?'."
+        }
+      ]
+    },
+    {
+      "label": "Validation",
+      "request": {
+        "method": "POST",
+        "url": "/api/orders",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"email\": \"ana@\", \"items\": [] }"
+      },
+      "response": {
+        "status": 400,
+        "statusText": "Bad Request",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"title\": \"Invalid request\",\n  \"status\": 400,\n  \"errors\": {\n    \"email\": \"must be a well-formed email address\",\n    \"items\": \"must not be empty\"\n  }\n}"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Validation errors use the SAME format, plus an 'errors' map per field. One format, every kind of error."
+        }
+      ]
+    },
+    {
+      "label": "Unexpected bug",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/42/invoice",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 500,
+        "statusText": "Internal Server Error",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"title\": \"Unexpected error\",\n  \"status\": 500,\n  \"detail\": \"Something went wrong. Please contact support.\",\n  \"traceId\": \"4bf92f3577b34da6\"\n}"
+      },
+      "steps": [
+        {
+          "side": "response",
+          "target": "start",
+          "text": "A NullPointerException nobody expected. The catch-all handler answers 500…"
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "…WITHOUT the stack trace or the exception message (they can leak class names, SQL or data). Only a traceId to find the full error in the logs."
+        }
+      ]
+    }
+  ]
+}

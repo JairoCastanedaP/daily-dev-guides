@@ -1,0 +1,67 @@
+{
+  "title": "Dónde ocurre la validación en una petición",
+  "nodeWidth": 150,
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Cliente",
+      "sub": "POST /api/orders",
+      "x": 300,
+      "y": 40
+    },
+    {
+      "id": "valid",
+      "label": "@Valid",
+      "sub": "Bean Validation",
+      "x": 300,
+      "y": 135
+    },
+    {
+      "id": "advice",
+      "label": "@RestControllerAdvice",
+      "sub": "→ 400 + errores por campo",
+      "x": 110,
+      "y": 245
+    },
+    {
+      "id": "controller",
+      "label": "OrderController",
+      "sub": "solo datos válidos",
+      "x": 490,
+      "y": 245
+    },
+    {
+      "id": "service",
+      "label": "OrderService",
+      "sub": "reglas de negocio",
+      "x": 490,
+      "y": 350
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "valid",
+      "label": "JSON → record",
+      "text": "Jackson convierte el JSON en el record de la petición, y el Validator revisa cada anotación (@NotNull, @Email, @Positive…)."
+    },
+    {
+      "from": "valid",
+      "to": "advice",
+      "label": "MethodArgumentNotValidException",
+      "text": "¿Inválido? Spring lanza una excepción y el método del controlador NUNCA se llama. Un manejador global la convierte en un 400 con todos los errores por campo."
+    },
+    {
+      "from": "valid",
+      "to": "controller",
+      "label": "✓ válido",
+      "text": "¿Válido? El controlador recibe una petición en la que puede confiar: sin revisar nulls que las anotaciones ya garantizan."
+    },
+    {
+      "from": "controller",
+      "to": "service",
+      "label": "create(request)",
+      "text": "El servicio aplica las reglas de NEGOCIO que necesitan datos (stock, límite de crédito, duplicados) y lanza excepciones de dominio → 409 / 422."
+    }
+  ]
+}

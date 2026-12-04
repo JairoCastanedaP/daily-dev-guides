@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" font-family="Inter, system-ui, sans-serif">
+  <title>Un árbol de recursos REST con sustantivos, junto a URLs que se deben evitar</title>
+  <style>
+    .node, .bad { opacity: 0; animation: in .4s ease-out forwards; }
+    .edge { stroke: #3a4560; stroke-width: 1.6; fill: none; }
+    .n { font-size: 13.5px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .b { fill: #ff8f88; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    .w { fill: #98a1b3; font-size: 11px; }
+    @keyframes in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .node, .bad { animation: none; opacity: 1; } }
+  </style>
+  <rect width="640" height="390" rx="16" fill="#151b27"/>
+  <text x="40" y="38" fill="#7ee787" font-size="15" font-weight="800">✅ Sustantivos en un árbol</text>
+  <text x="370" y="38" fill="#ff8f88" font-size="15" font-weight="800">❌ Evita</text>
+  <line x1="345" y1="56" x2="345" y2="370" stroke="#2a3346" stroke-dasharray="5 5"/>
+  <path d="M50,80 L50,115 L76,115" class="edge"/><path d="M90,130 L90,160 L116,160" class="edge"/><path d="M130,175 L130,205 L156,205" class="edge"/><path d="M50,80 L50,250 L76,250" class="edge"/><path d="M90,265 L90,295 L116,295" class="edge"/><path d="M130,310 L130,340 L156,340" class="edge"/><path d="M50,80 L50,115 L226,115" class="edge"/><path d="M240,130 L240,160 L266,160" class="edge"/>
+  <g class="node" style="animation-delay:0.2s"><text x="40" y="70" class="n" fill="#a371f7">/api/v1</text></g><g class="node" style="animation-delay:0.5s"><text x="80" y="120" class="n" fill="#2f7de1">/customers</text></g><g class="node" style="animation-delay:0.8s"><text x="120" y="165" class="n" fill="#d9822b">/{id}</text></g><g class="node" style="animation-delay:1.1s"><text x="160" y="210" class="n" fill="#2f7de1">/orders</text></g><g class="node" style="animation-delay:1.4s"><text x="80" y="255" class="n" fill="#2f7de1">/orders</text></g><g class="node" style="animation-delay:1.7s"><text x="120" y="300" class="n" fill="#d9822b">/{id}</text></g><g class="node" style="animation-delay:2.0s"><text x="160" y="345" class="n" fill="#1a9d5b">/cancellation</text></g><g class="node" style="animation-delay:0.5s"><text x="230" y="120" class="n" fill="#2f7de1">/products</text></g><g class="node" style="animation-delay:0.8s"><text x="270" y="165" class="n" fill="#d9822b">/{sku}</text></g>
+  <g class="bad" style="animation-delay:2.4s">
+    <text x="370" y="104" class="b">GET /getOrders</text>
+    <line x1="368" y1="99" x2="472.8" y2="99" stroke="#e5534b" stroke-width="2"/>
+    <text x="370" y="122" class="w">✗ verbo en la ruta</text>
+  </g><g class="bad" style="animation-delay:2.6999999999999997s">
+    <text x="370" y="156" class="b">POST /createCustomer</text>
+    <line x1="368" y1="151" x2="516.0" y2="151" stroke="#e5534b" stroke-width="2"/>
+    <text x="370" y="174" class="w">✗ el método es el verbo</text>
+  </g><g class="bad" style="animation-delay:3.0s">
+    <text x="370" y="208" class="b">GET /orders/42/delete</text>
+    <line x1="368" y1="203" x2="523.2" y2="203" stroke="#e5534b" stroke-width="2"/>
+    <text x="370" y="226" class="w">✗ GET que cambia datos</text>
+  </g><g class="bad" style="animation-delay:3.3s">
+    <text x="370" y="260" class="b">/customers/7/orders/43/items/2</text>
+    <line x1="368" y1="255" x2="588.0" y2="255" stroke="#e5534b" stroke-width="2"/>
+    <text x="370" y="278" class="w">✗ demasiado profundo</text>
+  </g><g class="bad" style="animation-delay:3.5999999999999996s">
+    <text x="370" y="312" class="b">/Order_List</text>
+    <line x1="368" y1="307" x2="451.2" y2="307" stroke="#e5534b" stroke-width="2"/>
+    <text x="370" y="330" class="w">✗ mayúsculas, singular</text>
+  </g>
+</svg>

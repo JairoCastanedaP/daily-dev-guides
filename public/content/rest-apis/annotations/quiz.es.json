@@ -1,0 +1,125 @@
+{
+  "title": "Anotaciones de Spring Web",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué agrega @RestController comparado con @Controller?",
+      "options": [
+        "@ResponseBody en cada método: los valores de retorno se escriben en el cuerpo de la respuesta (p. ej. como JSON)",
+        "Acceso a la base de datos",
+        "Seguridad",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "@Controller devuelve nombres de vistas (plantillas HTML); @RestController devuelve datos."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué anotación lee 42 de GET /orders/42?",
+      "options": [
+        "@PathVariable",
+        "@RequestParam",
+        "@RequestBody",
+        "@RequestHeader"
+      ],
+      "answer": 0,
+      "explanation": "La plantilla de ruta /orders/{id} más @PathVariable long id."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué anotación lee PAID de GET /orders?status=PAID?",
+      "options": [
+        "@RequestParam",
+        "@PathVariable",
+        "@RequestBody",
+        "Solo @ModelAttribute"
+      ],
+      "answer": 0,
+      "explanation": "Usa required = false o defaultValue para parámetros opcionales."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué pasa si un cliente envía POST con un cuerpo JSON pero Content-Type: text/plain?",
+      "options": [
+        "415 Unsupported Media Type",
+        "200 OK",
+        "404 Not Found",
+        "500"
+      ],
+      "answer": 0,
+      "explanation": "Ningún HttpMessageConverter puede leer text/plain en tu record."
+    },
+    {
+      "id": 5,
+      "question": "¿Cómo devuelves 201 Created con un encabezado Location?",
+      "options": [
+        "return ResponseEntity.created(uri).body(dto);",
+        "return dto;",
+        "throw new CreatedException();",
+        "@GetMapping(status = 201)"
+      ],
+      "answer": 0,
+      "explanation": "ResponseEntity te da control total del estado, los encabezados y el cuerpo."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué hace @ResponseStatus(HttpStatus.NO_CONTENT) en un método void?",
+      "options": [
+        "Responde 204 sin cuerpo",
+        "Responde 200",
+        "Lanza una excepción",
+        "Desactiva el método"
+      ],
+      "answer": 0,
+      "explanation": "Una forma simple de fijar un estado sin ResponseEntity."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué componente elige el método del controlador para una petición?",
+      "options": [
+        "HandlerMapping (dentro del DispatcherServlet)",
+        "Jackson",
+        "Hibernate",
+        "El navegador"
+      ],
+      "answer": 0,
+      "explanation": "Compara método + ruta (+ consumes/produces/headers) con tus anotaciones @RequestMapping."
+    },
+    {
+      "id": 8,
+      "question": "¿Quién convierte en JSON el objeto Java que devuelve el controlador?",
+      "options": [
+        "Un HttpMessageConverter (Jackson por defecto)",
+        "La base de datos",
+        "Tomcat",
+        "Tú, manualmente"
+      ],
+      "answer": 0,
+      "explanation": "Los mismos convertidores leen @RequestBody y escriben respuestas, según Content-Type y Accept."
+    },
+    {
+      "id": 9,
+      "question": "¿Por qué devolver DTOs (records) en lugar de entidades JPA?",
+      "options": [
+        "Para controlar el contrato de la API, no filtrar campos internos y evitar problemas de carga perezosa/serialización",
+        "Porque las entidades no se pueden serializar",
+        "Es más rápido de escribir",
+        "Spring lo exige"
+      ],
+      "answer": 0,
+      "explanation": "Cambiar la entidad no debería romper a los clientes, y passwordHash nunca debería llegar a la respuesta."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué hace @RequestMapping(\"/api/orders\") en la clase?",
+      "options": [
+        "Define un prefijo de ruta común para todos los métodos del controlador",
+        "Crea la tabla orders",
+        "Hace GET a todos los métodos",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "@GetMapping(\"/{id}\") dentro de ella se mapea a /api/orders/{id}."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "El contrato, servido por tu propia app",
+  "client": "Swagger UI / generador",
+  "server": "Orders API",
+  "exchanges": [
+    {
+      "label": "Obtener el contrato",
+      "request": {
+        "method": "GET",
+        "url": "/v3/api-docs",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"openapi\": \"3.1.0\",\n  \"info\": { \"title\": \"Orders API\", \"version\": \"1.4.0\" },\n  \"paths\": {\n    \"/api/orders/{id}\": {\n      \"get\": {\n        \"summary\": \"Get an order by id\",\n        \"responses\": { \"200\": { … }, \"404\": { … } }\n      }\n    }\n  }\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "springdoc sirve el documento OpenAPI en /v3/api-docs. Se genera al arrancar escaneando tus controladores."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Describe cada ruta, método, parámetro, esquema de petición/respuesta y código de estado. Las máquinas lo pueden leer: Swagger UI, Postman, generadores de código, pruebas de contrato."
+        }
+      ]
+    },
+    {
+      "label": "\"Try it out\"",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/42",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOi…"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"id\": 42, \"status\": \"PAID\", \"total\": 150000 }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": [
+            "start",
+            "header:Authorization"
+          ],
+          "text": "En Swagger UI presionas 'Try it out', escribes 42, y envía una petición REAL, con el token que configuraste en 'Authorize'."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "Ves la respuesta real. Documentación viva: no puede desactualizarse, porque viene del código."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "validation-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "The create order endpoint accepts anything right now. Let's add constraints to the request record: the customer ID is required, the email must be well-formed, and every item needs a positive quantity. Then @Valid will reject bad requests with a 400.",
+      "es": "El endpoint de crear pedido acepta cualquier cosa ahora mismo. Agreguemos restricciones al record de la petición: el ID del cliente es obligatorio, el email debe estar bien formado, y cada ítem necesita una cantidad positiva. Así @Valid rechazará las peticiones malas con un 400.",
+      "audio": "audio/the-create-order-endpoint-accepts-anything-right-n-e0f60a.mp3"
+    },
+    {
+      "id": "validation-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "Not every rule belongs in an annotation. The format of the request is checked with Bean Validation, but whether there is enough stock depends on the database. That check goes in the service, and it returns a 409 Conflict.",
+      "es": "No todas las reglas pertenecen a una anotación. El formato de la petición se revisa con Bean Validation, pero si hay suficiente stock depende de la base de datos. Esa verificación va en el servicio, y devuelve un 409 Conflict.",
+      "audio": "audio/not-every-rule-belongs-in-an-annotation-the-format-53969f.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "validation-h1",
+      "title": "Two layers of validation",
+      "titleEs": "Dos capas de validación",
+      "en": "In our order service we validate in two layers. The first layer is at the edge of the API. Every request record has Bean Validation annotations: required fields, lengths, email formats and ranges. With @Valid, Spring checks them before our controller runs, and if something is wrong, the client gets a 400 with every field error at once.\n\nThe second layer is in the domain. Some rules need data to be checked: is there enough stock, is the customer over the credit limit, is this a duplicate order? Those can't be annotations. The service checks them and throws domain exceptions, which we translate into 409 or 422.\n\nThis separation keeps the controllers thin and the error messages useful. The front end knows that a 400 means fix the form, and a 409 means the situation changed, so it can show a different message.",
+      "es": "En nuestro servicio de pedidos validamos en dos capas. La primera capa está en el borde de la API. Cada record de petición tiene anotaciones de Bean Validation: campos obligatorios, longitudes, formatos de email y rangos. Con @Valid, Spring las revisa antes de que se ejecute nuestro controlador, y si algo está mal, el cliente recibe un 400 con todos los errores por campo a la vez.\n\nLa segunda capa está en el dominio. Algunas reglas necesitan datos para comprobarse: ¿hay suficiente stock, el cliente superó el límite de crédito, es un pedido duplicado? Eso no puede ser una anotación. El servicio las revisa y lanza excepciones de dominio, que traducimos a 409 o 422.\n\nEsta separación mantiene los controladores delgados y los mensajes de error útiles. El front end sabe que un 400 significa corregir el formulario, y un 409 significa que la situación cambió, así que puede mostrar un mensaje distinto.",
+      "audio": "audio/in-our-order-service-we-validate-in-two-layers-the-c1c62f.mp3"
+    }
+  ]
+}

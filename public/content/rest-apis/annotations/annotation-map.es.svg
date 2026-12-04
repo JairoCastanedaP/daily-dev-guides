@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Inter, system-ui, sans-serif">
+  <title>Qué anotación recibe cada parte de una petición HTTP</title>
+  <style>
+    .m { fill: #e4e7ee; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    .r { font-size: 10.5px; font-family: 'JetBrains Mono', monospace; }
+    .hl, .fade { opacity: 0; animation: in .4s ease-out forwards; }
+    .ar { fill: none; stroke-width: 2; stroke-dasharray: 400; stroke-dashoffset: 400; opacity: 0; animation: draw .7s ease-out forwards; }
+    .h { font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+    @keyframes in { to { opacity: 1; } }
+    @keyframes draw { from { opacity: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .hl, .fade { animation: none; opacity: 1; } .ar { animation: none; stroke-dashoffset: 0; opacity: 1; } }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#98a1b3"/></marker></defs>
+  <rect width="640" height="400" rx="16" fill="#151b27"/>
+  <text x="320" y="34" fill="#e4e7ee" font-size="16.5" font-weight="800" text-anchor="middle">Cada parte de la petición tiene su anotación</text>
+  <text x="24" y="80" class="h" fill="#7aa2ff">➡️ HTTP PETICIÓN</text>
+  <text x="336" y="80" class="h" fill="#7ee787">☕ MÉTODO DEL CONTROLADOR</text>
+  <rect x="14" y="94" width="300" height="150" rx="10" fill="#1d2433"/>
+  <rect x="326" y="92" width="304" height="220" rx="10" fill="#1d2433"/>
+  <rect class="hl" style="animation-delay:0.6s" x="138.2" y="107" width="16.4" height="18" rx="4" fill="#d9822b44" stroke="#d9822b"/><rect class="hl" style="animation-delay:1.3s" x="203.0" y="107" width="81.2" height="18" rx="4" fill="#1a9d5b44" stroke="#1a9d5b"/><rect class="hl" style="animation-delay:2.0s" x="23.0" y="139" width="124.4" height="18" rx="4" fill="#8957e544" stroke="#8957e5"/><rect class="hl" style="animation-delay:2.7s" x="23.0" y="213" width="203.6" height="18" rx="4" fill="#2f7de144" stroke="#2f7de1"/>
+  <text x="24" y="120" class="m">PUT /api/orders/42/items?notify=true</text>
+  <text x="24" y="152" class="m">X-Tenant-Id: acme</text>
+  <text x="24" y="176" class="m">Content-Type: application/json</text>
+  <text x="24" y="226" class="m">{ "sku": "SKU-1", "qty": 2 }</text>
+  <text x="336" y="110" class="r" fill="#c9d1e3" style="animation-delay:0s">@PutMapping(&quot;/{id}/items&quot;)</text><text x="336" y="134" class="r" fill="#c9d1e3" style="animation-delay:0s">public ItemDto addItem(</text><text x="336" y="168" class="r fade" fill="#ffb86b" style="animation-delay:0.6s">  @PathVariable long id,</text><text x="336" y="198" class="r fade" fill="#7ee787" style="animation-delay:1.3s">  @RequestParam boolean notify,</text><text x="336" y="228" class="r fade" fill="#d2a8ff" style="animation-delay:2.0s">  @RequestHeader(&quot;X-Tenant-Id&quot;) String tenant,</text><text x="336" y="258" class="r fade" fill="#9db8ff" style="animation-delay:2.7s">  @RequestBody AddItemRequest body) {</text><text x="336" y="282" class="r" fill="#98a1b3" style="animation-delay:0s">  …</text><text x="336" y="302" class="r" fill="#c9d1e3" style="animation-delay:0s">}</text>
+  <path class="ar" style="animation-delay:0.8s; stroke:#d9822b" d="M146.4,126 C216.4,126 264,164 334,164" marker-end="url(#a)"/><path class="ar" style="animation-delay:1.5s; stroke:#1a9d5b" d="M240.0,126 C310.0,126 264,194 334,194" marker-end="url(#a)"/><path class="ar" style="animation-delay:2.2s; stroke:#8957e5" d="M146.4,148 C216.4,148 264,224 334,224" marker-end="url(#a)"/><path class="ar" style="animation-delay:2.9000000000000004s; stroke:#2f7de1" d="M225.6,222 C295.6,222 264,254 334,254" marker-end="url(#a)"/>
+  <text x="20" y="346" class="m" fill="#98a1b3">return ResponseEntity.ok(dto);</text>
+  <text x="300" y="346" class="m" fill="#98a1b3">→</text>
+  <text x="330" y="346" class="m" fill="#7ee787">HTTP/1.1 200 OK + JSON</text>
+  <text x="320" y="380" fill="#98a1b3" font-size="12" text-anchor="middle">Spring convierte cada valor al tipo del parámetro (long, boolean, record…)</text>
+</svg>

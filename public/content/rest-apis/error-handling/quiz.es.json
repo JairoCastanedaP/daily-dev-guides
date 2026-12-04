@@ -1,0 +1,125 @@
+{
+  "title": "Manejo de errores",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué hace @RestControllerAdvice?",
+      "options": [
+        "Define manejadores de excepciones globales que aplican a todos los controladores",
+        "Valida el cuerpo de la petición",
+        "Crea controladores REST",
+        "Documenta la API"
+      ],
+      "answer": 0,
+      "explanation": "Una clase con métodos @ExceptionHandler reemplaza los bloques try/catch en cada controlador."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué es ProblemDetail?",
+      "options": [
+        "La implementación de Spring del formato de error estándar para APIs HTTP (RFC 9457)",
+        "Una librería de logs",
+        "Una excepción de Java",
+        "Una tabla de base de datos"
+      ],
+      "answer": 0,
+      "explanation": "Campos: type, title, status, detail, instance, más propiedades personalizadas. Media type: application/problem+json."
+    },
+    {
+      "id": 3,
+      "question": "¿Dónde debería vivir la decisión 'OrderNotFoundException → 404'?",
+      "options": [
+        "En el manejador global de excepciones (capa web), no en el servicio",
+        "En el repositorio",
+        "En cada método del controlador",
+        "En la base de datos"
+      ],
+      "answer": 0,
+      "explanation": "El dominio lanza excepciones con significado; la capa web las traduce a HTTP."
+    },
+    {
+      "id": 4,
+      "question": "¿Por qué una respuesta 500 NO debería incluir la traza?",
+      "options": [
+        "Puede filtrar detalles internos (clases, SQL, datos) que ayudan a atacantes y confunden a los clientes",
+        "Es demasiado larga para JSON",
+        "Los navegadores no pueden mostrarla",
+        "Es más lento"
+      ],
+      "answer": 0,
+      "explanation": "Registra el error completo en el servidor y devuelve solo un traceId para correlacionar."
+    },
+    {
+      "id": 5,
+      "question": "Si dos métodos @ExceptionHandler coinciden (RuntimeException y OrderNotFoundException), ¿cuál se ejecuta?",
+      "options": [
+        "El más específico: OrderNotFoundException",
+        "El primero del archivo",
+        "Ambos",
+        "Ninguno"
+      ],
+      "answer": 0,
+      "explanation": "Spring elige la coincidencia más cercana en la jerarquía de excepciones. Mantén un manejador genérico de Exception como último recurso."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué estado encaja con un email duplicado al registrar un cliente?",
+      "options": [
+        "409 Conflict",
+        "500 Internal Server Error",
+        "404 Not Found",
+        "200 OK"
+      ],
+      "answer": 0,
+      "explanation": "La petición es válida, pero choca con el estado actual (el email ya existe)."
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo activas las respuestas ProblemDetail para las excepciones propias de Spring en Spring Boot?",
+      "options": [
+        "spring.mvc.problemdetails.enabled=true (o extender ResponseEntityExceptionHandler)",
+        "@EnableProblems",
+        "Es imposible",
+        "Con Lombok"
+      ],
+      "answer": 0,
+      "explanation": "Así 405, 415, 400 por JSON mal formado, etc. también vuelven como problem+json."
+    },
+    {
+      "id": 8,
+      "question": "¿Para qué sirve el campo 'type' de un ProblemDetail?",
+      "options": [
+        "Una URI que identifica el tipo de error, idealmente apuntando a documentación",
+        "La clase Java de la excepción",
+        "El método HTTP",
+        "El content type"
+      ],
+      "answer": 0,
+      "explanation": "Los clientes pueden decidir según type (o un errorCode propio) en lugar de interpretar mensajes humanos."
+    },
+    {
+      "id": 9,
+      "question": "¿Cómo deberían registrarse en logs los errores 4xx y 5xx?",
+      "options": [
+        "4xx normalmente en WARN/INFO sin traza; 5xx en ERROR con la traza completa y el traceId",
+        "Ambos en ERROR con trazas",
+        "Nunca registrar errores",
+        "Solo los 4xx"
+      ],
+      "answer": 0,
+      "explanation": "Los 4xx son errores esperados del cliente; registrarlos como errores inunda las alertas."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué tiene de malo devolver 200 OK y {\"success\": false} para un error?",
+      "options": [
+        "Los clientes, gateways, monitoreo y reintentos dependen del código de estado; creerán que tuvo éxito",
+        "Nada",
+        "JSON no permite booleanos",
+        "Es más lento"
+      ],
+      "answer": 0,
+      "explanation": "Usa el 4xx/5xx correcto y un cuerpo de error estándar."
+    }
+  ]
+}

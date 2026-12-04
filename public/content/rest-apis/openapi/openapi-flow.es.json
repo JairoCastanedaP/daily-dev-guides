@@ -1,0 +1,80 @@
+{
+  "title": "Del código a la documentación, los clientes y las pruebas",
+  "nodeWidth": 150,
+  "nodes": [
+    {
+      "id": "code",
+      "label": "Tus controladores",
+      "sub": "@GetMapping · records · @Valid",
+      "x": 300,
+      "y": 40
+    },
+    {
+      "id": "springdoc",
+      "label": "springdoc",
+      "sub": "escanea al arrancar",
+      "x": 300,
+      "y": 140
+    },
+    {
+      "id": "spec",
+      "label": "openapi.json",
+      "sub": "/v3/api-docs",
+      "x": 300,
+      "y": 240
+    },
+    {
+      "id": "ui",
+      "label": "Swagger UI",
+      "sub": "personas leen y prueban",
+      "x": 110,
+      "y": 350
+    },
+    {
+      "id": "gen",
+      "label": "openapi-generator",
+      "sub": "clientes TS / Java",
+      "x": 300,
+      "y": 350
+    },
+    {
+      "id": "ci",
+      "label": "Chequeo en CI",
+      "sub": "¿cambios incompatibles?",
+      "x": 490,
+      "y": 350
+    }
+  ],
+  "steps": [
+    {
+      "from": "code",
+      "to": "springdoc",
+      "label": "reflexión",
+      "text": "springdoc lee los mappings, parámetros, records (nombres y tipos de campos), anotaciones de Bean Validation y la documentación @Operation/@Schema."
+    },
+    {
+      "from": "springdoc",
+      "to": "spec",
+      "label": "construye el modelo",
+      "text": "Produce un documento OpenAPI 3: el CONTRATO de tu API, en JSON o YAML."
+    },
+    {
+      "from": "spec",
+      "to": "ui",
+      "label": "/swagger-ui.html",
+      "text": "Swagger UI lo muestra como una página interactiva: cada endpoint, modelo y respuesta, con un botón 'Try it out'."
+    },
+    {
+      "from": "spec",
+      "to": "gen",
+      "label": "generate",
+      "text": "El front end genera un cliente TypeScript tipado a partir del mismo archivo: sin DTOs escritos a mano, sin errores en las URLs."
+    },
+    {
+      "from": "spec",
+      "to": "ci",
+      "label": "diff",
+      "text": "En CI, comparar la spec de hoy con la publicada detecta cambios incompatibles antes de que lleguen a los clientes."
+    }
+  ]
+}

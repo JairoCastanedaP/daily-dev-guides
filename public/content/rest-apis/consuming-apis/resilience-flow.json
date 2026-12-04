@@ -1,0 +1,69 @@
+{
+  "title": "When the other API is slow: timeout, retry, circuit breaker, fallback",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "service",
+      "label": "CheckoutService",
+      "sub": "needs the USD→COP rate"
+    },
+    {
+      "id": "breaker",
+      "label": "Circuit breaker",
+      "sub": "CLOSED · counting failures"
+    },
+    {
+      "id": "client",
+      "label": "RestClient",
+      "sub": "timeout: 2 s · retry: 2"
+    },
+    {
+      "id": "remote",
+      "label": "Rate provider",
+      "sub": "slow today 🐢"
+    },
+    {
+      "id": "fallback",
+      "label": "Fallback",
+      "sub": "last known rate (cache)"
+    }
+  ],
+  "steps": [
+    {
+      "from": "service",
+      "to": "breaker",
+      "label": "rate(\"USD\",\"COP\")",
+      "text": "The call goes through a circuit breaker (Resilience4j). While it's CLOSED, calls pass normally."
+    },
+    {
+      "from": "breaker",
+      "to": "client",
+      "label": "call",
+      "text": "RestClient has a TIMEOUT. Without one, a slow provider keeps our threads waiting until the whole app freezes."
+    },
+    {
+      "from": "client",
+      "to": "remote",
+      "label": "GET … (2 s, no answer)",
+      "text": "The provider doesn't answer in 2 seconds → timeout. Because GET is idempotent, we retry with backoff (wait, then try again)…"
+    },
+    {
+      "from": "client",
+      "to": "remote",
+      "label": "retry ✗",
+      "text": "…still failing. Many requests fail the same way, so the breaker's failure rate goes above the threshold (e.g. 50%)."
+    },
+    {
+      "from": "breaker",
+      "to": "fallback",
+      "label": "OPEN → fallback",
+      "text": "The breaker OPENS: for the next 30 s, calls don't even try the provider. They go straight to the fallback: the last known rate from the cache."
+    },
+    {
+      "from": "fallback",
+      "to": "service",
+      "label": "3948.90 (cached)",
+      "text": "The checkout keeps working. Later the breaker goes HALF-OPEN, lets a few test calls through, and closes again when the provider recovers."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "rd-l1",
+      "textId": "resource-design-m1",
+      "questions": [
+        {
+          "q": "What is wrong with the current endpoints?",
+          "options": [
+            "They are too fast",
+            "They use verbs",
+            "They have no tests",
+            "They use JSON"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where does the status filter go?",
+          "options": [
+            "In the path",
+            "In the query string",
+            "In the body",
+            "In a header"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "rd-l2",
+      "textId": "resource-design-m2",
+      "questions": [
+        {
+          "q": "What default page size is proposed?",
+          "options": [
+            "Ten",
+            "Twenty",
+            "Fifty",
+            "One hundred"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why cursor pagination?",
+          "options": [
+            "It's simpler",
+            "The table is huge and new orders arrive all the time",
+            "The client asked",
+            "It allows jumping to any page"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "rd-l3",
+      "textId": "resource-design-h1",
+      "questions": [
+        {
+          "q": "What are resources, according to the first rule?",
+          "options": [
+            "Verbs",
+            "Plural nouns",
+            "Database tables",
+            "Methods"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why is there a maximum page size?",
+          "options": [
+            "To save money",
+            "So nobody downloads the whole database in one call",
+            "Because of the law",
+            "For the mobile app"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How long do they keep the old version?",
+          "options": [
+            "One week",
+            "One month",
+            "At least six months",
+            "Forever"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ]
+}

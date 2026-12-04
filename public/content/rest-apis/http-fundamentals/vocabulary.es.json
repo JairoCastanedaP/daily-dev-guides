@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "request",
+      "back": "El mensaje que un cliente envía a un servidor",
+      "example": "The request has a JSON body."
+    },
+    {
+      "front": "response",
+      "back": "El mensaje que el servidor devuelve",
+      "example": "The response status is 201."
+    },
+    {
+      "front": "header",
+      "back": "Un par nombre-valor con metadatos del mensaje",
+      "example": "Send the token in the Authorization header."
+    },
+    {
+      "front": "payload",
+      "back": "Los datos en el cuerpo de un mensaje",
+      "example": "The payload is too large."
+    },
+    {
+      "front": "idempotent",
+      "back": "Mismo efecto si lo haces una vez o muchas",
+      "example": "PUT and DELETE are idempotent."
+    },
+    {
+      "front": "safe method",
+      "back": "Un método que solo lee y nunca cambia datos",
+      "example": "GET is a safe method."
+    },
+    {
+      "front": "status code",
+      "back": "Un número de tres dígitos que resume el resultado",
+      "example": "A 404 status code means not found."
+    },
+    {
+      "front": "stateless",
+      "back": "Cada petición es independiente de las anteriores",
+      "example": "REST APIs are stateless."
+    }
+  ]
+}

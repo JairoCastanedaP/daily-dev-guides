@@ -1,0 +1,71 @@
+{
+  "title": "The contract, served by your own app",
+  "client": "Swagger UI / generator",
+  "server": "Orders API",
+  "exchanges": [
+    {
+      "label": "Get the contract",
+      "request": {
+        "method": "GET",
+        "url": "/v3/api-docs",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"openapi\": \"3.1.0\",\n  \"info\": { \"title\": \"Orders API\", \"version\": \"1.4.0\" },\n  \"paths\": {\n    \"/api/orders/{id}\": {\n      \"get\": {\n        \"summary\": \"Get an order by id\",\n        \"responses\": { \"200\": { … }, \"404\": { … } }\n      }\n    }\n  }\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "springdoc serves the OpenAPI document at /v3/api-docs. It's generated at startup by scanning your controllers."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "It describes every path, method, parameter, request/response schema and status code. Machines can read it: Swagger UI, Postman, code generators, contract tests."
+        }
+      ]
+    },
+    {
+      "label": "\"Try it out\"",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders/42",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOi…"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{ \"id\": 42, \"status\": \"PAID\", \"total\": 150000 }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": [
+            "start",
+            "header:Authorization"
+          ],
+          "text": "In Swagger UI you press 'Try it out', type 42, and it sends a REAL request, with the token you set in 'Authorize'."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "You see the real response. Living documentation: it can't get out of date, because it comes from the code."
+        }
+      ]
+    }
+  ]
+}

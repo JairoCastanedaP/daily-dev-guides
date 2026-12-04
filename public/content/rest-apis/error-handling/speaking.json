@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "error-handling-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "Right now every controller has its own try catch blocks, and each one returns a different error format. Let's move all that to a global controller advice. The services throw domain exceptions, and the advice maps each one to the right status code.",
+      "es": "Ahora mismo cada controlador tiene sus propios bloques try catch, y cada uno devuelve un formato de error distinto. Movamos todo eso a un controller advice global. Los servicios lanzan excepciones de dominio, y el advice mapea cada una al código de estado correcto.",
+      "audio": "audio/right-now-every-controller-has-its-own-try-catch-b-fbbcd9.mp3"
+    },
+    {
+      "id": "error-handling-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "I noticed that a null pointer exception returns the full stack trace to the client, including our package names and part of the SQL. Let's add a catch-all handler that returns a generic 500 with a trace ID, and log the details on the server.",
+      "es": "Noté que una null pointer exception le devuelve al cliente la traza completa, incluidos los nombres de nuestros paquetes y parte del SQL. Agreguemos un manejador comodín que devuelva un 500 genérico con un trace ID, y registremos los detalles en el servidor.",
+      "audio": "audio/i-noticed-that-a-null-pointer-exception-returns-th-b2e2a7.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "error-handling-h1",
+      "title": "Standardizing our errors",
+      "titleEs": "Estandarizar nuestros errores",
+      "en": "When I joined the team, our API had five different error formats. Some endpoints returned 200 with a success flag set to false, others returned a plain text message, and unexpected errors returned the whole stack trace. The front end team had a special case for almost every endpoint.\n\nWe fixed it in two steps. First, the services stopped returning error codes and started throwing domain exceptions, like order not found or out of stock. Second, we created one global controller advice that translates each exception into a problem detail, the standard format for HTTP errors, with the right status code and an error code the front end can rely on.\n\nWe also added a catch-all handler. It logs the full exception with a trace ID and returns a generic 500 without internal details. Now the front end has one error component for the whole application, and support can find any problem in the logs in seconds.",
+      "es": "Cuando entré al equipo, nuestra API tenía cinco formatos de error distintos. Algunos endpoints devolvían 200 con un indicador de éxito en false, otros devolvían un mensaje de texto plano, y los errores inesperados devolvían la traza completa. El equipo de front end tenía un caso especial para casi cada endpoint.\n\nLo arreglamos en dos pasos. Primero, los servicios dejaron de devolver códigos de error y empezaron a lanzar excepciones de dominio, como pedido no encontrado o sin stock. Segundo, creamos un controller advice global que traduce cada excepción a un problem detail, el formato estándar para errores HTTP, con el código de estado correcto y un código de error en el que el front end puede confiar.\n\nTambién agregamos un manejador comodín. Registra la excepción completa con un trace ID y devuelve un 500 genérico sin detalles internos. Ahora el front end tiene un solo componente de errores para toda la aplicación, y soporte puede encontrar cualquier problema en los logs en segundos.",
+      "audio": "audio/when-i-joined-the-team-our-api-had-five-different-9c07ec.mp3"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "consuming-apis-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "The exchange rate client uses RestTemplate without any timeout. Yesterday the provider was slow, our threads waited forever, and the checkout went down. Let's move to RestClient with a two-second timeout and a retry for the GET.",
+      "es": "El cliente de tasas de cambio usa RestTemplate sin ningún timeout. Ayer el proveedor estuvo lento, nuestros hilos esperaron para siempre, y el checkout se cayó. Pasemos a RestClient con un timeout de dos segundos y un reintento para el GET.",
+      "audio": "audio/the-exchange-rate-client-uses-resttemplate-without-1da1f5.mp3"
+    },
+    {
+      "id": "consuming-apis-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "When the rate provider fails many times in a row, we don't want to keep calling it. A circuit breaker opens, and for thirty seconds we use the last known rate from the cache. We tested all of this with WireMock, simulating delays and errors.",
+      "es": "Cuando el proveedor de tasas falla muchas veces seguidas, no queremos seguir llamándolo. Un circuit breaker se abre, y durante treinta segundos usamos la última tasa conocida de la caché. Probamos todo esto con WireMock, simulando demoras y errores.",
+      "audio": "audio/when-the-rate-provider-fails-many-times-in-a-row-w-bf436c.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "consuming-apis-h1",
+      "title": "The day the provider was slow",
+      "titleEs": "El día que el proveedor estuvo lento",
+      "en": "Last Black Friday, our exchange rate provider started answering in thirty seconds instead of two hundred milliseconds. Our client had no timeout, so every checkout thread waited. In a few minutes all the threads were blocked, and the whole store stopped working, even the pages that didn't need exchange rates.\n\nAfter the incident we changed three things. First, every outgoing call now has a connect timeout and a read timeout. Second, idempotent calls retry with backoff, but payments never retry without an idempotency key. Third, we added a circuit breaker with a fallback: if the provider fails too often, we stop calling it for a while and use the last known rate.\n\nWe also moved from RestTemplate to RestClient with an HTTP interface, and we test the failure cases with WireMock. The lesson was clear: when you call another API, you must design for the day it fails.",
+      "es": "El Black Friday pasado, nuestro proveedor de tasas de cambio empezó a responder en treinta segundos en lugar de doscientos milisegundos. Nuestro cliente no tenía timeout, así que cada hilo del checkout esperaba. En pocos minutos todos los hilos estaban bloqueados, y toda la tienda dejó de funcionar, incluso las páginas que no necesitaban tasas de cambio.\n\nDespués del incidente cambiamos tres cosas. Primero, cada llamada saliente ahora tiene un timeout de conexión y uno de lectura. Segundo, las llamadas idempotentes reintentan con backoff, pero los pagos nunca reintentan sin una llave de idempotencia. Tercero, agregamos un circuit breaker con un respaldo: si el proveedor falla demasiado, dejamos de llamarlo por un tiempo y usamos la última tasa conocida.\n\nTambién pasamos de RestTemplate a RestClient con una interfaz HTTP, y probamos los casos de fallo con WireMock. La lección fue clara: cuando llamas a otra API, debes diseñar para el día en que falle.",
+      "audio": "audio/last-black-friday-our-exchange-rate-provider-start-d89182.mp3"
+    }
+  ]
+}

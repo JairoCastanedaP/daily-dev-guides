@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "annotation",
+      "back": "Una etiqueta como @GetMapping que agrega información al código",
+      "example": "Spring reads the annotations at startup."
+    },
+    {
+      "front": "controller",
+      "back": "La clase que recibe las peticiones HTTP",
+      "example": "The controller delegates to the service."
+    },
+    {
+      "front": "mapping",
+      "back": "La regla que conecta una URL y un método con un método Java",
+      "example": "There is no mapping for DELETE."
+    },
+    {
+      "front": "path variable",
+      "back": "Un valor tomado de un segmento de la ruta",
+      "example": "The order ID is a path variable."
+    },
+    {
+      "front": "request body",
+      "back": "Los datos enviados en el cuerpo de la petición",
+      "example": "The request body is JSON."
+    },
+    {
+      "front": "to bind",
+      "back": "Conectar los datos que llegan a un parámetro u objeto",
+      "example": "Spring binds the JSON to a record."
+    },
+    {
+      "front": "to serialize",
+      "back": "Convertir un objeto en texto como JSON",
+      "example": "Jackson serializes the DTO."
+    },
+    {
+      "front": "DTO",
+      "back": "Data Transfer Object: un objeto simple con la forma de la API",
+      "example": "Return a DTO, not the entity."
+    }
+  ]
+}

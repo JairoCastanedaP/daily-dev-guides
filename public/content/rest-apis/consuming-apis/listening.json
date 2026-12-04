@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "ca-l1",
+      "textId": "consuming-apis-m1",
+      "questions": [
+        {
+          "q": "What was missing in the RestTemplate client?",
+          "options": [
+            "A base URL",
+            "A timeout",
+            "JSON support",
+            "Logging"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happened yesterday?",
+          "options": [
+            "The provider was slow and the checkout went down",
+            "The database failed",
+            "Nothing",
+            "A deployment"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "ca-l2",
+      "textId": "consuming-apis-m2",
+      "questions": [
+        {
+          "q": "What happens when the provider fails many times in a row?",
+          "options": [
+            "We call it more",
+            "A circuit breaker opens",
+            "We restart",
+            "We email them"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they use for thirty seconds?",
+          "options": [
+            "A random rate",
+            "The last known rate from the cache",
+            "Zero",
+            "The provider's backup"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ca-l3",
+      "textId": "consuming-apis-h1",
+      "questions": [
+        {
+          "q": "How slow did the provider become?",
+          "options": [
+            "Two seconds",
+            "Thirty seconds",
+            "Two hundred milliseconds",
+            "Five minutes"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which calls never retry without an idempotency key?",
+          "options": [
+            "Exchange rates",
+            "Payments",
+            "Health checks",
+            "GETs"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the lesson?",
+          "options": [
+            "Never call other APIs",
+            "Design for the day the other API fails",
+            "Use more threads",
+            "Use XML"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

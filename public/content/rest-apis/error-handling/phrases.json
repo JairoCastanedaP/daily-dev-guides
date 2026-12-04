@@ -1,0 +1,65 @@
+{
+  "title": "Talking about errors",
+  "groups": [
+    {
+      "title": "Designing error handling",
+      "phrases": [
+        {
+          "en": "Let's handle the exceptions in one global place.",
+          "es": "Manejemos las excepciones en un solo lugar global.",
+          "audio": "audio/let-s-handle-the-exceptions-in-one-global-place-a86b0b.mp3"
+        },
+        {
+          "en": "The service throws a domain exception, and the advice maps it to a status code.",
+          "es": "El servicio lanza una excepción de dominio, y el advice la mapea a un código de estado.",
+          "audio": "audio/the-service-throws-a-domain-exception-and-the-advi-f3f349.mp3"
+        },
+        {
+          "en": "Every error should use the same format.",
+          "es": "Todos los errores deberían usar el mismo formato.",
+          "audio": "audio/every-error-should-use-the-same-format-27ab94.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Choosing the right code",
+      "phrases": [
+        {
+          "en": "Order not found should be a 404, not a 500.",
+          "es": "Pedido no encontrado debería ser un 404, no un 500.",
+          "audio": "audio/order-not-found-should-be-a-404-not-a-500-c52e58.mp3"
+        },
+        {
+          "en": "A duplicated email is a conflict, so it returns 409.",
+          "es": "Un email duplicado es un conflicto, así que devuelve 409.",
+          "audio": "audio/a-duplicated-email-is-a-conflict-so-it-returns-409-fd469a.mp3"
+        },
+        {
+          "en": "Don't return 200 with an error in the body.",
+          "es": "No devuelvas 200 con un error en el cuerpo.",
+          "audio": "audio/don-t-return-200-with-an-error-in-the-body-28785b.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Security and support",
+      "phrases": [
+        {
+          "en": "We shouldn't send the stack trace to the client.",
+          "es": "No deberíamos enviar la traza al cliente.",
+          "audio": "audio/we-shouldn-t-send-the-stack-trace-to-the-client-2d6421.mp3"
+        },
+        {
+          "en": "Return a trace ID, so support can find the error in the logs.",
+          "es": "Devuelve un trace ID, para que soporte pueda encontrar el error en los logs.",
+          "audio": "audio/return-a-trace-id-so-support-can-find-the-error-in-56d0e0.mp3"
+        },
+        {
+          "en": "Client errors are warnings; server errors are real errors.",
+          "es": "Los errores del cliente son advertencias; los errores del servidor son errores de verdad.",
+          "audio": "audio/client-errors-are-warnings-server-errors-are-real-9d55f7.mp3"
+        }
+      ]
+    }
+  ]
+}

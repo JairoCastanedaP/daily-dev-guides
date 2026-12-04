@@ -1,0 +1,138 @@
+{
+  "title": "Válido, inválido y contra las reglas",
+  "client": "App web",
+  "server": "Orders API",
+  "exchanges": [
+    {
+      "label": "Cuerpo inválido",
+      "request": {
+        "method": "POST",
+        "url": "/api/orders",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"customerId\": 7,\n  \"email\": \"ana@\",\n  \"items\": []\n}"
+      },
+      "response": {
+        "status": 400,
+        "statusText": "Bad Request",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"title\": \"Invalid request\",\n  \"status\": 400,\n  \"errors\": {\n    \"email\": \"must be a well-formed email address\",\n    \"items\": \"must not be empty\"\n  }\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "body",
+          "text": "El JSON está bien formado, pero dos campos rompen las reglas declaradas en el record: un email incorrecto y una lista vacía."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "@Valid lo rechazó ANTES de que se ejecutara el método del controlador: 400 Bad Request. Sin servicio, sin base de datos, sin efectos secundarios."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "TODOS los errores vuelven de una vez, por campo, para que el formulario los muestre junto a cada campo."
+        }
+      ]
+    },
+    {
+      "label": "Cuerpo válido",
+      "request": {
+        "method": "POST",
+        "url": "/api/orders",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"customerId\": 7,\n  \"email\": \"ana@mail.com\",\n  \"items\": [{ \"sku\": \"SKU-1\", \"qty\": 2 }]\n}"
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "headers": {
+          "Location": "/api/orders/43"
+        },
+        "body": "{ \"id\": 43, \"status\": \"CREATED\" }"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "body",
+          "text": "Todas las restricciones pasan, incluidas las anidadas de cada ítem (@Valid en la lista)."
+        },
+        {
+          "side": "response",
+          "target": "start",
+          "text": "Solo ahora se ejecuta el controlador, y se crea el pedido."
+        }
+      ]
+    },
+    {
+      "label": "Regla de negocio",
+      "request": {
+        "method": "POST",
+        "url": "/api/orders",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\n  \"customerId\": 7,\n  \"email\": \"ana@mail.com\",\n  \"items\": [{ \"sku\": \"SKU-1\", \"qty\": 500 }]\n}"
+      },
+      "response": {
+        "status": 409,
+        "statusText": "Conflict",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"title\": \"Not enough stock\",\n  \"status\": 409,\n  \"detail\": \"SKU-1: requested 500, available 12\"\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "body",
+          "text": "La petición es VÁLIDA (qty es un número positivo), así que @Valid la deja pasar…"
+        },
+        {
+          "side": "response",
+          "target": [
+            "start",
+            "body"
+          ],
+          "text": "…pero el servicio revisa el stock: una regla de NEGOCIO que depende de datos. Eso es 409 Conflict (o 422), no 400."
+        }
+      ]
+    },
+    {
+      "label": "Parámetro inválido",
+      "request": {
+        "method": "GET",
+        "url": "/api/orders?size=500",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 400,
+        "statusText": "Bad Request",
+        "headers": {
+          "Content-Type": "application/problem+json"
+        },
+        "body": "{\n  \"title\": \"Invalid request\",\n  \"errors\": { \"size\": \"must be less than or equal to 100\" }\n}"
+      },
+      "steps": [
+        {
+          "side": "request",
+          "target": "start",
+          "text": "Los parámetros de query y las path variables también se pueden validar: @RequestParam @Max(100) int size."
+        },
+        {
+          "side": "response",
+          "target": "body",
+          "text": "La validación de métodos de Spring rechaza 500 con un mensaje claro."
+        }
+      ]
+    }
+  ]
+}
