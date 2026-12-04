@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "prototype",
+      "back": "A ready-made object used as a model to create copies",
+      "example": "The standard invoice is our prototype."
+    },
+    {
+      "front": "to clone",
+      "back": "To create an exact copy of an object",
+      "example": "We clone the template for each customer."
+    },
+    {
+      "front": "shallow copy",
+      "back": "A copy that shares the nested objects with the original",
+      "example": "A shallow copy shares the same list."
+    },
+    {
+      "front": "deep copy",
+      "back": "A copy that also duplicates the mutable nested objects",
+      "example": "A deep copy has its own list of lines."
+    },
+    {
+      "front": "copy constructor",
+      "back": "A constructor that takes an object of the same class and copies it",
+      "example": "new InvoiceTemplate(original) is a copy constructor."
+    },
+    {
+      "front": "registry",
+      "back": "A place that stores objects by name or key",
+      "example": "The registry keeps the original templates."
+    },
+    {
+      "front": "side effect",
+      "back": "An unexpected change caused by an operation",
+      "example": "Changing the copy had a side effect on the original."
+    },
+    {
+      "front": "wither",
+      "back": "A method that returns a copy with one value changed",
+      "example": "price.withAmount(10) is a wither."
+    }
+  ]
+}

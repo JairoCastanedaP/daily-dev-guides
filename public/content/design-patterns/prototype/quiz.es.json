@@ -1,0 +1,125 @@
+{
+  "title": "Prototype",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Prototype?",
+      "options": [
+        "Crear objetos nuevos copiando una instancia existente ya configurada",
+        "Crear una sola instancia",
+        "Construir un objeto paso a paso",
+        "Notificar listeners"
+      ],
+      "answer": 0,
+      "explanation": "El prototipo es un ejemplo listo; los clientes lo clonan en lugar de construir desde cero."
+    },
+    {
+      "id": 2,
+      "question": "¿Cuándo es especialmente útil Prototype?",
+      "options": [
+        "Cuando crear el objeto es costoso o necesita mucha configuración",
+        "Cuando el objeto no tiene campos",
+        "Cuando necesitas una sola instancia",
+        "Cuando quieres borrar objetos"
+      ],
+      "answer": 0,
+      "explanation": "Copiar un objeto configurado evita repetir consultas, lecturas de archivos o configuración compleja."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué es una copia superficial (shallow)?",
+      "options": [
+        "Una copia que duplica todos los objetos anidados",
+        "Una copia del objeto principal cuyos campos siguen apuntando a los MISMOS objetos anidados",
+        "Una copia guardada en disco",
+        "Una copia sin campos"
+      ],
+      "answer": 1,
+      "explanation": "Si una lista anidada se comparte, agregar una línea a la copia también cambia el original."
+    },
+    {
+      "id": 4,
+      "question": "La copia y el original comparten el mismo ArrayList de líneas. ¿Qué pasa al agregar una línea a la copia?",
+      "options": [
+        "Solo cambia la copia",
+        "El original también recibe la línea nueva, porque es la misma lista",
+        "Se lanza una excepción",
+        "Nada"
+      ],
+      "answer": 1,
+      "explanation": "Ese es el bug clásico de la copia superficial. Los campos mutables deben copiarse (copia profunda)."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué campos se pueden compartir de forma segura entre el original y la copia?",
+      "options": [
+        "Listas mutables",
+        "Objetos inmutables como String, records o List.of(...)",
+        "Arrays",
+        "Ninguno"
+      ],
+      "answer": 1,
+      "explanation": "Los objetos inmutables no pueden cambiar, así que compartirlos es seguro y ahorra memoria."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué Effective Java recomienda evitar Cloneable y Object.clone()?",
+      "options": [
+        "Están obsoletos y eliminados",
+        "El contrato es frágil: superficial por defecto, excepción checked, los campos final no se pueden reasignar",
+        "Son demasiado rápidos",
+        "Solo funcionan con interfaces"
+      ],
+      "answer": 1,
+      "explanation": "Un constructor de copia o un método fábrica de copia estático es más claro y funciona con campos final."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué es un constructor de copia?",
+      "options": [
+        "Un constructor que recibe un objeto de la misma clase y copia su estado",
+        "Un constructor que copia archivos",
+        "Un constructor privado",
+        "Un constructor sin parámetros"
+      ],
+      "answer": 0,
+      "explanation": "new InvoiceTemplate(original) es explícito, seguro en tipos y te deja decidir qué copiar en profundidad."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué hace un registro de prototipos?",
+      "options": [
+        "Guarda prototipos configurados por clave y devuelve copias de ellos",
+        "Registra beans de Spring",
+        "Borra objetos viejos",
+        "Registra cada copia en el log"
+      ],
+      "answer": 0,
+      "explanation": "Los clientes piden 'standard' o 'export' y reciben una copia nueva; los originales nunca se entregan."
+    },
+    {
+      "id": 9,
+      "question": "¿El scope prototype de Spring es lo mismo que el patrón Prototype de GoF?",
+      "options": [
+        "Sí, Spring clona el bean",
+        "No: Spring crea una instancia NUEVA cada vez que se pide; no copia una existente",
+        "Sí, ambos usan Cloneable",
+        "Spring no tiene scope prototype"
+      ],
+      "answer": 1,
+      "explanation": "Mismo nombre, idea distinta: @Scope(\"prototype\") significa 'no compartir, crear otra'."
+    },
+    {
+      "id": 10,
+      "question": "Con records, ¿cuál es una forma común de obtener una copia modificada?",
+      "options": [
+        "Un método 'wither' que devuelve un record nuevo con un campo cambiado",
+        "Llamar a un setter",
+        "Usar reflexión",
+        "Los records no se pueden copiar"
+      ],
+      "answer": 0,
+      "explanation": "p. ej. price.withAmount(newAmount) devuelve new Price(newAmount, currency). Los objetos inmutables se copian, nunca se modifican."
+    }
+  ]
+}

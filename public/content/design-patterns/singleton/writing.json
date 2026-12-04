@@ -1,0 +1,111 @@
+{
+  "fix": [
+    {
+      "id": "sg-f1",
+      "wrong": "There is only one instance of this class in all the application.",
+      "correct": [
+        "There is only one instance of this class in the whole application."
+      ],
+      "explanation": "Use 'the whole' + singular noun for 'toda la aplicación'; 'all the' goes with plurals.",
+      "explanationEs": "Usa 'the whole' + sustantivo singular para 'toda la aplicación'; 'all the' va con plurales.",
+      "sub": 0
+    },
+    {
+      "id": "sg-f2",
+      "wrong": "Nobody can create a second instance because the constructor is privated.",
+      "correct": [
+        "Nobody can create a second instance because the constructor is private."
+      ],
+      "explanation": "'Private' is an adjective, not a verb: is private.",
+      "explanationEs": "'Private' es un adjetivo, no un verbo: is private.",
+      "sub": 0
+    },
+    {
+      "id": "sg-f3",
+      "wrong": "Two threads could to create two instances.",
+      "correct": [
+        "Two threads could create two instances."
+      ],
+      "explanation": "After 'could', use the verb without 'to'.",
+      "explanationEs": "Después de 'could' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "sg-f4",
+      "wrong": "This bean is shared, so it shouldn't keeps data from the request.",
+      "correct": [
+        "This bean is shared, so it shouldn't keep data from the request."
+      ],
+      "explanation": "After 'shouldn't', the verb has no -s: keep.",
+      "explanationEs": "Después de 'shouldn't' el verbo no lleva -s: keep.",
+      "sub": 1
+    },
+    {
+      "id": "sg-f5",
+      "wrong": "Spring creates only one instance for default.",
+      "correct": [
+        "Spring creates only one instance by default."
+      ],
+      "explanation": "The expression is 'by default'.",
+      "explanationEs": "La expresión es 'by default'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "sg-g1",
+      "title": "Explain a duplicated-ID bug",
+      "titleEs": "Explica un bug de IDs duplicados",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "Last night, two orders got the same number. You found that OrderNumberGenerator is a lazy singleton without synchronization. Write a message to the team explaining the cause and proposing a fix.",
+      "situationEs": "Anoche dos pedidos recibieron el mismo número. Descubriste que OrderNumberGenerator es un singleton perezoso sin sincronización. Escribe un mensaje al equipo explicando la causa y proponiendo una solución.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe what happened",
+          "labelEs": "Describe qué pasó",
+          "keywords": [
+            "same number",
+            "duplicated",
+            "duplicate"
+          ]
+        },
+        {
+          "label": "Explain the race condition",
+          "labelEs": "Explica la condición de carrera",
+          "keywords": [
+            "thread",
+            "race",
+            "same time",
+            "concurrent"
+          ]
+        },
+        {
+          "label": "Propose a fix",
+          "labelEs": "Propón una solución",
+          "keywords": [
+            "enum",
+            "holder",
+            "bean",
+            "synchronized",
+            "spring"
+          ]
+        },
+        {
+          "label": "Mention how to prevent it",
+          "labelEs": "Menciona cómo prevenirlo",
+          "keywords": [
+            "test",
+            "prevent",
+            "again",
+            "database"
+          ]
+        }
+      ],
+      "model": "Hi team, last night two orders got the same number. I found the cause: OrderNumberGenerator is a lazy singleton, and its getInstance method isn't thread-safe. Under load, two threads saw a null instance at the same time and created two generators, each with its own counter.\n\nI suggest we turn it into a Spring bean, which is created only once at startup, and use an AtomicLong for the counter. We should also add a unique constraint on the order number in the database, so a duplicate can never be saved again."
+    }
+  ]
+}

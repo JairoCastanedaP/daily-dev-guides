@@ -1,0 +1,125 @@
+{
+  "title": "Builder",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué problema resuelve principalmente el patrón Builder?",
+      "options": [
+        "Crear objetos con muchos parámetros, sobre todo opcionales, de forma legible y segura",
+        "Garantizar una sola instancia",
+        "Notificar observadores",
+        "Convertir interfaces"
+      ],
+      "answer": 0,
+      "explanation": "Cuando un constructor necesita muchos argumentos, un builder le da nombre a cada uno y permite omitir los opcionales."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué es el antipatrón 'constructor telescópico'?",
+      "options": [
+        "Un constructor que llama a una API de telescopio",
+        "Muchos constructores sobrecargados, cada uno agregando un parámetro más",
+        "Un constructor sin parámetros",
+        "Un constructor privado"
+      ],
+      "answer": 1,
+      "explanation": "Order(a), Order(a, b), Order(a, b, c)… Son difíciles de leer y fáciles de llamar con valores en el orden equivocado."
+    },
+    {
+      "id": 3,
+      "question": "¿Por qué los métodos del builder devuelven 'this'?",
+      "options": [
+        "Para hacerlos estáticos",
+        "Para permitir encadenar métodos (una API fluida)",
+        "Para liberar memoria",
+        "Java lo exige"
+      ],
+      "answer": 1,
+      "explanation": "Devolver el mismo builder permite escribir Order.builder().customer(42).item(…).build() en una sola expresión."
+    },
+    {
+      "id": 4,
+      "question": "¿Dónde debería ocurrir la validación del objeto completo?",
+      "options": [
+        "Solo en cada setter",
+        "En build(), antes de crear el objeto",
+        "En el cliente",
+        "En ningún lado, los builders no validan"
+      ],
+      "answer": 1,
+      "explanation": "Las reglas que involucran varios campos (p. ej. 'envolver para regalo requiere dirección de envío') solo se pueden revisar cuando se conocen todos los valores."
+    },
+    {
+      "id": 5,
+      "question": "¿Por qué el constructor del producto suele ser privado?",
+      "options": [
+        "Para que la única forma de crearlo sea mediante el builder y su validación",
+        "Para que sea más rápido",
+        "Porque es un singleton",
+        "Porque los records lo exigen"
+      ],
+      "answer": 0,
+      "explanation": "Garantiza que todo Order pasó por build(), así no se pueden crear objetos inválidos."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué hace @Builder de Lombok?",
+      "options": [
+        "Genera la clase builder y sus métodos fluidos en tiempo de compilación",
+        "Crea beans de Spring",
+        "Construye el proyecto con Maven",
+        "Valida JSON"
+      ],
+      "answer": 0,
+      "explanation": "Elimina el código repetitivo. Agrega @Singular para colecciones y @Builder.Default para valores por defecto; la validación sigue necesitando tu propio código."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál de estos es un builder en el JDK o en Spring?",
+      "options": [
+        "HttpRequest.newBuilder()",
+        "Math.random()",
+        "System.currentTimeMillis()",
+        "Thread.sleep()"
+      ],
+      "answer": 0,
+      "explanation": "También StringBuilder, Stream.builder(), UriComponentsBuilder, ResponseEntity.ok().header(…) y WebClient.builder()."
+    },
+    {
+      "id": 8,
+      "question": "¿Cuál es el rol del 'Director' en el Builder original de GoF?",
+      "options": [
+        "Guarda la conexión a la base de datos",
+        "Conoce una receta de construcción y llama a los pasos del builder en orden",
+        "Valida el JSON",
+        "Reemplaza al builder"
+      ],
+      "answer": 1,
+      "explanation": "Es opcional. En código Java moderno, el cliente suele actuar como director con la API fluida."
+    },
+    {
+      "id": 9,
+      "question": "¿Cuándo un builder probablemente es sobreingeniería?",
+      "options": [
+        "Una clase con 2 o 3 campos obligatorios",
+        "Una clase con 10 campos opcionales",
+        "Una fábrica de datos de prueba",
+        "Una petición HTTP"
+      ],
+      "answer": 0,
+      "explanation": "Para pocos valores obligatorios, un constructor o un record es más claro. Los builders brillan con muchos valores opcionales."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es un uso común de los builders en las pruebas?",
+      "options": [
+        "Builders de datos de prueba con valores por defecto sensatos, así cada prueba asigna solo lo que importa",
+        "Arrancar el servidor",
+        "Simular métodos estáticos",
+        "Correr pruebas en paralelo"
+      ],
+      "answer": 0,
+      "explanation": "anOrder().withDiscount(\"X\").build() mantiene las pruebas cortas y enfocadas en el detalle relevante."
+    }
+  ]
+}

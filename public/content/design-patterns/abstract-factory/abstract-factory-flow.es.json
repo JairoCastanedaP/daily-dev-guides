@@ -1,0 +1,76 @@
+{
+  "title": "La configuración elige la familia, el cliente nunca lo sabe",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "config",
+      "label": "application.yml",
+      "sub": "cloud.provider: aws"
+    },
+    {
+      "id": "factory",
+      "label": "AwsFactory",
+      "sub": "implements CloudFactory"
+    },
+    {
+      "id": "service",
+      "label": "DocumentService",
+      "sub": "cliente"
+    },
+    {
+      "id": "s3",
+      "label": "S3Storage",
+      "sub": "familia AWS"
+    },
+    {
+      "id": "sqs",
+      "label": "SqsQueue",
+      "sub": "familia AWS"
+    }
+  ],
+  "steps": [
+    {
+      "from": "config",
+      "to": "factory",
+      "label": "@ConditionalOnProperty",
+      "text": "Al arrancar, la configuración decide la familia. Spring crea AwsFactory porque cloud.provider = aws.",
+      "code": "@Bean\n@ConditionalOnProperty(name = \"cloud.provider\", havingValue = \"aws\")\nCloudFactory awsFactory() {\n    return new AwsFactory();\n}"
+    },
+    {
+      "from": "factory",
+      "to": "service",
+      "label": "inyecta CloudFactory",
+      "text": "La fábrica se inyecta en el servicio como CloudFactory: el servicio no sabe cuál recibió."
+    },
+    {
+      "from": "service",
+      "to": "factory",
+      "label": "createStorage()",
+      "text": "El servicio pide un almacenamiento…"
+    },
+    {
+      "from": "factory",
+      "to": "s3",
+      "label": "new S3Storage()",
+      "text": "…y recibe el de AWS."
+    },
+    {
+      "from": "factory",
+      "to": "sqs",
+      "label": "new SqsQueue()",
+      "text": "Lo mismo con la cola: createQueue() devuelve la cola de AWS. Ambos productos pertenecen a la misma familia."
+    },
+    {
+      "from": "service",
+      "to": "s3",
+      "label": "upload(invoice.pdf)",
+      "text": "El servicio sube la factura a través de la interfaz FileStorage…"
+    },
+    {
+      "from": "service",
+      "to": "sqs",
+      "label": "publish(InvoiceStored)",
+      "text": "…y publica un evento a través de MessageQueue. Cambia el YAML a 'azure' y el mismo código usa Azure."
+    }
+  ]
+}

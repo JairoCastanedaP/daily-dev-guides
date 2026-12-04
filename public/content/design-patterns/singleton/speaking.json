@@ -1,0 +1,28 @@
+{
+  "medium": [
+    {
+      "id": "singleton-m1",
+      "sub": 1,
+      "en": "I found a problem in the sequence generator. The lazy initialization isn't thread-safe, so under heavy load two threads could create two instances. That's probably why we saw duplicated order numbers last week.",
+      "es": "Encontré un problema en el generador de secuencias. La inicialización perezosa no es thread-safe, así que con mucha carga dos hilos podrían crear dos instancias. Probablemente por eso vimos números de pedido duplicados la semana pasada.",
+      "audio": "audio/i-found-a-problem-in-the-sequence-generator-the-la-efeb71.mp3"
+    },
+    {
+      "id": "singleton-m2",
+      "sub": 2,
+      "en": "Instead of writing our own singleton with a static method, I'd make it a Spring bean. Spring creates only one instance by default, and we can inject it through the constructor and replace it in the tests.",
+      "es": "En lugar de escribir nuestro propio singleton con un método estático, lo convertiría en un bean de Spring. Spring crea una sola instancia por defecto, y podemos inyectarlo por el constructor y reemplazarlo en las pruebas.",
+      "audio": "audio/instead-of-writing-our-own-singleton-with-a-static-99ed16.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "singleton-h1",
+      "title": "Is the singleton an anti-pattern?",
+      "titleEs": "¿El singleton es un antipatrón?",
+      "en": "The singleton pattern makes sure that a class has only one instance, and it gives everyone a global way to get it. The classic version has a private constructor, a static field and a static getInstance method.\n\nThe idea is useful, but the classic implementation has real problems. It's global state in disguise: any class can call getInstance, so the dependency is hidden, and you can't replace it with a fake in a unit test. It's also easy to get wrong with threads.\n\nThat's why, in a Spring application, I almost never write one by hand. Spring beans are singletons by default, but they are normal classes that the container injects. We get one instance, and we keep the code easy to test.",
+      "es": "El patrón singleton garantiza que una clase tenga una sola instancia, y le da a todos una forma global de obtenerla. La versión clásica tiene un constructor privado, un campo estático y un método estático getInstance.\n\nLa idea es útil, pero la implementación clásica tiene problemas reales. Es estado global disfrazado: cualquier clase puede llamar a getInstance, así que la dependencia queda oculta, y no puedes reemplazarla por un fake en una prueba unitaria. También es fácil equivocarse con los hilos.\n\nPor eso, en una aplicación Spring, casi nunca escribo uno a mano. Los beans de Spring son singleton por defecto, pero son clases normales que el contenedor inyecta. Obtenemos una sola instancia y mantenemos el código fácil de probar.",
+      "audio": "audio/the-singleton-pattern-makes-sure-that-a-class-has-3ee8d9.mp3"
+    }
+  ]
+}

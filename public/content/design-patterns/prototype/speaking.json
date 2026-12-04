@@ -1,0 +1,28 @@
+{
+  "medium": [
+    {
+      "id": "prototype-m1",
+      "sub": 0,
+      "en": "Building the invoice template is expensive, because the header and the tax rules come from the database. So we build it once at startup, and every invoice starts as a copy. The registry never hands out the original.",
+      "es": "Construir la plantilla de factura es costoso, porque el encabezado y las reglas de impuestos vienen de la base de datos. Así que la construimos una vez al arrancar, y cada factura empieza como una copia. El registro nunca entrega el original.",
+      "audio": "audio/building-the-invoice-template-is-expensive-because-21d9b0.mp3"
+    },
+    {
+      "id": "prototype-m2",
+      "sub": 1,
+      "en": "I found the bug. The copy method makes a shallow copy, so the copy and the original share the same list of lines. When we added a line to one customer's invoice, the template changed too, and the next customer got that line as well.",
+      "es": "Encontré el bug. El método de copia hace una copia superficial, así que la copia y el original comparten la misma lista de líneas. Cuando agregamos una línea a la factura de un cliente, la plantilla también cambió, y el siguiente cliente recibió esa línea también.",
+      "audio": "audio/i-found-the-bug-the-copy-method-makes-a-shallow-co-1ba15f.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "prototype-h1",
+      "title": "A shallow copy in production",
+      "titleEs": "Una copia superficial en producción",
+      "en": "Last month we had a strange incident. Some customers received invoices with products they never bought. At first we thought it was a problem with the database, but the orders were correct.\n\nThe root cause was our copy method. We used a prototype to create each invoice from a template, but the copy was shallow. The new invoice and the template shared the same list of lines, so every line we added to one invoice was also added to the template. The next invoices inherited those lines.\n\nThe fix was simple: we replaced clone with a copy constructor that creates a new list. We also made the template immutable, so this kind of side effect can't happen again. And of course, we added a test that copies the template twice and checks that the copies are independent.",
+      "es": "El mes pasado tuvimos un incidente extraño. Algunos clientes recibieron facturas con productos que nunca compraron. Al principio pensamos que era un problema de la base de datos, pero los pedidos estaban correctos.\n\nLa causa raíz fue nuestro método de copia. Usábamos un prototipo para crear cada factura a partir de una plantilla, pero la copia era superficial. La factura nueva y la plantilla compartían la misma lista de líneas, así que cada línea que agregábamos a una factura también se agregaba a la plantilla. Las facturas siguientes heredaban esas líneas.\n\nLa solución fue simple: reemplazamos clone por un constructor de copia que crea una lista nueva. También hicimos la plantilla inmutable, para que este tipo de efecto secundario no pueda volver a pasar. Y por supuesto, agregamos una prueba que copia la plantilla dos veces y verifica que las copias son independientes.",
+      "audio": "audio/last-month-we-had-a-strange-incident-some-customer-319663.mp3"
+    }
+  ]
+}

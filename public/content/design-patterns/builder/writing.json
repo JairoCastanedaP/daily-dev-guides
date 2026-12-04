@@ -1,0 +1,117 @@
+{
+  "fix": [
+    {
+      "id": "bd-f1",
+      "wrong": "Each method return the builder, so we can chain the calls.",
+      "correct": [
+        "Each method returns the builder, so we can chain the calls."
+      ],
+      "explanation": "'Each method' is singular: returns.",
+      "explanationEs": "'Each method' es singular: returns.",
+      "sub": 0
+    },
+    {
+      "id": "bd-f2",
+      "wrong": "Once it's build, the order is immutable.",
+      "correct": [
+        "Once it's built, the order is immutable.",
+        "Once it is built, the order is immutable."
+      ],
+      "explanation": "The past participle of 'build' is 'built'.",
+      "explanationEs": "El participio de 'build' es 'built'.",
+      "sub": 0
+    },
+    {
+      "id": "bd-f3",
+      "wrong": "It's easy to pass the values in the wrong orden.",
+      "correct": [
+        "It's easy to pass the values in the wrong order."
+      ],
+      "explanation": "'Orden' is Spanish; in English it's 'order'.",
+      "explanationEs": "'Orden' es español; en inglés es 'order'.",
+      "sub": 1
+    },
+    {
+      "id": "bd-f4",
+      "wrong": "This constructor has eight parameters and three of them is booleans.",
+      "correct": [
+        "This constructor has eight parameters and three of them are booleans.",
+        "This constructor has eight parameters, and three of them are booleans."
+      ],
+      "explanation": "'Three of them' is plural: are.",
+      "explanationEs": "'Three of them' es plural: are.",
+      "sub": 1
+    },
+    {
+      "id": "bd-f5",
+      "wrong": "For two fields, a record is more simple than a builder.",
+      "correct": [
+        "For two fields, a record is simpler than a builder."
+      ],
+      "explanation": "Short adjectives like 'simple' usually take -r/-er: simpler.",
+      "explanationEs": "Los adjetivos cortos como 'simple' suelen llevar -r/-er: simpler.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "bd-g1",
+      "title": "Suggest a builder in a review",
+      "titleEs": "Sugiere un builder en un review",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "In a pull request you see: new Shipment(42, \"BOG\", \"MDE\", null, true, false, 3, null). Write a review comment explaining the problem and suggesting a builder.",
+      "situationEs": "En un pull request ves: new Shipment(42, \"BOG\", \"MDE\", null, true, false, 3, null). Escribe un comentario de review explicando el problema y sugiriendo un builder.",
+      "minWords": 45,
+      "checklist": [
+        {
+          "label": "Explain the readability problem",
+          "labelEs": "Explica el problema de legibilidad",
+          "keywords": [
+            "hard to read",
+            "what",
+            "mean",
+            "unclear"
+          ]
+        },
+        {
+          "label": "Mention the wrong-order risk",
+          "labelEs": "Menciona el riesgo de orden equivocado",
+          "keywords": [
+            "wrong order",
+            "order",
+            "mix"
+          ]
+        },
+        {
+          "label": "Suggest a builder",
+          "labelEs": "Sugiere un builder",
+          "keywords": [
+            "builder"
+          ]
+        },
+        {
+          "label": "Mention validation",
+          "labelEs": "Menciona la validación",
+          "keywords": [
+            "validate",
+            "validation",
+            "build()",
+            "build method"
+          ]
+        },
+        {
+          "label": "Mention Lombok or a simpler option",
+          "labelEs": "Menciona Lombok o una opción más simple",
+          "keywords": [
+            "lombok",
+            "record"
+          ]
+        }
+      ],
+      "model": "This constructor call is hard to read: what do true, false and 3 mean? With two nulls and three booleans, it's also very easy to pass the values in the wrong order without the compiler noticing.\n\nCould we use a builder here? Something like Shipment.builder().customer(42).from(\"BOG\").to(\"MDE\").express().build(). The build method could also validate that origin and destination are different. Lombok's @Builder would generate most of the code for us."
+    }
+  ]
+}

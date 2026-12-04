@@ -1,0 +1,125 @@
+{
+  "title": "Abstract Factory",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of Abstract Factory?",
+      "options": [
+        "Create families of related objects without specifying their concrete classes",
+        "Create one object step by step",
+        "Copy an existing object",
+        "Guarantee a single instance"
+      ],
+      "answer": 0,
+      "explanation": "The key word is FAMILIES: several products that must be used together."
+    },
+    {
+      "id": 2,
+      "question": "What is the main difference between Factory Method and Abstract Factory?",
+      "options": [
+        "There is none",
+        "Factory Method creates one product through inheritance; Abstract Factory creates a family of products through an object",
+        "Abstract Factory only works with abstract classes",
+        "Factory Method can't return interfaces"
+      ],
+      "answer": 1,
+      "explanation": "Abstract Factory is an object you pass around (composition); internally its methods are often factory methods."
+    },
+    {
+      "id": 3,
+      "question": "In the cloud example, which classes are 'abstract products'?",
+      "options": [
+        "AwsFactory and AzureFactory",
+        "FileStorage and MessageQueue",
+        "S3Storage and SqsQueue",
+        "DocumentService"
+      ],
+      "answer": 1,
+      "explanation": "Abstract products are the interfaces of each kind of product; S3Storage and SqsQueue are concrete products."
+    },
+    {
+      "id": 4,
+      "question": "What problem does Abstract Factory prevent?",
+      "options": [
+        "Slow startup",
+        "Mixing products from different families (e.g. S3 storage with Azure Service Bus)",
+        "Memory leaks",
+        "Null pointers"
+      ],
+      "answer": 1,
+      "explanation": "Each concrete factory only creates products of its own family, so they are always compatible."
+    },
+    {
+      "id": 5,
+      "question": "How many concrete factories do you usually have?",
+      "options": [
+        "One per product",
+        "One per family (variant)",
+        "Always exactly two",
+        "One per client"
+      ],
+      "answer": 1,
+      "explanation": "AWS, Azure, local/test… one factory per variant, each creating the whole family."
+    },
+    {
+      "id": 6,
+      "question": "What is the main disadvantage of Abstract Factory?",
+      "options": [
+        "Adding a new KIND of product means changing the interface and every concrete factory",
+        "You can't add new families",
+        "It only works in Spring",
+        "It requires static methods"
+      ],
+      "answer": 0,
+      "explanation": "New families are easy (one new factory); new product types are expensive (every factory must implement the new method)."
+    },
+    {
+      "id": 7,
+      "question": "Which is a good use case for Abstract Factory?",
+      "options": [
+        "Creating a single DTO",
+        "Supporting several database vendors, each with its own connection, dialect and error translator",
+        "Logging a message",
+        "Sorting a list"
+      ],
+      "answer": 1,
+      "explanation": "Each vendor is a family of objects that must match: you don't want a MySQL dialect with an Oracle connection."
+    },
+    {
+      "id": 8,
+      "question": "How does a test benefit from Abstract Factory?",
+      "options": [
+        "It doesn't",
+        "You can pass an InMemoryFactory that creates fake storage and queue together",
+        "Tests run in the cloud",
+        "It disables the tests"
+      ],
+      "answer": 1,
+      "explanation": "A whole 'local' family can be swapped in with one object, without touching the client."
+    },
+    {
+      "id": 9,
+      "question": "Which JDK API follows the Abstract Factory idea?",
+      "options": [
+        "javax.xml.parsers.DocumentBuilderFactory",
+        "java.lang.Math",
+        "java.util.Random",
+        "java.lang.Thread"
+      ],
+      "answer": 0,
+      "explanation": "DocumentBuilderFactory.newInstance() returns a provider-specific factory that creates matching XML parser objects."
+    },
+    {
+      "id": 10,
+      "question": "In Spring Boot, how is the concrete factory usually chosen?",
+      "options": [
+        "With a switch in every service",
+        "With configuration: @Profile or @ConditionalOnProperty on the @Bean that creates the factory",
+        "With reflection at runtime in the controller",
+        "It can't be chosen"
+      ],
+      "answer": 1,
+      "explanation": "The decision is made once, at startup, in one place. The rest of the code just receives a CloudFactory."
+    }
+  ]
+}

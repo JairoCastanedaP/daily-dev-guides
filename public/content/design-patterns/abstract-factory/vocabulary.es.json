@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "family",
+      "back": "Un grupo de objetos relacionados pensados para trabajar juntos",
+      "example": "S3 and SQS belong to the AWS family."
+    },
+    {
+      "front": "variant",
+      "back": "Una versión de toda la familia, p. ej. AWS o Azure",
+      "example": "We support two variants: AWS and Azure."
+    },
+    {
+      "front": "vendor",
+      "back": "Una empresa que provee un producto o servicio",
+      "example": "We wanted to avoid vendor lock-in."
+    },
+    {
+      "front": "vendor lock-in",
+      "back": "Depender tanto de un proveedor que cambiar es muy caro",
+      "example": "The factory reduces vendor lock-in."
+    },
+    {
+      "front": "compatible",
+      "back": "Capaz de funcionar en conjunto sin problemas",
+      "example": "The factory only creates compatible objects."
+    },
+    {
+      "front": "to swap",
+      "back": "Reemplazar una cosa por otra",
+      "example": "We can swap the cloud provider with one property."
+    },
+    {
+      "front": "consistent",
+      "back": "Que sigue las mismas reglas en todas partes",
+      "example": "All products stay consistent with the chosen cloud."
+    },
+    {
+      "front": "provider",
+      "back": "La implementación detrás de una interfaz, a menudo externa",
+      "example": "The provider is chosen in application.yml."
+    }
+  ]
+}

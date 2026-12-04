@@ -1,0 +1,70 @@
+{
+  "title": "Talking about SOLID",
+  "groups": [
+    {
+      "title": "Naming the problem",
+      "phrases": [
+        {
+          "en": "This class has more than one reason to change.",
+          "es": "Esta clase tiene más de un motivo para cambiar.",
+          "audio": "audio/this-class-has-more-than-one-reason-to-change-33d3d8.mp3"
+        },
+        {
+          "en": "It breaks the single responsibility principle.",
+          "es": "Rompe el principio de responsabilidad única.",
+          "audio": "audio/it-breaks-the-single-responsibility-principle-853a62.mp3"
+        },
+        {
+          "en": "This subclass can't replace its parent without breaking things.",
+          "es": "Esta subclase no puede reemplazar a su padre sin romper cosas.",
+          "audio": "audio/this-subclass-can-t-replace-its-parent-without-bre-1aacb0.mp3"
+        },
+        {
+          "en": "This interface is too big; nobody needs all these methods.",
+          "es": "Esta interfaz es demasiado grande; nadie necesita todos estos métodos.",
+          "audio": "audio/this-interface-is-too-big-nobody-needs-all-these-m-c62c83.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Suggesting a refactor",
+      "phrases": [
+        {
+          "en": "Could we split this class into two smaller ones?",
+          "es": "¿Podríamos dividir esta clase en dos más pequeñas?",
+          "audio": "audio/could-we-split-this-class-into-two-smaller-ones-0763a9.mp3"
+        },
+        {
+          "en": "Let's extract the email logic into its own class.",
+          "es": "Extraigamos la lógica del correo a su propia clase.",
+          "audio": "audio/let-s-extract-the-email-logic-into-its-own-class-10b8a6.mp3"
+        },
+        {
+          "en": "We should depend on an interface, not on the implementation.",
+          "es": "Deberíamos depender de una interfaz, no de la implementación.",
+          "audio": "audio/we-should-depend-on-an-interface-not-on-the-implem-342cd9.mp3"
+        },
+        {
+          "en": "If we add a new payment type, we shouldn't have to change this code.",
+          "es": "Si agregamos un nuevo tipo de pago, no deberíamos tener que cambiar este código.",
+          "audio": "audio/if-we-add-a-new-payment-type-we-shouldn-t-have-to-e5b560.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Balancing trade-offs",
+      "phrases": [
+        {
+          "en": "Let's not over-engineer it; one implementation is enough for now.",
+          "es": "No le hagamos sobreingeniería; una implementación es suficiente por ahora.",
+          "audio": "audio/let-s-not-over-engineer-it-one-implementation-is-e-ab0b65.mp3"
+        },
+        {
+          "en": "With constructor injection, the class is easy to test.",
+          "es": "Con inyección por constructor, la clase es fácil de probar.",
+          "audio": "audio/with-constructor-injection-the-class-is-easy-to-te-9c33ec.mp3"
+        }
+      ]
+    }
+  ]
+}

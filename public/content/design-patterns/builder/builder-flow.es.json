@@ -1,0 +1,76 @@
+{
+  "title": "Construir un pedido, una llamada a la vez",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "CheckoutService",
+      "sub": "cliente"
+    },
+    {
+      "id": "builder",
+      "label": "Order.Builder",
+      "sub": "mutable, junta valores"
+    },
+    {
+      "id": "validate",
+      "label": "build()",
+      "sub": "valida las reglas"
+    },
+    {
+      "id": "order",
+      "label": "Order",
+      "sub": "inmutable 🔒"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "builder",
+      "label": "Order.builder()",
+      "text": "El cliente le pide a Order un builder nuevo y vacío."
+    },
+    {
+      "from": "client",
+      "to": "builder",
+      "label": ".customer(42)",
+      "text": "Cada llamada guarda un valor y devuelve el mismo builder. Métodos con nombre: no hay que adivinar qué significa '42'."
+    },
+    {
+      "from": "client",
+      "to": "builder",
+      "label": ".item(\"SKU-COFFEE\", 2)",
+      "text": "Los métodos pueden hacer más que asignar un campo: item() agrega a una lista, así que se puede llamar muchas veces."
+    },
+    {
+      "from": "client",
+      "to": "builder",
+      "label": ".discount(\"SUMMER10\")",
+      "text": "Valores opcionales: omite los que no necesitas. Sin nulls en un constructor largo."
+    },
+    {
+      "from": "builder",
+      "to": "validate",
+      "label": ".build()",
+      "text": "build() revisa las reglas que involucran varios campos a la vez (cliente presente, al menos un ítem, código válido…)."
+    },
+    {
+      "from": "validate",
+      "to": "client",
+      "label": "IllegalStateException ✗",
+      "text": "Si falta algo, falla AQUÍ, con un mensaje claro, antes de que exista un objeto inválido."
+    },
+    {
+      "from": "validate",
+      "to": "order",
+      "label": "new Order(this)",
+      "text": "Si todo es válido, llama al constructor privado, que copia los valores (y hace copias defensivas de las listas)."
+    },
+    {
+      "from": "order",
+      "to": "client",
+      "label": "Order inmutable",
+      "text": "El cliente recibe un Order completo, válido e inmutable: seguro para compartir entre hilos."
+    }
+  ]
+}

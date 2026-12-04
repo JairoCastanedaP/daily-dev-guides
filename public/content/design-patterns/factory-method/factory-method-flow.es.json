@@ -1,0 +1,63 @@
+{
+  "title": "Una llamada, la subclase elige el producto",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "OrderService",
+      "sub": "cliente"
+    },
+    {
+      "id": "creator",
+      "label": "SmsNotifier",
+      "sub": "extends Notifier"
+    },
+    {
+      "id": "factory",
+      "label": "createChannel()",
+      "sub": "el método fábrica"
+    },
+    {
+      "id": "product",
+      "label": "SmsChannel",
+      "sub": "implements Channel"
+    },
+    {
+      "id": "api",
+      "label": "SMS provider",
+      "sub": "API externa"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "creator",
+      "label": "notify(order)",
+      "text": "El cliente llama al método común notify(). Tiene una referencia a Notifier; no le importa qué subclase es."
+    },
+    {
+      "from": "creator",
+      "to": "factory",
+      "label": "createChannel()",
+      "text": "Dentro de notify(), el creador llama a su propio método fábrica. El polimorfismo envía la llamada a la versión de SmsNotifier."
+    },
+    {
+      "from": "factory",
+      "to": "product",
+      "label": "new SmsChannel()",
+      "text": "La sobrescritura crea el producto concreto. Este es el ÚNICO lugar que conoce la clase concreta."
+    },
+    {
+      "from": "creator",
+      "to": "product",
+      "label": "channel.send(message)",
+      "text": "De vuelta en notify(), el creador usa el producto a través de la interfaz Channel."
+    },
+    {
+      "from": "product",
+      "to": "api",
+      "label": "POST /messages",
+      "text": "El producto concreto hace el trabajo real: aquí, una llamada HTTP al proveedor de SMS."
+    }
+  ]
+}

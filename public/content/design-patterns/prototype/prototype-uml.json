@@ -1,0 +1,119 @@
+{
+  "title": "Prototype: create new objects by copying a configured one",
+  "width": 600,
+  "build": true,
+  "classes": [
+    {
+      "id": "template",
+      "name": "InvoiceTemplate",
+      "x": 370,
+      "y": 150,
+      "fields": [
+        "- header: Header",
+        "- taxRules: List<TaxRule>",
+        "- lines: List<Line>"
+      ],
+      "methods": [
+        "+ copy(): InvoiceTemplate",
+        "+ addLine(line)"
+      ]
+    },
+    {
+      "id": "proto",
+      "name": "Prototype<T>",
+      "kind": "interface",
+      "x": 397,
+      "y": 20,
+      "methods": [
+        "+ copy(): T"
+      ]
+    },
+    {
+      "id": "registry",
+      "name": "TemplateRegistry",
+      "x": 40,
+      "y": 150,
+      "fields": [
+        "- templates: Map<String, Template>"
+      ],
+      "methods": [
+        "+ register(name, t)",
+        "+ get(name): InvoiceTemplate"
+      ]
+    },
+    {
+      "id": "client",
+      "name": "BillingService",
+      "kind": "client",
+      "x": 40,
+      "y": 20,
+      "methods": [
+        "+ monthlyInvoices()"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "template",
+      "to": "proto",
+      "type": "implements"
+    },
+    {
+      "from": "registry",
+      "to": "template",
+      "type": "has",
+      "label": "stores originals"
+    },
+    {
+      "from": "client",
+      "to": "registry",
+      "type": "uses",
+      "label": "get(\"standard\")"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "template"
+      ],
+      "text": "InvoiceTemplate is EXPENSIVE to create: the header, logo and tax rules come from the database and configuration."
+    },
+    {
+      "focus": [
+        "proto"
+      ],
+      "links": [
+        "template>proto"
+      ],
+      "text": "The PROTOTYPE interface declares copy(). Every object that can be cloned implements it.",
+      "code": "public interface Prototype<T> {\n    T copy();\n}"
+    },
+    {
+      "focus": [
+        "template"
+      ],
+      "text": "copy() creates a new object with the same state. Mutable parts (the list of lines) are copied too: a DEEP copy.",
+      "code": "public InvoiceTemplate copy() {\n    return new InvoiceTemplate(\n            header,                     // immutable: can be shared\n            taxRules,                   // immutable list: can be shared\n            new ArrayList<>(lines));    // mutable: must be copied!\n}"
+    },
+    {
+      "focus": [
+        "registry"
+      ],
+      "links": [
+        "registry>template"
+      ],
+      "text": "A REGISTRY keeps the configured originals by name. get() never returns the original, only a copy.",
+      "code": "public InvoiceTemplate get(String name) {\n    return templates.get(name).copy();\n}"
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>registry"
+      ],
+      "text": "The client gets a ready-made copy and customizes it. The original stays clean for the next customer.",
+      "code": "InvoiceTemplate invoice = registry.get(\"standard\");\ninvoice.addLine(new Line(\"Coffee\", 2));"
+    }
+  ]
+}

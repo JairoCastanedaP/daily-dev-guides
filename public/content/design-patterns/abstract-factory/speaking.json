@@ -1,0 +1,31 @@
+{
+  "medium": [
+    {
+      "id": "abstract-factory-m1",
+      "sub": 0,
+      "en": "The document service needs two things: a place to store files and a queue to publish events. We get both from a cloud factory, so the storage and the queue always come from the same provider.",
+      "es": "El servicio de documentos necesita dos cosas: un lugar para guardar archivos y una cola para publicar eventos. Obtenemos ambos de una fábrica cloud, así que el almacenamiento y la cola siempre vienen del mismo proveedor.",
+      "audio": "audio/the-document-service-needs-two-things-a-place-to-s-5687ca.mp3"
+    },
+    {
+      "id": "abstract-factory-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "For the integration tests, we inject an in-memory factory instead of the AWS one. The service code doesn't change at all. The only downside is that adding a new kind of product means updating every factory.",
+      "es": "Para las pruebas de integración, inyectamos una fábrica en memoria en lugar de la de AWS. El código del servicio no cambia en absoluto. La única desventaja es que agregar un nuevo tipo de producto obliga a actualizar todas las fábricas.",
+      "audio": "audio/for-the-integration-tests-we-inject-an-in-memory-f-33187e.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "abstract-factory-h1",
+      "title": "Why we used an abstract factory",
+      "titleEs": "Por qué usamos una fábrica abstracta",
+      "en": "Two years ago, our product only ran on AWS. Then a big client asked us to deploy on Azure, because all their infrastructure was there. The problem was that our services created S3 and SQS clients directly, in more than forty places.\n\nWe introduced an abstract factory called CloudFactory, with one method for the storage and one for the queue. Then we wrote two implementations, one for AWS and one for Azure, and Spring picks the right one from a property.\n\nThe migration took a few weeks, but now our business code doesn't know which cloud it runs on. As a bonus, we added an in-memory factory, and our tests no longer need Docker containers.",
+      "es": "Hace dos años, nuestro producto solo corría en AWS. Luego un cliente grande nos pidió desplegar en Azure, porque toda su infraestructura estaba allí. El problema era que nuestros servicios creaban clientes de S3 y SQS directamente, en más de cuarenta lugares.\n\nIntrodujimos una fábrica abstracta llamada CloudFactory, con un método para el almacenamiento y otro para la cola. Después escribimos dos implementaciones, una para AWS y otra para Azure, y Spring elige la correcta a partir de una propiedad.\n\nLa migración tomó unas semanas, pero ahora nuestro código de negocio no sabe en qué nube corre. Como extra, agregamos una fábrica en memoria, y nuestras pruebas ya no necesitan contenedores Docker.",
+      "audio": "audio/two-years-ago-our-product-only-ran-on-aws-then-a-b-e7c936.mp3"
+    }
+  ]
+}

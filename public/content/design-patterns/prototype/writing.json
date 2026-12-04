@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "pt-f1",
+      "wrong": "Creating this object is expensive, so we copy one configured.",
+      "correct": [
+        "Creating this object is expensive, so we copy a configured one."
+      ],
+      "explanation": "The adjective goes before 'one': a configured one.",
+      "explanationEs": "El adjetivo va antes de 'one': a configured one.",
+      "sub": 0
+    },
+    {
+      "id": "pt-f2",
+      "wrong": "The registry never return the original.",
+      "correct": [
+        "The registry never returns the original."
+      ],
+      "explanation": "'The registry' is third person singular: returns.",
+      "explanationEs": "'The registry' es tercera persona del singular: returns.",
+      "sub": 0
+    },
+    {
+      "id": "pt-f3",
+      "wrong": "Both objects shares the same list.",
+      "correct": [
+        "Both objects share the same list."
+      ],
+      "explanation": "'Both objects' is plural: share.",
+      "explanationEs": "'Both objects' es plural: share.",
+      "sub": 1
+    },
+    {
+      "id": "pt-f4",
+      "wrong": "When we added a line to the copy, the original changed also.",
+      "correct": [
+        "When we added a line to the copy, the original changed too.",
+        "When we added a line to the copy, the original also changed."
+      ],
+      "explanation": "At the end of a sentence, use 'too'; 'also' goes before the verb.",
+      "explanationEs": "Al final de la frase se usa 'too'; 'also' va antes del verbo.",
+      "sub": 1
+    },
+    {
+      "id": "pt-f5",
+      "wrong": "I'd use a copy constructor instead of use clone.",
+      "correct": [
+        "I'd use a copy constructor instead of using clone.",
+        "I'd use a copy constructor instead of clone."
+      ],
+      "explanation": "After 'instead of', use the -ing form (or just the noun).",
+      "explanationEs": "Después de 'instead of' se usa la forma -ing (o solo el sustantivo).",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "pt-g1",
+      "title": "Write an incident summary",
+      "titleEs": "Escribe un resumen de incidente",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "Some quotes sent to customers included discounts that belonged to other customers. You discovered that QuoteTemplate.copy() makes a shallow copy of the discounts list. Write a short incident summary for your manager: impact, root cause, fix and prevention.",
+      "situationEs": "Algunas cotizaciones enviadas a clientes incluían descuentos que pertenecían a otros clientes. Descubriste que QuoteTemplate.copy() hace una copia superficial de la lista de descuentos. Escribe un resumen corto del incidente para tu jefe: impacto, causa raíz, solución y prevención.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "Explain the impact",
+          "labelEs": "Explica el impacto",
+          "keywords": [
+            "customers",
+            "quotes",
+            "received",
+            "wrong"
+          ]
+        },
+        {
+          "label": "Explain the root cause",
+          "labelEs": "Explica la causa raíz",
+          "keywords": [
+            "root cause",
+            "shallow",
+            "shared",
+            "same list"
+          ]
+        },
+        {
+          "label": "Explain the fix",
+          "labelEs": "Explica la solución",
+          "keywords": [
+            "deep copy",
+            "copy constructor",
+            "new list",
+            "fixed"
+          ]
+        },
+        {
+          "label": "Explain the prevention",
+          "labelEs": "Explica la prevención",
+          "keywords": [
+            "test",
+            "immutable",
+            "prevent",
+            "again"
+          ]
+        }
+      ],
+      "model": "Hi Ana, here is a summary of yesterday's issue. Some customers received quotes with discounts that belonged to other customers, so we had to send corrected quotes to about thirty of them.\n\nThe root cause was a shallow copy: QuoteTemplate.copy() created a new quote, but it shared the same list of discounts with the template. Every discount added to one quote was added to the template too.\n\nWe fixed it with a copy constructor that creates a new list (a deep copy). To prevent it from happening again, we made the template immutable and added a test that checks that two copies are independent."
+    }
+  ]
+}

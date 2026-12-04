@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "creator",
+      "back": "La clase que declara el método fábrica",
+      "example": "Notifier is the creator."
+    },
+    {
+      "front": "product",
+      "back": "El objeto que crea el método fábrica",
+      "example": "Channel is the product interface."
+    },
+    {
+      "front": "to instantiate",
+      "back": "Crear un objeto a partir de una clase con new",
+      "example": "Only the subclass instantiates SmsChannel."
+    },
+    {
+      "front": "to override",
+      "back": "Reemplazar un método del padre en una subclase",
+      "example": "Each notifier overrides createChannel()."
+    },
+    {
+      "front": "hook",
+      "back": "Un método que las subclases pueden sobrescribir para personalizar",
+      "example": "The factory method is a hook for subclasses."
+    },
+    {
+      "front": "to decouple",
+      "back": "Quitar una dependencia directa entre dos partes",
+      "example": "The interface decouples notify() from SMS."
+    },
+    {
+      "front": "supplier",
+      "back": "Una función que devuelve un objeto nuevo, en Java Supplier<T>",
+      "example": "A map of suppliers can replace a big switch."
+    },
+    {
+      "front": "extension point",
+      "back": "Un lugar pensado para agregar comportamiento sin editar código",
+      "example": "createChannel() is the extension point."
+    }
+  ]
+}

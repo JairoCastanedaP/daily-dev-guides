@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Inter, system-ui, sans-serif">
+  <title>Abstract Factory: cada fábrica crea una fila completa (familia); nunca se mezclan productos de filas distintas</title>
+  <style>
+    .hl { animation: slide 9s ease-in-out infinite; }
+    .head { fill: #98a1b3; font-size: 12px; font-weight: 700; text-anchor: middle; letter-spacing: .05em; }
+    .name { fill: #e4e7ee; font-size: 12.5px; font-weight: 700; }
+    .prod { fill: #e4e7ee; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    .mix { opacity: 0; animation: mix 9s ease-in-out infinite; }
+    @keyframes slide { 0%, 28% { transform: translateY(0); } 33%, 61% { transform: translateY(82px); } 66%, 94% { transform: translateY(164px); } 100% { transform: translateY(0); } }
+    @keyframes mix { 0%, 70% { opacity: 0; } 76%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .hl, .mix { animation: none; } }
+  </style>
+  <rect width="640" height="400" rx="16" fill="#151b27"/>
+  <text x="320" y="34" fill="#e4e7ee" font-size="17" font-weight="800" text-anchor="middle">Elegir una fábrica = elegir una fila completa</text>
+  <text x="120" y="70" class="head">FÁBRICA (FAMILIA)</text>
+  <text x="340" y="70" class="head">FileStorage</text>
+  <text x="520" y="70" class="head">MessageQueue</text>
+  <g class="hl"><rect x="18" y="82" width="604" height="70" rx="14" fill="#7aa2ff22" stroke="#7aa2ff" stroke-width="2"/></g>
+  <rect x="30" y="92" width="180" height="50" rx="10" fill="#1d2433" stroke="#ff9f5a" stroke-width="2"/>
+  <text x="120" y="122" class="name" text-anchor="middle">🏭 AwsFactory</text>
+  <rect x="255" y="92" width="170" height="50" rx="10" fill="#ff9f5a33" stroke="#ff9f5a"/>
+  <text x="272" y="123" font-size="18">🪣</text><text x="298" y="122" class="prod">S3Storage</text>
+  <rect x="440" y="92" width="170" height="50" rx="10" fill="#ff9f5a33" stroke="#ff9f5a"/>
+  <text x="457" y="123" font-size="18">📨</text><text x="483" y="122" class="prod">SqsQueue</text>
+  <rect x="30" y="174" width="180" height="50" rx="10" fill="#1d2433" stroke="#4f8cf7" stroke-width="2"/>
+  <text x="120" y="204" class="name" text-anchor="middle">🏭 AzureFactory</text>
+  <rect x="255" y="174" width="170" height="50" rx="10" fill="#4f8cf733" stroke="#4f8cf7"/>
+  <text x="272" y="205" font-size="18">🗂️</text><text x="298" y="204" class="prod">BlobStorage</text>
+  <rect x="440" y="174" width="170" height="50" rx="10" fill="#4f8cf733" stroke="#4f8cf7"/>
+  <text x="457" y="205" font-size="18">🚌</text><text x="483" y="204" class="prod">ServiceBusQueue</text>
+  <rect x="30" y="256" width="180" height="50" rx="10" fill="#1d2433" stroke="#3fb950" stroke-width="2"/>
+  <text x="120" y="286" class="name" text-anchor="middle">🏭 InMemoryFactory</text>
+  <rect x="255" y="256" width="170" height="50" rx="10" fill="#3fb95033" stroke="#3fb950"/>
+  <text x="272" y="287" font-size="18">🧪</text><text x="298" y="286" class="prod">MapStorage</text>
+  <rect x="440" y="256" width="170" height="50" rx="10" fill="#3fb95033" stroke="#3fb950"/>
+  <text x="457" y="287" font-size="18">📋</text><text x="483" y="286" class="prod">ListQueue</text>
+  <g class="mix">
+    <rect x="160" y="340" width="320" height="44" rx="10" fill="#e5534b22" stroke="#e5534b" stroke-dasharray="5 4"/>
+    <text x="320" y="360" text-anchor="middle" class="prod" fill="#ff8f88">S3Storage + ServiceBusQueue</text>
+    <text x="320" y="376" text-anchor="middle" font-size="11.5" fill="#ff8f88">✗ imposible: ninguna fábrica mezcla filas</text>
+  </g>
+</svg>

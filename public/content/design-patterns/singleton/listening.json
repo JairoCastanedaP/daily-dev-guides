@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "sg-l1",
+      "textId": "singleton-m1",
+      "questions": [
+        {
+          "q": "What is wrong with the sequence generator?",
+          "options": [
+            "It is too slow",
+            "Its lazy initialization isn't thread-safe",
+            "It has no counter",
+            "It uses the database"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What problem did the team see last week?",
+          "options": [
+            "Slow responses",
+            "Duplicated order numbers",
+            "Missing emails",
+            "A memory leak"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "sg-l2",
+      "textId": "singleton-m2",
+      "questions": [
+        {
+          "q": "What does the speaker suggest?",
+          "options": [
+            "A static method",
+            "Making it a Spring bean",
+            "Removing the class",
+            "Using two instances"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why is that better for testing?",
+          "options": [
+            "It runs faster",
+            "It can be injected and replaced in the tests",
+            "It has no methods",
+            "It logs more"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "sg-l3",
+      "textId": "singleton-h1",
+      "questions": [
+        {
+          "q": "What does the classic version have?",
+          "options": [
+            "A public constructor",
+            "A private constructor, a static field and a static method",
+            "An interface",
+            "Two instances"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why is it 'global state in disguise'?",
+          "options": [
+            "Any class can call getInstance, so the dependency is hidden",
+            "It uses global variables in JavaScript",
+            "It is saved in the database",
+            "It is in a global package"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What does the speaker do in Spring applications?",
+          "options": [
+            "Writes singletons by hand",
+            "Uses Spring beans, which are singletons by default",
+            "Avoids singletons completely",
+            "Uses prototype scope"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

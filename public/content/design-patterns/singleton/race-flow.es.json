@@ -1,0 +1,66 @@
+{
+  "title": "Por qué la inicialización perezosa requiere cuidado: dos hilos, una verificación",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "Thread A",
+      "sub": "petición #1"
+    },
+    {
+      "id": "b",
+      "label": "Thread B",
+      "sub": "petición #2, mismo milisegundo"
+    },
+    {
+      "id": "method",
+      "label": "getInstance()",
+      "sub": "if (instance == null) …"
+    },
+    {
+      "id": "heap",
+      "label": "SequenceGenerator",
+      "sub": "la instancia en memoria"
+    }
+  ],
+  "steps": [
+    {
+      "from": "a",
+      "to": "method",
+      "label": "getInstance()",
+      "text": "Versión perezosa ingenua: el hilo A llama a getInstance(). La instancia es null, así que A entra al if…",
+      "code": "public static SequenceGenerator getInstance() {\n    if (instance == null) {              // ⚠ not thread-safe\n        instance = new SequenceGenerator();\n    }\n    return instance;\n}"
+    },
+    {
+      "from": "b",
+      "to": "method",
+      "label": "getInstance()",
+      "text": "…pero antes de que A asigne el campo, el hilo B también verifica. Para B la instancia SIGUE siendo null. ¡También entra al if!"
+    },
+    {
+      "from": "method",
+      "to": "heap",
+      "label": "new ×2 💥",
+      "text": "Se crean dos objetos, cada uno con su propio contador. Ahora dos pedidos pueden recibir el mismo número. Este bug solo aparece con carga."
+    },
+    {
+      "from": "method",
+      "to": "heap",
+      "label": "Holder.INSTANCE",
+      "text": "Solución: deja que lo haga la JVM. La clase holder se carga (y la instancia se crea) una vez, la primera vez que se usa. La carga de clases es thread-safe.",
+      "code": "public static SequenceGenerator getInstance() {\n    return Holder.INSTANCE;\n}\n\nprivate static class Holder {\n    static final SequenceGenerator INSTANCE = new SequenceGenerator();\n}"
+    },
+    {
+      "from": "heap",
+      "to": "a",
+      "label": "mismo objeto",
+      "text": "El hilo A recibe la instancia…"
+    },
+    {
+      "from": "heap",
+      "to": "b",
+      "label": "mismo objeto",
+      "text": "…y el hilo B recibe exactamente la misma. Un contador, números únicos."
+    }
+  ]
+}

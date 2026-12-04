@@ -1,0 +1,125 @@
+{
+  "title": "Factory Method",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Factory Method pattern?",
+      "options": [
+        "Define an interface for creating an object, but let subclasses decide which class to instantiate",
+        "Ensure only one instance exists",
+        "Copy existing objects",
+        "Build an object step by step"
+      ],
+      "answer": 0,
+      "explanation": "The creator declares the factory method; each subclass overrides it to return a different concrete product."
+    },
+    {
+      "id": 2,
+      "question": "In the notification example, what is the 'product'?",
+      "options": [
+        "Notifier",
+        "The Channel interface and its implementations",
+        "OrderService",
+        "The SMS provider"
+      ],
+      "answer": 1,
+      "explanation": "The product is what the factory method creates. Notifier is the creator; OrderService is the client."
+    },
+    {
+      "id": 3,
+      "question": "Why does Notifier.notify() call createChannel() instead of 'new EmailChannel()'?",
+      "options": [
+        "Because 'new' is slow",
+        "So the common logic doesn't depend on any concrete channel; subclasses choose it",
+        "Because interfaces can't be instantiated",
+        "To make the method static"
+      ],
+      "answer": 1,
+      "explanation": "The algorithm is written once against the interface; the variable part (which class) is delegated to subclasses."
+    },
+    {
+      "id": 4,
+      "question": "What do you need to add a WhatsApp notification?",
+      "options": [
+        "Edit notify() and add an else-if",
+        "A WhatsAppChannel and a WhatsAppNotifier; existing classes stay untouched",
+        "Change the Channel interface",
+        "Make Notifier a singleton"
+      ],
+      "answer": 1,
+      "explanation": "That's the Open/Closed principle in action: new behavior with new classes."
+    },
+    {
+      "id": 5,
+      "question": "Which JDK method is a classic GoF factory method?",
+      "options": [
+        "Collection.iterator()",
+        "Math.max()",
+        "String.length()",
+        "System.exit()"
+      ],
+      "answer": 0,
+      "explanation": "Each collection (ArrayList, HashSet…) overrides iterator() to create its own Iterator implementation."
+    },
+    {
+      "id": 6,
+      "question": "What is the difference between a static factory method like List.of() and the GoF Factory Method?",
+      "options": [
+        "There is no difference",
+        "A static factory is one method that decides the class; GoF Factory Method uses inheritance so subclasses decide",
+        "Static factories can't return interfaces",
+        "GoF factory methods must be static"
+      ],
+      "answer": 1,
+      "explanation": "Both hide 'new', but only the GoF pattern relies on overriding in subclasses."
+    },
+    {
+      "id": 7,
+      "question": "What is a 'simple factory'?",
+      "options": [
+        "A class with a method that creates objects based on a parameter (often a switch)",
+        "Another name for Abstract Factory",
+        "A factory without methods",
+        "A Spring annotation"
+      ],
+      "answer": 0,
+      "explanation": "It's not a GoF pattern but a common idiom. Simple and useful, though the switch must change for each new type."
+    },
+    {
+      "id": 8,
+      "question": "Which Spring feature is based on factory methods?",
+      "options": [
+        "@Bean methods and the FactoryBean interface",
+        "@Transactional",
+        "@PathVariable",
+        "@Value"
+      ],
+      "answer": 0,
+      "explanation": "A @Bean method is a factory method that Spring calls to create a bean; FactoryBean lets a class produce other objects."
+    },
+    {
+      "id": 9,
+      "question": "What is a disadvantage of Factory Method?",
+      "options": [
+        "It forces you to use static methods",
+        "It can create many small parallel class hierarchies (one creator per product)",
+        "It makes code impossible to test",
+        "It only works with enums"
+      ],
+      "answer": 1,
+      "explanation": "For each new product you often add a new creator subclass. If the logic is simple, a map of suppliers may be enough."
+    },
+    {
+      "id": 10,
+      "question": "In the factory method, why is createChannel() usually protected?",
+      "options": [
+        "Because subclasses override it, but clients should use notify()",
+        "Because protected methods are faster",
+        "Java requires it",
+        "To make it thread-safe"
+      ],
+      "answer": 0,
+      "explanation": "It's an extension point for subclasses, not part of the public API of the creator."
+    }
+  ]
+}

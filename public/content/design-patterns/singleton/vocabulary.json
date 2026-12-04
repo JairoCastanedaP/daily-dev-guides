@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "instance",
+      "back": "An object created from a class",
+      "example": "The singleton has only one instance."
+    },
+    {
+      "front": "global access point",
+      "back": "A well-known place where any code can get an object",
+      "example": "getInstance() is the global access point."
+    },
+    {
+      "front": "lazy initialization",
+      "back": "Creating an object only when it is first needed",
+      "example": "Lazy initialization saves time at startup."
+    },
+    {
+      "front": "thread-safe",
+      "back": "Works correctly when many threads use it at the same time",
+      "example": "The enum singleton is thread-safe."
+    },
+    {
+      "front": "race condition",
+      "back": "A bug that depends on the timing of concurrent threads",
+      "example": "Two instances were created because of a race condition."
+    },
+    {
+      "front": "global state",
+      "back": "Data that any part of the program can read and change",
+      "example": "Global state makes tests depend on each other."
+    },
+    {
+      "front": "stateless",
+      "back": "Does not keep data between calls",
+      "example": "Keep your Spring services stateless."
+    },
+    {
+      "front": "scope",
+      "back": "How many instances a container creates and how long they live",
+      "example": "Singleton is the default scope in Spring."
+    }
+  ]
+}

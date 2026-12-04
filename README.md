@@ -235,6 +235,35 @@ Optional: `nodeWidth` (box width, default 230) and `bands` to draw colored strip
 e.g. layers or rings: `"bands": [{ "label": "Use Cases", "from": 220, "to": 330, "tone": "red" }]`
 (`tone`: `blue`, `green`, `red` or `yellow`).
 
+**Animated UML class diagram** — classes, interfaces and relations drawn in SVG; each step highlights some of them
+and explains them, with optional code. Used by the Design Patterns topics:
+
+````md
+```widget
+{ "type": "uml", "src": "factory-method-uml.json" }
+```
+````
+
+```json
+{
+  "title": "Factory Method",
+  "width": 640,
+  "build": true,
+  "classes": [
+    { "id": "channel", "name": "Channel", "kind": "interface", "x": 420, "y": 160, "methods": ["+ send(message)"] },
+    { "id": "sms", "name": "SmsChannel", "x": 490, "y": 290, "fields": ["- client: SmsClient"], "methods": ["+ send(message)"] }
+  ],
+  "relations": [{ "from": "sms", "to": "channel", "type": "implements", "label": "optional" }],
+  "steps": [{ "focus": ["sms"], "links": ["sms>channel"], "text": "Explanation", "code": "optional Java" }]
+}
+```
+
+- `kind`: `class` (default), `interface`, `abstract`, `enum` or `client` (the code that uses the pattern).
+- `x`/`y`: top-left corner in a canvas `width` px wide (default 600). The box size is computed from the texts.
+- `type`: `extends`, `implements`, `uses`, `creates` (dashed dependency), `association`, `has` (aggregation) or `composes` (composition).
+- `build: true` makes each class appear the first time a step focuses it, so the diagram assembles itself.
+- A step's `links` use the `from>to` format. Steps without `focus`/`links` show the whole diagram.
+
 **Phrases with audio** — useful sentences with a 🔊 button (browser speech synthesis, normal or slow speed) and a "Meaning" toggle. Ideal for the English module:
 
 ````md

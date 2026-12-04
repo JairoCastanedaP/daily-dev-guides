@@ -1,0 +1,58 @@
+{
+  "title": "Copiar, personalizar, y el original nunca cambia",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "BillingService",
+      "sub": "cliente"
+    },
+    {
+      "id": "registry",
+      "label": "TemplateRegistry",
+      "sub": "\"standard\", \"export\", \"b2b\""
+    },
+    {
+      "id": "original",
+      "label": "Plantilla original",
+      "sub": "creada una vez al arrancar"
+    },
+    {
+      "id": "copy",
+      "label": "Copia nueva",
+      "sub": "una por factura"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "registry",
+      "label": "get(\"standard\")",
+      "text": "El cliente pide una plantilla por nombre. No necesita saber cómo se configuró."
+    },
+    {
+      "from": "registry",
+      "to": "original",
+      "label": "copy()",
+      "text": "El registro encuentra el original y le pide que se copie. Sin consultas a la base de datos: el trabajo costoso se hizo una vez."
+    },
+    {
+      "from": "original",
+      "to": "copy",
+      "label": "new InvoiceTemplate(this)",
+      "text": "La copia recibe el mismo encabezado y reglas de impuestos, y su PROPIA lista nueva de líneas (copia profunda)."
+    },
+    {
+      "from": "copy",
+      "to": "client",
+      "label": "copia lista",
+      "text": "El cliente recibe la copia…"
+    },
+    {
+      "from": "client",
+      "to": "copy",
+      "label": "addLine(\"Coffee\", 2)",
+      "text": "…y la personaliza. Solo cambia la copia; la plantilla original sigue limpia para la siguiente factura."
+    }
+  ]
+}

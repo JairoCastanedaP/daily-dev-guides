@@ -1,0 +1,125 @@
+{
+  "title": "SOLID Principles",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does the Single Responsibility Principle say?",
+      "options": [
+        "A class should have only one reason to change",
+        "A class should have only one method",
+        "A class should be used by only one client",
+        "Each package should contain only one class"
+      ],
+      "answer": 0,
+      "explanation": "SRP is about reasons to change (usually, the people or teams who ask for changes), not about the number of methods."
+    },
+    {
+      "id": 2,
+      "question": "A service validates orders, saves them and sends emails. Which principle does it break?",
+      "options": [
+        "Liskov Substitution",
+        "Single Responsibility",
+        "Interface Segregation",
+        "None, this is a good design"
+      ],
+      "answer": 1,
+      "explanation": "It has three reasons to change: business rules, persistence and notifications. Split it into focused classes."
+    },
+    {
+      "id": 3,
+      "question": "What does 'open for extension, closed for modification' mean?",
+      "options": [
+        "Classes must be final",
+        "You add new behavior with new code instead of editing code that already works",
+        "All fields must be public",
+        "You can never change a class once it is written"
+      ],
+      "answer": 1,
+      "explanation": "OCP: the parts that vary sit behind an abstraction, so a new case is a new class (e.g. a new DiscountPolicy)."
+    },
+    {
+      "id": 4,
+      "question": "Which code smell usually signals an OCP problem?",
+      "options": [
+        "A long if/else or switch on a type that grows with every new case",
+        "A class with a constructor",
+        "An interface with one method",
+        "A record"
+      ],
+      "answer": 0,
+      "explanation": "Each new case forces you to edit the same method. Polymorphism (an interface + one class per case) fixes it."
+    },
+    {
+      "id": 5,
+      "question": "What does the Liskov Substitution Principle require?",
+      "options": [
+        "Subclasses must override every method",
+        "A subtype must be usable anywhere its parent is expected, without surprises",
+        "Every class must have a parent",
+        "Interfaces must have default methods"
+      ],
+      "answer": 1,
+      "explanation": "If code that works with the parent breaks with the child (exceptions, different rules), the hierarchy is wrong."
+    },
+    {
+      "id": 6,
+      "question": "GiftCard extends PaymentMethod, but its refund() throws UnsupportedOperationException. What is the problem?",
+      "options": [
+        "It violates LSP: callers of PaymentMethod.refund() will break",
+        "It violates SRP",
+        "There is no problem",
+        "It should be a singleton"
+      ],
+      "answer": 0,
+      "explanation": "A subtype that refuses an operation of its parent is not substitutable. Split the contract: a Refundable interface only for the methods that can refund."
+    },
+    {
+      "id": 7,
+      "question": "What does the Interface Segregation Principle recommend?",
+      "options": [
+        "One big interface for the whole system",
+        "Small, client-specific interfaces instead of one fat interface",
+        "Never use interfaces",
+        "Only abstract classes"
+      ],
+      "answer": 1,
+      "explanation": "Clients shouldn't depend on methods they don't use. Small interfaces reduce coupling and make fakes trivial to write."
+    },
+    {
+      "id": 8,
+      "question": "What does the Dependency Inversion Principle say?",
+      "options": [
+        "Low-level modules should create the high-level modules",
+        "High-level modules and low-level modules should both depend on abstractions",
+        "Every dependency must be a static method",
+        "Dependencies must be resolved at compile time"
+      ],
+      "answer": 1,
+      "explanation": "The business code depends on an interface it owns; the technical details (Stripe, JPA, SMTP) implement it."
+    },
+    {
+      "id": 9,
+      "question": "How does Spring help you apply DIP?",
+      "options": [
+        "With static utility classes",
+        "With dependency injection: it creates the implementations and passes them through the constructor",
+        "With @Transactional",
+        "It doesn't; DIP is not possible in Spring"
+      ],
+      "answer": 1,
+      "explanation": "Your class asks for an interface in its constructor and Spring (the container) decides which implementation to inject."
+    },
+    {
+      "id": 10,
+      "question": "When is applying SOLID everywhere a bad idea?",
+      "options": [
+        "Never, more abstractions are always better",
+        "When it adds interfaces and classes for variations that don't exist yet (over-engineering)",
+        "When the code has tests",
+        "When you use Spring Boot"
+      ],
+      "answer": 1,
+      "explanation": "SOLID is a guide, not a law. Add an abstraction when there is a real reason (a second implementation, a test seam), not 'just in case'."
+    }
+  ]
+}

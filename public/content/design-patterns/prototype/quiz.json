@@ -1,0 +1,125 @@
+{
+  "title": "Prototype",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Prototype pattern?",
+      "options": [
+        "Create new objects by copying an existing, configured instance",
+        "Create one instance only",
+        "Build an object step by step",
+        "Notify listeners"
+      ],
+      "answer": 0,
+      "explanation": "The prototype is a ready-made example; clients clone it instead of building from scratch."
+    },
+    {
+      "id": 2,
+      "question": "When is Prototype especially useful?",
+      "options": [
+        "When creating the object is expensive or needs a lot of configuration",
+        "When the object has no fields",
+        "When you need a single instance",
+        "When you want to delete objects"
+      ],
+      "answer": 0,
+      "explanation": "Copying a configured object avoids repeating database queries, file reads or complex setup."
+    },
+    {
+      "id": 3,
+      "question": "What is a shallow copy?",
+      "options": [
+        "A copy that duplicates every nested object",
+        "A copy of the top object whose fields still point to the SAME nested objects",
+        "A copy saved to disk",
+        "A copy without fields"
+      ],
+      "answer": 1,
+      "explanation": "If a nested list is shared, adding a line to the copy also changes the original."
+    },
+    {
+      "id": 4,
+      "question": "The copy and the original share the same ArrayList of lines. What happens when you add a line to the copy?",
+      "options": [
+        "Only the copy changes",
+        "The original also gets the new line, because it's the same list",
+        "An exception is thrown",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "That's the classic shallow-copy bug. Mutable fields must be copied (deep copy)."
+    },
+    {
+      "id": 5,
+      "question": "Which fields can be safely shared between the original and the copy?",
+      "options": [
+        "Mutable lists",
+        "Immutable objects like String, records or List.of(...)",
+        "Arrays",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Immutable objects can't change, so sharing them is safe and saves memory."
+    },
+    {
+      "id": 6,
+      "question": "Why does Effective Java recommend avoiding Cloneable and Object.clone()?",
+      "options": [
+        "They are deprecated and removed",
+        "The contract is fragile: shallow by default, checked exception, final fields can't be reassigned",
+        "They are too fast",
+        "They only work with interfaces"
+      ],
+      "answer": 1,
+      "explanation": "A copy constructor or a static copy factory is clearer and works with final fields."
+    },
+    {
+      "id": 7,
+      "question": "What is a copy constructor?",
+      "options": [
+        "A constructor that receives an object of the same class and copies its state",
+        "A constructor that copies files",
+        "A private constructor",
+        "A constructor without parameters"
+      ],
+      "answer": 0,
+      "explanation": "new InvoiceTemplate(original) is explicit, type-safe and lets you decide what to deep-copy."
+    },
+    {
+      "id": 8,
+      "question": "What does a prototype registry do?",
+      "options": [
+        "Stores configured prototypes by key and returns copies of them",
+        "Registers Spring beans",
+        "Deletes old objects",
+        "Logs every copy"
+      ],
+      "answer": 0,
+      "explanation": "Clients ask for 'standard' or 'export' and get a fresh copy; the originals are never handed out."
+    },
+    {
+      "id": 9,
+      "question": "Is Spring's prototype scope the same as the GoF Prototype pattern?",
+      "options": [
+        "Yes, Spring clones the bean",
+        "No: Spring creates a NEW instance each time it's requested; it doesn't copy an existing one",
+        "Yes, both use Cloneable",
+        "Spring has no prototype scope"
+      ],
+      "answer": 1,
+      "explanation": "Same name, different idea: @Scope(\"prototype\") means 'don't share, create another one'."
+    },
+    {
+      "id": 10,
+      "question": "With records, what is a common way to get a modified copy?",
+      "options": [
+        "A 'wither' method that returns a new record with one field changed",
+        "Calling a setter",
+        "Using reflection",
+        "Records can't be copied"
+      ],
+      "answer": 0,
+      "explanation": "e.g. price.withAmount(newAmount) returns new Price(newAmount, currency). Immutable objects are copied, never modified."
+    }
+  ]
+}

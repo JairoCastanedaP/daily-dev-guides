@@ -1,0 +1,31 @@
+{
+  "medium": [
+    {
+      "id": "factory-method-m1",
+      "sub": 0,
+      "en": "The notifier has the common logic: it builds the message and sends it. But it doesn't create the channel itself. It calls a factory method, and each subclass decides whether that channel is email, SMS or push.",
+      "es": "El notificador tiene la lógica común: arma el mensaje y lo envía. Pero no crea el canal él mismo. Llama a un método fábrica, y cada subclase decide si ese canal es correo, SMS o push.",
+      "audio": "audio/the-notifier-has-the-common-logic-it-builds-the-me-2eae3a.mp3"
+    },
+    {
+      "id": "factory-method-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "This switch grows every time marketing asks for a new channel, and we always have to edit the same method. Could we move the creation into a factory method? Then adding WhatsApp would be just one new class.",
+      "es": "Este switch crece cada vez que marketing pide un canal nuevo, y siempre tenemos que editar el mismo método. ¿Podríamos mover la creación a un método fábrica? Así agregar WhatsApp sería solo una clase nueva.",
+      "audio": "audio/this-switch-grows-every-time-marketing-asks-for-a-13a4d6.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "factory-method-h1",
+      "title": "Explaining Factory Method to the team",
+      "titleEs": "Explicar Factory Method al equipo",
+      "en": "Let me explain how our notifications work. We have an abstract class called Notifier. Its notify method contains the logic that never changes: it builds the message, logs it and sends it through a channel.\n\nThe interesting part is how it gets the channel. It doesn't write new email channel. Instead, it calls a protected method, create channel, which is the factory method. EmailNotifier and SmsNotifier override it, and each one returns its own implementation.\n\nThis keeps the common logic in one place, and adding a new channel doesn't touch the existing code. However, if you only have two types and they never change, a simple factory with a switch is easier to read.",
+      "es": "Déjenme explicar cómo funcionan nuestras notificaciones. Tenemos una clase abstracta llamada Notifier. Su método notify contiene la lógica que nunca cambia: arma el mensaje, lo registra en el log y lo envía por un canal.\n\nLa parte interesante es cómo obtiene el canal. No escribe new email channel. En su lugar, llama a un método protegido, create channel, que es el método fábrica. EmailNotifier y SmsNotifier lo sobrescriben, y cada uno devuelve su propia implementación.\n\nEsto mantiene la lógica común en un solo lugar, y agregar un canal nuevo no toca el código existente. Sin embargo, si solo tienes dos tipos y nunca cambian, una simple factory con un switch es más fácil de leer.",
+      "audio": "audio/let-me-explain-how-our-notifications-work-we-have-247e36.mp3"
+    }
+  ]
+}

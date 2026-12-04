@@ -1,0 +1,125 @@
+{
+  "title": "Abstract Factory",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención de Abstract Factory?",
+      "options": [
+        "Crear familias de objetos relacionados sin especificar sus clases concretas",
+        "Crear un objeto paso a paso",
+        "Copiar un objeto existente",
+        "Garantizar una sola instancia"
+      ],
+      "answer": 0,
+      "explanation": "La palabra clave es FAMILIAS: varios productos que deben usarse juntos."
+    },
+    {
+      "id": 2,
+      "question": "¿Cuál es la diferencia principal entre Factory Method y Abstract Factory?",
+      "options": [
+        "No hay ninguna",
+        "Factory Method crea un producto mediante herencia; Abstract Factory crea una familia de productos mediante un objeto",
+        "Abstract Factory solo funciona con clases abstractas",
+        "Factory Method no puede devolver interfaces"
+      ],
+      "answer": 1,
+      "explanation": "Abstract Factory es un objeto que pasas (composición); internamente sus métodos suelen ser métodos fábrica."
+    },
+    {
+      "id": 3,
+      "question": "En el ejemplo cloud, ¿qué clases son 'productos abstractos'?",
+      "options": [
+        "AwsFactory y AzureFactory",
+        "FileStorage y MessageQueue",
+        "S3Storage y SqsQueue",
+        "DocumentService"
+      ],
+      "answer": 1,
+      "explanation": "Los productos abstractos son las interfaces de cada tipo de producto; S3Storage y SqsQueue son productos concretos."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué problema evita Abstract Factory?",
+      "options": [
+        "Un arranque lento",
+        "Mezclar productos de familias distintas (p. ej. almacenamiento S3 con Service Bus de Azure)",
+        "Fugas de memoria",
+        "Null pointers"
+      ],
+      "answer": 1,
+      "explanation": "Cada fábrica concreta solo crea productos de su propia familia, así que siempre son compatibles."
+    },
+    {
+      "id": 5,
+      "question": "¿Cuántas fábricas concretas sueles tener?",
+      "options": [
+        "Una por producto",
+        "Una por familia (variante)",
+        "Siempre exactamente dos",
+        "Una por cliente"
+      ],
+      "answer": 1,
+      "explanation": "AWS, Azure, local/pruebas… una fábrica por variante, cada una crea la familia completa."
+    },
+    {
+      "id": 6,
+      "question": "¿Cuál es la principal desventaja de Abstract Factory?",
+      "options": [
+        "Agregar un nuevo TIPO de producto obliga a cambiar la interfaz y todas las fábricas concretas",
+        "No puedes agregar familias nuevas",
+        "Solo funciona en Spring",
+        "Requiere métodos estáticos"
+      ],
+      "answer": 0,
+      "explanation": "Las familias nuevas son fáciles (una fábrica nueva); los tipos de producto nuevos son caros (cada fábrica debe implementar el nuevo método)."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál es un buen caso de uso para Abstract Factory?",
+      "options": [
+        "Crear un solo DTO",
+        "Soportar varios motores de base de datos, cada uno con su propia conexión, dialecto y traductor de errores",
+        "Registrar un mensaje en el log",
+        "Ordenar una lista"
+      ],
+      "answer": 1,
+      "explanation": "Cada motor es una familia de objetos que deben coincidir: no quieres un dialecto MySQL con una conexión Oracle."
+    },
+    {
+      "id": 8,
+      "question": "¿Cómo se beneficia una prueba de Abstract Factory?",
+      "options": [
+        "No se beneficia",
+        "Puedes pasar una InMemoryFactory que crea juntos un almacenamiento y una cola falsos",
+        "Las pruebas corren en la nube",
+        "Desactiva las pruebas"
+      ],
+      "answer": 1,
+      "explanation": "Una familia 'local' completa se puede sustituir con un solo objeto, sin tocar el cliente."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué API del JDK sigue la idea de Abstract Factory?",
+      "options": [
+        "javax.xml.parsers.DocumentBuilderFactory",
+        "java.lang.Math",
+        "java.util.Random",
+        "java.lang.Thread"
+      ],
+      "answer": 0,
+      "explanation": "DocumentBuilderFactory.newInstance() devuelve una fábrica específica del proveedor que crea objetos de parser XML compatibles."
+    },
+    {
+      "id": 10,
+      "question": "En Spring Boot, ¿cómo se elige normalmente la fábrica concreta?",
+      "options": [
+        "Con un switch en cada servicio",
+        "Con configuración: @Profile o @ConditionalOnProperty en el @Bean que crea la fábrica",
+        "Con reflexión en tiempo de ejecución en el controlador",
+        "No se puede elegir"
+      ],
+      "answer": 1,
+      "explanation": "La decisión se toma una vez, al arrancar, en un solo lugar. El resto del código solo recibe una CloudFactory."
+    }
+  ]
+}

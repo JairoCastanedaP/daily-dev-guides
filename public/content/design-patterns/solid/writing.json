@@ -1,0 +1,118 @@
+{
+  "fix": [
+    {
+      "id": "so-f1",
+      "wrong": "This class have more than one reason to change.",
+      "correct": [
+        "This class has more than one reason to change."
+      ],
+      "explanation": "'This class' is third person singular: has.",
+      "explanationEs": "'This class' es tercera persona del singular: has.",
+      "sub": 0
+    },
+    {
+      "id": "so-f2",
+      "wrong": "We should depend of an interface, not of the implementation.",
+      "correct": [
+        "We should depend on an interface, not on the implementation."
+      ],
+      "explanation": "The verb is 'depend on', never 'depend of'.",
+      "explanationEs": "El verbo es 'depend on', nunca 'depend of'.",
+      "sub": 1
+    },
+    {
+      "id": "so-f3",
+      "wrong": "Could we split this class in two smaller ones?",
+      "correct": [
+        "Could we split this class into two smaller ones?"
+      ],
+      "explanation": "You split something INTO parts.",
+      "explanationEs": "Se divide algo INTO (en) partes: split into.",
+      "sub": 1
+    },
+    {
+      "id": "so-f4",
+      "wrong": "If we will add a new payment type, we shouldn't have to change this code.",
+      "correct": [
+        "If we add a new payment type, we shouldn't have to change this code."
+      ],
+      "explanation": "Don't use 'will' after 'if' in a conditional sentence.",
+      "explanationEs": "No se usa 'will' después de 'if' en una oración condicional.",
+      "sub": 1
+    },
+    {
+      "id": "so-f5",
+      "wrong": "This subclass can't to replace its parent.",
+      "correct": [
+        "This subclass can't replace its parent.",
+        "This subclass cannot replace its parent."
+      ],
+      "explanation": "After 'can't', the verb goes without 'to'.",
+      "explanationEs": "Después de 'can't' el verbo va sin 'to'.",
+      "sub": 0
+    }
+  ],
+  "guided": [
+    {
+      "id": "so-g1",
+      "title": "Propose a refactor",
+      "titleEs": "Propón un refactor",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "In a code review you find OrderService: 1,200 lines. It validates orders, calculates discounts with a long if/else per customer type, saves to the database and sends emails. Write a review comment proposing a refactor based on SOLID.",
+      "situationEs": "En un code review encuentras OrderService: 1.200 líneas. Valida pedidos, calcula descuentos con un if/else largo por tipo de cliente, guarda en la base de datos y envía correos. Escribe un comentario de review proponiendo un refactor basado en SOLID.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Name the SRP problem",
+          "labelEs": "Nombra el problema de SRP",
+          "keywords": [
+            "responsibility",
+            "reason to change",
+            "reasons to change"
+          ]
+        },
+        {
+          "label": "Propose splitting the class",
+          "labelEs": "Propón dividir la clase",
+          "keywords": [
+            "split",
+            "extract"
+          ]
+        },
+        {
+          "label": "Fix the if/else with an interface",
+          "labelEs": "Resuelve el if/else con una interfaz",
+          "keywords": [
+            "interface",
+            "policy",
+            "strategy"
+          ]
+        },
+        {
+          "label": "Mention a benefit",
+          "labelEs": "Menciona un beneficio",
+          "keywords": [
+            "test",
+            "easier",
+            "readable"
+          ]
+        },
+        {
+          "label": "Keep it pragmatic",
+          "labelEs": "Sé pragmático",
+          "keywords": [
+            "step by step",
+            "small",
+            "over-engineer",
+            "first"
+          ]
+        }
+      ],
+      "model": "This class has too many reasons to change: validation, discounts, persistence and emails all live here, so it breaks the single responsibility principle.\n\nCould we extract the validation and the email logic into their own classes first? For the discounts, the long if/else grows with every customer type. I suggest a DiscountPolicy interface with one implementation per type, so a new type is a new class.\n\nThis would make each part much easier to test. We don't need to do it all at once: let's start with the discounts in a separate pull request."
+    }
+  ]
+}

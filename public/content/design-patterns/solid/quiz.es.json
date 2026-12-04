@@ -1,0 +1,125 @@
+{
+  "title": "Principios SOLID",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué dice el principio de responsabilidad única?",
+      "options": [
+        "Una clase debería tener un solo motivo para cambiar",
+        "Una clase debería tener un solo método",
+        "Una clase debería ser usada por un solo cliente",
+        "Cada paquete debería contener una sola clase"
+      ],
+      "answer": 0,
+      "explanation": "SRP habla de motivos de cambio (normalmente, las personas o equipos que piden cambios), no del número de métodos."
+    },
+    {
+      "id": 2,
+      "question": "Un servicio valida pedidos, los guarda y envía correos. ¿Qué principio rompe?",
+      "options": [
+        "Sustitución de Liskov",
+        "Responsabilidad única",
+        "Segregación de interfaces",
+        "Ninguno, es un buen diseño"
+      ],
+      "answer": 1,
+      "explanation": "Tiene tres motivos de cambio: reglas de negocio, persistencia y notificaciones. Divídelo en clases enfocadas."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué significa 'abierto a extensión, cerrado a modificación'?",
+      "options": [
+        "Las clases deben ser final",
+        "Agregas comportamiento nuevo con código nuevo en lugar de editar código que ya funciona",
+        "Todos los campos deben ser públicos",
+        "Nunca puedes cambiar una clase una vez escrita"
+      ],
+      "answer": 1,
+      "explanation": "OCP: las partes que varían quedan detrás de una abstracción, así un caso nuevo es una clase nueva (p. ej. un nuevo DiscountPolicy)."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué code smell suele indicar un problema de OCP?",
+      "options": [
+        "Un if/else o switch largo sobre un tipo que crece con cada caso nuevo",
+        "Una clase con constructor",
+        "Una interfaz con un método",
+        "Un record"
+      ],
+      "answer": 0,
+      "explanation": "Cada caso nuevo te obliga a editar el mismo método. El polimorfismo (una interfaz + una clase por caso) lo resuelve."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué exige el principio de sustitución de Liskov?",
+      "options": [
+        "Las subclases deben sobrescribir todos los métodos",
+        "Un subtipo debe poder usarse donde se espera su padre, sin sorpresas",
+        "Toda clase debe tener un padre",
+        "Las interfaces deben tener métodos default"
+      ],
+      "answer": 1,
+      "explanation": "Si el código que funciona con el padre falla con el hijo (excepciones, reglas distintas), la jerarquía está mal."
+    },
+    {
+      "id": 6,
+      "question": "GiftCard extiende PaymentMethod, pero su refund() lanza UnsupportedOperationException. ¿Cuál es el problema?",
+      "options": [
+        "Viola LSP: quienes llaman a PaymentMethod.refund() fallarán",
+        "Viola SRP",
+        "No hay problema",
+        "Debería ser un singleton"
+      ],
+      "answer": 0,
+      "explanation": "Un subtipo que rechaza una operación de su padre no es sustituible. Divide el contrato: una interfaz Refundable solo para los métodos que pueden reembolsar."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué recomienda el principio de segregación de interfaces?",
+      "options": [
+        "Una gran interfaz para todo el sistema",
+        "Interfaces pequeñas y específicas por cliente en lugar de una interfaz gorda",
+        "Nunca usar interfaces",
+        "Solo clases abstractas"
+      ],
+      "answer": 1,
+      "explanation": "Los clientes no deberían depender de métodos que no usan. Las interfaces pequeñas reducen el acoplamiento y hacen triviales los fakes."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué dice el principio de inversión de dependencias?",
+      "options": [
+        "Los módulos de bajo nivel deberían crear los de alto nivel",
+        "Los módulos de alto y bajo nivel deberían depender de abstracciones",
+        "Toda dependencia debe ser un método estático",
+        "Las dependencias deben resolverse en compilación"
+      ],
+      "answer": 1,
+      "explanation": "El código de negocio depende de una interfaz que le pertenece; los detalles técnicos (Stripe, JPA, SMTP) la implementan."
+    },
+    {
+      "id": 9,
+      "question": "¿Cómo te ayuda Spring a aplicar DIP?",
+      "options": [
+        "Con clases utilitarias estáticas",
+        "Con inyección de dependencias: crea las implementaciones y las pasa por el constructor",
+        "Con @Transactional",
+        "No lo hace; DIP no es posible en Spring"
+      ],
+      "answer": 1,
+      "explanation": "Tu clase pide una interfaz en su constructor y Spring (el contenedor) decide qué implementación inyectar."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuándo es mala idea aplicar SOLID en todas partes?",
+      "options": [
+        "Nunca, más abstracciones siempre es mejor",
+        "Cuando agrega interfaces y clases para variaciones que aún no existen (sobreingeniería)",
+        "Cuando el código tiene pruebas",
+        "Cuando usas Spring Boot"
+      ],
+      "answer": 1,
+      "explanation": "SOLID es una guía, no una ley. Agrega una abstracción cuando haya una razón real (una segunda implementación, un punto para pruebas), no 'por si acaso'."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Talking about abstract factories",
+  "groups": [
+    {
+      "title": "Explaining families",
+      "phrases": [
+        {
+          "en": "Each factory creates a whole family of objects.",
+          "es": "Cada fábrica crea una familia completa de objetos.",
+          "audio": "audio/each-factory-creates-a-whole-family-of-objects-e9d4ef.mp3"
+        },
+        {
+          "en": "The storage and the queue always come from the same provider.",
+          "es": "El almacenamiento y la cola siempre vienen del mismo proveedor.",
+          "audio": "audio/the-storage-and-the-queue-always-come-from-the-sam-5f6de4.mp3"
+        },
+        {
+          "en": "We can't mix AWS and Azure by mistake.",
+          "es": "No podemos mezclar AWS y Azure por error.",
+          "audio": "audio/we-can-t-mix-aws-and-azure-by-mistake-945b10.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Design discussions",
+      "phrases": [
+        {
+          "en": "Switching clouds is just one property in the configuration.",
+          "es": "Cambiar de nube es solo una propiedad en la configuración.",
+          "audio": "audio/switching-clouds-is-just-one-property-in-the-confi-5b1893.mp3"
+        },
+        {
+          "en": "It reduces our vendor lock-in.",
+          "es": "Reduce nuestra dependencia del proveedor.",
+          "audio": "audio/it-reduces-our-vendor-lock-in-16be04.mp3"
+        },
+        {
+          "en": "For the tests, we inject an in-memory factory.",
+          "es": "Para las pruebas, inyectamos una fábrica en memoria.",
+          "audio": "audio/for-the-tests-we-inject-an-in-memory-factory-63df79.mp3"
+        },
+        {
+          "en": "Do we really need a second provider, or is this over-engineering?",
+          "es": "¿De verdad necesitamos un segundo proveedor, o esto es sobreingeniería?",
+          "audio": "audio/do-we-really-need-a-second-provider-or-is-this-ove-3230de.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Trade-offs",
+      "phrases": [
+        {
+          "en": "Adding a new family is easy, but adding a new product is expensive.",
+          "es": "Agregar una familia nueva es fácil, pero agregar un producto nuevo es caro.",
+          "audio": "audio/adding-a-new-family-is-easy-but-adding-a-new-produ-e3be5f.mp3"
+        },
+        {
+          "en": "If we add a cache, every factory must implement it.",
+          "es": "Si agregamos una caché, todas las fábricas deben implementarla.",
+          "audio": "audio/if-we-add-a-cache-every-factory-must-implement-it-561900.mp3"
+        }
+      ]
+    }
+  ]
+}

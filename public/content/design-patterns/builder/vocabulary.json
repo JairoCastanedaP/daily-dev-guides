@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "fluent API",
+      "back": "An API where calls are chained and read like a sentence",
+      "example": "Order.builder().customer(42).build() is a fluent API."
+    },
+    {
+      "front": "to chain",
+      "back": "To call one method after another on the same object",
+      "example": "You can chain the builder methods."
+    },
+    {
+      "front": "immutable",
+      "back": "Cannot be changed after it is created",
+      "example": "The order is immutable once it is built."
+    },
+    {
+      "front": "optional",
+      "back": "Not required; it can be left out",
+      "example": "The discount code is optional."
+    },
+    {
+      "front": "telescoping constructor",
+      "back": "Many constructors, each with one more parameter",
+      "example": "We replaced the telescoping constructors with a builder."
+    },
+    {
+      "front": "boilerplate",
+      "back": "Repetitive code that adds little value",
+      "example": "Lombok removes the builder boilerplate."
+    },
+    {
+      "front": "defensive copy",
+      "back": "A copy made so outside code cannot change your internal data",
+      "example": "The constructor makes a defensive copy of the items."
+    },
+    {
+      "front": "default value",
+      "back": "The value used when none is given",
+      "example": "Priority has a default value of NORMAL."
+    }
+  ]
+}

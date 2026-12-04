@@ -38,6 +38,9 @@
                 @case ('phrases') {
                   <app-phrases [src]="segment.src" />
                 }
+                @case ('uml') {
+                  <app-uml-diagram [src]="segment.src" />
+                }
               }
             }
           }
@@ -46,7 +49,7 @@
 
       <div class="actions">
         <a class="btn primary" [routerLink]="['/', section(), topic(), 'quiz']">{{ t.takeQuiz }}</a>
-        @if (section() === 'english-for-devs') {
+        @if (meta()?.topic?.practice?.length) {
           <a class="btn" routerLink="/practice" [queryParams]="{ topic: topic() }">{{ t.practiceSpeakingCta }}</a>
         }
         <a class="btn" routerLink="/">{{ t.allTopics }}</a>

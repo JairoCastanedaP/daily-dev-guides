@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "reason to change",
+      "back": "Una fuente de pedidos de cambio, normalmente una persona o un equipo",
+      "example": "Marketing and finance are two different reasons to change."
+    },
+    {
+      "front": "cohesion",
+      "back": "Qué tanto pertenecen juntas las partes de una clase",
+      "example": "High cohesion: every method uses the same data."
+    },
+    {
+      "front": "to extend",
+      "back": "Agregar comportamiento nuevo, normalmente con una clase nueva",
+      "example": "We extended the checkout with a new discount."
+    },
+    {
+      "front": "abstraction",
+      "back": "Una interfaz o tipo abstracto que oculta los detalles",
+      "example": "The service depends on an abstraction, not on Stripe."
+    },
+    {
+      "front": "substitutable",
+      "back": "Que puede reemplazar a otro tipo sin romper el código",
+      "example": "Every subtype must be substitutable for its parent."
+    },
+    {
+      "front": "fat interface",
+      "back": "Una interfaz con demasiados métodos no relacionados",
+      "example": "Split that fat interface into two small ones."
+    },
+    {
+      "front": "to inject",
+      "back": "Pasar una dependencia desde afuera en vez de crearla",
+      "example": "Spring injects the repository through the constructor."
+    },
+    {
+      "front": "over-engineering",
+      "back": "Agregar complejidad que el problema no necesita",
+      "example": "Five interfaces for one class is over-engineering."
+    }
+  ]
+}

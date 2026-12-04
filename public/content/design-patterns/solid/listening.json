@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "so-l1",
+      "textId": "solid-m1",
+      "questions": [
+        {
+          "q": "What does the class do?",
+          "options": [
+            "Only validation",
+            "Validates, saves and sends the email",
+            "Calculates discounts",
+            "Prints invoices"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the speaker propose?",
+          "options": [
+            "Deleting the class",
+            "Splitting it into three classes",
+            "Adding more methods",
+            "Making it static"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "so-l2",
+      "textId": "solid-m2",
+      "questions": [
+        {
+          "q": "Why is the checkout service hard to test?",
+          "options": [
+            "It has no methods",
+            "It creates the Stripe client with new",
+            "It uses an interface",
+            "It is too small"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Who should provide the implementation?",
+          "options": [
+            "The developer, with new",
+            "Spring, through injection",
+            "The database",
+            "Stripe"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "so-l3",
+      "textId": "solid-h1",
+      "questions": [
+        {
+          "q": "According to the speaker, what does open closed mean?",
+          "options": [
+            "Classes must be final",
+            "Add new behavior with new code instead of editing working code",
+            "Open every class to everyone",
+            "Close the database connection"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does interface segregation recommend?",
+          "options": [
+            "One big interface",
+            "Small interfaces",
+            "No interfaces",
+            "Abstract classes only"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How does the speaker use SOLID in practice?",
+          "options": [
+            "As a strict law",
+            "As a guide, keeping the design simple when possible",
+            "Only in interviews",
+            "Never"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

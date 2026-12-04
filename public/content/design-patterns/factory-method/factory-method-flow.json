@@ -1,0 +1,63 @@
+{
+  "title": "One call, the subclass picks the product",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "OrderService",
+      "sub": "client"
+    },
+    {
+      "id": "creator",
+      "label": "SmsNotifier",
+      "sub": "extends Notifier"
+    },
+    {
+      "id": "factory",
+      "label": "createChannel()",
+      "sub": "the factory method"
+    },
+    {
+      "id": "product",
+      "label": "SmsChannel",
+      "sub": "implements Channel"
+    },
+    {
+      "id": "api",
+      "label": "SMS provider",
+      "sub": "external API"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "creator",
+      "label": "notify(order)",
+      "text": "The client calls the common method notify(). It holds a Notifier reference; it doesn't care which subclass it is."
+    },
+    {
+      "from": "creator",
+      "to": "factory",
+      "label": "createChannel()",
+      "text": "Inside notify(), the creator calls its own factory method. Polymorphism sends the call to SmsNotifier's version."
+    },
+    {
+      "from": "factory",
+      "to": "product",
+      "label": "new SmsChannel()",
+      "text": "The override creates the concrete product. This is the ONLY place that knows the concrete class."
+    },
+    {
+      "from": "creator",
+      "to": "product",
+      "label": "channel.send(message)",
+      "text": "Back in notify(), the creator uses the product through the Channel interface."
+    },
+    {
+      "from": "product",
+      "to": "api",
+      "label": "POST /messages",
+      "text": "The concrete product does the real work: here, an HTTP call to the SMS provider."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "fix": [
+    {
+      "id": "af-f1",
+      "wrong": "Each factory create a whole family of objects.",
+      "correct": [
+        "Each factory creates a whole family of objects."
+      ],
+      "explanation": "'Each' takes a singular verb: creates.",
+      "explanationEs": "'Each' lleva verbo en singular: creates.",
+      "sub": 0
+    },
+    {
+      "id": "af-f2",
+      "wrong": "The storage and the queue always comes from the same provider.",
+      "correct": [
+        "The storage and the queue always come from the same provider."
+      ],
+      "explanation": "Two subjects joined by 'and' are plural: come.",
+      "explanationEs": "Dos sujetos unidos por 'and' son plural: come.",
+      "sub": 0
+    },
+    {
+      "id": "af-f3",
+      "wrong": "Switching clouds is only one property in the configuration file, no?",
+      "correct": [
+        "Switching clouds is only one property in the configuration file, isn't it?"
+      ],
+      "explanation": "English uses a question tag ('isn't it?'), not 'no?'.",
+      "explanationEs": "En inglés se usa una question tag ('isn't it?'), no 'no?'.",
+      "sub": 1
+    },
+    {
+      "id": "af-f4",
+      "wrong": "For the tests, we inject a factory in memory.",
+      "correct": [
+        "For the tests, we inject an in-memory factory."
+      ],
+      "explanation": "Compound adjectives go before the noun, with a hyphen: an in-memory factory.",
+      "explanationEs": "Los adjetivos compuestos van antes del sustantivo, con guion: an in-memory factory.",
+      "sub": 1
+    },
+    {
+      "id": "af-f5",
+      "wrong": "Adding a new family is easy, but add a new product is expensive.",
+      "correct": [
+        "Adding a new family is easy, but adding a new product is expensive."
+      ],
+      "explanation": "Use the -ing form when the action is the subject: adding.",
+      "explanationEs": "Usa la forma -ing cuando la acción es el sujeto: adding.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "af-g1",
+      "title": "Propose supporting a second provider",
+      "titleEs": "Propón soportar un segundo proveedor",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "Your company wants to support both PostgreSQL and Oracle. Today the code creates PostgreSQL-specific objects (connection settings, SQL dialect and error translator) in many places. Write a short proposal using an abstract factory.",
+      "situationEs": "Tu empresa quiere soportar PostgreSQL y Oracle. Hoy el código crea objetos específicos de PostgreSQL (configuración de conexión, dialecto SQL y traductor de errores) en muchos lugares. Escribe una propuesta corta usando una fábrica abstracta.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the current problem",
+          "labelEs": "Describe el problema actual",
+          "keywords": [
+            "many places",
+            "currently",
+            "today",
+            "directly"
+          ]
+        },
+        {
+          "label": "Name the family of objects",
+          "labelEs": "Nombra la familia de objetos",
+          "keywords": [
+            "dialect",
+            "family",
+            "translator"
+          ]
+        },
+        {
+          "label": "Explain one factory per vendor",
+          "labelEs": "Explica una fábrica por proveedor",
+          "keywords": [
+            "factory",
+            "postgres",
+            "oracle"
+          ]
+        },
+        {
+          "label": "Explain how it is chosen",
+          "labelEs": "Explica cómo se elige",
+          "keywords": [
+            "property",
+            "profile",
+            "configuration"
+          ]
+        },
+        {
+          "label": "Mention a trade-off",
+          "labelEs": "Menciona un compromiso",
+          "keywords": [
+            "however",
+            "downside",
+            "but",
+            "cost"
+          ]
+        }
+      ],
+      "model": "Today we create PostgreSQL-specific objects directly in many places: the connection settings, the SQL dialect and the error translator. To support Oracle, I propose a DatabaseFactory interface that creates this whole family of objects.\n\nWe would have two implementations, PostgresFactory and OracleFactory, and Spring would choose one from a property in the configuration. The rest of the code would only use the interfaces, so the objects would always match.\n\nThe downside is that adding a new kind of object later means updating both factories, but that should be rare."
+    }
+  ]
+}

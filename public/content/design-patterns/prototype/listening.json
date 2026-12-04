@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "pt-l1",
+      "textId": "prototype-m1",
+      "questions": [
+        {
+          "q": "Why is building the template expensive?",
+          "options": [
+            "It has many methods",
+            "The header and tax rules come from the database",
+            "It is very big",
+            "It uses Kafka"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the registry hand out?",
+          "options": [
+            "The original",
+            "Only copies",
+            "Nothing",
+            "The database"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "pt-l2",
+      "textId": "prototype-m2",
+      "questions": [
+        {
+          "q": "What kind of copy did the method make?",
+          "options": [
+            "Deep",
+            "Shallow",
+            "No copy",
+            "A database copy"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happened to the next customer?",
+          "options": [
+            "Nothing",
+            "They got the extra line too",
+            "They got no invoice",
+            "They got a discount"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "pt-l3",
+      "textId": "prototype-h1",
+      "questions": [
+        {
+          "q": "What did some customers receive?",
+          "options": [
+            "No invoices",
+            "Invoices with products they never bought",
+            "Two invoices",
+            "Discounts"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they replace clone with?",
+          "options": [
+            "Serialization",
+            "A copy constructor that creates a new list",
+            "A singleton",
+            "A builder"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the new test check?",
+          "options": [
+            "The database",
+            "That two copies are independent",
+            "The speed",
+            "The template's size"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

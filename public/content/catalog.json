@@ -315,67 +315,109 @@
           "id": "solid",
           "title": "SOLID Principles",
           "summary": "The five principles behind maintainable object-oriented code.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Principios SOLID",
             "summary": "Los cinco principios detrás del código orientado a objetos mantenible."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "singleton",
           "title": "Singleton",
           "summary": "One instance for the whole application, and why Spring beans do it better.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Singleton",
             "summary": "Una sola instancia para toda la app, y por qué los beans de Spring lo hacen mejor."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "factory-method",
           "title": "Factory Method",
           "summary": "Let subclasses decide which object to create.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Factory Method",
             "summary": "Deja que las subclases decidan qué objeto crear."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "abstract-factory",
           "title": "Abstract Factory",
           "summary": "Create families of related objects.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Abstract Factory",
             "summary": "Crea familias de objetos relacionados."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "builder",
           "title": "Builder",
           "summary": "Build complex objects step by step.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Builder",
             "summary": "Construye objetos complejos paso a paso."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "prototype",
           "title": "Prototype",
           "summary": "Create new objects by copying existing ones.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Prototype",
             "summary": "Crea objetos nuevos copiando otros existentes."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "adapter",

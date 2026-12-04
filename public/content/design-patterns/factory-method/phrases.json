@@ -1,0 +1,70 @@
+{
+  "title": "Talking about factories",
+  "groups": [
+    {
+      "title": "Explaining the pattern",
+      "phrases": [
+        {
+          "en": "The subclass decides which object to create.",
+          "es": "La subclase decide qué objeto crear.",
+          "audio": "audio/the-subclass-decides-which-object-to-create-877af5.mp3"
+        },
+        {
+          "en": "The common logic only knows the interface.",
+          "es": "La lógica común solo conoce la interfaz.",
+          "audio": "audio/the-common-logic-only-knows-the-interface-854f1b.mp3"
+        },
+        {
+          "en": "createChannel is the factory method.",
+          "es": "createChannel es el método fábrica.",
+          "audio": "audio/createchannel-is-the-factory-method-07a14c.mp3"
+        },
+        {
+          "en": "Each notifier overrides one method and returns its own channel.",
+          "es": "Cada notificador sobrescribe un método y devuelve su propio canal.",
+          "audio": "audio/each-notifier-overrides-one-method-and-returns-its-60f56d.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Suggesting it in a review",
+      "phrases": [
+        {
+          "en": "This switch grows every time we add a channel.",
+          "es": "Este switch crece cada vez que agregamos un canal.",
+          "audio": "audio/this-switch-grows-every-time-we-add-a-channel-f8ffb1.mp3"
+        },
+        {
+          "en": "What if we move the creation into a factory method?",
+          "es": "¿Y si movemos la creación a un método fábrica?",
+          "audio": "audio/what-if-we-move-the-creation-into-a-factory-method-7bcef5.mp3"
+        },
+        {
+          "en": "Adding WhatsApp would be just one new class.",
+          "es": "Agregar WhatsApp sería solo una clase nueva.",
+          "audio": "audio/adding-whatsapp-would-be-just-one-new-class-0d3a6f.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Keeping it simple",
+      "phrases": [
+        {
+          "en": "For two types, a simple factory is enough.",
+          "es": "Para dos tipos, una simple factory es suficiente.",
+          "audio": "audio/for-two-types-a-simple-factory-is-enough-dfe948.mp3"
+        },
+        {
+          "en": "A map of suppliers would do the same with less code.",
+          "es": "Un mapa de suppliers haría lo mismo con menos código.",
+          "audio": "audio/a-map-of-suppliers-would-do-the-same-with-less-cod-e4e017.mp3"
+        },
+        {
+          "en": "Spring can create it for us with a bean method.",
+          "es": "Spring puede crearlo por nosotros con un método bean.",
+          "audio": "audio/spring-can-create-it-for-us-with-a-bean-method-876822.mp3"
+        }
+      ]
+    }
+  ]
+}

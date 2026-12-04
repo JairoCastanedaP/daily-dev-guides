@@ -1,0 +1,103 @@
+{
+  "title": "Singleton: one instance, one global access point",
+  "build": true,
+  "classes": [
+    {
+      "id": "gen",
+      "name": "SequenceGenerator",
+      "x": 330,
+      "y": 60,
+      "fields": [
+        "- INSTANCE: SequenceGenerator",
+        "- counter: AtomicLong"
+      ],
+      "methods": [
+        "- SequenceGenerator()",
+        "+ getInstance(): SequenceGenerator",
+        "+ next(): long"
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "OrderService",
+      "kind": "client",
+      "x": 20,
+      "y": 30,
+      "methods": [
+        "+ placeOrder()"
+      ]
+    },
+    {
+      "id": "invoices",
+      "name": "InvoiceService",
+      "kind": "client",
+      "x": 20,
+      "y": 200,
+      "methods": [
+        "+ createInvoice()"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "orders",
+      "to": "gen",
+      "type": "uses",
+      "label": "getInstance()"
+    },
+    {
+      "from": "invoices",
+      "to": "gen",
+      "type": "uses",
+      "label": "getInstance()"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "gen"
+      ],
+      "text": "SequenceGenerator hands out order numbers. If two instances existed, two orders could get the same number. We need exactly ONE."
+    },
+    {
+      "focus": [
+        "gen"
+      ],
+      "text": "1) The constructor is PRIVATE (the '-' sign). Nobody outside the class can write 'new SequenceGenerator()'.",
+      "code": "private SequenceGenerator() { }"
+    },
+    {
+      "focus": [
+        "gen"
+      ],
+      "text": "2) The class keeps its only instance in a private STATIC field, created when the class loads.",
+      "code": "private static final SequenceGenerator INSTANCE = new SequenceGenerator();"
+    },
+    {
+      "focus": [
+        "gen"
+      ],
+      "text": "3) A public static method is the global access point. It always returns the same object.",
+      "code": "public static SequenceGenerator getInstance() {\n    return INSTANCE;\n}"
+    },
+    {
+      "focus": [
+        "orders",
+        "invoices"
+      ],
+      "links": [
+        "orders>gen",
+        "invoices>gen"
+      ],
+      "text": "Every client asks the class for the instance. They all share the same counter, so numbers are never repeated.",
+      "code": "long number = SequenceGenerator.getInstance().next();"
+    },
+    {
+      "focus": [
+        "gen"
+      ],
+      "text": "Modern Java: an enum with one constant is the simplest thread-safe singleton (recommended by Effective Java).",
+      "code": "public enum SequenceGenerator {\n    INSTANCE;\n\n    private final AtomicLong counter = new AtomicLong();\n\n    public long next() {\n        return counter.incrementAndGet();\n    }\n}"
+    }
+  ]
+}

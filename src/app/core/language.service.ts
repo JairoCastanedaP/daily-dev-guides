@@ -247,6 +247,13 @@ const TEXTS = {
     allSubtopics: 'All subtopics',
     subtopicsHint: 'Tick what you want to practice:',
     done2: 'Done',
+    umlLegend: 'How to read the diagram',
+    umlExtends: 'extends (inheritance)',
+    umlImplements: 'implements (interface)',
+    umlUses: 'uses / creates (dependency)',
+    umlAssociation: 'has a reference (association)',
+    umlHas: 'aggregation (has, can live alone)',
+    umlComposes: 'composition (owns its parts)',
   },
   es: {
     switchTo: 'English',
@@ -484,6 +491,13 @@ const TEXTS = {
     allSubtopics: 'Todos los subtemas',
     subtopicsHint: 'Marca lo que quieres practicar:',
     done2: 'Listo',
+    umlLegend: 'Cómo leer el diagrama',
+    umlExtends: 'extiende (herencia)',
+    umlImplements: 'implementa (interfaz)',
+    umlUses: 'usa / crea (dependencia)',
+    umlAssociation: 'tiene una referencia (asociación)',
+    umlHas: 'agregación (la parte vive sola)',
+    umlComposes: 'composición (es dueño de sus partes)',
   },
 } as const;
 

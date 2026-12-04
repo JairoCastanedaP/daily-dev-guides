@@ -1,0 +1,119 @@
+{
+  "title": "Prototype: crear objetos nuevos copiando uno ya configurado",
+  "width": 600,
+  "build": true,
+  "classes": [
+    {
+      "id": "template",
+      "name": "InvoiceTemplate",
+      "x": 370,
+      "y": 150,
+      "fields": [
+        "- header: Header",
+        "- taxRules: List<TaxRule>",
+        "- lines: List<Line>"
+      ],
+      "methods": [
+        "+ copy(): InvoiceTemplate",
+        "+ addLine(line)"
+      ]
+    },
+    {
+      "id": "proto",
+      "name": "Prototype<T>",
+      "kind": "interface",
+      "x": 397,
+      "y": 20,
+      "methods": [
+        "+ copy(): T"
+      ]
+    },
+    {
+      "id": "registry",
+      "name": "TemplateRegistry",
+      "x": 40,
+      "y": 150,
+      "fields": [
+        "- templates: Map<String, Template>"
+      ],
+      "methods": [
+        "+ register(name, t)",
+        "+ get(name): InvoiceTemplate"
+      ]
+    },
+    {
+      "id": "client",
+      "name": "BillingService",
+      "kind": "client",
+      "x": 40,
+      "y": 20,
+      "methods": [
+        "+ monthlyInvoices()"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "template",
+      "to": "proto",
+      "type": "implements"
+    },
+    {
+      "from": "registry",
+      "to": "template",
+      "type": "has",
+      "label": "stores originals"
+    },
+    {
+      "from": "client",
+      "to": "registry",
+      "type": "uses",
+      "label": "get(\"standard\")"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "template"
+      ],
+      "text": "InvoiceTemplate es COSTOSO de crear: el encabezado, el logo y las reglas de impuestos vienen de la base de datos y la configuración."
+    },
+    {
+      "focus": [
+        "proto"
+      ],
+      "links": [
+        "template>proto"
+      ],
+      "text": "La interfaz PROTOTYPE declara copy(). Todo objeto que se puede clonar la implementa.",
+      "code": "public interface Prototype<T> {\n    T copy();\n}"
+    },
+    {
+      "focus": [
+        "template"
+      ],
+      "text": "copy() crea un objeto nuevo con el mismo estado. Las partes mutables (la lista de líneas) también se copian: una copia PROFUNDA.",
+      "code": "public InvoiceTemplate copy() {\n    return new InvoiceTemplate(\n            header,                     // immutable: can be shared\n            taxRules,                   // immutable list: can be shared\n            new ArrayList<>(lines));    // mutable: must be copied!\n}"
+    },
+    {
+      "focus": [
+        "registry"
+      ],
+      "links": [
+        "registry>template"
+      ],
+      "text": "Un REGISTRO guarda los originales configurados por nombre. get() nunca devuelve el original, solo una copia.",
+      "code": "public InvoiceTemplate get(String name) {\n    return templates.get(name).copy();\n}"
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>registry"
+      ],
+      "text": "El cliente recibe una copia lista y la personaliza. El original queda limpio para el siguiente cliente.",
+      "code": "InvoiceTemplate invoice = registry.get(\"standard\");\ninvoice.addLine(new Line(\"Coffee\", 2));"
+    }
+  ]
+}

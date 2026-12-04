@@ -1,0 +1,126 @@
+{
+  "title": "Singleton",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the intent of the Singleton pattern?",
+      "options": [
+        "Create many copies of an object quickly",
+        "Ensure a class has only one instance and provide a global access point to it",
+        "Hide a complex subsystem behind one class",
+        "Convert one interface into another"
+      ],
+      "answer": 1,
+      "explanation": "Singleton controls instantiation (only one) and gives a well-known way to get that instance."
+    },
+    {
+      "id": 2,
+      "question": "Why is the constructor of a classic singleton private?",
+      "options": [
+        "To make it faster",
+        "So no code outside the class can create new instances",
+        "Because Java requires it for static fields",
+        "To allow inheritance"
+      ],
+      "answer": 1,
+      "explanation": "Without a public constructor, 'new' only works inside the class, which creates the single instance itself."
+    },
+    {
+      "id": 3,
+      "question": "What is wrong with this lazy singleton in a web application?",
+      "options": [
+        "Nothing",
+        "Two threads can see null at the same time and create two instances",
+        "It uses too much memory",
+        "Static methods can't return objects"
+      ],
+      "answer": 1,
+      "explanation": "The check-then-create sequence is not atomic. Under concurrent requests it can run twice (a race condition).",
+      "code": "if (instance == null) {\n    instance = new Config();\n}\nreturn instance;"
+    },
+    {
+      "id": 4,
+      "question": "In double-checked locking, why must the field be volatile?",
+      "options": [
+        "To make it static",
+        "So other threads never see a half-constructed object, thanks to the happens-before guarantee",
+        "To allow serialization",
+        "It doesn't need to be"
+      ],
+      "answer": 1,
+      "explanation": "Without volatile, instruction reordering may publish the reference before the constructor finishes."
+    },
+    {
+      "id": 5,
+      "question": "Which implementation does Effective Java recommend for a simple singleton?",
+      "options": [
+        "A single-element enum",
+        "A public static field without a constructor",
+        "A synchronized lazy getter",
+        "A class with only static methods"
+      ],
+      "answer": 0,
+      "explanation": "The enum is thread-safe and also safe against reflection and serialization creating extra instances."
+    },
+    {
+      "id": 6,
+      "question": "How does the 'holder' idiom guarantee thread safety without synchronized?",
+      "options": [
+        "It uses a lock internally",
+        "The JVM loads and initializes a class only once, in a thread-safe way, the first time it is used",
+        "It creates one instance per thread",
+        "It doesn't; it's not thread-safe"
+      ],
+      "answer": 1,
+      "explanation": "The nested Holder class is initialized lazily on first access, and class initialization is guaranteed to happen once."
+    },
+    {
+      "id": 7,
+      "question": "What does singleton scope mean for a Spring bean?",
+      "options": [
+        "The class has a private constructor",
+        "Spring creates one instance per application context and injects it everywhere",
+        "One instance per HTTP request",
+        "One instance per JVM, guaranteed"
+      ],
+      "answer": 1,
+      "explanation": "It's the default scope. The container manages the single instance; the class itself stays a normal, testable class."
+    },
+    {
+      "id": 8,
+      "question": "What is the main criticism of the classic Singleton?",
+      "options": [
+        "It is too slow",
+        "It introduces global state and hidden dependencies that make testing hard",
+        "It can't have methods",
+        "It only works in Kotlin"
+      ],
+      "answer": 1,
+      "explanation": "Code calls Config.getInstance() from anywhere: you can't see the dependency in the constructor and you can't replace it with a fake."
+    },
+    {
+      "id": 9,
+      "question": "Since a Spring singleton bean is shared by all threads, what should you avoid?",
+      "options": [
+        "Constructor injection",
+        "Mutable fields that store per-request data",
+        "Final fields",
+        "Methods with parameters"
+      ],
+      "answer": 1,
+      "explanation": "Keep singletons stateless (or thread-safe). A field like 'currentUser' would be overwritten by concurrent requests."
+    },
+    {
+      "id": 10,
+      "question": "Which JDK method returns a singleton?",
+      "options": [
+        "Runtime.getRuntime()",
+        "new ArrayList<>()",
+        "List.copyOf(list)",
+        "String.valueOf(42)"
+      ],
+      "answer": 0,
+      "explanation": "Every Java application has exactly one Runtime object, available through Runtime.getRuntime()."
+    }
+  ]
+}

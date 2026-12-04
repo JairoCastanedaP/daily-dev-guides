@@ -33,7 +33,7 @@ export interface Catalog {
 
 /* ---------- Guide segments and widgets ---------- */
 
-export type WidgetType = 'flow' | 'flashcards' | 'phrases';
+export type WidgetType = 'flow' | 'flashcards' | 'phrases' | 'uml';
 
 export type GuideSegment =
   | { kind: 'html'; html: string }
@@ -74,6 +74,56 @@ export interface FlowDiagram {
   bands?: FlowBand[];
   nodes: FlowNode[];
   steps: FlowStep[];
+}
+
+/* ---------- UML class diagram widget ---------- */
+
+export type UmlKind = 'class' | 'interface' | 'abstract' | 'enum' | 'client';
+
+/** A class box. x/y are the top-left corner in the canvas (default width 600). */
+export interface UmlClass {
+  id: string;
+  name: string;
+  kind?: UmlKind;
+  x: number;
+  y: number;
+  /** Fixed width; computed from the texts when missing. */
+  w?: number;
+  fields?: string[];
+  methods?: string[];
+}
+
+/**
+ * extends: solid line + hollow triangle · implements: dashed line + hollow triangle
+ * uses / creates: dashed line + open arrow (dependency) · association: solid line + open arrow
+ * has: hollow diamond at "from" (aggregation) · composes: filled diamond at "from" (composition)
+ */
+export type UmlRelationType = 'extends' | 'implements' | 'uses' | 'creates' | 'association' | 'has' | 'composes';
+
+export interface UmlRelation {
+  from: string;
+  to: string;
+  type: UmlRelationType;
+  label?: string;
+}
+
+export interface UmlStep {
+  /** Classes highlighted in this step (the rest are dimmed). */
+  focus?: string[];
+  /** Relations highlighted in this step, written "from>to". */
+  links?: string[];
+  text: string;
+  code?: string;
+}
+
+export interface UmlDiagram {
+  title: string;
+  width?: number;
+  /** Build mode: a class appears the first time a step focuses it. */
+  build?: boolean;
+  classes: UmlClass[];
+  relations: UmlRelation[];
+  steps: UmlStep[];
 }
 
 export interface Flashcard {

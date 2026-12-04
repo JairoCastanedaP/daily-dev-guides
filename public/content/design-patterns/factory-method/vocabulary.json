@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "creator",
+      "back": "The class that declares the factory method",
+      "example": "Notifier is the creator."
+    },
+    {
+      "front": "product",
+      "back": "The object that the factory method creates",
+      "example": "Channel is the product interface."
+    },
+    {
+      "front": "to instantiate",
+      "back": "To create an object from a class with new",
+      "example": "Only the subclass instantiates SmsChannel."
+    },
+    {
+      "front": "to override",
+      "back": "To replace a parent method in a subclass",
+      "example": "Each notifier overrides createChannel()."
+    },
+    {
+      "front": "hook",
+      "back": "A method that subclasses can override to customize behavior",
+      "example": "The factory method is a hook for subclasses."
+    },
+    {
+      "front": "to decouple",
+      "back": "To remove a direct dependency between two parts",
+      "example": "The interface decouples notify() from SMS."
+    },
+    {
+      "front": "supplier",
+      "back": "A function that returns a new object, in Java Supplier<T>",
+      "example": "A map of suppliers can replace a big switch."
+    },
+    {
+      "front": "extension point",
+      "back": "A place designed to add behavior without editing code",
+      "example": "createChannel() is the extension point."
+    }
+  ]
+}

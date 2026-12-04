@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "af-l1",
+      "textId": "abstract-factory-m1",
+      "questions": [
+        {
+          "q": "What two things does the document service need?",
+          "options": [
+            "A database and a cache",
+            "A place to store files and a queue",
+            "Two queues",
+            "An email and an SMS"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why do they come from the same provider?",
+          "options": [
+            "Because they are cheaper",
+            "Because both are created by the cloud factory",
+            "Because of a law",
+            "By chance"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "af-l2",
+      "textId": "abstract-factory-m2",
+      "questions": [
+        {
+          "q": "What do they inject for the integration tests?",
+          "options": [
+            "The AWS factory",
+            "An in-memory factory",
+            "A mock database",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the downside mentioned?",
+          "options": [
+            "Tests are slow",
+            "A new kind of product means updating every factory",
+            "The service changes",
+            "It needs Docker"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "af-l3",
+      "textId": "abstract-factory-h1",
+      "questions": [
+        {
+          "q": "Why did they need Azure?",
+          "options": [
+            "It was cheaper",
+            "A big client had all its infrastructure there",
+            "AWS was down",
+            "For the tests"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many places created S3 and SQS clients directly?",
+          "options": [
+            "Four",
+            "Fourteen",
+            "More than forty",
+            "Four hundred"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What bonus did they get?",
+          "options": [
+            "Faster deployments",
+            "Tests without Docker containers",
+            "A cheaper cloud",
+            "Fewer developers"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

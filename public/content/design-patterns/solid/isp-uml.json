@@ -1,0 +1,116 @@
+{
+  "title": "ISP: each client sees only what it needs",
+  "build": true,
+  "classes": [
+    {
+      "id": "report",
+      "name": "ReportService",
+      "x": 40,
+      "y": 20,
+      "methods": [
+        "+ monthlyReport()"
+      ]
+    },
+    {
+      "id": "checkout",
+      "name": "CheckoutService",
+      "x": 400,
+      "y": 20,
+      "methods": [
+        "+ checkout(cart)"
+      ]
+    },
+    {
+      "id": "reader",
+      "name": "OrderReader",
+      "kind": "interface",
+      "x": 20,
+      "y": 120,
+      "methods": [
+        "+ findById(id): Order",
+        "+ findAll(): List<Order>"
+      ]
+    },
+    {
+      "id": "writer",
+      "name": "OrderWriter",
+      "kind": "interface",
+      "x": 420,
+      "y": 120,
+      "methods": [
+        "+ save(order)",
+        "+ cancel(id)"
+      ]
+    },
+    {
+      "id": "store",
+      "name": "JpaOrderStore",
+      "x": 230,
+      "y": 270,
+      "methods": [
+        "+ findById(id) …",
+        "+ save(order) …"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "report",
+      "to": "reader",
+      "type": "uses"
+    },
+    {
+      "from": "checkout",
+      "to": "writer",
+      "type": "uses"
+    },
+    {
+      "from": "store",
+      "to": "reader",
+      "type": "implements"
+    },
+    {
+      "from": "store",
+      "to": "writer",
+      "type": "implements"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "report",
+        "checkout"
+      ],
+      "text": "Two clients with different needs: the report only reads orders; the checkout only writes them."
+    },
+    {
+      "focus": [
+        "reader"
+      ],
+      "links": [
+        "report>reader"
+      ],
+      "text": "ReportService depends on a small read-only interface. It can't cancel an order by mistake."
+    },
+    {
+      "focus": [
+        "writer"
+      ],
+      "links": [
+        "checkout>writer"
+      ],
+      "text": "CheckoutService depends only on the write operations it really uses."
+    },
+    {
+      "focus": [
+        "store"
+      ],
+      "links": [
+        "store>reader",
+        "store>writer"
+      ],
+      "text": "One class can implement both interfaces. Clients are decoupled from the methods they don't use.",
+      "code": "class JpaOrderStore implements OrderReader, OrderWriter {\n    // one implementation, two small contracts\n}"
+    }
+  ]
+}

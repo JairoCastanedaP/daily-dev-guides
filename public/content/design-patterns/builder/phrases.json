@@ -1,0 +1,70 @@
+{
+  "title": "Talking about builders",
+  "groups": [
+    {
+      "title": "Explaining it",
+      "phrases": [
+        {
+          "en": "The builder collects the values step by step.",
+          "es": "El builder junta los valores paso a paso.",
+          "audio": "audio/the-builder-collects-the-values-step-by-step-cd7f4c.mp3"
+        },
+        {
+          "en": "Each method returns the builder, so we can chain the calls.",
+          "es": "Cada método devuelve el builder, así podemos encadenar las llamadas.",
+          "audio": "audio/each-method-returns-the-builder-so-we-can-chain-th-f77aeb.mp3"
+        },
+        {
+          "en": "build validates everything before creating the object.",
+          "es": "build valida todo antes de crear el objeto.",
+          "audio": "audio/build-validates-everything-before-creating-the-obj-2996b0.mp3"
+        },
+        {
+          "en": "Once it's built, the order is immutable.",
+          "es": "Una vez construido, el pedido es inmutable.",
+          "audio": "audio/once-it-s-built-the-order-is-immutable-76e93e.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Reviewing constructors",
+      "phrases": [
+        {
+          "en": "This constructor has eight parameters, and three of them are booleans.",
+          "es": "Este constructor tiene ocho parámetros, y tres de ellos son booleanos.",
+          "audio": "audio/this-constructor-has-eight-parameters-and-three-of-243998.mp3"
+        },
+        {
+          "en": "It's easy to pass the values in the wrong order.",
+          "es": "Es fácil pasar los valores en el orden equivocado.",
+          "audio": "audio/it-s-easy-to-pass-the-values-in-the-wrong-order-b0f615.mp3"
+        },
+        {
+          "en": "Could we use a builder here instead?",
+          "es": "¿Podríamos usar un builder aquí en su lugar?",
+          "audio": "audio/could-we-use-a-builder-here-instead-692b18.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Tools and tests",
+      "phrases": [
+        {
+          "en": "Lombok can generate the builder for us.",
+          "es": "Lombok puede generar el builder por nosotros.",
+          "audio": "audio/lombok-can-generate-the-builder-for-us-53ab8e.mp3"
+        },
+        {
+          "en": "For two fields, a record is simpler than a builder.",
+          "es": "Para dos campos, un record es más simple que un builder.",
+          "audio": "audio/for-two-fields-a-record-is-simpler-than-a-builder-f37101.mp3"
+        },
+        {
+          "en": "Our test data builders have sensible defaults.",
+          "es": "Nuestros builders de datos de prueba tienen valores por defecto sensatos.",
+          "audio": "audio/our-test-data-builders-have-sensible-defaults-dd74ea.mp3"
+        }
+      ]
+    }
+  ]
+}

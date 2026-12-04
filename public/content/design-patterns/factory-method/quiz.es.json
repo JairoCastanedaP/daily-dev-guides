@@ -1,0 +1,125 @@
+{
+  "title": "Factory Method",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Factory Method?",
+      "options": [
+        "Definir una interfaz para crear un objeto, pero dejar que las subclases decidan qué clase instanciar",
+        "Garantizar que exista una sola instancia",
+        "Copiar objetos existentes",
+        "Construir un objeto paso a paso"
+      ],
+      "answer": 0,
+      "explanation": "El creador declara el método fábrica; cada subclase lo sobrescribe para devolver un producto concreto distinto."
+    },
+    {
+      "id": 2,
+      "question": "En el ejemplo de notificaciones, ¿cuál es el 'producto'?",
+      "options": [
+        "Notifier",
+        "La interfaz Channel y sus implementaciones",
+        "OrderService",
+        "El proveedor de SMS"
+      ],
+      "answer": 1,
+      "explanation": "El producto es lo que crea el método fábrica. Notifier es el creador; OrderService es el cliente."
+    },
+    {
+      "id": 3,
+      "question": "¿Por qué Notifier.notify() llama a createChannel() en vez de 'new EmailChannel()'?",
+      "options": [
+        "Porque 'new' es lento",
+        "Para que la lógica común no dependa de ningún canal concreto; lo eligen las subclases",
+        "Porque las interfaces no se pueden instanciar",
+        "Para hacer el método estático"
+      ],
+      "answer": 1,
+      "explanation": "El algoritmo se escribe una vez contra la interfaz; la parte variable (qué clase) se delega a las subclases."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué necesitas para agregar una notificación por WhatsApp?",
+      "options": [
+        "Editar notify() y agregar un else-if",
+        "Un WhatsAppChannel y un WhatsAppNotifier; las clases existentes no se tocan",
+        "Cambiar la interfaz Channel",
+        "Convertir Notifier en singleton"
+      ],
+      "answer": 1,
+      "explanation": "Ese es el principio abierto/cerrado en acción: comportamiento nuevo con clases nuevas."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué método del JDK es un método fábrica GoF clásico?",
+      "options": [
+        "Collection.iterator()",
+        "Math.max()",
+        "String.length()",
+        "System.exit()"
+      ],
+      "answer": 0,
+      "explanation": "Cada colección (ArrayList, HashSet…) sobrescribe iterator() para crear su propia implementación de Iterator."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué diferencia hay entre un método fábrica estático como List.of() y el Factory Method de GoF?",
+      "options": [
+        "No hay diferencia",
+        "Un método fábrica estático es un solo método que decide la clase; el Factory Method GoF usa herencia para que decidan las subclases",
+        "Los métodos fábrica estáticos no pueden devolver interfaces",
+        "Los métodos fábrica GoF deben ser estáticos"
+      ],
+      "answer": 1,
+      "explanation": "Ambos ocultan 'new', pero solo el patrón GoF se basa en la sobrescritura en subclases."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué es una 'simple factory'?",
+      "options": [
+        "Una clase con un método que crea objetos según un parámetro (a menudo un switch)",
+        "Otro nombre de Abstract Factory",
+        "Una fábrica sin métodos",
+        "Una anotación de Spring"
+      ],
+      "answer": 0,
+      "explanation": "No es un patrón GoF sino un idiom común. Simple y útil, aunque el switch debe cambiar con cada tipo nuevo."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué característica de Spring se basa en métodos fábrica?",
+      "options": [
+        "Los métodos @Bean y la interfaz FactoryBean",
+        "@Transactional",
+        "@PathVariable",
+        "@Value"
+      ],
+      "answer": 0,
+      "explanation": "Un método @Bean es un método fábrica que Spring llama para crear un bean; FactoryBean permite que una clase produzca otros objetos."
+    },
+    {
+      "id": 9,
+      "question": "¿Cuál es una desventaja de Factory Method?",
+      "options": [
+        "Te obliga a usar métodos estáticos",
+        "Puede crear muchas jerarquías paralelas de clases pequeñas (un creador por producto)",
+        "Hace imposible probar el código",
+        "Solo funciona con enums"
+      ],
+      "answer": 1,
+      "explanation": "Por cada producto nuevo sueles agregar una subclase creadora. Si la lógica es simple, un mapa de suppliers puede bastar."
+    },
+    {
+      "id": 10,
+      "question": "En el método fábrica, ¿por qué createChannel() suele ser protected?",
+      "options": [
+        "Porque las subclases lo sobrescriben, pero los clientes deberían usar notify()",
+        "Porque los métodos protected son más rápidos",
+        "Java lo exige",
+        "Para hacerlo thread-safe"
+      ],
+      "answer": 0,
+      "explanation": "Es un punto de extensión para subclases, no parte de la API pública del creador."
+    }
+  ]
+}

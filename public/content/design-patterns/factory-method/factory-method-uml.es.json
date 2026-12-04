@@ -1,0 +1,163 @@
+{
+  "title": "Factory Method: las subclases deciden qué canal crear",
+  "width": 640,
+  "build": true,
+  "classes": [
+    {
+      "id": "channel",
+      "name": "Channel",
+      "kind": "interface",
+      "x": 420,
+      "y": 160,
+      "methods": [
+        "+ send(message)"
+      ]
+    },
+    {
+      "id": "email",
+      "name": "EmailChannel",
+      "x": 330,
+      "y": 290,
+      "methods": [
+        "+ send(message)"
+      ]
+    },
+    {
+      "id": "sms",
+      "name": "SmsChannel",
+      "x": 490,
+      "y": 290,
+      "methods": [
+        "+ send(message)"
+      ]
+    },
+    {
+      "id": "notifier",
+      "name": "Notifier",
+      "kind": "abstract",
+      "x": 60,
+      "y": 20,
+      "methods": [
+        "+ notify(order)",
+        "# createChannel(): Channel"
+      ]
+    },
+    {
+      "id": "emailN",
+      "name": "EmailNotifier",
+      "x": 10,
+      "y": 160,
+      "methods": [
+        "# createChannel()"
+      ]
+    },
+    {
+      "id": "smsN",
+      "name": "SmsNotifier",
+      "x": 170,
+      "y": 160,
+      "methods": [
+        "# createChannel()"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "email",
+      "to": "channel",
+      "type": "implements"
+    },
+    {
+      "from": "sms",
+      "to": "channel",
+      "type": "implements"
+    },
+    {
+      "from": "notifier",
+      "to": "channel",
+      "type": "uses",
+      "label": "uses"
+    },
+    {
+      "from": "emailN",
+      "to": "notifier",
+      "type": "extends"
+    },
+    {
+      "from": "smsN",
+      "to": "notifier",
+      "type": "extends"
+    },
+    {
+      "from": "emailN",
+      "to": "email",
+      "type": "creates",
+      "label": "creates"
+    },
+    {
+      "from": "smsN",
+      "to": "sms",
+      "type": "creates",
+      "label": "creates"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "channel"
+      ],
+      "text": "El PRODUCTO: una interfaz para todo lo que el creador puede producir. Aquí, un canal que envía un mensaje.",
+      "code": "public interface Channel {\n    void send(String message);\n}"
+    },
+    {
+      "focus": [
+        "email",
+        "sms"
+      ],
+      "links": [
+        "email>channel",
+        "sms>channel"
+      ],
+      "text": "Los PRODUCTOS CONCRETOS la implementan: uno habla con el servidor SMTP, el otro con un proveedor de SMS."
+    },
+    {
+      "focus": [
+        "notifier"
+      ],
+      "links": [
+        "notifier>channel"
+      ],
+      "text": "El CREADOR tiene la lógica común en notify() y declara el MÉTODO FÁBRICA createChannel(). Solo conoce la interfaz Channel.",
+      "code": "public abstract class Notifier {\n\n    public void notify(Order order) {\n        String message = \"Order \" + order.id() + \" confirmed\";\n        Channel channel = createChannel();   // ← factory method\n        channel.send(message);\n    }\n\n    protected abstract Channel createChannel();\n}"
+    },
+    {
+      "focus": [
+        "emailN",
+        "smsN"
+      ],
+      "links": [
+        "emailN>notifier",
+        "smsN>notifier"
+      ],
+      "text": "Los CREADORES CONCRETOS extienden al creador y sobrescriben solo una cosa: qué producto crear."
+    },
+    {
+      "focus": [
+        "emailN",
+        "smsN",
+        "email",
+        "sms"
+      ],
+      "links": [
+        "emailN>email",
+        "smsN>sms"
+      ],
+      "text": "Cada subclase devuelve su propio producto. Agregar WhatsApp = un canal nuevo + un notificador nuevo. Nada más cambia (OCP).",
+      "code": "public class SmsNotifier extends Notifier {\n    @Override\n    protected Channel createChannel() {\n        return new SmsChannel(twilioClient);\n    }\n}"
+    },
+    {
+      "text": "El cliente trabaja con Notifier y nunca escribe 'new SmsChannel()'. La creación la decide la subclase.",
+      "code": "Notifier notifier = customer.prefersSms() ? new SmsNotifier() : new EmailNotifier();\nnotifier.notify(order);"
+    }
+  ]
+}

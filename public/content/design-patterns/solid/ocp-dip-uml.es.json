@@ -1,0 +1,130 @@
+{
+  "title": "OCP + DIP: agregar descuentos sin tocar el checkout",
+  "build": true,
+  "classes": [
+    {
+      "id": "checkout",
+      "name": "CheckoutService",
+      "x": 10,
+      "y": 20,
+      "fields": [
+        "- discount: DiscountPolicy"
+      ],
+      "methods": [
+        "+ total(cart): Money"
+      ]
+    },
+    {
+      "id": "policy",
+      "name": "DiscountPolicy",
+      "kind": "interface",
+      "x": 400,
+      "y": 20,
+      "methods": [
+        "+ apply(amount): Money"
+      ]
+    },
+    {
+      "id": "none",
+      "name": "NoDiscount",
+      "x": 10,
+      "y": 180,
+      "methods": [
+        "+ apply(amount)"
+      ]
+    },
+    {
+      "id": "percent",
+      "name": "PercentageDiscount",
+      "x": 150,
+      "y": 180,
+      "fields": [
+        "- percent: int"
+      ],
+      "methods": [
+        "+ apply(amount)"
+      ]
+    },
+    {
+      "id": "friday",
+      "name": "BlackFridayDiscount",
+      "x": 360,
+      "y": 180,
+      "methods": [
+        "+ apply(amount)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "checkout",
+      "to": "policy",
+      "type": "association",
+      "label": "depends on"
+    },
+    {
+      "from": "none",
+      "to": "policy",
+      "type": "implements"
+    },
+    {
+      "from": "percent",
+      "to": "policy",
+      "type": "implements"
+    },
+    {
+      "from": "friday",
+      "to": "policy",
+      "type": "implements"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "checkout"
+      ],
+      "text": "CheckoutService es la política de alto nivel: calcula el total del carrito. Debería ser estable."
+    },
+    {
+      "focus": [
+        "policy"
+      ],
+      "links": [
+        "checkout>policy"
+      ],
+      "text": "DIP: depende de una ABSTRACCIÓN (DiscountPolicy), no de clases concretas de descuento. La flecha apunta a la interfaz.",
+      "code": "public interface DiscountPolicy {\n    Money apply(Money amount);\n}"
+    },
+    {
+      "focus": [
+        "none",
+        "percent"
+      ],
+      "links": [
+        "none>policy",
+        "percent>policy"
+      ],
+      "text": "Los detalles implementan la interfaz. Fíjate en la dirección: las clases de bajo nivel también dependen de la abstracción."
+    },
+    {
+      "focus": [
+        "friday"
+      ],
+      "links": [
+        "friday>policy"
+      ],
+      "text": "OCP: llega Black Friday. AGREGAMOS una clase nueva y no MODIFICAMOS CheckoutService. Abierto a extensión, cerrado a modificación.",
+      "code": "@Component\n@Profile(\"black-friday\")\nclass BlackFridayDiscount implements DiscountPolicy {\n    public Money apply(Money amount) {\n        return amount.multiply(0.70);\n    }\n}"
+    },
+    {
+      "focus": [
+        "checkout"
+      ],
+      "links": [
+        "checkout>policy"
+      ],
+      "text": "Spring inyecta la implementación correcta por el constructor. En una prueba pasas una falsa.",
+      "code": "@Service\nclass CheckoutService {\n    private final DiscountPolicy discount;\n\n    CheckoutService(DiscountPolicy discount) {\n        this.discount = discount;\n    }\n\n    Money total(Cart cart) {\n        return discount.apply(cart.subtotal());\n    }\n}"
+    }
+  ]
+}

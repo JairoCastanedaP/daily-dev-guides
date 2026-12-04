@@ -1,0 +1,66 @@
+{
+  "title": "Why lazy initialization needs care: two threads, one check",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "Thread A",
+      "sub": "request #1"
+    },
+    {
+      "id": "b",
+      "label": "Thread B",
+      "sub": "request #2, same millisecond"
+    },
+    {
+      "id": "method",
+      "label": "getInstance()",
+      "sub": "if (instance == null) …"
+    },
+    {
+      "id": "heap",
+      "label": "SequenceGenerator",
+      "sub": "the instance in memory"
+    }
+  ],
+  "steps": [
+    {
+      "from": "a",
+      "to": "method",
+      "label": "getInstance()",
+      "text": "Naive lazy version: Thread A calls getInstance(). The instance is null, so A enters the if…",
+      "code": "public static SequenceGenerator getInstance() {\n    if (instance == null) {              // ⚠ not thread-safe\n        instance = new SequenceGenerator();\n    }\n    return instance;\n}"
+    },
+    {
+      "from": "b",
+      "to": "method",
+      "label": "getInstance()",
+      "text": "…but before A assigns the field, Thread B also checks. For B the instance is STILL null. It enters the if too!"
+    },
+    {
+      "from": "method",
+      "to": "heap",
+      "label": "new ×2 💥",
+      "text": "Two objects are created, each with its own counter. Two orders can now get the same number. This bug appears only under load."
+    },
+    {
+      "from": "method",
+      "to": "heap",
+      "label": "Holder.INSTANCE",
+      "text": "Fix: let the JVM do it. The holder class is loaded (and the instance created) once, the first time it's used. Class loading is thread-safe.",
+      "code": "public static SequenceGenerator getInstance() {\n    return Holder.INSTANCE;\n}\n\nprivate static class Holder {\n    static final SequenceGenerator INSTANCE = new SequenceGenerator();\n}"
+    },
+    {
+      "from": "heap",
+      "to": "a",
+      "label": "same object",
+      "text": "Thread A receives the instance…"
+    },
+    {
+      "from": "heap",
+      "to": "b",
+      "label": "same object",
+      "text": "…and Thread B receives exactly the same one. One counter, unique numbers."
+    }
+  ]
+}

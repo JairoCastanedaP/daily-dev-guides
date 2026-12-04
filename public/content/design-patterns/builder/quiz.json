@@ -1,0 +1,125 @@
+{
+  "title": "Builder",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What problem does the Builder pattern mainly solve?",
+      "options": [
+        "Creating objects with many parameters, especially optional ones, in a readable and safe way",
+        "Ensuring a single instance",
+        "Notifying observers",
+        "Converting interfaces"
+      ],
+      "answer": 0,
+      "explanation": "When a constructor needs many arguments, a builder gives each one a name and lets you skip the optional ones."
+    },
+    {
+      "id": 2,
+      "question": "What is the 'telescoping constructor' anti-pattern?",
+      "options": [
+        "A constructor that calls a telescope API",
+        "Many overloaded constructors, each adding one more parameter",
+        "A constructor with no parameters",
+        "A private constructor"
+      ],
+      "answer": 1,
+      "explanation": "Order(a), Order(a, b), Order(a, b, c)… They are hard to read and easy to call with values in the wrong order."
+    },
+    {
+      "id": 3,
+      "question": "Why do builder methods return 'this'?",
+      "options": [
+        "To make them static",
+        "To allow method chaining (a fluent API)",
+        "To free memory",
+        "Java requires it"
+      ],
+      "answer": 1,
+      "explanation": "Returning the same builder lets you write Order.builder().customer(42).item(…).build() in one expression."
+    },
+    {
+      "id": 4,
+      "question": "Where should the validation of the whole object happen?",
+      "options": [
+        "In each setter only",
+        "In build(), before creating the object",
+        "In the client",
+        "Nowhere, builders don't validate"
+      ],
+      "answer": 1,
+      "explanation": "Rules that involve several fields (e.g. 'gift wrap requires a shipping address') can only be checked when all values are known."
+    },
+    {
+      "id": 5,
+      "question": "Why is the product's constructor usually private?",
+      "options": [
+        "So the only way to create it is through the builder and its validation",
+        "To make it faster",
+        "Because it's a singleton",
+        "Because records require it"
+      ],
+      "answer": 0,
+      "explanation": "It guarantees that every Order passed through build(), so invalid objects can't be created."
+    },
+    {
+      "id": 6,
+      "question": "What does Lombok's @Builder do?",
+      "options": [
+        "Generates the builder class and its fluent methods at compile time",
+        "Creates Spring beans",
+        "Builds the project with Maven",
+        "Validates JSON"
+      ],
+      "answer": 0,
+      "explanation": "It removes the boilerplate. Add @Singular for collections and @Builder.Default for default values; validation still needs your own code."
+    },
+    {
+      "id": 7,
+      "question": "Which of these is a builder in the JDK or Spring?",
+      "options": [
+        "HttpRequest.newBuilder()",
+        "Math.random()",
+        "System.currentTimeMillis()",
+        "Thread.sleep()"
+      ],
+      "answer": 0,
+      "explanation": "Also StringBuilder, Stream.builder(), UriComponentsBuilder, ResponseEntity.ok().header(…) and WebClient.builder()."
+    },
+    {
+      "id": 8,
+      "question": "What is the role of the 'Director' in the original GoF Builder?",
+      "options": [
+        "It stores the database connection",
+        "It knows a construction recipe and calls the builder steps in order",
+        "It validates the JSON",
+        "It replaces the builder"
+      ],
+      "answer": 1,
+      "explanation": "It's optional. In modern Java code, the client often acts as the director with the fluent API."
+    },
+    {
+      "id": 9,
+      "question": "When is a builder probably over-engineering?",
+      "options": [
+        "A class with 2 or 3 required fields",
+        "A class with 10 optional fields",
+        "A test data factory",
+        "An HTTP request"
+      ],
+      "answer": 0,
+      "explanation": "For a few required values, a constructor or a record is clearer. Builders shine with many optional values."
+    },
+    {
+      "id": 10,
+      "question": "What is a common use of builders in tests?",
+      "options": [
+        "Test data builders with sensible defaults, so each test sets only what matters",
+        "Starting the server",
+        "Mocking static methods",
+        "Running tests in parallel"
+      ],
+      "answer": 0,
+      "explanation": "anOrder().withDiscount(\"X\").build() keeps tests short and focused on the relevant detail."
+    }
+  ]
+}

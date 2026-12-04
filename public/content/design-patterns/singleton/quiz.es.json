@@ -1,0 +1,126 @@
+{
+  "title": "Singleton",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la intención del patrón Singleton?",
+      "options": [
+        "Crear muchas copias de un objeto rápidamente",
+        "Garantizar que una clase tenga una sola instancia y ofrecer un punto de acceso global",
+        "Ocultar un subsistema complejo detrás de una clase",
+        "Convertir una interfaz en otra"
+      ],
+      "answer": 1,
+      "explanation": "Singleton controla la creación (solo una) y da una forma conocida de obtener esa instancia."
+    },
+    {
+      "id": 2,
+      "question": "¿Por qué el constructor de un singleton clásico es privado?",
+      "options": [
+        "Para que sea más rápido",
+        "Para que ningún código fuera de la clase pueda crear instancias nuevas",
+        "Porque Java lo exige para campos estáticos",
+        "Para permitir herencia"
+      ],
+      "answer": 1,
+      "explanation": "Sin un constructor público, 'new' solo funciona dentro de la clase, que crea ella misma la única instancia."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué está mal con este singleton perezoso en una aplicación web?",
+      "options": [
+        "Nada",
+        "Dos hilos pueden ver null al mismo tiempo y crear dos instancias",
+        "Usa demasiada memoria",
+        "Los métodos estáticos no pueden devolver objetos"
+      ],
+      "answer": 1,
+      "explanation": "La secuencia verificar-y-crear no es atómica. Con peticiones concurrentes puede ejecutarse dos veces (una condición de carrera).",
+      "code": "if (instance == null) {\n    instance = new Config();\n}\nreturn instance;"
+    },
+    {
+      "id": 4,
+      "question": "En el double-checked locking, ¿por qué el campo debe ser volatile?",
+      "options": [
+        "Para hacerlo estático",
+        "Para que otros hilos nunca vean un objeto a medio construir, gracias a la garantía happens-before",
+        "Para permitir la serialización",
+        "No necesita serlo"
+      ],
+      "answer": 1,
+      "explanation": "Sin volatile, el reordenamiento de instrucciones puede publicar la referencia antes de que el constructor termine."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué implementación recomienda Effective Java para un singleton simple?",
+      "options": [
+        "Un enum de un solo elemento",
+        "Un campo público estático sin constructor",
+        "Un getter perezoso synchronized",
+        "Una clase con solo métodos estáticos"
+      ],
+      "answer": 0,
+      "explanation": "El enum es thread-safe y además está protegido contra la reflexión y la serialización que crean instancias extra."
+    },
+    {
+      "id": 6,
+      "question": "¿Cómo garantiza el idiom 'holder' la seguridad entre hilos sin synchronized?",
+      "options": [
+        "Usa un lock internamente",
+        "La JVM carga e inicializa una clase una sola vez, de forma thread-safe, la primera vez que se usa",
+        "Crea una instancia por hilo",
+        "No lo hace; no es thread-safe"
+      ],
+      "answer": 1,
+      "explanation": "La clase anidada Holder se inicializa de forma perezosa en el primer acceso, y la inicialización de clases ocurre una sola vez garantizada."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué significa el scope singleton en un bean de Spring?",
+      "options": [
+        "La clase tiene un constructor privado",
+        "Spring crea una instancia por contexto de aplicación y la inyecta en todas partes",
+        "Una instancia por petición HTTP",
+        "Una instancia por JVM, garantizada"
+      ],
+      "answer": 1,
+      "explanation": "Es el scope por defecto. El contenedor administra la única instancia; la clase sigue siendo normal y fácil de probar."
+    },
+    {
+      "id": 8,
+      "question": "¿Cuál es la principal crítica al Singleton clásico?",
+      "options": [
+        "Es demasiado lento",
+        "Introduce estado global y dependencias ocultas que dificultan las pruebas",
+        "No puede tener métodos",
+        "Solo funciona en Kotlin"
+      ],
+      "answer": 1,
+      "explanation": "El código llama a Config.getInstance() desde cualquier lugar: no ves la dependencia en el constructor y no puedes reemplazarla por un fake."
+    },
+    {
+      "id": 9,
+      "question": "Como un bean singleton de Spring lo comparten todos los hilos, ¿qué deberías evitar?",
+      "options": [
+        "La inyección por constructor",
+        "Campos mutables que guarden datos de cada petición",
+        "Campos final",
+        "Métodos con parámetros"
+      ],
+      "answer": 1,
+      "explanation": "Mantén los singletons sin estado (o thread-safe). Un campo como 'currentUser' sería sobrescrito por peticiones concurrentes."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué método del JDK devuelve un singleton?",
+      "options": [
+        "Runtime.getRuntime()",
+        "new ArrayList<>()",
+        "List.copyOf(list)",
+        "String.valueOf(42)"
+      ],
+      "answer": 0,
+      "explanation": "Toda aplicación Java tiene exactamente un objeto Runtime, disponible mediante Runtime.getRuntime()."
+    }
+  ]
+}

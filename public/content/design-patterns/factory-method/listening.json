@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "fm-l1",
+      "textId": "factory-method-m1",
+      "questions": [
+        {
+          "q": "What does the notifier do itself?",
+          "options": [
+            "Creates the channel",
+            "Builds the message and sends it",
+            "Chooses the subclass",
+            "Calls the database"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Who decides the type of channel?",
+          "options": [
+            "The client",
+            "Each subclass",
+            "The database",
+            "Marketing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "fm-l2",
+      "textId": "factory-method-m2",
+      "questions": [
+        {
+          "q": "What is the problem with the switch?",
+          "options": [
+            "It is too fast",
+            "It grows with every new channel",
+            "It has no default",
+            "It is in a test"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What would adding WhatsApp require?",
+          "options": [
+            "Editing three methods",
+            "One new class",
+            "A new database",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "fm-l3",
+      "textId": "factory-method-h1",
+      "questions": [
+        {
+          "q": "What kind of class is Notifier?",
+          "options": [
+            "An interface",
+            "An abstract class",
+            "An enum",
+            "A record"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the factory method called?",
+          "options": [
+            "notify",
+            "create channel",
+            "send",
+            "build message"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When is a simple factory with a switch better?",
+          "options": [
+            "Always",
+            "With only two types that never change",
+            "With many types",
+            "Never"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

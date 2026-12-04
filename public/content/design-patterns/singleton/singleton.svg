@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="Inter, system-ui, sans-serif">
+  <title>Singleton: every client gets the same instance; a second instance is never created</title>
+  <style>
+    .client { opacity: 0; animation: pop 0.5s ease-out forwards; }
+    .core { animation: glow 2.6s ease-in-out infinite; transform-origin: 320px 180px; }
+    .wire { stroke: #3a4560; stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
+    .dot { fill: #7aa2ff; opacity: 0; }
+    .ghost { opacity: 0; animation: ghost 6s ease-in-out 2.5s infinite; }
+    .label { fill: #e4e7ee; font-size: 12.5px; font-weight: 700; text-anchor: middle; }
+    .small { fill: #98a1b3; font-size: 11px; text-anchor: middle; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+    @keyframes glow { 0%,100% { filter: drop-shadow(0 0 6px #4f7df3aa); } 50% { filter: drop-shadow(0 0 18px #7aa2ffdd); } }
+    @keyframes ghost { 0%,15% { opacity: 0; } 25%,55% { opacity: 1; } 70%,100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .client { animation: none; opacity: 1; } .core, .ghost { animation: none; } .dot { display: none; } }
+  </style>
+  <rect width="640" height="380" rx="16" fill="#151b27"/>
+  <path id="w0" class="wire" d="M80,70 L320,180"/>
+  <circle class="dot" r="5"><animateMotion dur="2.2s" begin="1.2s" repeatCount="indefinite" path="M80,70 L320,180"/><animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="1.2s" repeatCount="indefinite"/></circle>
+  <g class="client" style="animation-delay:0.2s; transform-origin:80px 70px">
+    <rect x="14" y="48" width="132" height="44" rx="10" fill="#1d2433" stroke="#f778ba" stroke-width="1.5"/>
+    <text x="80" y="68" class="label">👤 OrderService</text>
+    <text x="80" y="84" class="small mono">getInstance()</text>
+  </g>
+  <path id="w1" class="wire" d="M560,70 L320,180"/>
+  <circle class="dot" r="5"><animateMotion dur="2.2s" begin="1.75s" repeatCount="indefinite" path="M560,70 L320,180"/><animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="1.75s" repeatCount="indefinite"/></circle>
+  <g class="client" style="animation-delay:0.45s; transform-origin:560px 70px">
+    <rect x="494" y="48" width="132" height="44" rx="10" fill="#1d2433" stroke="#f778ba" stroke-width="1.5"/>
+    <text x="560" y="68" class="label">👤 InvoiceService</text>
+    <text x="560" y="84" class="small mono">getInstance()</text>
+  </g>
+  <path id="w2" class="wire" d="M80,290 L320,180"/>
+  <circle class="dot" r="5"><animateMotion dur="2.2s" begin="2.3s" repeatCount="indefinite" path="M80,290 L320,180"/><animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="2.3s" repeatCount="indefinite"/></circle>
+  <g class="client" style="animation-delay:0.7s; transform-origin:80px 290px">
+    <rect x="14" y="268" width="132" height="44" rx="10" fill="#1d2433" stroke="#f778ba" stroke-width="1.5"/>
+    <text x="80" y="288" class="label">👤 ReportService</text>
+    <text x="80" y="304" class="small mono">getInstance()</text>
+  </g>
+  <path id="w3" class="wire" d="M560,290 L320,180"/>
+  <circle class="dot" r="5"><animateMotion dur="2.2s" begin="2.85s" repeatCount="indefinite" path="M560,290 L320,180"/><animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="2.85s" repeatCount="indefinite"/></circle>
+  <g class="client" style="animation-delay:0.95s; transform-origin:560px 290px">
+    <rect x="494" y="268" width="132" height="44" rx="10" fill="#1d2433" stroke="#f778ba" stroke-width="1.5"/>
+    <text x="560" y="288" class="label">👤 Scheduler</text>
+    <text x="560" y="304" class="small mono">getInstance()</text>
+  </g>
+  <g class="core">
+    <circle cx="320" cy="180" r="62" fill="#4f7df3"/>
+    <circle cx="320" cy="180" r="62" fill="none" stroke="#9db8ff" stroke-width="2"/>
+    <text x="320" y="166" text-anchor="middle" font-size="26">🔑</text>
+    <text x="320" y="192" class="label" fill="#fff">SequenceGenerator</text>
+    <text x="320" y="209" class="small" fill="#dbe5ff">the ONLY instance</text>
+  </g>
+  <g class="ghost">
+    <rect x="404" y="164" width="150" height="40" rx="10" fill="none" stroke="#e5534b" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="479" y="181" class="small mono" fill="#ff8f88">new SequenceGenerator()</text>
+    <text x="479" y="197" class="small" fill="#ff8f88">✗ private constructor</text>
+    <line x1="410" y1="168" x2="548" y2="200" stroke="#e5534b" stroke-width="2"/>
+  </g>
+  <text x="320" y="360" class="small" font-size="13">Four clients, one shared object: the counter never repeats a number.</text>
+</svg>

@@ -1,0 +1,76 @@
+{
+  "title": "Building an order, one call at a time",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "CheckoutService",
+      "sub": "client"
+    },
+    {
+      "id": "builder",
+      "label": "Order.Builder",
+      "sub": "mutable, collects values"
+    },
+    {
+      "id": "validate",
+      "label": "build()",
+      "sub": "validates the rules"
+    },
+    {
+      "id": "order",
+      "label": "Order",
+      "sub": "immutable 🔒"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "builder",
+      "label": "Order.builder()",
+      "text": "The client asks Order for a new, empty builder."
+    },
+    {
+      "from": "client",
+      "to": "builder",
+      "label": ".customer(42)",
+      "text": "Each call stores one value and returns the same builder. Named methods: no guessing what '42' means."
+    },
+    {
+      "from": "client",
+      "to": "builder",
+      "label": ".item(\"SKU-COFFEE\", 2)",
+      "text": "Methods can do more than set a field: item() adds to a list, so it can be called many times."
+    },
+    {
+      "from": "client",
+      "to": "builder",
+      "label": ".discount(\"SUMMER10\")",
+      "text": "Optional values: skip the ones you don't need. No nulls in a long constructor."
+    },
+    {
+      "from": "builder",
+      "to": "validate",
+      "label": ".build()",
+      "text": "build() checks the rules that involve several fields at once (customer present, at least one item, valid code…)."
+    },
+    {
+      "from": "validate",
+      "to": "client",
+      "label": "IllegalStateException ✗",
+      "text": "If something is missing, it fails HERE, with a clear message, before an invalid object exists."
+    },
+    {
+      "from": "validate",
+      "to": "order",
+      "label": "new Order(this)",
+      "text": "If everything is valid, it calls the private constructor, which copies the values (and makes defensive copies of lists)."
+    },
+    {
+      "from": "order",
+      "to": "client",
+      "label": "immutable Order",
+      "text": "The client gets a complete, valid and immutable Order: safe to share between threads."
+    }
+  ]
+}

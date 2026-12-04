@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "builder-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "This constructor has eight parameters, and three of them are booleans, so it's really easy to pass them in the wrong order. Could we use a builder instead? Each value would have a name, and we could skip the optional ones.",
+      "es": "Este constructor tiene ocho parámetros, y tres de ellos son booleanos, así que es muy fácil pasarlos en el orden equivocado. ¿Podríamos usar un builder en su lugar? Cada valor tendría un nombre, y podríamos omitir los opcionales.",
+      "audio": "audio/this-constructor-has-eight-parameters-and-three-of-6e0f8f.mp3"
+    },
+    {
+      "id": "builder-m2",
+      "sub": [
+        0,
+        2
+      ],
+      "en": "The builder collects the values step by step, and the build method validates everything before it creates the order. If the customer or the items are missing, it throws an exception with a clear message.",
+      "es": "El builder junta los valores paso a paso, y el método build valida todo antes de crear el pedido. Si faltan el cliente o los ítems, lanza una excepción con un mensaje claro.",
+      "audio": "audio/the-builder-collects-the-values-step-by-step-and-t-e28153.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "builder-h1",
+      "title": "Builders in our codebase",
+      "titleEs": "Los builders en nuestro código",
+      "en": "We use the builder pattern in two places. The first one is our domain objects with many optional fields, like the order. Before, we had five constructors, and nobody remembered which one to call. Now the code reads like a sentence: order builder, customer, item, discount, build.\n\nThe important detail is that the build method validates the rules that involve several fields, and the constructor of the order is private. So an invalid order simply can't exist. We generate most builders with Lombok, but we still write the validation ourselves.\n\nThe second place is our tests. We have test data builders with sensible defaults, so each test only sets the value it really cares about. That made our tests much shorter and easier to read.",
+      "es": "Usamos el patrón builder en dos lugares. El primero son nuestros objetos de dominio con muchos campos opcionales, como el pedido. Antes teníamos cinco constructores, y nadie recordaba cuál llamar. Ahora el código se lee como una frase: order builder, customer, item, discount, build.\n\nEl detalle importante es que el método build valida las reglas que involucran varios campos, y el constructor del pedido es privado. Así, un pedido inválido simplemente no puede existir. Generamos la mayoría de los builders con Lombok, pero la validación todavía la escribimos nosotros.\n\nEl segundo lugar son nuestras pruebas. Tenemos builders de datos de prueba con valores por defecto sensatos, así cada prueba solo asigna el valor que realmente le importa. Eso hizo nuestras pruebas mucho más cortas y fáciles de leer.",
+      "audio": "audio/we-use-the-builder-pattern-in-two-places-the-first-19fc88.mp3"
+    }
+  ]
+}

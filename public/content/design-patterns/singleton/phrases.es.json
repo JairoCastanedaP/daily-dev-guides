@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de singletons",
+  "groups": [
+    {
+      "title": "Describirlo",
+      "phrases": [
+        {
+          "en": "There is only one instance of this class in the whole application.",
+          "es": "Solo hay una instancia de esta clase en toda la aplicación.",
+          "audio": "audio/there-is-only-one-instance-of-this-class-in-the-wh-efa905.mp3"
+        },
+        {
+          "en": "The constructor is private, so nobody can create a second one.",
+          "es": "El constructor es privado, así que nadie puede crear una segunda.",
+          "audio": "audio/the-constructor-is-private-so-nobody-can-create-a-3ecc8e.mp3"
+        },
+        {
+          "en": "Every service gets the same object through getInstance.",
+          "es": "Cada servicio obtiene el mismo objeto mediante getInstance.",
+          "audio": "audio/every-service-gets-the-same-object-through-getinst-f3aec1.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Expresar dudas",
+      "phrases": [
+        {
+          "en": "This lazy initialization isn't thread-safe.",
+          "es": "Esta inicialización perezosa no es thread-safe.",
+          "audio": "audio/this-lazy-initialization-isn-t-thread-safe-abbbe4.mp3"
+        },
+        {
+          "en": "Two threads could create two instances at the same time.",
+          "es": "Dos hilos podrían crear dos instancias al mismo tiempo.",
+          "audio": "audio/two-threads-could-create-two-instances-at-the-same-f4b323.mp3"
+        },
+        {
+          "en": "It's global state in disguise, and it makes our tests harder.",
+          "es": "Es estado global disfrazado, y complica nuestras pruebas.",
+          "audio": "audio/it-s-global-state-in-disguise-and-it-makes-our-tes-40e1f0.mp3"
+        },
+        {
+          "en": "This bean is shared, so it shouldn't keep data from the request.",
+          "es": "Este bean es compartido, así que no debería guardar datos de la petición.",
+          "audio": "audio/this-bean-is-shared-so-it-shouldn-t-keep-data-from-77f8b1.mp3"
+        }
+      ]
+    },
+    {
+      "title": "A la manera de Spring",
+      "phrases": [
+        {
+          "en": "Let Spring manage it as a bean instead of writing our own singleton.",
+          "es": "Dejemos que Spring lo administre como bean en lugar de escribir nuestro propio singleton.",
+          "audio": "audio/let-spring-manage-it-as-a-bean-instead-of-writing-aaddb4.mp3"
+        },
+        {
+          "en": "Beans are singletons by default, one per application context.",
+          "es": "Los beans son singleton por defecto, uno por contexto de aplicación.",
+          "audio": "audio/beans-are-singletons-by-default-one-per-applicatio-cd1bc0.mp3"
+        },
+        {
+          "en": "If we inject it through the constructor, we can replace it in the tests.",
+          "es": "Si lo inyectamos por el constructor, podemos reemplazarlo en las pruebas.",
+          "audio": "audio/if-we-inject-it-through-the-constructor-we-can-rep-5d2095.mp3"
+        }
+      ]
+    }
+  ]
+}

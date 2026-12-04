@@ -1,0 +1,65 @@
+{
+  "title": "Hablar de copias",
+  "groups": [
+    {
+      "title": "Explicar la idea",
+      "phrases": [
+        {
+          "en": "Creating this object is expensive, so we copy a configured one.",
+          "es": "Crear este objeto es costoso, así que copiamos uno ya configurado.",
+          "audio": "audio/creating-this-object-is-expensive-so-we-copy-a-con-054d1e.mp3"
+        },
+        {
+          "en": "The registry never returns the original, only a copy.",
+          "es": "El registro nunca devuelve el original, solo una copia.",
+          "audio": "audio/the-registry-never-returns-the-original-only-a-cop-ee0f02.mp3"
+        },
+        {
+          "en": "Each invoice starts as a copy of the template.",
+          "es": "Cada factura empieza como una copia de la plantilla.",
+          "audio": "audio/each-invoice-starts-as-a-copy-of-the-template-acafc5.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Superficial vs. profunda",
+      "phrases": [
+        {
+          "en": "This is a shallow copy: both objects share the same list.",
+          "es": "Esta es una copia superficial: ambos objetos comparten la misma lista.",
+          "audio": "audio/this-is-a-shallow-copy-both-objects-share-the-same-91482d.mp3"
+        },
+        {
+          "en": "When we added a line to the copy, the original changed too.",
+          "es": "Cuando agregamos una línea a la copia, el original también cambió.",
+          "audio": "audio/when-we-added-a-line-to-the-copy-the-original-chan-d6f3a2.mp3"
+        },
+        {
+          "en": "We need a deep copy of the mutable fields.",
+          "es": "Necesitamos una copia profunda de los campos mutables.",
+          "audio": "audio/we-need-a-deep-copy-of-the-mutable-fields-ef9be1.mp3"
+        },
+        {
+          "en": "Immutable fields can be shared safely.",
+          "es": "Los campos inmutables se pueden compartir con seguridad.",
+          "audio": "audio/immutable-fields-can-be-shared-safely-0f0c30.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Opciones en Java",
+      "phrases": [
+        {
+          "en": "I'd use a copy constructor instead of clone.",
+          "es": "Usaría un constructor de copia en lugar de clone.",
+          "audio": "audio/i-d-use-a-copy-constructor-instead-of-clone-0101f2.mp3"
+        },
+        {
+          "en": "Spring's prototype scope means a new instance, not a clone.",
+          "es": "El scope prototype de Spring significa una instancia nueva, no un clon.",
+          "audio": "audio/spring-s-prototype-scope-means-a-new-instance-not-cd5d49.mp3"
+        }
+      ]
+    }
+  ]
+}

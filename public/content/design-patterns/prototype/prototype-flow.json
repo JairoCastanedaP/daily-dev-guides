@@ -1,0 +1,58 @@
+{
+  "title": "Copy, customize, and the original never changes",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "BillingService",
+      "sub": "client"
+    },
+    {
+      "id": "registry",
+      "label": "TemplateRegistry",
+      "sub": "\"standard\", \"export\", \"b2b\""
+    },
+    {
+      "id": "original",
+      "label": "Original template",
+      "sub": "built once at startup"
+    },
+    {
+      "id": "copy",
+      "label": "New copy",
+      "sub": "one per invoice"
+    }
+  ],
+  "steps": [
+    {
+      "from": "client",
+      "to": "registry",
+      "label": "get(\"standard\")",
+      "text": "The client asks for a template by name. It doesn't need to know how it was configured."
+    },
+    {
+      "from": "registry",
+      "to": "original",
+      "label": "copy()",
+      "text": "The registry finds the original and asks it to copy itself. No database queries: the expensive work was done once."
+    },
+    {
+      "from": "original",
+      "to": "copy",
+      "label": "new InvoiceTemplate(this)",
+      "text": "The copy gets the same header and tax rules, and its OWN new list of lines (deep copy)."
+    },
+    {
+      "from": "copy",
+      "to": "client",
+      "label": "ready-made copy",
+      "text": "The client receives the copy…"
+    },
+    {
+      "from": "client",
+      "to": "copy",
+      "label": "addLine(\"Coffee\", 2)",
+      "text": "…and customizes it. Only the copy changes; the original template is still clean for the next invoice."
+    }
+  ]
+}

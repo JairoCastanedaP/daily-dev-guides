@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "bd-l1",
+      "textId": "builder-m1",
+      "questions": [
+        {
+          "q": "How many parameters does the constructor have?",
+          "options": [
+            "Three",
+            "Five",
+            "Eight",
+            "Ten"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What would the builder allow?",
+          "options": [
+            "Faster execution",
+            "Naming each value and skipping optional ones",
+            "Removing the class",
+            "Using more booleans"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "bd-l2",
+      "textId": "builder-m2",
+      "questions": [
+        {
+          "q": "What does the build method do before creating the order?",
+          "options": [
+            "Saves it",
+            "Validates everything",
+            "Sends an email",
+            "Logs it"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens if the items are missing?",
+          "options": [
+            "It uses default items",
+            "It throws an exception with a clear message",
+            "It returns null",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "bd-l3",
+      "textId": "builder-h1",
+      "questions": [
+        {
+          "q": "How many constructors did the order have before?",
+          "options": [
+            "Two",
+            "Three",
+            "Five",
+            "Eight"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What do they still write themselves?",
+          "options": [
+            "The builder class",
+            "The validation",
+            "The getters",
+            "The tests"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the second place where they use builders?",
+          "options": [
+            "In the controllers",
+            "In the tests",
+            "In the database",
+            "In the front end"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

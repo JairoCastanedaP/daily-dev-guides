@@ -1,0 +1,122 @@
+{
+  "title": "SRP: split the \"god service\" by reason to change",
+  "build": true,
+  "classes": [
+    {
+      "id": "service",
+      "name": "OrderService",
+      "x": 198,
+      "y": 20,
+      "methods": [
+        "+ placeOrder(request): Order"
+      ]
+    },
+    {
+      "id": "validator",
+      "name": "OrderValidator",
+      "x": 20,
+      "y": 140,
+      "methods": [
+        "+ validate(request)"
+      ]
+    },
+    {
+      "id": "repo",
+      "name": "OrderRepository",
+      "kind": "interface",
+      "x": 420,
+      "y": 130,
+      "methods": [
+        "+ save(order): Order"
+      ]
+    },
+    {
+      "id": "email",
+      "name": "EmailNotifier",
+      "x": 20,
+      "y": 250,
+      "methods": [
+        "+ orderPlaced(order)"
+      ]
+    },
+    {
+      "id": "invoice",
+      "name": "InvoiceGenerator",
+      "x": 417,
+      "y": 250,
+      "methods": [
+        "+ generate(order): Pdf"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "service",
+      "to": "validator",
+      "type": "association"
+    },
+    {
+      "from": "service",
+      "to": "repo",
+      "type": "association"
+    },
+    {
+      "from": "service",
+      "to": "email",
+      "type": "association"
+    },
+    {
+      "from": "service",
+      "to": "invoice",
+      "type": "association"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "service"
+      ],
+      "text": "OrderService used to do everything: validate, save, send the email and build the PDF. Now it only coordinates the use case."
+    },
+    {
+      "focus": [
+        "validator"
+      ],
+      "links": [
+        "service>validator"
+      ],
+      "text": "Validation rules change when the BUSINESS changes them (e.g. a new maximum amount). They get their own class."
+    },
+    {
+      "focus": [
+        "repo"
+      ],
+      "links": [
+        "service>repo"
+      ],
+      "text": "Persistence changes when the DATABASE changes (new table, new column). Spring Data gives us the repository."
+    },
+    {
+      "focus": [
+        "email"
+      ],
+      "links": [
+        "service>email"
+      ],
+      "text": "The email changes when MARKETING wants a new template. Now that change can't break the validation."
+    },
+    {
+      "focus": [
+        "invoice"
+      ],
+      "links": [
+        "service>invoice"
+      ],
+      "text": "The invoice format changes when FINANCE asks for it. One class, one reason to change."
+    },
+    {
+      "text": "Result: small classes that are easy to read, test and change. The service reads like a recipe.",
+      "code": "public Order placeOrder(OrderRequest request) {\n    validator.validate(request);\n    Order order = repository.save(Order.from(request));\n    notifier.orderPlaced(order);\n    invoices.generate(order);\n    return order;\n}"
+    }
+  ]
+}

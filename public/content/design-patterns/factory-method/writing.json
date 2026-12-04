@@ -1,0 +1,116 @@
+{
+  "fix": [
+    {
+      "id": "fm-f1",
+      "wrong": "The subclass decide which object to create.",
+      "correct": [
+        "The subclass decides which object to create."
+      ],
+      "explanation": "'The subclass' is third person singular: decides.",
+      "explanationEs": "'The subclass' es tercera persona del singular: decides.",
+      "sub": 0
+    },
+    {
+      "id": "fm-f2",
+      "wrong": "Each notifier override one method.",
+      "correct": [
+        "Each notifier overrides one method."
+      ],
+      "explanation": "'Each' takes a singular verb: overrides.",
+      "explanationEs": "'Each' lleva verbo en singular: overrides.",
+      "sub": 0
+    },
+    {
+      "id": "fm-f3",
+      "wrong": "This switch grows every time we add a channel new.",
+      "correct": [
+        "This switch grows every time we add a new channel."
+      ],
+      "explanation": "In English the adjective goes before the noun: a new channel.",
+      "explanationEs": "En inglés el adjetivo va antes del sustantivo: a new channel.",
+      "sub": 1
+    },
+    {
+      "id": "fm-f4",
+      "wrong": "What if we move the creation to inside a factory method?",
+      "correct": [
+        "What if we move the creation into a factory method?"
+      ],
+      "explanation": "Use 'into' for movement to the inside of something.",
+      "explanationEs": "Usa 'into' para el movimiento hacia el interior de algo.",
+      "sub": 1
+    },
+    {
+      "id": "fm-f5",
+      "wrong": "For two types, a simple factory is enough good.",
+      "correct": [
+        "For two types, a simple factory is good enough."
+      ],
+      "explanation": "'Enough' goes after an adjective: good enough.",
+      "explanationEs": "'Enough' va después del adjetivo: good enough.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "fm-g1",
+      "title": "Suggest a factory method in a review",
+      "titleEs": "Sugiere un método fábrica en un review",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "A teammate's ReportExporter has a method export(type) with a switch that creates PdfWriter, ExcelWriter or CsvWriter, and the switch is copied in three places. Write a review comment suggesting a better design, but be pragmatic.",
+      "situationEs": "El ReportExporter de un compañero tiene un método export(type) con un switch que crea PdfWriter, ExcelWriter o CsvWriter, y el switch está copiado en tres lugares. Escribe un comentario de review sugiriendo un mejor diseño, pero sé pragmático.",
+      "minWords": 45,
+      "checklist": [
+        {
+          "label": "Describe the problem",
+          "labelEs": "Describe el problema",
+          "keywords": [
+            "switch",
+            "duplicated",
+            "three places",
+            "copied"
+          ]
+        },
+        {
+          "label": "Suggest a factory",
+          "labelEs": "Sugiere una fábrica",
+          "keywords": [
+            "factory"
+          ]
+        },
+        {
+          "label": "Mention an interface",
+          "labelEs": "Menciona una interfaz",
+          "keywords": [
+            "interface",
+            "writer"
+          ]
+        },
+        {
+          "label": "Give a benefit",
+          "labelEs": "Da un beneficio",
+          "keywords": [
+            "new format",
+            "one place",
+            "without changing",
+            "easier"
+          ]
+        },
+        {
+          "label": "Be polite",
+          "labelEs": "Sé amable",
+          "keywords": [
+            "could we",
+            "what if",
+            "what do you think",
+            "suggest"
+          ]
+        }
+      ],
+      "model": "Nice work on the exporter! One suggestion: the switch that creates PdfWriter, ExcelWriter or CsvWriter is copied in three places, so a new format means three edits.\n\nWhat if we put the creation in one place? A ReportWriter interface plus a small factory method (or a map of suppliers) would be enough. Then the rest of the code only uses the interface, and adding a new format is one new class. What do you think?"
+    }
+  ]
+}

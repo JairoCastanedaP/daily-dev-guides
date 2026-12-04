@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="Inter, system-ui, sans-serif">
+  <title>The five SOLID principles, built one block at a time</title>
+  <style>
+    .blk { opacity: 0; animation: drop 0.6s cubic-bezier(.2,1.4,.4,1) forwards; }
+    .float { animation: float 4s ease-in-out infinite; }
+    .letter { fill: #fff; font-size: 54px; font-weight: 900; text-anchor: middle; }
+    .name { fill: #fff; font-size: 12.5px; font-weight: 700; text-anchor: middle; }
+    .idea { fill: rgba(255,255,255,0.82); font-size: 11.5px; text-anchor: middle; }
+    .icon { font-size: 22px; text-anchor: middle; }
+    .caption { fill: #c9d1e3; font-size: 14px; text-anchor: middle; opacity: 0; animation: fade 0.8s ease-out 3.2s forwards; }
+    .base { opacity: 0; animation: fade 0.6s ease-out 2.9s forwards; }
+    @keyframes drop { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: none; } }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .blk, .base, .caption { animation: none; opacity: 1; } .float { animation: none; } }
+  </style>
+  <rect width="640" height="380" rx="16" fill="#151b27"/>
+  <text x="320" y="44" fill="#e4e7ee" font-size="19" font-weight="800" text-anchor="middle">SOLID: five principles for code that is easy to change</text>
+  <g class="blk" style="animation-delay:0.3s"><g class="float" style="animation-delay:0.0s">
+    <rect x="26" y="78" width="108" height="208" rx="14" fill="#4f7df3"/>
+    <rect x="26" y="226" width="108" height="60" rx="0" fill="#3559b8"/>
+    <rect x="26" y="272" width="108" height="14" rx="0" fill="#3559b8"/>
+    <text x="80" y="108" class="icon">🎯</text>
+    <text x="80" y="170" class="letter">S</text>
+    <text x="80" y="194" class="name">Single</text>
+    <text x="80" y="210" class="name">Responsibility</text>
+    <text x="80" y="249" class="idea">One reason</text>
+    <text x="80" y="265" class="idea">to change</text>
+  </g></g>
+  <g class="blk" style="animation-delay:0.8s"><g class="float" style="animation-delay:0.4s">
+    <rect x="146" y="78" width="108" height="208" rx="14" fill="#18a37a"/>
+    <rect x="146" y="226" width="108" height="60" rx="0" fill="#0f7657"/>
+    <rect x="146" y="272" width="108" height="14" rx="0" fill="#0f7657"/>
+    <text x="200" y="108" class="icon">🧩</text>
+    <text x="200" y="170" class="letter">O</text>
+    <text x="200" y="194" class="name">Open /</text>
+    <text x="200" y="210" class="name">Closed</text>
+    <text x="200" y="249" class="idea">Extend, don't</text>
+    <text x="200" y="265" class="idea">modify</text>
+  </g></g>
+  <g class="blk" style="animation-delay:1.3s"><g class="float" style="animation-delay:0.8s">
+    <rect x="266" y="78" width="108" height="208" rx="14" fill="#d9902b"/>
+    <rect x="266" y="226" width="108" height="60" rx="0" fill="#a4681a"/>
+    <rect x="266" y="272" width="108" height="14" rx="0" fill="#a4681a"/>
+    <text x="320" y="108" class="icon">🔁</text>
+    <text x="320" y="170" class="letter">L</text>
+    <text x="320" y="194" class="name">Liskov</text>
+    <text x="320" y="210" class="name">Substitution</text>
+    <text x="320" y="249" class="idea">Subtypes keep</text>
+    <text x="320" y="265" class="idea">the promise</text>
+  </g></g>
+  <g class="blk" style="animation-delay:1.8s"><g class="float" style="animation-delay:1.2000000000000002s">
+    <rect x="386" y="78" width="108" height="208" rx="14" fill="#a371f7"/>
+    <rect x="386" y="226" width="108" height="60" rx="0" fill="#7448c4"/>
+    <rect x="386" y="272" width="108" height="14" rx="0" fill="#7448c4"/>
+    <text x="440" y="108" class="icon">✂️</text>
+    <text x="440" y="170" class="letter">I</text>
+    <text x="440" y="194" class="name">Interface</text>
+    <text x="440" y="210" class="name">Segregation</text>
+    <text x="440" y="249" class="idea">Small, focused</text>
+    <text x="440" y="265" class="idea">interfaces</text>
+  </g></g>
+  <g class="blk" style="animation-delay:2.3s"><g class="float" style="animation-delay:1.6s">
+    <rect x="506" y="78" width="108" height="208" rx="14" fill="#e5534b"/>
+    <rect x="506" y="226" width="108" height="60" rx="0" fill="#b03a33"/>
+    <rect x="506" y="272" width="108" height="14" rx="0" fill="#b03a33"/>
+    <text x="560" y="108" class="icon">🔌</text>
+    <text x="560" y="170" class="letter">D</text>
+    <text x="560" y="194" class="name">Dependency</text>
+    <text x="560" y="210" class="name">Inversion</text>
+    <text x="560" y="249" class="idea">Depend on</text>
+    <text x="560" y="265" class="idea">abstractions</text>
+  </g></g>
+  <rect class="base" x="22" y="300" width="596" height="10" rx="5" fill="#2a3346"/>
+  <text x="320" y="346" class="caption">Each block supports the others: together they keep the code flexible.</text>
+</svg>

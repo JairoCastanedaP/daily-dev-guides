@@ -1,0 +1,54 @@
+{
+  "title": "Inyección de dependencias: ¿quién crea qué?",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "spring",
+      "label": "Spring container",
+      "sub": "ApplicationContext"
+    },
+    {
+      "id": "gateway",
+      "label": "StripeGateway",
+      "sub": "@Component · implementa PaymentGateway"
+    },
+    {
+      "id": "service",
+      "label": "CheckoutService",
+      "sub": "necesita un PaymentGateway"
+    },
+    {
+      "id": "test",
+      "label": "CheckoutServiceTest",
+      "sub": "FakeGateway, sin Spring"
+    }
+  ],
+  "steps": [
+    {
+      "from": "spring",
+      "to": "gateway",
+      "label": "new StripeGateway()",
+      "text": "Al arrancar, Spring escanea las clases @Component y crea el detalle de bajo nivel: StripeGateway."
+    },
+    {
+      "from": "gateway",
+      "to": "service",
+      "label": "constructor(PaymentGateway)",
+      "text": "Spring lo pasa al constructor de CheckoutService. El servicio nunca escribe 'new StripeGateway()': el control se invierte.",
+      "code": "CheckoutService(PaymentGateway gateway) {\n    this.gateway = gateway;\n}"
+    },
+    {
+      "from": "service",
+      "to": "gateway",
+      "label": "gateway.charge(order)",
+      "text": "En ejecución, el servicio llama a la interfaz. No sabe (ni le importa) que detrás está Stripe."
+    },
+    {
+      "from": "test",
+      "to": "service",
+      "label": "new CheckoutService(fake)",
+      "text": "En una prueba unitaria creas el servicio tú mismo con un gateway falso: rápido, sin red, sin Spring.",
+      "code": "var service = new CheckoutService(new FakeGateway());\nassertThat(service.pay(order)).isEqualTo(PAID);"
+    }
+  ]
+}

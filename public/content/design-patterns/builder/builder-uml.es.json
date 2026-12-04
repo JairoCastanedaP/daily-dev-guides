@@ -1,0 +1,125 @@
+{
+  "title": "Builder: un ayudante mutable que crea un objeto inmutable",
+  "width": 640,
+  "build": true,
+  "classes": [
+    {
+      "id": "order",
+      "name": "Order",
+      "x": 455,
+      "y": 60,
+      "fields": [
+        "- customerId: long",
+        "- items: List<Item>",
+        "- discountCode: String",
+        "- giftWrap: boolean"
+      ],
+      "methods": [
+        "- Order(Builder)",
+        "+ builder(): Builder"
+      ]
+    },
+    {
+      "id": "builder",
+      "name": "Order.Builder",
+      "x": 232,
+      "y": 20,
+      "fields": [
+        "- customerId: long",
+        "- items: List<Item>",
+        "- discountCode: String",
+        "- giftWrap: boolean"
+      ],
+      "methods": [
+        "+ customer(id): Builder",
+        "+ item(sku, qty): Builder",
+        "+ discount(code): Builder",
+        "+ giftWrap(): Builder",
+        "+ build(): Order"
+      ]
+    },
+    {
+      "id": "client",
+      "name": "CheckoutService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ checkout(cart)"
+      ]
+    },
+    {
+      "id": "director",
+      "name": "SubscriptionOrders",
+      "x": 20,
+      "y": 170,
+      "methods": [
+        "+ monthly(customer): Order"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "builder",
+      "to": "order",
+      "type": "creates",
+      "label": "build()"
+    },
+    {
+      "from": "client",
+      "to": "builder",
+      "type": "uses"
+    },
+    {
+      "from": "director",
+      "to": "builder",
+      "type": "uses"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "order"
+      ],
+      "text": "El PRODUCTO: un Order con 2 campos obligatorios y muchos opcionales. Sus campos son final y su constructor es privado: una vez creado, no puede cambiar."
+    },
+    {
+      "focus": [
+        "builder"
+      ],
+      "text": "El BUILDER (una clase anidada estática) tiene los mismos campos, pero mutables. Cada método asigna un valor y devuelve 'this', así las llamadas se encadenan.",
+      "code": "public Builder discount(String code) {\n    this.discountCode = code;\n    return this;          // ← fluent API\n}"
+    },
+    {
+      "focus": [
+        "builder",
+        "order"
+      ],
+      "links": [
+        "builder>order"
+      ],
+      "text": "build() es la única forma de obtener un Order. Primero valida todo, así nunca puede existir un pedido inválido.",
+      "code": "public Order build() {\n    if (customerId <= 0) throw new IllegalStateException(\"customer is required\");\n    if (items.isEmpty()) throw new IllegalStateException(\"at least one item\");\n    return new Order(this);\n}"
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>builder"
+      ],
+      "text": "El cliente se lee como una frase: solo las partes opcionales que necesita, en cualquier orden, con nombre en cada valor.",
+      "code": "Order order = Order.builder()\n        .customer(42)\n        .item(\"SKU-COFFEE\", 2)\n        .discount(\"SUMMER10\")\n        .build();"
+    },
+    {
+      "focus": [
+        "director"
+      ],
+      "links": [
+        "director>builder"
+      ],
+      "text": "DIRECTOR opcional de GoF: una clase que conoce 'recetas' comunes y maneja el builder, para no repetirlas en todas partes.",
+      "code": "public Order monthly(long customerId) {\n    return Order.builder()\n            .customer(customerId)\n            .item(\"SKU-COFFEE\", 4)\n            .discount(\"SUBSCRIBER\")\n            .build();\n}"
+    }
+  ]
+}

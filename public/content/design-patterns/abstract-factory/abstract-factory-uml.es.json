@@ -1,0 +1,251 @@
+{
+  "title": "Abstract Factory: una fábrica por familia de servicios cloud",
+  "width": 780,
+  "build": true,
+  "classes": [
+    {
+      "id": "storage",
+      "name": "FileStorage",
+      "kind": "interface",
+      "x": 20,
+      "y": 150,
+      "methods": [
+        "+ upload(file)"
+      ]
+    },
+    {
+      "id": "queue",
+      "name": "MessageQueue",
+      "kind": "interface",
+      "x": 630,
+      "y": 150,
+      "methods": [
+        "+ publish(event)"
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "S3Storage",
+      "x": 20,
+      "y": 300,
+      "methods": [
+        "+ upload(file)"
+      ]
+    },
+    {
+      "id": "sqs",
+      "name": "SqsQueue",
+      "x": 480,
+      "y": 300,
+      "methods": [
+        "+ publish(event)"
+      ]
+    },
+    {
+      "id": "blob",
+      "name": "BlobStorage",
+      "x": 150,
+      "y": 300,
+      "methods": [
+        "+ upload(file)"
+      ]
+    },
+    {
+      "id": "bus",
+      "name": "ServiceBusQueue",
+      "x": 616,
+      "y": 300,
+      "methods": [
+        "+ publish(event)"
+      ]
+    },
+    {
+      "id": "factory",
+      "name": "CloudFactory",
+      "kind": "interface",
+      "x": 300,
+      "y": 20,
+      "methods": [
+        "+ createStorage(): FileStorage",
+        "+ createQueue(): MessageQueue"
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "AwsFactory",
+      "x": 250,
+      "y": 150,
+      "methods": [
+        "+ createStorage()",
+        "+ createQueue()"
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "AzureFactory",
+      "x": 420,
+      "y": 150,
+      "methods": [
+        "+ createStorage()",
+        "+ createQueue()"
+      ]
+    },
+    {
+      "id": "client",
+      "name": "DocumentService",
+      "kind": "client",
+      "x": 20,
+      "y": 20,
+      "methods": [
+        "+ store(invoice)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "s3",
+      "to": "storage",
+      "type": "implements"
+    },
+    {
+      "from": "blob",
+      "to": "storage",
+      "type": "implements"
+    },
+    {
+      "from": "sqs",
+      "to": "queue",
+      "type": "implements"
+    },
+    {
+      "from": "bus",
+      "to": "queue",
+      "type": "implements"
+    },
+    {
+      "from": "aws",
+      "to": "factory",
+      "type": "implements"
+    },
+    {
+      "from": "azure",
+      "to": "factory",
+      "type": "implements"
+    },
+    {
+      "from": "aws",
+      "to": "s3",
+      "type": "creates"
+    },
+    {
+      "from": "aws",
+      "to": "sqs",
+      "type": "creates"
+    },
+    {
+      "from": "azure",
+      "to": "blob",
+      "type": "creates"
+    },
+    {
+      "from": "azure",
+      "to": "bus",
+      "type": "creates"
+    },
+    {
+      "from": "client",
+      "to": "factory",
+      "type": "association"
+    },
+    {
+      "from": "client",
+      "to": "storage",
+      "type": "uses"
+    }
+  ],
+  "steps": [
+    {
+      "focus": [
+        "storage",
+        "queue"
+      ],
+      "text": "PRODUCTOS ABSTRACTOS: los tipos de objetos que necesita la aplicación. Juntos forman una familia: almacenamiento + cola."
+    },
+    {
+      "focus": [
+        "s3",
+        "sqs"
+      ],
+      "links": [
+        "s3>storage",
+        "sqs>queue"
+      ],
+      "text": "La familia AWS: S3 para archivos y SQS para mensajes. Están pensados para trabajar juntos (mismas credenciales, misma región)."
+    },
+    {
+      "focus": [
+        "blob",
+        "bus"
+      ],
+      "links": [
+        "blob>storage",
+        "bus>queue"
+      ],
+      "text": "La familia Azure: Blob Storage y Service Bus. Mismas interfaces, distinto proveedor."
+    },
+    {
+      "focus": [
+        "factory"
+      ],
+      "text": "La FÁBRICA ABSTRACTA: una interfaz con un método de creación por cada producto de la familia.",
+      "code": "public interface CloudFactory {\n    FileStorage createStorage();\n    MessageQueue createQueue();\n}"
+    },
+    {
+      "focus": [
+        "aws",
+        "azure"
+      ],
+      "links": [
+        "aws>factory",
+        "azure>factory"
+      ],
+      "text": "FÁBRICAS CONCRETAS: una por familia. Cada método es un método fábrica."
+    },
+    {
+      "focus": [
+        "aws",
+        "s3",
+        "sqs"
+      ],
+      "links": [
+        "aws>s3",
+        "aws>sqs"
+      ],
+      "text": "AwsFactory solo crea productos de AWS. Es imposible terminar con S3 + Service Bus por error.",
+      "code": "public class AwsFactory implements CloudFactory {\n    public FileStorage createStorage() { return new S3Storage(s3Client); }\n    public MessageQueue createQueue()  { return new SqsQueue(sqsClient); }\n}"
+    },
+    {
+      "focus": [
+        "azure",
+        "blob",
+        "bus"
+      ],
+      "links": [
+        "azure>blob",
+        "azure>bus"
+      ],
+      "text": "AzureFactory hace lo mismo con la familia Azure. Cambiar de nube = cambiar UN objeto."
+    },
+    {
+      "focus": [
+        "client"
+      ],
+      "links": [
+        "client>factory",
+        "client>storage"
+      ],
+      "text": "El CLIENTE solo conoce las interfaces. Recibe una fábrica y nunca menciona AWS ni Azure.",
+      "code": "public class DocumentService {\n    private final FileStorage storage;\n    private final MessageQueue queue;\n\n    public DocumentService(CloudFactory cloud) {\n        this.storage = cloud.createStorage();\n        this.queue = cloud.createQueue();\n    }\n}"
+    }
+  ]
+}

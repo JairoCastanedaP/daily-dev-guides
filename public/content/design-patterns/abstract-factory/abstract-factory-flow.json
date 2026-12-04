@@ -1,0 +1,76 @@
+{
+  "title": "Configuration picks the family, the client never knows",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "config",
+      "label": "application.yml",
+      "sub": "cloud.provider: aws"
+    },
+    {
+      "id": "factory",
+      "label": "AwsFactory",
+      "sub": "implements CloudFactory"
+    },
+    {
+      "id": "service",
+      "label": "DocumentService",
+      "sub": "client"
+    },
+    {
+      "id": "s3",
+      "label": "S3Storage",
+      "sub": "AWS family"
+    },
+    {
+      "id": "sqs",
+      "label": "SqsQueue",
+      "sub": "AWS family"
+    }
+  ],
+  "steps": [
+    {
+      "from": "config",
+      "to": "factory",
+      "label": "@ConditionalOnProperty",
+      "text": "At startup, the configuration decides the family. Spring creates AwsFactory because cloud.provider = aws.",
+      "code": "@Bean\n@ConditionalOnProperty(name = \"cloud.provider\", havingValue = \"aws\")\nCloudFactory awsFactory() {\n    return new AwsFactory();\n}"
+    },
+    {
+      "from": "factory",
+      "to": "service",
+      "label": "inject CloudFactory",
+      "text": "The factory is injected into the service as a CloudFactory: the service doesn't know which one it got."
+    },
+    {
+      "from": "service",
+      "to": "factory",
+      "label": "createStorage()",
+      "text": "The service asks for a storage…"
+    },
+    {
+      "from": "factory",
+      "to": "s3",
+      "label": "new S3Storage()",
+      "text": "…and gets the AWS one."
+    },
+    {
+      "from": "factory",
+      "to": "sqs",
+      "label": "new SqsQueue()",
+      "text": "Same for the queue: createQueue() returns the AWS queue. Both products belong to the same family."
+    },
+    {
+      "from": "service",
+      "to": "s3",
+      "label": "upload(invoice.pdf)",
+      "text": "The service uploads the invoice through the FileStorage interface…"
+    },
+    {
+      "from": "service",
+      "to": "sqs",
+      "label": "publish(InvoiceStored)",
+      "text": "…and publishes an event through MessageQueue. Change the YAML to 'azure' and the same code uses Azure."
+    }
+  ]
+}
