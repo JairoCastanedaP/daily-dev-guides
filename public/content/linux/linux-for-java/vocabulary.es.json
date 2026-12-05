@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "heap",
+      "back": "La memoria de la JVM donde viven tus objetos",
+      "example": "The heap is limited by -Xmx."
+    },
+    {
+      "front": "memory leak",
+      "back": "Memoria que no deja de crecer porque los objetos nunca se liberan",
+      "example": "A cache without limits caused a memory leak."
+    },
+    {
+      "front": "heap dump",
+      "back": "Un archivo con todos los objetos del heap en un momento",
+      "example": "Take a heap dump before you restart it."
+    },
+    {
+      "front": "thread dump",
+      "back": "Una instantánea de lo que hace cada hilo",
+      "example": "Two thread dumps showed a deadlock."
+    },
+    {
+      "front": "OOM killer",
+      "back": "El mecanismo de Linux que mata un proceso cuando se acaba la memoria",
+      "example": "The OOM killer stopped our app at 3 a.m."
+    },
+    {
+      "front": "to tune",
+      "back": "Ajustar la configuración para un mejor comportamiento",
+      "example": "We tuned the heap size for the container."
+    },
+    {
+      "front": "garbage collection (GC)",
+      "back": "El proceso de la JVM que libera objetos sin uso",
+      "example": "Long GC pauses made the API slow."
+    },
+    {
+      "front": "root cause",
+      "back": "La razón real y original de un problema",
+      "example": "Restarting fixed it, but we still need the root cause."
+    }
+  ]
+}

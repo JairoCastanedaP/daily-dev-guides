@@ -1,0 +1,125 @@
+{
+  "title": "Linux para desarrolladores Java",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Una JVM corre con -Xmx1g. ¿Cuánta memoria puede usar todo el proceso?",
+      "options": [
+        "Más de 1 GB: metaspace, hilos, code cache y buffers están fuera del heap",
+        "Exactamente 1 GB",
+        "Menos de 1 GB",
+        "Ilimitada"
+      ],
+      "answer": 0,
+      "explanation": "Calcula aproximadamente heap + 25-50 %, según hilos y librerías."
+    },
+    {
+      "id": 2,
+      "question": "El proceso desaparece con código 137 y sin stack trace de Java. ¿Lo más probable?",
+      "options": [
+        "El OOM killer de Linux (o un límite del contenedor) lo mató",
+        "Una NullPointerException",
+        "Una base de datos lenta",
+        "Un error de compilación"
+      ],
+      "answer": 0,
+      "explanation": "Confírmalo con dmesg -T | grep -i oom o con el estado del contenedor."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué diferencia hay entre OutOfMemoryError y ser OOM-killed?",
+      "options": [
+        "OutOfMemoryError: el heap está lleno (Java); OOM-killed: todo el proceso superó el límite del SO/contenedor",
+        "Son lo mismo",
+        "OOM-killed solo pasa en Windows",
+        "OutOfMemoryError es un error de Linux"
+      ],
+      "answer": 0,
+      "explanation": "Causas distintas, arreglos distintos: una fuga o el tamaño del heap vs. el tamaño total de memoria."
+    },
+    {
+      "id": 4,
+      "question": "En un contenedor, ¿qué opción dimensiona el heap según la memoria del contenedor?",
+      "options": [
+        "-XX:MaxRAMPercentage=75",
+        "-Xss1m",
+        "-XX:+UseG1GC",
+        "-server"
+      ],
+      "answer": 0,
+      "explanation": "Las JVM modernas leen el límite del cgroup; el porcentaje deja espacio para la memoria fuera del heap."
+    },
+    {
+      "id": 5,
+      "question": "La app usa el 100 % de CPU. ¿Cómo encuentras qué hilo es el responsable?",
+      "options": [
+        "top -H -p PID, convertir el id del hilo a hex, buscar nid=0x… en jstack",
+        "Reiniciar el servidor",
+        "Leer el código fuente línea a línea",
+        "df -h"
+      ],
+      "answer": 0,
+      "explanation": "jstack imprime cada hilo con su pila; nid es el id nativo (de Linux) del hilo en hex."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué hace jcmd PID GC.heap_dump /tmp/heap.hprof?",
+      "options": [
+        "Escribe una instantánea de todos los objetos del heap en un archivo",
+        "Vacía el heap",
+        "Reinicia la JVM",
+        "Imprime los logs de GC"
+      ],
+      "answer": 0,
+      "explanation": "Ábrelo con Eclipse MAT o VisualVM. ⚠ Puede ser tan grande como el heap y pausa la app."
+    },
+    {
+      "id": 7,
+      "question": "La app va lenta y sospechas un deadlock. ¿Qué capturas?",
+      "options": [
+        "Varios thread dumps (jstack) con unos segundos de diferencia",
+        "Solo un heap dump",
+        "El uso de disco",
+        "Los registros DNS"
+      ],
+      "answer": 0,
+      "explanation": "jstack incluso imprime 'Found one Java-level deadlock' cuando lo hay."
+    },
+    {
+      "id": 8,
+      "question": "'java.io.IOException: Too many open files'. ¿Qué revisas?",
+      "options": [
+        "El límite de descriptores (ulimit -n / LimitNOFILE) y cuántos tiene abiertos el proceso",
+        "El tamaño del heap",
+        "La CPU",
+        "La versión de Java"
+      ],
+      "answer": 0,
+      "explanation": "Los sockets cuentan como archivos. Una fuga de conexiones (no cerrar streams) es una causa común."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué opción hace que la JVM escriba un heap dump automáticamente cuando el heap se llena?",
+      "options": [
+        "-XX:+HeapDumpOnOutOfMemoryError",
+        "-Xlog:gc",
+        "-XX:+PrintFlagsFinal",
+        "-Xms"
+      ],
+      "answer": 0,
+      "explanation": "Combínalo con -XX:HeapDumpPath=/var/tmp en un disco con espacio suficiente."
+    },
+    {
+      "id": 10,
+      "question": "¿Por qué ejecutar jcmd / jstack con el mismo usuario que la app (sudo -u shop)?",
+      "options": [
+        "La JVM solo acepta conexiones de attach del mismo usuario",
+        "Es más rápido",
+        "root no puede ejecutar Java",
+        "Sin razón"
+      ],
+      "answer": 0,
+      "explanation": "Si no, obtienes 'Unable to open socket file' / 'AttachNotSupportedException'."
+    }
+  ]
+}

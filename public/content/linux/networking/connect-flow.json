@@ -1,0 +1,57 @@
+{
+  "title": "\"The frontend can't reach the API on the new server\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "dns",
+      "label": "Does the name resolve?",
+      "sub": "dig +short api.shop.com"
+    },
+    {
+      "id": "port",
+      "label": "Is the port reachable?",
+      "sub": "nc -zv host 443"
+    },
+    {
+      "id": "listen",
+      "label": "Is the app listening?",
+      "sub": "ss -tlnp (on the server)"
+    },
+    {
+      "id": "local",
+      "label": "Does it answer locally?",
+      "sub": "curl -v localhost:8080"
+    },
+    {
+      "id": "fw",
+      "label": "Open the right door",
+      "sub": "firewall / security group"
+    }
+  ],
+  "steps": [
+    {
+      "from": "dns",
+      "to": "port",
+      "label": "52.4.18.9 ✔",
+      "text": "dig +short api.shop.com returns the IP. Empty answer or the old IP? Then it's a DNS problem (record missing, or TTL not expired yet)."
+    },
+    {
+      "from": "port",
+      "to": "listen",
+      "label": "timed out ✖",
+      "text": "nc -zv 52.4.18.9 443 hangs and times out: something drops the packets. 'Connection refused' would mean the machine answered, but nothing listens on that port."
+    },
+    {
+      "from": "listen",
+      "to": "local",
+      "label": "nginx on 0.0.0.0:443 ✔",
+      "text": "On the server, sudo ss -tlnp shows nginx listening on 0.0.0.0:443 and java on 127.0.0.1:8080. If the app listened only on 127.0.0.1 and you called it directly from outside, that would be the problem."
+    },
+    {
+      "from": "local",
+      "to": "fw",
+      "label": "200 OK locally",
+      "text": "curl -v http://localhost:8080/actuator/health works on the server. So the app is fine: the firewall (ufw, iptables) or the cloud security group blocks 443. Open only that port, only for who needs it."
+    }
+  ]
+}

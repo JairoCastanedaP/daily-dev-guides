@@ -1,0 +1,65 @@
+{
+  "title": "Talking about processes and services",
+  "groups": [
+    {
+      "title": "Checking processes",
+      "phrases": [
+        {
+          "en": "The Java process is using almost all the CPU.",
+          "es": "El proceso Java está usando casi toda la CPU.",
+          "audio": "audio/the-java-process-is-using-almost-all-the-cpu-d2368b.mp3"
+        },
+        {
+          "en": "Can you check if the service is running?",
+          "es": "¿Puedes comprobar si el servicio está corriendo?",
+          "audio": "audio/can-you-check-if-the-service-is-running-10a36b.mp3"
+        },
+        {
+          "en": "The load average has been high since this morning.",
+          "es": "El load average está alto desde esta mañana.",
+          "audio": "audio/the-load-average-has-been-high-since-this-morning-1fd84d.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Stopping and restarting",
+      "phrases": [
+        {
+          "en": "I'll restart the service after the deploy.",
+          "es": "Reiniciaré el servicio después del despliegue.",
+          "audio": "audio/i-ll-restart-the-service-after-the-deploy-f1f3b0.mp3"
+        },
+        {
+          "en": "Send it a TERM signal first, not a kill nine.",
+          "es": "Envíale primero una señal TERM, no un kill nueve.",
+          "audio": "audio/send-it-a-term-signal-first-not-a-kill-nine-f91903.mp3"
+        },
+        {
+          "en": "It didn't stop after thirty seconds, so I killed it.",
+          "es": "No se detuvo tras treinta segundos, así que lo maté.",
+          "audio": "audio/it-didn-t-stop-after-thirty-seconds-so-i-killed-it-4fd067.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Reading service logs",
+      "phrases": [
+        {
+          "en": "The service failed to start; let's check the journal.",
+          "es": "El servicio no arrancó; revisemos el journal.",
+          "audio": "audio/the-service-failed-to-start-let-s-check-the-journa-df7a3d.mp3"
+        },
+        {
+          "en": "The logs say the port is already in use.",
+          "es": "Los logs dicen que el puerto ya está en uso.",
+          "audio": "audio/the-logs-say-the-port-is-already-in-use-525c53.mp3"
+        },
+        {
+          "en": "Make sure it's enabled, so it starts after a reboot.",
+          "es": "Asegúrate de que esté habilitado, para que arranque tras un reinicio.",
+          "audio": "audio/make-sure-it-s-enabled-so-it-starts-after-a-reboot-cc7f6b.mp3"
+        }
+      ]
+    }
+  ]
+}

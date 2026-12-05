@@ -1484,45 +1484,73 @@
           "id": "processes",
           "title": "Processes & Services",
           "summary": "ps, top, signals, systemd and journalctl.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Procesos y servicios",
             "summary": "ps, top, señales, systemd y journalctl."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "networking",
           "title": "Networking Tools",
           "summary": "ssh, curl, ports, DNS and firewalls.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Herramientas de red",
             "summary": "ssh, curl, puertos, DNS y firewalls."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "bash-scripting",
           "title": "Bash Scripting",
           "summary": "Variables, conditions, loops and safe scripts.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Scripts en Bash",
             "summary": "Variables, condiciones, ciclos y scripts seguros."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "linux-for-java",
           "title": "Linux for Java Developers",
           "summary": "Running and troubleshooting a JVM on a server.",
-          "status": "soon",
+          "status": "ready",
           "level": "advanced",
           "es": {
             "title": "Linux para desarrolladores Java",
             "summary": "Ejecutar y diagnosticar una JVM en un servidor."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         }
       ]
     },

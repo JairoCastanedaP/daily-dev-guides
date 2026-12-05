@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "remote server",
+      "back": "Un ordenador que usas a través de la red",
+      "example": "I connected to the remote server with SSH."
+    },
+    {
+      "front": "key pair",
+      "back": "Una clave privada y su clave pública correspondiente",
+      "example": "Generate a new key pair for the CI."
+    },
+    {
+      "front": "port",
+      "back": "Un número que identifica un servicio en una máquina",
+      "example": "The app listens on port 8080."
+    },
+    {
+      "front": "to listen (on a port)",
+      "back": "Esperar conexiones entrantes",
+      "example": "nginx listens on port 443."
+    },
+    {
+      "front": "to resolve (a name)",
+      "back": "Encontrar la IP de un nombre de dominio",
+      "example": "The hostname doesn't resolve."
+    },
+    {
+      "front": "firewall",
+      "back": "Un filtro que permite o bloquea el tráfico de red",
+      "example": "The firewall blocks port 8080."
+    },
+    {
+      "front": "timeout",
+      "back": "Cuando una conexión tarda demasiado y se rinde",
+      "example": "The request failed with a timeout."
+    },
+    {
+      "front": "tunnel",
+      "back": "Una conexión que lleva otro tráfico seguro por dentro",
+      "example": "Use an SSH tunnel to reach the database."
+    }
+  ]
+}

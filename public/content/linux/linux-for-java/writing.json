@@ -1,0 +1,125 @@
+{
+  "fix": [
+    {
+      "id": "lnx8-f1",
+      "wrong": "The process was killed from the OOM killer.",
+      "correct": [
+        "The process was killed by the OOM killer."
+      ],
+      "explanation": "Passive voice uses 'by' for the agent.",
+      "explanationEs": "La voz pasiva usa 'by' para el agente.",
+      "sub": 0
+    },
+    {
+      "id": "lnx8-f2",
+      "wrong": "The heap after each GC keep growing.",
+      "correct": [
+        "The heap after each GC keeps growing."
+      ],
+      "explanation": "'The heap' is singular: keeps.",
+      "explanationEs": "'The heap' es singular: keeps.",
+      "sub": 0
+    },
+    {
+      "id": "lnx8-f3",
+      "wrong": "Let me take a thread dump before we will restart it.",
+      "correct": [
+        "Let me take a thread dump before we restart it."
+      ],
+      "explanation": "After 'before', use the present.",
+      "explanationEs": "Después de 'before' se usa el presente.",
+      "sub": 1
+    },
+    {
+      "id": "lnx8-f4",
+      "wrong": "One thread is using almost all the CPU since noon.",
+      "correct": [
+        "One thread has been using almost all the CPU since noon."
+      ],
+      "explanation": "With 'since', use the present perfect continuous.",
+      "explanationEs": "Con 'since' se usa el present perfect continuo.",
+      "sub": 1
+    },
+    {
+      "id": "lnx8-f5",
+      "wrong": "We still need to find the root causes of this problem.",
+      "correct": [
+        "We still need to find the root cause of this problem."
+      ],
+      "explanation": "One problem → usually one root cause (singular).",
+      "explanationEs": "Un problema → normalmente una causa raíz (singular).",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "lnx8-g1",
+      "title": "Write a post-mortem summary",
+      "titleEs": "Escribe un resumen post-mortem",
+      "sub": [
+        0,
+        2
+      ],
+      "situation": "The orders service was OOM-killed three times last night. Write a short post-mortem: what happened, how you confirmed the cause, the root cause and the actions.",
+      "situationEs": "El servicio de pedidos fue OOM-killed tres veces anoche. Escribe un post-mortem corto: qué pasó, cómo confirmaste la causa, la causa raíz y las acciones.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Say what happened",
+          "labelEs": "Di qué pasó",
+          "keywords": [
+            "killed",
+            "restarted",
+            "down",
+            "crashed"
+          ]
+        },
+        {
+          "label": "Explain how you confirmed it",
+          "labelEs": "Explica cómo lo confirmaste",
+          "keywords": [
+            "dmesg",
+            "journal",
+            "137",
+            "oom"
+          ]
+        },
+        {
+          "label": "Name the root cause",
+          "labelEs": "Nombra la causa raíz",
+          "keywords": [
+            "root cause",
+            "because",
+            "heap",
+            "xmx",
+            "leak"
+          ]
+        },
+        {
+          "label": "List actions",
+          "labelEs": "Lista acciones",
+          "keywords": [
+            "action",
+            "we will",
+            "we'll",
+            "next",
+            "lowered",
+            "added"
+          ]
+        },
+        {
+          "label": "Mention prevention / monitoring",
+          "labelEs": "Menciona prevención / monitoreo",
+          "keywords": [
+            "alert",
+            "monitor",
+            "dashboard",
+            "heap dump",
+            "prevent"
+          ]
+        }
+      ],
+      "model": "Summary: last night the orders service was killed three times (00:40, 02:15, 03:05) and restarted automatically. About 300 requests failed.\n\nHow we confirmed it: systemd reported status=9/KILL with no Java error, and dmesg showed 'Out of memory: Killed process (java)'.\n\nRoot cause: the JVM had -Xmx3g on a 4 GB VM. With metaspace, threads and buffers, the whole process needed more than the machine had. GC logs show the heap is stable, so it is not a leak.\n\nActions: we lowered -Xmx to 2.5g, enabled heap dumps on OutOfMemoryError, and added an alert when the process uses more than 85% of the RAM."
+    }
+  ]
+}

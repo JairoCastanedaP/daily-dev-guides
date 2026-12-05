@@ -1,0 +1,125 @@
+{
+  "title": "Linux for Java Developers",
+  "questions": [
+    {
+      "id": 1,
+      "question": "A JVM runs with -Xmx1g. How much memory can the whole process use?",
+      "options": [
+        "More than 1 GB: metaspace, threads, code cache and buffers are outside the heap",
+        "Exactly 1 GB",
+        "Less than 1 GB",
+        "Unlimited"
+      ],
+      "answer": 0,
+      "explanation": "Plan for roughly heap + 25-50%, depending on threads and libraries."
+    },
+    {
+      "id": 2,
+      "question": "The process disappears with exit code 137 and no Java stack trace. Most likely?",
+      "options": [
+        "The Linux OOM killer (or a container limit) killed it",
+        "A NullPointerException",
+        "A slow database",
+        "A compile error"
+      ],
+      "answer": 0,
+      "explanation": "Confirm with dmesg -T | grep -i oom or the container status."
+    },
+    {
+      "id": 3,
+      "question": "What is the difference between OutOfMemoryError and being OOM-killed?",
+      "options": [
+        "OutOfMemoryError: the heap is full (Java); OOM-killed: the whole process exceeded the OS/container limit",
+        "They're the same",
+        "OOM-killed only happens on Windows",
+        "OutOfMemoryError is a Linux error"
+      ],
+      "answer": 0,
+      "explanation": "Different causes, different fixes: a leak or heap size vs. total memory sizing."
+    },
+    {
+      "id": 4,
+      "question": "In a container, which option sizes the heap relative to the container's memory?",
+      "options": [
+        "-XX:MaxRAMPercentage=75",
+        "-Xss1m",
+        "-XX:+UseG1GC",
+        "-server"
+      ],
+      "answer": 0,
+      "explanation": "Modern JVMs read the cgroup limit; the percentage leaves room for non-heap memory."
+    },
+    {
+      "id": 5,
+      "question": "The app uses 100% CPU. How do you find which thread is responsible?",
+      "options": [
+        "top -H -p PID, convert the thread id to hex, find nid=0x… in jstack",
+        "Restart the server",
+        "Read the source code line by line",
+        "df -h"
+      ],
+      "answer": 0,
+      "explanation": "jstack prints every thread with its stack; nid is the native (Linux) thread id in hex."
+    },
+    {
+      "id": 6,
+      "question": "What does jcmd PID GC.heap_dump /tmp/heap.hprof do?",
+      "options": [
+        "Writes a snapshot of all objects in the heap to a file",
+        "Clears the heap",
+        "Restarts the JVM",
+        "Prints GC logs"
+      ],
+      "answer": 0,
+      "explanation": "Open it with Eclipse MAT or VisualVM. ⚠ It can be as big as the heap and pauses the app."
+    },
+    {
+      "id": 7,
+      "question": "The app is slow and you suspect a deadlock. What do you capture?",
+      "options": [
+        "Several thread dumps (jstack) a few seconds apart",
+        "A heap dump only",
+        "The disk usage",
+        "The DNS records"
+      ],
+      "answer": 0,
+      "explanation": "jstack even prints 'Found one Java-level deadlock' when there is one."
+    },
+    {
+      "id": 8,
+      "question": "'java.io.IOException: Too many open files'. What do you check?",
+      "options": [
+        "The file descriptor limit (ulimit -n / LimitNOFILE) and how many the process has open",
+        "The heap size",
+        "The CPU",
+        "The Java version"
+      ],
+      "answer": 0,
+      "explanation": "Sockets count as files. A connection leak (not closing streams) is a common cause."
+    },
+    {
+      "id": 9,
+      "question": "Which option makes the JVM write a heap dump automatically when the heap is full?",
+      "options": [
+        "-XX:+HeapDumpOnOutOfMemoryError",
+        "-Xlog:gc",
+        "-XX:+PrintFlagsFinal",
+        "-Xms"
+      ],
+      "answer": 0,
+      "explanation": "Combine with -XX:HeapDumpPath=/var/tmp on a disk with enough space."
+    },
+    {
+      "id": 10,
+      "question": "Why run jcmd / jstack as the same user as the app (sudo -u shop)?",
+      "options": [
+        "The JVM only accepts attach requests from the same user",
+        "It's faster",
+        "root can't run Java",
+        "No reason"
+      ],
+      "answer": 0,
+      "explanation": "Otherwise you get 'Unable to open socket file' / 'AttachNotSupportedException'."
+    }
+  ]
+}

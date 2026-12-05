@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "script",
+      "back": "A file with commands that run in order",
+      "example": "I wrote a script to automate the deploy."
+    },
+    {
+      "front": "to automate",
+      "back": "To make a task run without manual work",
+      "example": "Let's automate the backups."
+    },
+    {
+      "front": "argument",
+      "back": "A value you pass to a script or command",
+      "example": "The script takes the version as an argument."
+    },
+    {
+      "front": "variable",
+      "back": "A name that stores a value",
+      "example": "Store the path in a variable."
+    },
+    {
+      "front": "loop",
+      "back": "Code that repeats for each item",
+      "example": "The loop deploys to every server."
+    },
+    {
+      "front": "to quote",
+      "back": "To put text inside quotation marks",
+      "example": "Always quote your variables."
+    },
+    {
+      "front": "cron job",
+      "back": "A task scheduled to run automatically",
+      "example": "A cron job cleans the temp folder every night."
+    },
+    {
+      "front": "to roll back",
+      "back": "To return to the previous version",
+      "example": "The script rolls back if the health check fails."
+    }
+  ]
+}

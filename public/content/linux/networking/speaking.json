@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "lnx6-m1",
+      "sub": [
+        0
+      ],
+      "en": "I never use passwords to log in to our servers. I have an SSH key on my laptop, and the platform team added my public key to the servers I need. When someone leaves the company, they just remove that person's key, and nothing else has to change.",
+      "es": "Nunca uso contraseñas para entrar en nuestros servidores. Tengo una clave SSH en mi portátil, y el equipo de plataforma añadió mi clave pública a los servidores que necesito. Cuando alguien se va de la empresa, solo quitan la clave de esa persona, y no hay que cambiar nada más.",
+      "audio": "audio/i-never-use-passwords-to-log-in-to-our-servers-i-h-0fd4ae.mp3"
+    },
+    {
+      "id": "lnx6-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "When a service can't reach another one, I go step by step. First I check that the name resolves. Then I test the port with netcat. If the port answers, I call the endpoint with curl in verbose mode. The first step that fails tells me where the problem is.",
+      "es": "Cuando un servicio no llega a otro, voy paso a paso. Primero compruebo que el nombre resuelve. Luego pruebo el puerto con netcat. Si el puerto responde, llamo al endpoint con curl en modo verbose. El primer paso que falla me dice dónde está el problema.",
+      "audio": "audio/when-a-service-can-t-reach-another-one-i-go-step-b-c5f5fb.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "lnx6-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "It works on my machine, but not from the other server",
+      "titleEs": "Funciona en mi máquina, pero no desde el otro servidor",
+      "en": "We moved our payment service to a new server, and everything looked fine. The health check worked when I called it from the server itself. But the orders service, running on another machine, kept failing with connection refused.\n\nI checked the listening ports and found the answer immediately. The application was listening on 127.0.0.1, not on all interfaces. On the old server we had a configuration file that changed the address, and nobody had copied it to the new one. From the same machine everything worked; from any other machine the port was simply closed.\n\nWe didn't just change the address to 0.0.0.0, though. We put nginx in front of the application, kept the application on localhost, and opened only port 443 in the firewall, and only for the orders service. It took an extra hour, but now the service is reachable exactly by who needs it, and by nobody else.",
+      "es": "Movimos nuestro servicio de pagos a un servidor nuevo, y todo parecía bien. El health check funcionaba cuando lo llamaba desde el propio servidor. Pero el servicio de pedidos, que corre en otra máquina, seguía fallando con connection refused.\n\nRevisé los puertos a la escucha y encontré la respuesta de inmediato. La aplicación escuchaba en 127.0.0.1, no en todas las interfaces. En el servidor viejo teníamos un archivo de configuración que cambiaba la dirección, y nadie lo había copiado al nuevo. Desde la misma máquina todo funcionaba; desde cualquier otra el puerto simplemente estaba cerrado.\n\nAun así, no nos limitamos a cambiar la dirección a 0.0.0.0. Pusimos nginx delante de la aplicación, dejamos la aplicación en localhost, y abrimos solo el puerto 443 en el firewall, y solo para el servicio de pedidos. Llevó una hora más, pero ahora el servicio es accesible exactamente para quien lo necesita, y para nadie más.",
+      "audio": "audio/we-moved-our-payment-service-to-a-new-server-and-e-296864.mp3"
+    }
+  ]
+}

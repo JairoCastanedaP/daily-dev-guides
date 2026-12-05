@@ -1,0 +1,117 @@
+{
+  "fix": [
+    {
+      "id": "lnx7-f1",
+      "wrong": "The script take the version as its first argument.",
+      "correct": [
+        "The script takes the version as its first argument."
+      ],
+      "explanation": "'The script' is singular: takes.",
+      "explanationEs": "'The script' es singular: takes.",
+      "sub": 0
+    },
+    {
+      "id": "lnx7-f2",
+      "wrong": "It stops in the first error.",
+      "correct": [
+        "It stops at the first error."
+      ],
+      "explanation": "We say 'stop at' the first error.",
+      "explanationEs": "Se dice 'stop at' el primer error.",
+      "sub": 0
+    },
+    {
+      "id": "lnx7-f3",
+      "wrong": "You should to quote that variable.",
+      "correct": [
+        "You should quote that variable."
+      ],
+      "explanation": "After 'should', no 'to'.",
+      "explanationEs": "Después de 'should', sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "lnx7-f4",
+      "wrong": "Shellcheck founded three warnings.",
+      "correct": [
+        "Shellcheck found three warnings."
+      ],
+      "explanation": "Past of 'find' is 'found'.",
+      "explanationEs": "El pasado de 'find' es 'found'.",
+      "sub": 1
+    },
+    {
+      "id": "lnx7-f5",
+      "wrong": "If the health check fail, the script rolls back.",
+      "correct": [
+        "If the health check fails, the script rolls back."
+      ],
+      "explanation": "'The health check' is singular: fails.",
+      "explanationEs": "'The health check' es singular: fails.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "lnx7-g1",
+      "title": "Review a teammate's script",
+      "titleEs": "Revisa el script de un compañero",
+      "sub": [
+        1
+      ],
+      "situation": "A teammate's cleanup script has no set -e, uses unquoted variables and relative paths, and will run from cron. Write a friendly code review comment with your suggestions.",
+      "situationEs": "El script de limpieza de un compañero no tiene set -e, usa variables sin comillas y rutas relativas, y se ejecutará desde cron. Escribe un comentario de code review amable con tus sugerencias.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Say something positive",
+          "labelEs": "Di algo positivo",
+          "keywords": [
+            "nice",
+            "good",
+            "great",
+            "thanks",
+            "useful"
+          ]
+        },
+        {
+          "label": "Mention set -e / pipefail",
+          "labelEs": "Menciona set -e / pipefail",
+          "keywords": [
+            "set -e",
+            "pipefail",
+            "set -euo"
+          ]
+        },
+        {
+          "label": "Mention quoting",
+          "labelEs": "Menciona las comillas",
+          "keywords": [
+            "quote",
+            "quotes"
+          ]
+        },
+        {
+          "label": "Mention absolute paths or cron",
+          "labelEs": "Menciona rutas absolutas o cron",
+          "keywords": [
+            "absolute",
+            "cron",
+            "path"
+          ]
+        },
+        {
+          "label": "Suggest a tool or test",
+          "labelEs": "Sugiere una herramienta o prueba",
+          "keywords": [
+            "shellcheck",
+            "test",
+            "dry run",
+            "echo"
+          ]
+        }
+      ],
+      "model": "Nice, this will save us a lot of manual work! A few suggestions before we schedule it:\n\n1. Add set -euo pipefail at the top, so the script stops at the first error instead of continuing.\n2. Please quote the variables (\"$TARGET_DIR\"): if the path ever has a space, rm will delete the wrong things.\n3. Cron doesn't run in your folder, so use absolute paths and redirect the output to a log file.\n\nYou can also run shellcheck on it; it catches most of these automatically."
+    }
+  ]
+}

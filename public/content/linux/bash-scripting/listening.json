@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "lnx7-l1",
+      "textId": "lnx7-m1",
+      "questions": [
+        {
+          "q": "What does the script switch?",
+          "options": [
+            "A database",
+            "A symbolic link",
+            "A DNS record",
+            "A branch"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens if the application doesn't answer?",
+          "options": [
+            "It sends an email only",
+            "It goes back to the previous version",
+            "It deletes the release",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx7-l2",
+      "textId": "lnx7-m2",
+      "questions": [
+        {
+          "q": "How many things does the speaker check in a review?",
+          "options": [
+            "Two",
+            "Three",
+            "Five",
+            "Ten"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why use absolute paths?",
+          "options": [
+            "They're shorter",
+            "So the script also works from cron",
+            "For colors",
+            "For speed"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx7-l3",
+      "textId": "lnx7-h1",
+      "questions": [
+        {
+          "q": "How long did everybody believe they had backups?",
+          "options": [
+            "Three days",
+            "Three months",
+            "Three years",
+            "One week"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did cron never report a failure?",
+          "options": [
+            "Cron was disabled",
+            "The script had no set -e and no exit code",
+            "The disk was full",
+            "The email was wrong"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they do every week now?",
+          "options": [
+            "Delete old backups",
+            "Restore a backup into a test database",
+            "Reinstall cron",
+            "Change passwords"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

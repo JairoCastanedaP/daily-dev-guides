@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "lnx8-l1",
+      "textId": "lnx8-m1",
+      "questions": [
+        {
+          "q": "How much memory did the container have?",
+          "options": [
+            "One gigabyte",
+            "Two gigabytes",
+            "Four gigabytes",
+            "Eight gigabytes"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they set the heap to in the end?",
+          "options": [
+            "One hundred percent of the limit",
+            "Seventy-five percent of the limit",
+            "Fifty megabytes",
+            "The same as before"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx8-l2",
+      "textId": "lnx8-m2",
+      "questions": [
+        {
+          "q": "Why shouldn't you restart immediately?",
+          "options": [
+            "It takes too long",
+            "The evidence is gone",
+            "It's not allowed",
+            "It deletes logs"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many thread dumps does the speaker take?",
+          "options": [
+            "One",
+            "Three",
+            "Ten",
+            "None"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx8-l3",
+      "textId": "lnx8-h1",
+      "questions": [
+        {
+          "q": "When did the CPU spike happen?",
+          "options": [
+            "At midnight",
+            "Around noon",
+            "On Mondays",
+            "Randomly"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the thread doing?",
+          "options": [
+            "Waiting for the database",
+            "Recalculating discount rules in a loop",
+            "Writing logs",
+            "Sending emails"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How did they fix it?",
+          "options": [
+            "More servers",
+            "A map instead of nested loops",
+            "A bigger heap",
+            "A restart every day"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

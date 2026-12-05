@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "remote server",
+      "back": "A computer you use over the network",
+      "example": "I connected to the remote server with SSH."
+    },
+    {
+      "front": "key pair",
+      "back": "A private key and its matching public key",
+      "example": "Generate a new key pair for the CI."
+    },
+    {
+      "front": "port",
+      "back": "A number that identifies a service on a machine",
+      "example": "The app listens on port 8080."
+    },
+    {
+      "front": "to listen (on a port)",
+      "back": "To wait for incoming connections",
+      "example": "nginx listens on port 443."
+    },
+    {
+      "front": "to resolve (a name)",
+      "back": "To find the IP address of a domain name",
+      "example": "The hostname doesn't resolve."
+    },
+    {
+      "front": "firewall",
+      "back": "A filter that allows or blocks network traffic",
+      "example": "The firewall blocks port 8080."
+    },
+    {
+      "front": "timeout",
+      "back": "When a connection takes too long and gives up",
+      "example": "The request failed with a timeout."
+    },
+    {
+      "front": "tunnel",
+      "back": "A connection that carries other traffic safely inside it",
+      "example": "Use an SSH tunnel to reach the database."
+    }
+  ]
+}

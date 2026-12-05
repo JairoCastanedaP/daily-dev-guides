@@ -1,0 +1,125 @@
+{
+  "title": "Procesos y servicios",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué es un PID?",
+      "options": [
+        "El número único de un proceso en ejecución",
+        "Un permiso de archivo",
+        "Un número de puerto",
+        "Un ID de paquete"
+      ],
+      "answer": 0,
+      "explanation": "El PID 1 es el sistema de init (systemd); todos los demás procesos tienen un padre (PPID)."
+    },
+    {
+      "id": 2,
+      "question": "¿Cómo encuentras el PID de tu app Java?",
+      "options": [
+        "pgrep -f shop.jar  (o ps aux | grep java)",
+        "ls /java",
+        "whoami java",
+        "df -h java"
+      ],
+      "answer": 0,
+      "explanation": "jps -l (del JDK) también lista los procesos Java."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué señal envía 'kill PID' a secas?",
+      "options": [
+        "SIGTERM (15): pide terminar ordenadamente",
+        "SIGKILL (9)",
+        "SIGHUP (1)",
+        "Ninguna señal"
+      ],
+      "answer": 0,
+      "explanation": "La app puede capturar SIGTERM y apagarse limpiamente. SIGKILL no se puede capturar."
+    },
+    {
+      "id": 4,
+      "question": "¿Por qué evitar kill -9 como primera opción?",
+      "options": [
+        "El proceso no tiene oportunidad de terminar peticiones ni limpiar",
+        "No funciona con Java",
+        "Reinicia el servidor",
+        "Borra el jar"
+      ],
+      "answer": 0,
+      "explanation": "Prueba kill (SIGTERM), espera unos segundos, y solo entonces kill -9."
+    },
+    {
+      "id": 5,
+      "question": "Un proceso Java terminó con código 137. ¿Qué sugiere?",
+      "options": [
+        "Lo mató un SIGKILL (a menudo el OOM killer)",
+        "Terminó con éxito",
+        "Un error de compilación",
+        "Un timeout de red"
+      ],
+      "answer": 0,
+      "explanation": "128 + 9 = 137. Revisa dmesg o el estado del contenedor buscando 'OOMKilled'."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué hace systemctl enable shop?",
+      "options": [
+        "Hace que el servicio arranque automáticamente al encender",
+        "Lo arranca ahora mismo",
+        "Lo reinicia",
+        "Muestra sus logs"
+      ],
+      "answer": 0,
+      "explanation": "enable = al encender; start = ahora. enable --now hace ambas cosas."
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo ves los logs de un servicio systemd?",
+      "options": [
+        "journalctl -u shop",
+        "cat /etc/shop.log",
+        "systemctl logs shop",
+        "ps -log shop"
+      ],
+      "answer": 0,
+      "explanation": "-f sigue, -n 100 últimas líneas, --since '1 hour ago' filtra por tiempo."
+    },
+    {
+      "id": 8,
+      "question": "Editaste shop.service. ¿Qué debes ejecutar antes de reiniciar?",
+      "options": [
+        "sudo systemctl daemon-reload",
+        "sudo reboot",
+        "source shop.service",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "systemd guarda en caché los archivos de unidad; daemon-reload hace que los vuelva a leer."
+    },
+    {
+      "id": 9,
+      "question": "En top, ¿qué significa un load average de 8.0 en un servidor de 4 núcleos?",
+      "options": [
+        "Aproximadamente el doble de trabajo del que pueden atender las CPU",
+        "8 % de CPU",
+        "8 procesos en ejecución",
+        "Todo está bien"
+      ],
+      "answer": 0,
+      "explanation": "Compara la carga con el número de núcleos (nproc)."
+    },
+    {
+      "id": 10,
+      "question": "¿Por qué 'nohup java -jar app.jar &' es una mala forma de correr un servicio en producción?",
+      "options": [
+        "Nadie lo reinicia tras una caída o un reinicio, y sus logs quedan dispersos",
+        "Es más lento",
+        "nohup borra los logs",
+        "Java no lo soporta"
+      ],
+      "answer": 0,
+      "explanation": "Usa una unidad systemd (o un orquestador de contenedores): reinicios, arranque, logs, usuario."
+    }
+  ]
+}

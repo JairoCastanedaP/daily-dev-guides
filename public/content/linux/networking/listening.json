@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "lnx6-l1",
+      "textId": "lnx6-m1",
+      "questions": [
+        {
+          "q": "How does the speaker log in to the servers?",
+          "options": [
+            "With a password",
+            "With an SSH key",
+            "With a VPN only",
+            "They don't"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens when someone leaves the company?",
+          "options": [
+            "All passwords change",
+            "Their key is removed",
+            "The servers are rebuilt",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx6-l2",
+      "textId": "lnx6-m2",
+      "questions": [
+        {
+          "q": "What does the speaker check first?",
+          "options": [
+            "The firewall",
+            "That the name resolves",
+            "The database",
+            "The logs"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which tool tests the port?",
+          "options": [
+            "curl",
+            "netcat",
+            "dig",
+            "ssh"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx6-l3",
+      "textId": "lnx6-h1",
+      "questions": [
+        {
+          "q": "What error did the orders service get?",
+          "options": [
+            "Timeout",
+            "Connection refused",
+            "404",
+            "Certificate error"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where was the application listening?",
+          "options": [
+            "On 0.0.0.0",
+            "On 127.0.0.1",
+            "On port 22",
+            "Nowhere"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they put in front of the application?",
+          "options": [
+            "A database",
+            "nginx",
+            "A VPN",
+            "Kubernetes"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

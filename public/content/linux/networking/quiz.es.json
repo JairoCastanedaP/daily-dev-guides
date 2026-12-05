@@ -1,0 +1,125 @@
+{
+  "title": "Herramientas de red",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Con autenticación SSH por clave, ¿qué clave va en el servidor?",
+      "options": [
+        "La clave pública, en ~/.ssh/authorized_keys",
+        "La clave privada",
+        "Ambas claves",
+        "Ninguna clave, solo contraseña"
+      ],
+      "answer": 0,
+      "explanation": "La clave privada nunca sale de tu máquina. ssh-copy-id usuario@host instala la pública."
+    },
+    {
+      "id": 2,
+      "question": "¿Cómo copias un archivo de tu portátil a un servidor?",
+      "options": [
+        "scp shop.jar jairo@api-prod-1:/tmp/",
+        "cp shop.jar api-prod-1",
+        "ssh shop.jar",
+        "curl shop.jar"
+      ],
+      "answer": 0,
+      "explanation": "rsync -avz es mejor para carpetas: solo envía lo que cambió."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué muestra sudo ss -tlnp?",
+      "options": [
+        "Los puertos TCP a la escucha y qué proceso tiene cada uno",
+        "El uso de disco",
+        "Los usuarios conectados",
+        "Los registros DNS"
+      ],
+      "answer": 0,
+      "explanation": "El equivalente antiguo es netstat -tlnp."
+    },
+    {
+      "id": 4,
+      "question": "Una app escucha en 127.0.0.1:8080. ¿Quién puede conectarse?",
+      "options": [
+        "Solo procesos de la misma máquina",
+        "Todo internet",
+        "Solo root",
+        "Nadie"
+      ],
+      "answer": 0,
+      "explanation": "0.0.0.0 = todas las interfaces. En Spring Boot: server.address."
+    },
+    {
+      "id": 5,
+      "question": "'Connection refused' normalmente significa…",
+      "options": [
+        "El host respondió, pero nada escucha en ese puerto",
+        "Un firewall descartó los paquetes",
+        "Falló el DNS",
+        "El certificado venció"
+      ],
+      "answer": 0,
+      "explanation": "Un firewall que descarta paquetes normalmente causa un timeout."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué herramienta resuelve un nombre de dominio a su IP?",
+      "options": [
+        "dig (o nslookup)",
+        "ping -dns",
+        "ss",
+        "chmod"
+      ],
+      "answer": 0,
+      "explanation": "dig +short nombre da solo la IP. /etc/hosts puede sobrescribir el DNS localmente."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué opción de curl muestra las cabeceras de petición y respuesta, detalles TLS y más?",
+      "options": [
+        "-v",
+        "-s",
+        "-o",
+        "-L"
+      ],
+      "answer": 0,
+      "explanation": "-s = silencioso, -o = salida a archivo, -L = seguir redirecciones, -I = solo cabeceras."
+    },
+    {
+      "id": 8,
+      "question": "ping falla, pero curl al mismo servidor funciona. ¿Cómo es posible?",
+      "options": [
+        "Muchos firewalls bloquean ICMP (ping) pero permiten HTTP",
+        "curl está roto",
+        "ping solo funciona con IPs",
+        "No es posible"
+      ],
+      "answer": 0,
+      "explanation": "Prueba el puerto real con nc -zv host puerto o curl, no solo con ping."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué puerto usa HTTPS por defecto?",
+      "options": [
+        "443",
+        "80",
+        "22",
+        "8080"
+      ],
+      "answer": 0,
+      "explanation": "22 = SSH, 80 = HTTP, 443 = HTTPS, 5432 = PostgreSQL, 3306 = MySQL, 6379 = Redis."
+    },
+    {
+      "id": 10,
+      "question": "Necesitas llegar a una base de datos que solo escucha en localhost del servidor. ¿Cuál es una forma segura desde tu portátil?",
+      "options": [
+        "Un túnel SSH: ssh -L 5432:localhost:5432 jairo@db-host",
+        "Abrir el puerto 5432 a internet",
+        "chmod 777 a la base de datos",
+        "Desactivar el firewall"
+      ],
+      "answer": 0,
+      "explanation": "Luego conecta tu cliente a localhost:5432 en tu portátil; el tráfico viaja dentro de SSH."
+    }
+  ]
+}

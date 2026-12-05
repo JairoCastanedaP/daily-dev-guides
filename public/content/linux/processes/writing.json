@@ -1,0 +1,123 @@
+{
+  "fix": [
+    {
+      "id": "lnx5-f1",
+      "wrong": "The Java process is using almost all the CPU since this morning.",
+      "correct": [
+        "The Java process has been using almost all the CPU since this morning."
+      ],
+      "explanation": "With 'since', use the present perfect continuous.",
+      "explanationEs": "Con 'since', se usa el present perfect continuo.",
+      "sub": 0
+    },
+    {
+      "id": "lnx5-f2",
+      "wrong": "Can you check if the service is run?",
+      "correct": [
+        "Can you check if the service is running?"
+      ],
+      "explanation": "Use the -ing form: is running.",
+      "explanationEs": "Usa la forma -ing: is running.",
+      "sub": 0
+    },
+    {
+      "id": "lnx5-f3",
+      "wrong": "It didn't stopped after thirty seconds.",
+      "correct": [
+        "It didn't stop after thirty seconds."
+      ],
+      "explanation": "After 'didn't', use the base form: stop.",
+      "explanationEs": "Después de 'didn't' se usa la forma base: stop.",
+      "sub": 1
+    },
+    {
+      "id": "lnx5-f4",
+      "wrong": "The service failed to started.",
+      "correct": [
+        "The service failed to start."
+      ],
+      "explanation": "After 'to', use the base form: start.",
+      "explanationEs": "Después de 'to' se usa la forma base: start.",
+      "sub": 2
+    },
+    {
+      "id": "lnx5-f5",
+      "wrong": "The logs says the port is already in use.",
+      "correct": [
+        "The logs say the port is already in use."
+      ],
+      "explanation": "'The logs' is plural: say.",
+      "explanationEs": "'The logs' es plural: say.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "lnx5-g1",
+      "title": "Explain a service outage",
+      "titleEs": "Explica una caída de un servicio",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "The orders service was down for 20 minutes after a deploy. Write a short message to the team: what you saw, how you found the cause, what you did and how you'll avoid it.",
+      "situationEs": "El servicio de pedidos estuvo caído 20 minutos tras un despliegue. Escribe un mensaje corto al equipo: qué viste, cómo encontraste la causa, qué hiciste y cómo lo evitarás.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Say what happened",
+          "labelEs": "Di qué pasó",
+          "keywords": [
+            "down",
+            "failed",
+            "didn't start",
+            "did not start"
+          ]
+        },
+        {
+          "label": "Mention status or the journal",
+          "labelEs": "Menciona status o el journal",
+          "keywords": [
+            "systemctl",
+            "status",
+            "journal",
+            "journalctl",
+            "logs"
+          ]
+        },
+        {
+          "label": "Name the cause",
+          "labelEs": "Nombra la causa",
+          "keywords": [
+            "port",
+            "memory",
+            "config",
+            "because"
+          ]
+        },
+        {
+          "label": "Say what you did",
+          "labelEs": "Di qué hiciste",
+          "keywords": [
+            "restarted",
+            "stopped",
+            "killed",
+            "fixed"
+          ]
+        },
+        {
+          "label": "Prevention",
+          "labelEs": "Prevención",
+          "keywords": [
+            "next time",
+            "prevent",
+            "avoid",
+            "check",
+            "enable"
+          ]
+        }
+      ],
+      "model": "Hi all, after today's 14:00 deploy the orders service was down for about 20 minutes.\n\nsystemctl status showed it had failed, and the journal said port 8080 was already in use. With ss I found an old Java process that someone had started by hand with nohup during a test.\n\nI stopped the old process with a normal kill and restarted the service, and it came back at 14:21. To avoid this, we'll add a check to the deploy script that fails if the port is busy, and nobody should start the app by hand on the server."
+    }
+  ]
+}

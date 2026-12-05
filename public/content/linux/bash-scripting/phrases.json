@@ -1,0 +1,65 @@
+{
+  "title": "Talking about scripts",
+  "groups": [
+    {
+      "title": "Describing a script",
+      "phrases": [
+        {
+          "en": "The script takes the version as its first argument.",
+          "es": "El script recibe la versión como primer argumento.",
+          "audio": "audio/the-script-takes-the-version-as-its-first-argument-299a9c.mp3"
+        },
+        {
+          "en": "It stops at the first error, so it never deploys half a release.",
+          "es": "Se detiene en el primer error, así que nunca despliega medio release.",
+          "audio": "audio/it-stops-at-the-first-error-so-it-never-deploys-ha-d132ba.mp3"
+        },
+        {
+          "en": "It loops over the servers and restarts them one by one.",
+          "es": "Recorre los servidores y los reinicia uno por uno.",
+          "audio": "audio/it-loops-over-the-servers-and-restarts-them-one-by-a15f0c.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Reviewing a script",
+      "phrases": [
+        {
+          "en": "You should quote that variable; the path has a space.",
+          "es": "Deberías poner esa variable entre comillas; la ruta tiene un espacio.",
+          "audio": "audio/you-should-quote-that-variable-the-path-has-a-spac-3ef685.mp3"
+        },
+        {
+          "en": "Add set -euo pipefail at the top.",
+          "es": "Añade set -euo pipefail al principio.",
+          "audio": "audio/add-set-euo-pipefail-at-the-top-37eb1b.mp3"
+        },
+        {
+          "en": "Shellcheck found three warnings in this file.",
+          "es": "Shellcheck encontró tres advertencias en este archivo.",
+          "audio": "audio/shellcheck-found-three-warnings-in-this-file-656e90.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Automating tasks",
+      "phrases": [
+        {
+          "en": "Let's automate this instead of doing it by hand every week.",
+          "es": "Automaticemos esto en lugar de hacerlo a mano cada semana.",
+          "audio": "audio/let-s-automate-this-instead-of-doing-it-by-hand-ev-40434c.mp3"
+        },
+        {
+          "en": "A cron job runs the backup every night at three.",
+          "es": "Una tarea cron ejecuta el backup cada noche a las tres.",
+          "audio": "audio/a-cron-job-runs-the-backup-every-night-at-three-3e1c39.mp3"
+        },
+        {
+          "en": "If the health check fails, the script rolls back.",
+          "es": "Si el health check falla, el script hace rollback.",
+          "audio": "audio/if-the-health-check-fails-the-script-rolls-back-366938.mp3"
+        }
+      ]
+    }
+  ]
+}

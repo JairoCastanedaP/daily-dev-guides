@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "process",
+      "back": "A running program",
+      "example": "The Java process uses 2 GB of memory."
+    },
+    {
+      "front": "PID",
+      "back": "Process ID, the unique number of a process",
+      "example": "What is the PID of the app?"
+    },
+    {
+      "front": "signal",
+      "back": "A message the kernel sends to a process",
+      "example": "Send the TERM signal first."
+    },
+    {
+      "front": "to kill (a process)",
+      "back": "To stop it with a signal",
+      "example": "Don't kill it with -9 unless you must."
+    },
+    {
+      "front": "graceful shutdown",
+      "back": "Stopping cleanly, finishing current work first",
+      "example": "Spring Boot supports graceful shutdown."
+    },
+    {
+      "front": "service (daemon)",
+      "back": "A program that runs in the background",
+      "example": "nginx runs as a service."
+    },
+    {
+      "front": "to hang",
+      "back": "To stop responding without crashing",
+      "example": "The app hangs after a few hours."
+    },
+    {
+      "front": "load average",
+      "back": "How many processes want CPU, on average",
+      "example": "The load average is very high."
+    }
+  ]
+}

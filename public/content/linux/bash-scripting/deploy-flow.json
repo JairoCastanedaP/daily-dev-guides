@@ -1,0 +1,57 @@
+{
+  "title": "./deploy.sh 2.3.1: a safe deployment script",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "check",
+      "label": "Validate input",
+      "sub": "${1:?} · [[ -f jar ]]"
+    },
+    {
+      "id": "backup",
+      "label": "Keep the old version",
+      "sub": "releases/ + symlink"
+    },
+    {
+      "id": "switch",
+      "label": "Switch and restart",
+      "sub": "ln -sfn · systemctl restart"
+    },
+    {
+      "id": "health",
+      "label": "Health check",
+      "sub": "curl -f …/health"
+    },
+    {
+      "id": "end",
+      "label": "Done or roll back",
+      "sub": "exit 0 / exit 1"
+    }
+  ],
+  "steps": [
+    {
+      "from": "check",
+      "to": "backup",
+      "label": "fail early",
+      "text": "VERSION=\"${1:?usage: deploy.sh <version>}\" stops if no version is given. [[ -f \"$JAR\" ]] || { echo 'jar not found'; exit 1; } stops if the file is missing. Nothing has been touched yet."
+    },
+    {
+      "from": "backup",
+      "to": "switch",
+      "label": "rollback ready",
+      "text": "Copy the jar to /opt/shop/releases/2.3.1/ and remember where 'current' points: PREVIOUS=$(readlink /opt/shop/current). Rolling back is just pointing the link back."
+    },
+    {
+      "from": "switch",
+      "to": "health",
+      "label": "new version",
+      "text": "ln -sfn releases/2.3.1 current switches the version atomically; sudo systemctl restart shop starts it (systemd sends SIGTERM to the old one first)."
+    },
+    {
+      "from": "health",
+      "to": "end",
+      "label": "retry 30×",
+      "text": "for i in {1..30}; do curl -fs localhost:8080/actuator/health && exit 0; sleep 2; done. If it never answers: point current back to $PREVIOUS, restart, and exit 1 so CI marks the deploy as failed."
+    }
+  ]
+}

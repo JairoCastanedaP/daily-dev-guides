@@ -1,0 +1,65 @@
+{
+  "title": "Hablar de la JVM en producción",
+  "groups": [
+    {
+      "title": "Describir problemas de memoria",
+      "phrases": [
+        {
+          "en": "The process was killed by the OOM killer, not by Java.",
+          "es": "El proceso lo mató el OOM killer, no Java.",
+          "audio": "audio/the-process-was-killed-by-the-oom-killer-not-by-ja-dddc02.mp3"
+        },
+        {
+          "en": "The heap is only part of the memory the process uses.",
+          "es": "El heap es solo una parte de la memoria que usa el proceso.",
+          "audio": "audio/the-heap-is-only-part-of-the-memory-the-process-us-e04997.mp3"
+        },
+        {
+          "en": "The heap after each GC keeps growing, so it looks like a leak.",
+          "es": "El heap tras cada GC no deja de crecer, así que parece una fuga.",
+          "audio": "audio/the-heap-after-each-gc-keeps-growing-so-it-looks-l-681760.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Investigar",
+      "phrases": [
+        {
+          "en": "Let me take a thread dump before we restart it.",
+          "es": "Déjame sacar un thread dump antes de reiniciarla.",
+          "audio": "audio/let-me-take-a-thread-dump-before-we-restart-it-512605.mp3"
+        },
+        {
+          "en": "One thread is using almost all the CPU.",
+          "es": "Un hilo está usando casi toda la CPU.",
+          "audio": "audio/one-thread-is-using-almost-all-the-cpu-6e1037.mp3"
+        },
+        {
+          "en": "Can you send me the heap dump? I'll open it in MAT.",
+          "es": "¿Me envías el heap dump? Lo abriré en MAT.",
+          "audio": "audio/can-you-send-me-the-heap-dump-i-ll-open-it-in-mat-858e5b.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Arreglar y prevenir",
+      "phrases": [
+        {
+          "en": "We lowered the max heap to leave room for the rest.",
+          "es": "Bajamos el heap máximo para dejar espacio al resto.",
+          "audio": "audio/we-lowered-the-max-heap-to-leave-room-for-the-rest-70966a.mp3"
+        },
+        {
+          "en": "Restarting fixed it for now, but we still need the root cause.",
+          "es": "Reiniciar lo arregló por ahora, pero aún necesitamos la causa raíz.",
+          "audio": "audio/restarting-fixed-it-for-now-but-we-still-need-the-5f4e0c.mp3"
+        },
+        {
+          "en": "Let's enable heap dumps on out of memory errors.",
+          "es": "Activemos los heap dumps ante errores de falta de memoria.",
+          "audio": "audio/let-s-enable-heap-dumps-on-out-of-memory-errors-05d1c1.mp3"
+        }
+      ]
+    }
+  ]
+}

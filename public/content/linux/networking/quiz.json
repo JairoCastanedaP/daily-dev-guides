@@ -1,0 +1,125 @@
+{
+  "title": "Networking Tools",
+  "questions": [
+    {
+      "id": 1,
+      "question": "With SSH key authentication, which key goes on the server?",
+      "options": [
+        "The public key, in ~/.ssh/authorized_keys",
+        "The private key",
+        "Both keys",
+        "No key, only a password"
+      ],
+      "answer": 0,
+      "explanation": "The private key never leaves your machine. ssh-copy-id user@host installs the public one."
+    },
+    {
+      "id": 2,
+      "question": "How do you copy a file from your laptop to a server?",
+      "options": [
+        "scp shop.jar jairo@api-prod-1:/tmp/",
+        "cp shop.jar api-prod-1",
+        "ssh shop.jar",
+        "curl shop.jar"
+      ],
+      "answer": 0,
+      "explanation": "rsync -avz is better for folders: it only sends what changed."
+    },
+    {
+      "id": 3,
+      "question": "What does sudo ss -tlnp show?",
+      "options": [
+        "TCP ports that are listening and which process owns each",
+        "Disk usage",
+        "Users logged in",
+        "DNS records"
+      ],
+      "answer": 0,
+      "explanation": "The old equivalent is netstat -tlnp."
+    },
+    {
+      "id": 4,
+      "question": "An app listens on 127.0.0.1:8080. Who can connect to it?",
+      "options": [
+        "Only processes on the same machine",
+        "Everyone on the internet",
+        "Only root",
+        "Nobody"
+      ],
+      "answer": 0,
+      "explanation": "0.0.0.0 = all interfaces. In Spring Boot: server.address."
+    },
+    {
+      "id": 5,
+      "question": "'Connection refused' usually means…",
+      "options": [
+        "The host answered, but nothing is listening on that port",
+        "A firewall dropped the packets",
+        "DNS failed",
+        "The certificate expired"
+      ],
+      "answer": 0,
+      "explanation": "A firewall that drops packets usually causes a timeout instead."
+    },
+    {
+      "id": 6,
+      "question": "Which tool resolves a domain name to its IP address?",
+      "options": [
+        "dig (or nslookup)",
+        "ping -dns",
+        "ss",
+        "chmod"
+      ],
+      "answer": 0,
+      "explanation": "dig +short name gives just the IP. /etc/hosts can override DNS locally."
+    },
+    {
+      "id": 7,
+      "question": "Which curl option shows the request and response headers, TLS details and more?",
+      "options": [
+        "-v",
+        "-s",
+        "-o",
+        "-L"
+      ],
+      "answer": 0,
+      "explanation": "-s = silent, -o = output to file, -L = follow redirects, -I = headers only."
+    },
+    {
+      "id": 8,
+      "question": "ping fails, but curl to the same server works. Why is that possible?",
+      "options": [
+        "Many firewalls block ICMP (ping) but allow HTTP",
+        "curl is broken",
+        "ping only works with IPs",
+        "It isn't possible"
+      ],
+      "answer": 0,
+      "explanation": "Test the real port with nc -zv host port or curl, not only ping."
+    },
+    {
+      "id": 9,
+      "question": "Which port does HTTPS use by default?",
+      "options": [
+        "443",
+        "80",
+        "22",
+        "8080"
+      ],
+      "answer": 0,
+      "explanation": "22 = SSH, 80 = HTTP, 443 = HTTPS, 5432 = PostgreSQL, 3306 = MySQL, 6379 = Redis."
+    },
+    {
+      "id": 10,
+      "question": "You need to reach a database that only listens on the server's localhost. What's a safe way from your laptop?",
+      "options": [
+        "An SSH tunnel: ssh -L 5432:localhost:5432 jairo@db-host",
+        "Open port 5432 to the internet",
+        "chmod 777 the database",
+        "Disable the firewall"
+      ],
+      "answer": 0,
+      "explanation": "Then connect your client to localhost:5432 on your laptop; the traffic travels inside SSH."
+    }
+  ]
+}

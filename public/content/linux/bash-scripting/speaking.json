@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "lnx7-m1",
+      "sub": [
+        0
+      ],
+      "en": "Our deploy script is short but careful. It checks that the version exists, keeps the previous release, switches a symbolic link and restarts the service. Then it calls the health endpoint for one minute. If the application doesn't answer, it goes back to the previous version on its own.",
+      "es": "Nuestro script de despliegue es corto pero cuidadoso. Comprueba que la versión existe, guarda el release anterior, cambia un enlace simbólico y reinicia el servicio. Luego llama al endpoint de salud durante un minuto. Si la aplicación no responde, vuelve sola a la versión anterior.",
+      "audio": "audio/our-deploy-script-is-short-but-careful-it-checks-t-f7223b.mp3"
+    },
+    {
+      "id": "lnx7-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "Every time I review a shell script, I check three things. Does it stop on errors? Are the variables in quotes? Does it use absolute paths, so it also works from cron? Most of the bugs I find are one of those three.",
+      "es": "Cada vez que reviso un script de shell, compruebo tres cosas. ¿Se detiene ante errores? ¿Las variables están entre comillas? ¿Usa rutas absolutas, para que también funcione desde cron? La mayoría de los bugs que encuentro son una de esas tres.",
+      "audio": "audio/every-time-i-review-a-shell-script-i-check-three-t-cece2c.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "lnx7-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The backup that never ran",
+      "titleEs": "El backup que nunca se ejecutó",
+      "en": "We had a nightly backup script for our database, scheduled with cron. When we tested it by hand, it worked perfectly. For three months, everybody believed we had backups.\n\nThen we needed one, and the backup folder was empty. The script had failed every single night. Cron runs jobs with a very small environment: the PATH didn't include the folder of the database tools, and the script used a relative path for the output folder. Worse, the script had no set -e and no exit code, so cron never reported a failure, and the output went nowhere.\n\nWe fixed it in an afternoon: absolute paths everywhere, set -euo pipefail at the top, the output redirected to a log file, and a final step that checks the size of the backup and sends an alert if something is wrong. Now we also restore a backup into a test database every week. A backup you have never restored is just a hope.",
+      "es": "Teníamos un script de backup nocturno para nuestra base de datos, programado con cron. Cuando lo probábamos a mano, funcionaba perfectamente. Durante tres meses, todos creímos que teníamos backups.\n\nLuego necesitamos uno, y la carpeta de backups estaba vacía. El script había fallado todas las noches. Cron ejecuta las tareas con un entorno muy reducido: el PATH no incluía la carpeta de las herramientas de la base de datos, y el script usaba una ruta relativa para la carpeta de salida. Peor aún, el script no tenía set -e ni código de salida, así que cron nunca reportó un fallo, y la salida no iba a ningún sitio.\n\nLo arreglamos en una tarde: rutas absolutas en todas partes, set -euo pipefail al principio, la salida redirigida a un archivo de log, y un paso final que comprueba el tamaño del backup y envía una alerta si algo va mal. Ahora además restauramos un backup en una base de datos de prueba cada semana. Un backup que nunca has restaurado es solo una esperanza.",
+      "audio": "audio/we-had-a-nightly-backup-script-for-our-database-sc-1da9aa.mp3"
+    }
+  ]
+}

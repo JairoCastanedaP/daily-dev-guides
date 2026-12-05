@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "lnx5-m1",
+      "sub": [
+        0,
+        2
+      ],
+      "en": "When a service misbehaves, I always start with systemctl status. It tells me if it's running, since when, and shows the last lines of the log. If that's not enough, I read the full journal for that service, and I usually find the real error in a few seconds.",
+      "es": "Cuando un servicio se comporta mal, siempre empiezo con systemctl status. Me dice si está corriendo, desde cuándo, y muestra las últimas líneas del log. Si no basta, leo el journal completo de ese servicio, y normalmente encuentro el error real en pocos segundos.",
+      "audio": "audio/when-a-service-misbehaves-i-always-start-with-syst-e443ec.mp3"
+    },
+    {
+      "id": "lnx5-m2",
+      "sub": [
+        1
+      ],
+      "en": "Our application handles the stop signal properly. When we deploy, systemd asks it to stop, it finishes the requests in progress, closes the database connections and exits. Users don't notice anything. We only use kill nine when a process is completely stuck.",
+      "es": "Nuestra aplicación maneja bien la señal de parada. Cuando desplegamos, systemd le pide detenerse, termina las peticiones en curso, cierra las conexiones a la base de datos y sale. Los usuarios no notan nada. Solo usamos kill nueve cuando un proceso está completamente bloqueado.",
+      "audio": "audio/our-application-handles-the-stop-signal-properly-w-60a945.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "lnx5-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The app that only lived until the weekend",
+      "titleEs": "La app que solo vivía hasta el fin de semana",
+      "en": "For months, our reporting application had a strange problem: every Monday morning it was down. The team restarted it by hand, and it worked again until the next weekend.\n\nWhen I looked at how it was started, I found the reason. Someone had launched it from a terminal with nohup, months before. It wasn't a service at all. Every Sunday night the server installed security updates and rebooted, and since nothing was configured to start the application again, it simply stayed down.\n\nWe wrote a systemd unit for it: a dedicated user, the java command with its memory settings, automatic restart on failure, and enabled on boot. We also moved its logs to the journal. The following Monday, for the first time, nobody had to touch it. Now it's our rule: if something must keep running, it's a service, never a process started by hand.",
+      "es": "Durante meses, nuestra aplicación de reportes tenía un problema extraño: todos los lunes por la mañana estaba caída. El equipo la reiniciaba a mano, y funcionaba otra vez hasta el siguiente fin de semana.\n\nCuando miré cómo se arrancaba, encontré la razón. Alguien la había lanzado desde una terminal con nohup, meses antes. No era un servicio en absoluto. Cada domingo por la noche el servidor instalaba actualizaciones de seguridad y se reiniciaba, y como nada estaba configurado para arrancar la aplicación de nuevo, simplemente se quedaba caída.\n\nEscribimos una unidad systemd para ella: un usuario dedicado, el comando java con su configuración de memoria, reinicio automático ante fallos y habilitada al arrancar. También movimos sus logs al journal. El lunes siguiente, por primera vez, nadie tuvo que tocarla. Ahora es nuestra regla: si algo debe seguir corriendo, es un servicio, nunca un proceso arrancado a mano.",
+      "audio": "audio/for-months-our-reporting-application-had-a-strange-734dc3.mp3"
+    }
+  ]
+}

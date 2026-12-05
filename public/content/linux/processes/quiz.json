@@ -1,0 +1,125 @@
+{
+  "title": "Processes & Services",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a PID?",
+      "options": [
+        "The unique number of a running process",
+        "A file permission",
+        "A port number",
+        "A package ID"
+      ],
+      "answer": 0,
+      "explanation": "PID 1 is the init system (systemd); every other process has a parent (PPID)."
+    },
+    {
+      "id": 2,
+      "question": "How do you find the PID of your Java app?",
+      "options": [
+        "pgrep -f shop.jar  (or ps aux | grep java)",
+        "ls /java",
+        "whoami java",
+        "df -h java"
+      ],
+      "answer": 0,
+      "explanation": "jps -l (from the JDK) also lists Java processes."
+    },
+    {
+      "id": 3,
+      "question": "Which signal does plain 'kill PID' send?",
+      "options": [
+        "SIGTERM (15): ask to finish gracefully",
+        "SIGKILL (9)",
+        "SIGHUP (1)",
+        "No signal"
+      ],
+      "answer": 0,
+      "explanation": "The app can catch SIGTERM and shut down cleanly. SIGKILL can't be caught."
+    },
+    {
+      "id": 4,
+      "question": "Why avoid kill -9 as the first option?",
+      "options": [
+        "The process gets no chance to finish requests or clean up",
+        "It doesn't work on Java",
+        "It reboots the server",
+        "It deletes the jar"
+      ],
+      "answer": 0,
+      "explanation": "Try kill (SIGTERM), wait a few seconds, and only then kill -9."
+    },
+    {
+      "id": 5,
+      "question": "A Java process exited with code 137. What does that suggest?",
+      "options": [
+        "It was killed by SIGKILL (often the OOM killer)",
+        "It finished successfully",
+        "A compilation error",
+        "A network timeout"
+      ],
+      "answer": 0,
+      "explanation": "128 + 9 = 137. Check dmesg or the container status for 'OOMKilled'."
+    },
+    {
+      "id": 6,
+      "question": "What does systemctl enable shop do?",
+      "options": [
+        "Makes the service start automatically on boot",
+        "Starts it right now",
+        "Restarts it",
+        "Shows its logs"
+      ],
+      "answer": 0,
+      "explanation": "enable = on boot; start = now. enable --now does both."
+    },
+    {
+      "id": 7,
+      "question": "How do you see the logs of a systemd service?",
+      "options": [
+        "journalctl -u shop",
+        "cat /etc/shop.log",
+        "systemctl logs shop",
+        "ps -log shop"
+      ],
+      "answer": 0,
+      "explanation": "-f follows, -n 100 last lines, --since '1 hour ago' filters by time."
+    },
+    {
+      "id": 8,
+      "question": "You edited shop.service. What must you run before restarting?",
+      "options": [
+        "sudo systemctl daemon-reload",
+        "sudo reboot",
+        "source shop.service",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "systemd caches unit files; daemon-reload makes it read them again."
+    },
+    {
+      "id": 9,
+      "question": "In top, what does a load average of 8.0 mean on a 4-core server?",
+      "options": [
+        "About twice as much work as the CPUs can handle",
+        "8% CPU",
+        "8 processes running",
+        "Everything is fine"
+      ],
+      "answer": 0,
+      "explanation": "Compare the load with the number of cores (nproc)."
+    },
+    {
+      "id": 10,
+      "question": "Why is 'nohup java -jar app.jar &' a bad way to run a production service?",
+      "options": [
+        "Nobody restarts it after a crash or a reboot, and its logs are scattered",
+        "It's slower",
+        "nohup deletes logs",
+        "Java doesn't support it"
+      ],
+      "answer": 0,
+      "explanation": "Use a systemd unit (or a container orchestrator): restarts, boot, logs, user."
+    }
+  ]
+}

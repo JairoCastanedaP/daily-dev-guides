@@ -1,0 +1,125 @@
+{
+  "title": "Bash Scripting",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the first line #!/usr/bin/env bash for?",
+      "options": [
+        "It says which interpreter runs the script",
+        "It's a comment with no effect",
+        "It makes the script executable",
+        "It imports bash libraries"
+      ],
+      "answer": 0,
+      "explanation": "It's called the shebang. You still need chmod +x to run it as ./script.sh."
+    },
+    {
+      "id": 2,
+      "question": "Which line is a correct variable assignment?",
+      "options": [
+        "NAME=\"shop\"",
+        "NAME = \"shop\"",
+        "$NAME=\"shop\"",
+        "set NAME \"shop\""
+      ],
+      "answer": 0,
+      "explanation": "No spaces around =. With spaces, bash tries to run a command called NAME."
+    },
+    {
+      "id": 3,
+      "question": "What does set -e do?",
+      "options": [
+        "Stops the script when a command fails",
+        "Prints every command",
+        "Exports all variables",
+        "Enables colors"
+      ],
+      "answer": 0,
+      "explanation": "-u fails on unset variables, -o pipefail makes a pipeline fail if any part fails, -x prints each command (debug)."
+    },
+    {
+      "id": 4,
+      "question": "Why write \"$FILE\" instead of $FILE?",
+      "options": [
+        "Without quotes, spaces split the value into several arguments",
+        "It's faster",
+        "Quotes make it read-only",
+        "No reason"
+      ],
+      "answer": 0,
+      "explanation": "Also, globbing: an unquoted * would expand to file names."
+    },
+    {
+      "id": 5,
+      "question": "What's the difference between '$HOME' and \"$HOME\"?",
+      "options": [
+        "Single quotes keep the text literal; double quotes expand the variable",
+        "No difference",
+        "Single quotes expand, double don't",
+        "Both are errors"
+      ],
+      "answer": 0,
+      "explanation": "echo '$HOME' prints $HOME; echo \"$HOME\" prints /home/jairo."
+    },
+    {
+      "id": 6,
+      "question": "In cmd1 && cmd2, when does cmd2 run?",
+      "options": [
+        "Only if cmd1 exits with 0 (success)",
+        "Always",
+        "Only if cmd1 fails",
+        "At the same time"
+      ],
+      "answer": 0,
+      "explanation": "|| runs the second only if the first fails; ; runs both no matter what."
+    },
+    {
+      "id": 7,
+      "question": "What is $1 inside a script?",
+      "options": [
+        "The first argument passed to the script",
+        "The exit code",
+        "The script name",
+        "The number of arguments"
+      ],
+      "answer": 0,
+      "explanation": "$0 = script name, $# = number of arguments, $@ = all of them, $? = last exit code."
+    },
+    {
+      "id": 8,
+      "question": "How do you save a command's output in a variable?",
+      "options": [
+        "TODAY=$(date +%F)",
+        "TODAY=date +%F",
+        "TODAY=[date +%F]",
+        "TODAY={date +%F}"
+      ],
+      "answer": 0,
+      "explanation": "$( ) is command substitution. The old form is backticks."
+    },
+    {
+      "id": 9,
+      "question": "Which test checks that a file exists?",
+      "options": [
+        "[[ -f \"$JAR\" ]]",
+        "[[ -z \"$JAR\" ]]",
+        "[[ \"$JAR\" == file ]]",
+        "exists \"$JAR\""
+      ],
+      "answer": 0,
+      "explanation": "-f file, -d directory, -z empty string, -n non-empty, -eq/-lt/-gt numbers."
+    },
+    {
+      "id": 10,
+      "question": "What does the cron line '0 3 * * * /opt/scripts/backup.sh' mean?",
+      "options": [
+        "Run backup.sh every day at 03:00",
+        "Every 3 minutes",
+        "On the 3rd of each month",
+        "Three times a day"
+      ],
+      "answer": 0,
+      "explanation": "Fields: minute hour day-of-month month day-of-week. Use absolute paths and redirect the output to a log."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "fix": [
+    {
+      "id": "lnx6-f1",
+      "wrong": "Can you add my public key in the server?",
+      "correct": [
+        "Can you add my public key to the server?"
+      ],
+      "explanation": "We 'add something to' a server.",
+      "explanationEs": "Se dice 'add something to' un servidor.",
+      "sub": 0
+    },
+    {
+      "id": "lnx6-f2",
+      "wrong": "Never share you private key.",
+      "correct": [
+        "Never share your private key."
+      ],
+      "explanation": "Possessive: your.",
+      "explanationEs": "Posesivo: your.",
+      "sub": 0
+    },
+    {
+      "id": "lnx6-f3",
+      "wrong": "The app listens in port 8080.",
+      "correct": [
+        "The app listens on port 8080."
+      ],
+      "explanation": "We say 'listen on' a port.",
+      "explanationEs": "Se dice 'listen on' un puerto.",
+      "sub": 1
+    },
+    {
+      "id": "lnx6-f4",
+      "wrong": "The request time out after thirty seconds.",
+      "correct": [
+        "The request times out after thirty seconds."
+      ],
+      "explanation": "'The request' is singular: times out.",
+      "explanationEs": "'The request' es singular: times out.",
+      "sub": 1
+    },
+    {
+      "id": "lnx6-f5",
+      "wrong": "Does the hostname resolves to the new IP?",
+      "correct": [
+        "Does the hostname resolve to the new IP?"
+      ],
+      "explanation": "After 'does', use the base form: resolve.",
+      "explanationEs": "Después de 'does' se usa la forma base: resolve.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "lnx6-g1",
+      "title": "Ask the platform team to open a port",
+      "titleEs": "Pide al equipo de plataforma abrir un puerto",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "Your new reporting service must call the orders API on port 443, but the connection times out. Write a short, precise request to the platform team.",
+      "situationEs": "Tu nuevo servicio de reportes debe llamar a la API de pedidos en el puerto 443, pero la conexión da timeout. Escribe una petición corta y precisa al equipo de plataforma.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Say source and destination",
+          "labelEs": "Di origen y destino",
+          "keywords": [
+            "from",
+            "to"
+          ]
+        },
+        {
+          "label": "Name the port",
+          "labelEs": "Nombra el puerto",
+          "keywords": [
+            "443",
+            "port"
+          ]
+        },
+        {
+          "label": "Describe what you tested",
+          "labelEs": "Describe lo que probaste",
+          "keywords": [
+            "nc",
+            "curl",
+            "dig",
+            "tested",
+            "timeout",
+            "times out"
+          ]
+        },
+        {
+          "label": "Ask for minimum access",
+          "labelEs": "Pide acceso mínimo",
+          "keywords": [
+            "only",
+            "just"
+          ]
+        },
+        {
+          "label": "Be polite",
+          "labelEs": "Sé cortés",
+          "keywords": [
+            "please",
+            "could you",
+            "thank"
+          ]
+        }
+      ],
+      "model": "Hi platform team,\n\nThe new reporting service (reports-prod-1, 10.0.2.14) needs to call the orders API on orders.internal:443. The name resolves correctly, but nc -zv orders.internal 443 times out, and the API works when I test it from the orders server itself, so I think the security group blocks it.\n\nCould you please allow TCP 443 from 10.0.2.14 to the orders API only? No other ports are needed. Thank you!"
+    }
+  ]
+}

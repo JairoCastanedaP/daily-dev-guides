@@ -1,0 +1,65 @@
+{
+  "title": "Hablar de redes",
+  "groups": [
+    {
+      "title": "Conectarse a servidores",
+      "phrases": [
+        {
+          "en": "Can you add my public key to the server?",
+          "es": "¿Puedes añadir mi clave pública al servidor?",
+          "audio": "audio/can-you-add-my-public-key-to-the-server-801d96.mp3"
+        },
+        {
+          "en": "I'll copy the jar to the server with scp.",
+          "es": "Copiaré el jar al servidor con scp.",
+          "audio": "audio/i-ll-copy-the-jar-to-the-server-with-scp-a7a087.mp3"
+        },
+        {
+          "en": "Never share your private key.",
+          "es": "Nunca compartas tu clave privada.",
+          "audio": "audio/never-share-your-private-key-bfd503.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Puertos y conexiones",
+      "phrases": [
+        {
+          "en": "The app listens on port 8080, but only on localhost.",
+          "es": "La app escucha en el puerto 8080, pero solo en localhost.",
+          "audio": "audio/the-app-listens-on-port-8080-but-only-on-localhost-27ccdc.mp3"
+        },
+        {
+          "en": "I get a connection refused on port 5432.",
+          "es": "Me sale un connection refused en el puerto 5432.",
+          "audio": "audio/i-get-a-connection-refused-on-port-5432-1b0ac4.mp3"
+        },
+        {
+          "en": "The request times out after thirty seconds.",
+          "es": "La petición da timeout después de treinta segundos.",
+          "audio": "audio/the-request-times-out-after-thirty-seconds-0b005e.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Diagnosticar problemas",
+      "phrases": [
+        {
+          "en": "Does the hostname resolve to the new IP?",
+          "es": "¿El nombre resuelve a la IP nueva?",
+          "audio": "audio/does-the-hostname-resolve-to-the-new-ip-0ce397.mp3"
+        },
+        {
+          "en": "It works locally, so it's probably the firewall.",
+          "es": "Funciona en local, así que probablemente es el firewall.",
+          "audio": "audio/it-works-locally-so-it-s-probably-the-firewall-2dafdf.mp3"
+        },
+        {
+          "en": "Can you open port 443 only for the load balancer?",
+          "es": "¿Puedes abrir el puerto 443 solo para el balanceador?",
+          "audio": "audio/can-you-open-port-443-only-for-the-load-balancer-8cc91e.mp3"
+        }
+      ]
+    }
+  ]
+}

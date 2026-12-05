@@ -1,0 +1,125 @@
+{
+  "title": "Scripts en Bash",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Para qué sirve la primera línea #!/usr/bin/env bash?",
+      "options": [
+        "Indica qué intérprete ejecuta el script",
+        "Es un comentario sin efecto",
+        "Hace el script ejecutable",
+        "Importa librerías de bash"
+      ],
+      "answer": 0,
+      "explanation": "Se llama shebang. Aún necesitas chmod +x para ejecutarlo como ./script.sh."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué línea es una asignación de variable correcta?",
+      "options": [
+        "NAME=\"shop\"",
+        "NAME = \"shop\"",
+        "$NAME=\"shop\"",
+        "set NAME \"shop\""
+      ],
+      "answer": 0,
+      "explanation": "Sin espacios junto al =. Con espacios, bash intenta ejecutar un comando llamado NAME."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué hace set -e?",
+      "options": [
+        "Detiene el script cuando un comando falla",
+        "Imprime cada comando",
+        "Exporta todas las variables",
+        "Activa colores"
+      ],
+      "answer": 0,
+      "explanation": "-u falla con variables no definidas, -o pipefail hace fallar una tubería si falla cualquier parte, -x imprime cada comando (depurar)."
+    },
+    {
+      "id": 4,
+      "question": "¿Por qué escribir \"$FILE\" en lugar de $FILE?",
+      "options": [
+        "Sin comillas, los espacios dividen el valor en varios argumentos",
+        "Es más rápido",
+        "Las comillas la hacen de solo lectura",
+        "Sin razón"
+      ],
+      "answer": 0,
+      "explanation": "Además, el globbing: un * sin comillas se expandiría a nombres de archivo."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué diferencia hay entre '$HOME' y \"$HOME\"?",
+      "options": [
+        "Las comillas simples dejan el texto literal; las dobles expanden la variable",
+        "Ninguna",
+        "Las simples expanden, las dobles no",
+        "Ambas son errores"
+      ],
+      "answer": 0,
+      "explanation": "echo '$HOME' imprime $HOME; echo \"$HOME\" imprime /home/jairo."
+    },
+    {
+      "id": 6,
+      "question": "En cmd1 && cmd2, ¿cuándo se ejecuta cmd2?",
+      "options": [
+        "Solo si cmd1 sale con 0 (éxito)",
+        "Siempre",
+        "Solo si cmd1 falla",
+        "Al mismo tiempo"
+      ],
+      "answer": 0,
+      "explanation": "|| ejecuta el segundo solo si el primero falla; ; ejecuta ambos pase lo que pase."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué es $1 dentro de un script?",
+      "options": [
+        "El primer argumento pasado al script",
+        "El código de salida",
+        "El nombre del script",
+        "El número de argumentos"
+      ],
+      "answer": 0,
+      "explanation": "$0 = nombre del script, $# = número de argumentos, $@ = todos, $? = último código de salida."
+    },
+    {
+      "id": 8,
+      "question": "¿Cómo guardas la salida de un comando en una variable?",
+      "options": [
+        "TODAY=$(date +%F)",
+        "TODAY=date +%F",
+        "TODAY=[date +%F]",
+        "TODAY={date +%F}"
+      ],
+      "answer": 0,
+      "explanation": "$( ) es sustitución de comandos. La forma antigua son las comillas invertidas."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué prueba comprueba que un archivo existe?",
+      "options": [
+        "[[ -f \"$JAR\" ]]",
+        "[[ -z \"$JAR\" ]]",
+        "[[ \"$JAR\" == file ]]",
+        "exists \"$JAR\""
+      ],
+      "answer": 0,
+      "explanation": "-f archivo, -d directorio, -z texto vacío, -n no vacío, -eq/-lt/-gt números."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué significa la línea de cron '0 3 * * * /opt/scripts/backup.sh'?",
+      "options": [
+        "Ejecutar backup.sh todos los días a las 03:00",
+        "Cada 3 minutos",
+        "El día 3 de cada mes",
+        "Tres veces al día"
+      ],
+      "answer": 0,
+      "explanation": "Campos: minuto hora día-del-mes mes día-de-la-semana. Usa rutas absolutas y redirige la salida a un log."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "./deploy.sh 2.3.1: un script de despliegue seguro",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "check",
+      "label": "Validar la entrada",
+      "sub": "${1:?} · [[ -f jar ]]"
+    },
+    {
+      "id": "backup",
+      "label": "Guardar la versión anterior",
+      "sub": "releases/ + symlink"
+    },
+    {
+      "id": "switch",
+      "label": "Cambiar y reiniciar",
+      "sub": "ln -sfn · systemctl restart"
+    },
+    {
+      "id": "health",
+      "label": "Health check",
+      "sub": "curl -f …/health"
+    },
+    {
+      "id": "end",
+      "label": "Listo o rollback",
+      "sub": "exit 0 / exit 1"
+    }
+  ],
+  "steps": [
+    {
+      "from": "check",
+      "to": "backup",
+      "label": "fallar pronto",
+      "text": "VERSION=\"${1:?usage: deploy.sh <version>}\" se detiene si no se da versión. [[ -f \"$JAR\" ]] || { echo 'jar not found'; exit 1; } se detiene si falta el archivo. Aún no se ha tocado nada."
+    },
+    {
+      "from": "backup",
+      "to": "switch",
+      "label": "rollback listo",
+      "text": "Copia el jar a /opt/shop/releases/2.3.1/ y recuerda adónde apunta 'current': PREVIOUS=$(readlink /opt/shop/current). Volver atrás es solo apuntar el enlace de nuevo."
+    },
+    {
+      "from": "switch",
+      "to": "health",
+      "label": "versión nueva",
+      "text": "ln -sfn releases/2.3.1 current cambia la versión de forma atómica; sudo systemctl restart shop la arranca (systemd envía primero SIGTERM a la vieja)."
+    },
+    {
+      "from": "health",
+      "to": "end",
+      "label": "reintentar 30×",
+      "text": "for i in {1..30}; do curl -fs localhost:8080/actuator/health && exit 0; sleep 2; done. Si nunca responde: apunta current de vuelta a $PREVIOUS, reinicia y haz exit 1 para que el CI marque el despliegue como fallido."
+    }
+  ]
+}

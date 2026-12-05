@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "lnx5-l1",
+      "textId": "lnx5-m1",
+      "questions": [
+        {
+          "q": "What does the speaker run first?",
+          "options": [
+            "journalctl",
+            "systemctl status",
+            "top",
+            "kill"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the speaker read if status is not enough?",
+          "options": [
+            "The source code",
+            "The full journal for the service",
+            "The email",
+            "The wiki"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx5-l2",
+      "textId": "lnx5-m2",
+      "questions": [
+        {
+          "q": "What does the app do when systemd asks it to stop?",
+          "options": [
+            "Crashes",
+            "Finishes requests, closes connections and exits",
+            "Ignores it",
+            "Restarts the server"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When do they use kill nine?",
+          "options": [
+            "Always",
+            "Only when a process is completely stuck",
+            "On Mondays",
+            "Never"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx5-l3",
+      "textId": "lnx5-h1",
+      "questions": [
+        {
+          "q": "When was the application down?",
+          "options": [
+            "Every Friday evening",
+            "Every Monday morning",
+            "Every night",
+            "Once a year"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did it stay down?",
+          "options": [
+            "A bug in Java",
+            "The server rebooted and nothing started it again",
+            "The disk was full",
+            "Someone deleted it"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they create?",
+          "options": [
+            "A cron job",
+            "A systemd unit",
+            "A new server",
+            "A Docker image"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

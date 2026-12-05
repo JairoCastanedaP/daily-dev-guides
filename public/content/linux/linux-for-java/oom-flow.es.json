@@ -1,0 +1,57 @@
+{
+  "title": "La app murió a las 3 a. m. y se reinició sola",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "status",
+      "label": "¿Cómo murió?",
+      "sub": "systemctl status shop"
+    },
+    {
+      "id": "kernel",
+      "label": "Preguntar al kernel",
+      "sub": "dmesg -T | grep -i oom"
+    },
+    {
+      "id": "compare",
+      "label": "Comparar los números",
+      "sub": "RSS vs RAM vs -Xmx"
+    },
+    {
+      "id": "heap",
+      "label": "¿Es una fuga?",
+      "sub": "logs de GC · heap dump"
+    },
+    {
+      "id": "fix",
+      "label": "Arreglar lo correcto",
+      "sub": "límites o código"
+    }
+  ],
+  "steps": [
+    {
+      "from": "status",
+      "to": "kernel",
+      "label": "code=killed, signal=KILL",
+      "text": "El journal muestra 'Main process exited, code=killed, status=9/KILL' y ninguna excepción de Java. Java no se cayó: algo lo mató desde fuera."
+    },
+    {
+      "from": "kernel",
+      "to": "compare",
+      "label": "Out of memory: Killed java",
+      "text": "dmesg -T muestra 'Out of memory: Killed process 2210 (java) total-vm:… anon-rss:3.6GB'. El OOM killer de Linux eligió el proceso más grande. (En Kubernetes: 'OOMKilled', exit 137.)"
+    },
+    {
+      "from": "compare",
+      "to": "heap",
+      "label": "-Xmx3g en una VM de 4 GB",
+      "text": "Solo el heap puede usar 3 GB, más ~0,7 GB fuera del heap, más el SO y otros procesos: más de 4 GB. La configuración en sí estaba mal."
+    },
+    {
+      "from": "heap",
+      "to": "fix",
+      "label": "heap estable tras el GC",
+      "text": "Con -Xlog:gc*:file=/var/log/shop/gc.log ves si el heap tras cada GC sigue creciendo (fuga) o se mantiene plano (solo tamaño). Aquí era plano: baja -Xmx a ~2,5g (o -XX:MaxRAMPercentage=70 en contenedores), y añade -XX:+HeapDumpOnOutOfMemoryError para la próxima vez."
+    }
+  ]
+}

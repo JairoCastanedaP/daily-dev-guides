@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "lnx8-m1",
+      "sub": [
+        0,
+        2
+      ],
+      "en": "Our service ran in a container with two gigabytes of memory, and we had set the maximum heap to two gigabytes too. It looked logical, but the process also needs memory outside the heap. Every few days the container was killed. We set the heap to seventy-five percent of the limit, and the problem disappeared.",
+      "es": "Nuestro servicio corría en un contenedor con dos gigabytes de memoria, y habíamos puesto el heap máximo también en dos gigabytes. Parecía lógico, pero el proceso también necesita memoria fuera del heap. Cada pocos días el contenedor moría. Pusimos el heap al setenta y cinco por ciento del límite, y el problema desapareció.",
+      "audio": "audio/our-service-ran-in-a-container-with-two-gigabytes-cf7e02.mp3"
+    },
+    {
+      "id": "lnx8-m2",
+      "sub": [
+        1
+      ],
+      "en": "When an application hangs, restarting it is tempting, but then the evidence is gone. So before any restart, I take three thread dumps, a few seconds apart. If the same threads are stuck in the same place every time, I usually know the cause within minutes.",
+      "es": "Cuando una aplicación se cuelga, reiniciarla es tentador, pero entonces la evidencia desaparece. Así que antes de cualquier reinicio, saco tres thread dumps, con unos segundos de diferencia. Si los mismos hilos están atascados en el mismo sitio cada vez, normalmente sé la causa en minutos.",
+      "audio": "audio/when-an-application-hangs-restarting-it-is-temptin-4e9f40.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "lnx8-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The CPU spike every day at noon",
+      "titleEs": "El pico de CPU cada día a mediodía",
+      "en": "For two weeks, our pricing service had a strange pattern: every day around noon, the CPU went to one hundred percent for about ten minutes, and response times became terrible. Then everything went back to normal. Adding more servers helped a little, but it didn't solve anything.\n\nOne day I was ready at noon. When the spike started, I ran top with the threads option and saw that a single thread was using almost a whole core. I converted its id to hexadecimal, took a thread dump, and found it in a few seconds: it was running a method that recalculated discount rules, and it was stuck in a loop over a list that grew with every promotion.\n\nThe marketing team created new promotions every day at noon, and each one made the list bigger. The code compared every rule with every other rule, so the time grew very quickly. We changed the algorithm to use a map instead of nested loops, and the next day the spike was gone. Without the thread dump, we would probably still be adding servers.",
+      "es": "Durante dos semanas, nuestro servicio de precios tuvo un patrón extraño: cada día cerca del mediodía, la CPU subía al cien por cien durante unos diez minutos, y los tiempos de respuesta se volvían terribles. Luego todo volvía a la normalidad. Añadir más servidores ayudó un poco, pero no resolvió nada.\n\nUn día estaba preparado al mediodía. Cuando empezó el pico, ejecuté top con la opción de hilos y vi que un solo hilo usaba casi un núcleo entero. Convertí su id a hexadecimal, saqué un thread dump y lo encontré en pocos segundos: ejecutaba un método que recalculaba las reglas de descuento, y estaba atascado en un bucle sobre una lista que crecía con cada promoción.\n\nEl equipo de marketing creaba promociones nuevas cada día al mediodía, y cada una hacía la lista más grande. El código comparaba cada regla con todas las demás, así que el tiempo crecía muy rápido. Cambiamos el algoritmo para usar un mapa en lugar de bucles anidados, y al día siguiente el pico había desaparecido. Sin el thread dump, probablemente seguiríamos añadiendo servidores.",
+      "audio": "audio/for-two-weeks-our-pricing-service-had-a-strange-pa-5abf33.mp3"
+    }
+  ]
+}

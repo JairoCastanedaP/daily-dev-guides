@@ -1,0 +1,57 @@
+{
+  "title": "After a deploy, the service won't start",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "status",
+      "label": "Check the status",
+      "sub": "systemctl status shop"
+    },
+    {
+      "id": "logs",
+      "label": "Read its logs",
+      "sub": "journalctl -u shop -n 100"
+    },
+    {
+      "id": "cause",
+      "label": "Find the cause",
+      "sub": "port in use?"
+    },
+    {
+      "id": "fix",
+      "label": "Fix and restart",
+      "sub": "systemctl restart shop"
+    },
+    {
+      "id": "watch",
+      "label": "Watch it live",
+      "sub": "journalctl -u shop -f"
+    }
+  ],
+  "steps": [
+    {
+      "from": "status",
+      "to": "logs",
+      "label": "failed (code=1)",
+      "text": "systemctl status shop shows 'Active: failed', the exit code, the PID it had and the last 10 log lines. Good first look, but usually not enough."
+    },
+    {
+      "from": "logs",
+      "to": "cause",
+      "label": "the real error",
+      "text": "journalctl -u shop -n 100 --no-pager shows everything the app printed. Add --since '10 min ago' or -b (this boot). Here: 'Web server failed to start. Port 8080 was already in use.'"
+    },
+    {
+      "from": "cause",
+      "to": "fix",
+      "label": "who has 8080?",
+      "text": "sudo ss -tlnp | grep 8080 shows the process using the port: an old java started by hand with nohup. Stop it with kill PID (SIGTERM), not kill -9."
+    },
+    {
+      "from": "fix",
+      "to": "watch",
+      "label": "started",
+      "text": "sudo systemctl restart shop, then follow the logs with journalctl -u shop -f until you see 'Started ShopApplication'. Make sure it starts on boot: systemctl enable shop."
+    }
+  ]
+}

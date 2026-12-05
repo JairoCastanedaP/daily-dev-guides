@@ -1,0 +1,57 @@
+{
+  "title": "Tras un despliegue, el servicio no arranca",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "status",
+      "label": "Mirar el estado",
+      "sub": "systemctl status shop"
+    },
+    {
+      "id": "logs",
+      "label": "Leer sus logs",
+      "sub": "journalctl -u shop -n 100"
+    },
+    {
+      "id": "cause",
+      "label": "Encontrar la causa",
+      "sub": "¿puerto en uso?"
+    },
+    {
+      "id": "fix",
+      "label": "Arreglar y reiniciar",
+      "sub": "systemctl restart shop"
+    },
+    {
+      "id": "watch",
+      "label": "Vigilarlo en vivo",
+      "sub": "journalctl -u shop -f"
+    }
+  ],
+  "steps": [
+    {
+      "from": "status",
+      "to": "logs",
+      "label": "failed (code=1)",
+      "text": "systemctl status shop muestra 'Active: failed', el código de salida, el PID que tuvo y las últimas 10 líneas de log. Buen primer vistazo, pero normalmente no basta."
+    },
+    {
+      "from": "logs",
+      "to": "cause",
+      "label": "el error real",
+      "text": "journalctl -u shop -n 100 --no-pager muestra todo lo que imprimió la app. Añade --since '10 min ago' o -b (este arranque). Aquí: 'Web server failed to start. Port 8080 was already in use.'"
+    },
+    {
+      "from": "cause",
+      "to": "fix",
+      "label": "¿quién tiene el 8080?",
+      "text": "sudo ss -tlnp | grep 8080 muestra el proceso que usa el puerto: un java viejo arrancado a mano con nohup. Detenlo con kill PID (SIGTERM), no con kill -9."
+    },
+    {
+      "from": "fix",
+      "to": "watch",
+      "label": "arrancó",
+      "text": "sudo systemctl restart shop, y sigue los logs con journalctl -u shop -f hasta ver 'Started ShopApplication'. Asegúrate de que arranque al encender: systemctl enable shop."
+    }
+  ]
+}
