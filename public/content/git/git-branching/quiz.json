@@ -1,0 +1,125 @@
+{
+  "title": "Branching Strategies",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In GitFlow, where do feature branches start from?",
+      "options": [
+        "develop",
+        "main",
+        "release",
+        "hotfix"
+      ],
+      "answer": 0,
+      "explanation": "Features start from develop and merge back into develop; main only receives releases and hotfixes."
+    },
+    {
+      "id": 2,
+      "question": "In GitFlow, what does main contain?",
+      "options": [
+        "Only released versions, each with a tag",
+        "Work in progress",
+        "Every feature branch",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "main = what is (or was) in production."
+    },
+    {
+      "id": 3,
+      "question": "Where does a GitFlow hotfix branch start, and where is it merged?",
+      "options": [
+        "From main; merged into main AND develop",
+        "From develop; merged into develop",
+        "From a feature; merged into main",
+        "From main; merged into main only"
+      ],
+      "answer": 0,
+      "explanation": "If you forget develop, the next release brings the bug back."
+    },
+    {
+      "id": 4,
+      "question": "What is a release branch for in GitFlow?",
+      "options": [
+        "Stabilising a version: only bug fixes, docs and version numbers",
+        "Adding new features",
+        "Storing old code",
+        "Running CI"
+      ],
+      "answer": 0,
+      "explanation": "New features keep going into develop while the release is tested."
+    },
+    {
+      "id": 5,
+      "question": "What is the main rule of GitHub Flow?",
+      "options": [
+        "main is always deployable; work in short branches merged by pull request",
+        "Never use pull requests",
+        "Have a develop branch",
+        "Release once a year"
+      ],
+      "answer": 0,
+      "explanation": "One long-lived branch (main) + short-lived feature branches."
+    },
+    {
+      "id": 6,
+      "question": "In trunk-based development, how long do branches usually live?",
+      "options": [
+        "Hours to one or two days",
+        "Months",
+        "Forever",
+        "Exactly one sprint"
+      ],
+      "answer": 0,
+      "explanation": "Some teams even commit directly to trunk (main) with pair programming and strong CI."
+    },
+    {
+      "id": 7,
+      "question": "How do trunk-based teams merge a feature that isn't finished?",
+      "options": [
+        "Behind a feature flag that is switched off",
+        "They wait months",
+        "In a separate repository",
+        "They don't use main"
+      ],
+      "answer": 0,
+      "explanation": "The code is deployed but hidden; turning the flag on releases it."
+    },
+    {
+      "id": 8,
+      "question": "Which strategy fits a mobile app with versioned releases every few weeks?",
+      "options": [
+        "GitFlow (or release branches)",
+        "No branches at all",
+        "Only hotfix branches",
+        "One branch per developer forever"
+      ],
+      "answer": 0,
+      "explanation": "You must support and patch specific versions that users have installed."
+    },
+    {
+      "id": 9,
+      "question": "Which strategy fits a web service that deploys many times a day?",
+      "options": [
+        "GitHub Flow / trunk-based",
+        "GitFlow with long releases",
+        "No version control",
+        "Monthly merges"
+      ],
+      "answer": 0,
+      "explanation": "Continuous delivery needs small, frequent merges into one deployable main."
+    },
+    {
+      "id": 10,
+      "question": "What is the biggest problem with long-lived branches?",
+      "options": [
+        "They drift away from main and cause big, painful merges",
+        "They use too much disk",
+        "GitHub deletes them",
+        "They can't be pushed"
+      ],
+      "answer": 0,
+      "explanation": "'Merge hell'. Integrate often, whatever the strategy."
+    }
+  ]
+}

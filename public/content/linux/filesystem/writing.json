@@ -1,0 +1,121 @@
+{
+  "fix": [
+    {
+      "id": "lnx2-f1",
+      "wrong": "The config file is in the /etc folder, not on the project.",
+      "correct": [
+        "The config file is in the /etc folder, not in the project."
+      ],
+      "explanation": "Use 'in' for things inside a folder or project.",
+      "explanationEs": "Se usa 'in' para cosas dentro de una carpeta o proyecto.",
+      "sub": 0
+    },
+    {
+      "id": "lnx2-f2",
+      "wrong": "Go to the app folder and list files there is.",
+      "correct": [
+        "Go to the app folder and list the files there."
+      ],
+      "explanation": "Remove the extra 'is'.",
+      "explanationEs": "Quita el 'is' sobrante.",
+      "sub": 0
+    },
+    {
+      "id": "lnx2-f3",
+      "wrong": "Double-check the path before you will run rm.",
+      "correct": [
+        "Double-check the path before you run rm."
+      ],
+      "explanation": "After 'before', use the present, not 'will'.",
+      "explanationEs": "Después de 'before' se usa el presente, no 'will'.",
+      "sub": 1
+    },
+    {
+      "id": "lnx2-f4",
+      "wrong": "The server run out of disk space last night.",
+      "correct": [
+        "The server ran out of disk space last night."
+      ],
+      "explanation": "Past of 'run' is 'ran'.",
+      "explanationEs": "El pasado de 'run' es 'ran'.",
+      "sub": 2
+    },
+    {
+      "id": "lnx2-f5",
+      "wrong": "The logs folder takes up forty gigabyte.",
+      "correct": [
+        "The logs folder takes up forty gigabytes."
+      ],
+      "explanation": "Plural after 'forty': gigabytes.",
+      "explanationEs": "Plural después de 'forty': gigabytes.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "lnx2-g1",
+      "title": "Report a disk-full incident",
+      "titleEs": "Reporta un incidente de disco lleno",
+      "sub": [
+        2
+      ],
+      "situation": "Write a short incident note for your team: the server ran out of disk space. Explain what happened, how you found the cause, what you did and how you'll prevent it.",
+      "situationEs": "Escribe una nota corta de incidente para tu equipo: el servidor se quedó sin espacio en disco. Explica qué pasó, cómo encontraste la causa, qué hiciste y cómo lo evitarás.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Say what happened",
+          "labelEs": "Di qué pasó",
+          "keywords": [
+            "disk",
+            "space",
+            "full"
+          ]
+        },
+        {
+          "label": "Mention how you investigated",
+          "labelEs": "Menciona cómo investigaste",
+          "keywords": [
+            "df",
+            "du",
+            "find",
+            "checked"
+          ]
+        },
+        {
+          "label": "Name the cause",
+          "labelEs": "Nombra la causa",
+          "keywords": [
+            "log",
+            "file",
+            "gigabytes",
+            "gb"
+          ]
+        },
+        {
+          "label": "Say what you did",
+          "labelEs": "Di qué hiciste",
+          "keywords": [
+            "deleted",
+            "compressed",
+            "emptied",
+            "truncate",
+            "cleaned"
+          ]
+        },
+        {
+          "label": "Explain prevention",
+          "labelEs": "Explica la prevención",
+          "keywords": [
+            "logrotate",
+            "rotation",
+            "alert",
+            "monitor",
+            "prevent"
+          ]
+        }
+      ],
+      "model": "Incident: at 02:10 the orders API stopped saving data because the root disk was 100% full.\n\nI checked the disks with df -h and then the folders with du -sh. The cause was /var/log/shop/shop.log, a single file of 38 GB, because log rotation was not configured.\n\nI compressed the old logs and emptied the active file with truncate, so the app could keep writing. Next steps: configure logrotate for the app and add an alert when a disk is above 80%."
+    }
+  ]
+}

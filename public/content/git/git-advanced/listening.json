@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "git8-l1",
+      "textId": "git8-m1",
+      "questions": [
+        {
+          "q": "What did the lead ask?",
+          "options": [
+            "To write tests",
+            "To check a bug on main",
+            "To delete a branch",
+            "To tag a release"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did the speaker do when they went back to the branch?",
+          "options": [
+            "Reset it",
+            "Popped the stash",
+            "Deleted it",
+            "Rebased it"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git8-l2",
+      "textId": "git8-m2",
+      "questions": [
+        {
+          "q": "Which feature failed?",
+          "options": [
+            "The login",
+            "The PDF export",
+            "The search",
+            "The emails"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many steps did bisect take?",
+          "options": [
+            "Two",
+            "Seven",
+            "Twenty",
+            "A hundred"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git8-l3",
+      "textId": "git8-h1",
+      "questions": [
+        {
+          "q": "Which versions had the security problem?",
+          "options": [
+            "Only 2.0",
+            "2.0 and 1.9",
+            "Only 1.9",
+            "None"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How did they bring the fix to version 1.9?",
+          "options": [
+            "They wrote it again",
+            "They cherry-picked it",
+            "They merged main",
+            "They deleted 1.9"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What hook did they add?",
+          "options": [
+            "post-merge",
+            "pre-push",
+            "commit-msg",
+            "post-checkout"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

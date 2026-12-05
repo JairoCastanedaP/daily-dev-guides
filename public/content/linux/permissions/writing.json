@@ -1,0 +1,121 @@
+{
+  "fix": [
+    {
+      "id": "lnx4-f1",
+      "wrong": "The file belong to the shop user.",
+      "correct": [
+        "The file belongs to the shop user."
+      ],
+      "explanation": "'The file' is singular: belongs.",
+      "explanationEs": "'The file' es singular: belongs.",
+      "sub": 0
+    },
+    {
+      "id": "lnx4-f2",
+      "wrong": "The group can reads it.",
+      "correct": [
+        "The group can read it."
+      ],
+      "explanation": "After 'can', use the base form: read.",
+      "explanationEs": "Después de 'can' se usa la forma base: read.",
+      "sub": 0
+    },
+    {
+      "id": "lnx4-f3",
+      "wrong": "The app can't write in the log folder.",
+      "correct": [
+        "The app can't write to the log folder."
+      ],
+      "explanation": "We 'write to' a file or folder.",
+      "explanationEs": "Se dice 'write to' un archivo o carpeta.",
+      "sub": 1
+    },
+    {
+      "id": "lnx4-f4",
+      "wrong": "Please add me in the deploy group.",
+      "correct": [
+        "Please add me to the deploy group."
+      ],
+      "explanation": "We 'add someone to' a group.",
+      "explanationEs": "Se dice 'add someone to' un grupo.",
+      "sub": 1
+    },
+    {
+      "id": "lnx4-f5",
+      "wrong": "Give it only the permissions what it needs.",
+      "correct": [
+        "Give it only the permissions it needs.",
+        "Give it only the permissions that it needs."
+      ],
+      "explanation": "Use 'that' (or nothing), not 'what'.",
+      "explanationEs": "Usa 'that' (o nada), no 'what'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "lnx4-g1",
+      "title": "Request access the right way",
+      "titleEs": "Pide acceso de la forma correcta",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "You need to read the production logs of the orders service, but you get 'Permission denied'. Write a short request to the platform team explaining what you need, why, and suggesting the minimum access.",
+      "situationEs": "Necesitas leer los logs de producción del servicio de pedidos, pero recibes 'Permission denied'. Escribe una petición corta al equipo de plataforma explicando qué necesitas, por qué, y sugiriendo el acceso mínimo.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the error",
+          "labelEs": "Describe el error",
+          "keywords": [
+            "permission denied",
+            "denied",
+            "can't read",
+            "cannot read"
+          ]
+        },
+        {
+          "label": "Say what you need",
+          "labelEs": "Di qué necesitas",
+          "keywords": [
+            "read",
+            "logs",
+            "access"
+          ]
+        },
+        {
+          "label": "Explain why",
+          "labelEs": "Explica por qué",
+          "keywords": [
+            "because",
+            "to investigate",
+            "incident",
+            "bug",
+            "so that"
+          ]
+        },
+        {
+          "label": "Suggest minimum access",
+          "labelEs": "Sugiere el acceso mínimo",
+          "keywords": [
+            "group",
+            "read-only",
+            "read only",
+            "only read"
+          ]
+        },
+        {
+          "label": "Be polite",
+          "labelEs": "Sé cortés",
+          "keywords": [
+            "please",
+            "could you",
+            "thank"
+          ]
+        }
+      ],
+      "model": "Hi platform team,\n\nI'm investigating a bug in the orders service, and I need to read its production logs in /var/log/orders. Right now I get 'Permission denied', because the folder is owned by the orders user and I'm not in its group.\n\nCould you please add my user to the orders-logs group, with read-only access? I don't need write access or sudo. Thank you!"
+    }
+  ]
+}

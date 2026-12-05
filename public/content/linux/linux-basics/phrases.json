@@ -1,0 +1,65 @@
+{
+  "title": "Talking about Linux and the shell",
+  "groups": [
+    {
+      "title": "Describing the system",
+      "phrases": [
+        {
+          "en": "Our servers run Ubuntu, and the containers use Alpine.",
+          "es": "Nuestros servidores usan Ubuntu, y los contenedores usan Alpine.",
+          "audio": "audio/our-servers-run-ubuntu-and-the-containers-use-alpi-898c4f.mp3"
+        },
+        {
+          "en": "The kernel talks to the hardware for us.",
+          "es": "El kernel habla con el hardware por nosotros.",
+          "audio": "audio/the-kernel-talks-to-the-hardware-for-us-ba067f.mp3"
+        },
+        {
+          "en": "I'm logged in as a normal user, not as root.",
+          "es": "Estoy conectado como usuario normal, no como root.",
+          "audio": "audio/i-m-logged-in-as-a-normal-user-not-as-root-1e8192.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Running commands",
+      "phrases": [
+        {
+          "en": "Open a terminal and run this command.",
+          "es": "Abre una terminal y ejecuta este comando.",
+          "audio": "audio/open-a-terminal-and-run-this-command-d2f50a.mp3"
+        },
+        {
+          "en": "Add the -h flag to make the sizes readable.",
+          "es": "Añade el flag -h para que los tamaños sean legibles.",
+          "audio": "audio/add-the-h-flag-to-make-the-sizes-readable-70931e.mp3"
+        },
+        {
+          "en": "Press Tab to autocomplete the file name.",
+          "es": "Pulsa Tab para autocompletar el nombre del archivo.",
+          "audio": "audio/press-tab-to-autocomplete-the-file-name-4c9e23.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Getting help",
+      "phrases": [
+        {
+          "en": "I got 'command not found'. Is Maven installed?",
+          "es": "Me salió 'command not found'. ¿Está Maven instalado?",
+          "audio": "audio/i-got-command-not-found-is-maven-installed-e48242.mp3"
+        },
+        {
+          "en": "Check the man page before you use that option.",
+          "es": "Revisa la página man antes de usar esa opción.",
+          "audio": "audio/check-the-man-page-before-you-use-that-option-0be8db.mp3"
+        },
+        {
+          "en": "The command failed with exit code 1.",
+          "es": "El comando falló con código de salida 1.",
+          "audio": "audio/the-command-failed-with-exit-code-1-a547fc.mp3"
+        }
+      ]
+    }
+  ]
+}

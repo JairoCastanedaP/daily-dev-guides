@@ -1,0 +1,117 @@
+{
+  "fix": [
+    {
+      "id": "git7-f1",
+      "wrong": "Feature branches starts from develop.",
+      "correct": [
+        "Feature branches start from develop."
+      ],
+      "explanation": "'Branches' is plural: start.",
+      "explanationEs": "'Branches' es plural: start.",
+      "sub": 0
+    },
+    {
+      "id": "git7-f2",
+      "wrong": "main is always deploy.",
+      "correct": [
+        "main is always deployable."
+      ],
+      "explanation": "Use the adjective: deployable.",
+      "explanationEs": "Usa el adjetivo: deployable.",
+      "sub": 0
+    },
+    {
+      "id": "git7-f3",
+      "wrong": "Only bug fixes goes into the release branch.",
+      "correct": [
+        "Only bug fixes go into the release branch."
+      ],
+      "explanation": "'Fixes' is plural: go.",
+      "explanationEs": "'Fixes' es plural: go.",
+      "sub": 1
+    },
+    {
+      "id": "git7-f4",
+      "wrong": "Don't forget merging the hotfix into develop.",
+      "correct": [
+        "Don't forget to merge the hotfix into develop."
+      ],
+      "explanation": "'Forget to + verb' = not remember to do something.",
+      "explanationEs": "'Forget to + verbo' = no acordarse de hacer algo.",
+      "sub": 1
+    },
+    {
+      "id": "git7-f5",
+      "wrong": "This branch is open since a month.",
+      "correct": [
+        "This branch has been open for a month."
+      ],
+      "explanation": "For a duration up to now: has been ... for.",
+      "explanationEs": "Para una duración hasta ahora: has been ... for.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "git7-g1",
+      "title": "Recommend a branching strategy",
+      "titleEs": "Recomienda una estrategia de ramas",
+      "sub": [
+        2
+      ],
+      "situation": "Your manager asks which branching strategy the new project should use. The team deploys a web API several times a week. Write a short recommendation with your reasons.",
+      "situationEs": "Tu jefe pregunta qué estrategia de ramas debería usar el proyecto nuevo. El equipo despliega una API web varias veces por semana. Escribe una recomendación corta con tus razones.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Name a strategy",
+          "labelEs": "Nombra una estrategia",
+          "keywords": [
+            "github flow",
+            "trunk-based",
+            "trunk based",
+            "gitflow"
+          ]
+        },
+        {
+          "label": "Give a reason",
+          "labelEs": "Da una razón",
+          "keywords": [
+            "because",
+            "since",
+            "so that"
+          ]
+        },
+        {
+          "label": "Mention short branches or small PRs",
+          "labelEs": "Menciona ramas cortas o PRs pequeños",
+          "keywords": [
+            "short",
+            "small",
+            "days"
+          ]
+        },
+        {
+          "label": "Mention main being deployable or CI",
+          "labelEs": "Menciona main desplegable o CI",
+          "keywords": [
+            "deployable",
+            "ci",
+            "pipeline",
+            "tests"
+          ]
+        },
+        {
+          "label": "Mention feature flags or hotfixes",
+          "labelEs": "Menciona feature flags o hotfixes",
+          "keywords": [
+            "feature flag",
+            "flag",
+            "hotfix"
+          ]
+        }
+      ],
+      "model": "I recommend GitHub Flow, because we deploy several times a week and GitFlow would add branches we don't need.\n\nThe rules would be simple: main is always deployable, every change goes in a short branch (one or two days), and it reaches main through a small pull request with green CI. If a feature takes longer, we merge it in small steps behind a feature flag. Urgent fixes are just another short branch, so we don't need special hotfix branches."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "git8-m1",
+      "sub": [
+        0
+      ],
+      "en": "I was halfway through a new feature when my lead asked me to check a bug on main. I stashed my changes, switched to main and found the problem. After the fix was merged, I went back to my branch and popped the stash. Everything was exactly where I had left it.",
+      "es": "Estaba a mitad de una funcionalidad nueva cuando mi líder me pidió revisar un bug en main. Guardé mis cambios en el stash, cambié a main y encontré el problema. Después de que se unió el arreglo, volví a mi rama e hice pop del stash. Todo estaba exactamente donde lo había dejado.",
+      "audio": "audio/i-was-halfway-through-a-new-feature-when-my-lead-a-48e870.mp3"
+    },
+    {
+      "id": "git8-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "The PDF export worked in version one point four, but it failed in the latest build. Nobody knew why, so I ran git bisect between the tag and the current commit. After seven steps, Git showed me the first bad commit: a small change in a date format. I fixed it and added a test.",
+      "es": "La exportación a PDF funcionaba en la versión uno punto cuatro, pero fallaba en el último build. Nadie sabía por qué, así que ejecuté git bisect entre el tag y el commit actual. Después de siete pasos, Git me mostró el primer commit malo: un pequeño cambio en un formato de fecha. Lo arreglé y añadí una prueba.",
+      "audio": "audio/the-pdf-export-worked-in-version-one-point-four-bu-963933.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "git8-h1",
+      "sub": [
+        0,
+        2
+      ],
+      "title": "A security fix for two versions",
+      "titleEs": "Un arreglo de seguridad para dos versiones",
+      "en": "Last month we received a security report about our file upload endpoint. The problem existed in our current version, two point zero, but also in version one point nine, which some of our biggest customers still use.\n\nWe fixed the bug on a branch from main, with a test that reproduced the attack. After the review, we merged it and tagged version two point zero point one. Then we created a branch from the v1.9 tag and cherry-picked the same fix onto it. There was one small conflict, because a class had been renamed between the versions, but it took only a few minutes to resolve.\n\nWe tagged version one point nine point one, pushed both tags, and the pipeline built and published the two releases. Thanks to the cherry-pick, we didn't have to write the fix twice. We also added a pre-push hook that runs the security tests, so this kind of bug is caught before the code leaves a laptop.",
+      "es": "El mes pasado recibimos un reporte de seguridad sobre nuestro endpoint de subida de archivos. El problema existía en nuestra versión actual, la dos punto cero, pero también en la versión uno punto nueve, que todavía usan algunos de nuestros clientes más grandes.\n\nArreglamos el bug en una rama desde main, con una prueba que reproducía el ataque. Tras la revisión, lo unimos y pusimos el tag de la versión dos punto cero punto uno. Luego creamos una rama desde el tag v1.9 e hicimos cherry-pick del mismo arreglo. Hubo un pequeño conflicto, porque una clase se había renombrado entre las versiones, pero solo tardamos unos minutos en resolverlo.\n\nPusimos el tag de la versión uno punto nueve punto uno, subimos ambos tags, y el pipeline construyó y publicó los dos releases. Gracias al cherry-pick, no tuvimos que escribir el arreglo dos veces. También añadimos un hook pre-push que ejecuta las pruebas de seguridad, para que este tipo de bug se detecte antes de que el código salga de un portátil.",
+      "audio": "audio/last-month-we-received-a-security-report-about-our-6fd568.mp3"
+    }
+  ]
+}

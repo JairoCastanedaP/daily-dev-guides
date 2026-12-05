@@ -1,0 +1,125 @@
+{
+  "title": "Usuarios y permisos",
+  "questions": [
+    {
+      "id": 1,
+      "question": "En -rwxr-x---, ¿qué puede hacer el grupo?",
+      "options": [
+        "Leer y ejecutar",
+        "Leer, escribir y ejecutar",
+        "Nada",
+        "Solo escribir"
+      ],
+      "answer": 0,
+      "explanation": "El trío del medio r-x es del grupo."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué número octal es rw-r--r--?",
+      "options": [
+        "644",
+        "755",
+        "600",
+        "664"
+      ],
+      "answer": 0,
+      "explanation": "rw- = 4+2 = 6, r-- = 4, r-- = 4."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué modo debe tener una clave SSH privada?",
+      "options": [
+        "600",
+        "644",
+        "755",
+        "777"
+      ],
+      "answer": 0,
+      "explanation": "SSH rechaza claves que otros pueden leer ('UNPROTECTED PRIVATE KEY FILE')."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué hace chmod +x deploy.sh?",
+      "options": [
+        "Hace el script ejecutable",
+        "Lo borra",
+        "Cambia su dueño",
+        "Lo oculta"
+      ],
+      "answer": 0,
+      "explanation": "Luego puedes ejecutarlo con ./deploy.sh. u+x lo añadiría solo para el dueño."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué comando cambia el dueño y el grupo de una carpeta y todo su contenido?",
+      "options": [
+        "sudo chown -R shop:shop /opt/shop",
+        "chmod -R shop /opt/shop",
+        "chgrp shop",
+        "sudo own shop /opt/shop"
+      ],
+      "answer": 0,
+      "explanation": "chown = change owner (usuario:grupo); -R = recursivo."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué significa x en un directorio?",
+      "options": [
+        "Puedes entrar y llegar a los archivos de dentro",
+        "Puedes ejecutar todos los archivos de dentro",
+        "Puedes borrarlo",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "r en un directorio = listar nombres; w = crear/borrar dentro; x = entrar con cd y acceder a los archivos."
+    },
+    {
+      "id": 7,
+      "question": "¿Por qué chmod 777 es un mal 'arreglo'?",
+      "options": [
+        "Cualquiera en el sistema puede leer, cambiar o ejecutar el archivo",
+        "Es más lento",
+        "Solo funciona en Ubuntu",
+        "Borra el archivo"
+      ],
+      "answer": 0,
+      "explanation": "Encuentra la causa real (dueño, grupo, ruta) y da el permiso mínimo."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué es sudo?",
+      "options": [
+        "Una forma de ejecutar un comando como root (u otro usuario)",
+        "Un editor de texto",
+        "Un gestor de paquetes",
+        "Un inicio de sesión permanente como root"
+      ],
+      "answer": 0,
+      "explanation": "Pide TU contraseña, registra lo que hiciste y solo funciona si tienes permiso (grupo sudo / sudoers)."
+    },
+    {
+      "id": 9,
+      "question": "Añadiste a jairo al grupo docker con usermod -aG docker jairo, pero sigue fallando. ¿Por qué?",
+      "options": [
+        "Los grupos se leen al iniciar sesión: cierra sesión y vuelve a entrar (o newgrp docker)",
+        "usermod no funciona",
+        "Hay que reiniciar el servidor dos veces",
+        "docker ignora los grupos"
+      ],
+      "answer": 0,
+      "explanation": "Y nunca olvides -a: usermod -G sin -a REEMPLAZA todos tus grupos."
+    },
+    {
+      "id": 10,
+      "question": "¿Con qué usuario debe correr un servicio Java?",
+      "options": [
+        "Su propio usuario sin privilegios, p. ej. shop",
+        "root",
+        "Tu usuario personal",
+        "nadie lo sabe"
+      ],
+      "answer": 0,
+      "explanation": "Si hackean la app, el atacante solo obtiene lo que ese usuario puede tocar."
+    }
+  ]
+}

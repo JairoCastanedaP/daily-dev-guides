@@ -1,0 +1,125 @@
+{
+  "title": "Linux y la shell",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿De qué se encarga el kernel Linux?",
+      "options": [
+        "Gestionar el hardware, la memoria, los procesos y los archivos",
+        "Dibujar el escritorio",
+        "Solo ejecutar bash",
+        "Descargar paquetes"
+      ],
+      "answer": 0,
+      "explanation": "Los programas nunca tocan el hardware directamente: se lo piden al kernel mediante llamadas al sistema."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué es la shell?",
+      "options": [
+        "Un programa que lee tus comandos y los ejecuta",
+        "El kernel",
+        "Un editor de texto",
+        "Una distribución de Linux"
+      ],
+      "answer": 0,
+      "explanation": "bash es la shell más común; zsh y sh son otras. La terminal es solo la ventana que la muestra."
+    },
+    {
+      "id": 3,
+      "question": "En el prompt deploy@web-1:/var/log#, ¿qué significa #?",
+      "options": [
+        "Eres root (administrador)",
+        "Un comentario",
+        "El comando falló",
+        "Estás en tu carpeta personal"
+      ],
+      "answer": 0,
+      "explanation": "$ = usuario normal, # = root. Ten mucho cuidado con un prompt #."
+    },
+    {
+      "id": 4,
+      "question": "En ls -la /tmp, ¿qué es /tmp?",
+      "options": [
+        "Un argumento",
+        "Una opción",
+        "El comando",
+        "El prompt"
+      ],
+      "answer": 0,
+      "explanation": "ls = comando, -la = opciones (-l y -a juntas), /tmp = argumento."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué gestor de paquetes usa Ubuntu?",
+      "options": [
+        "apt",
+        "dnf",
+        "apk",
+        "npm"
+      ],
+      "answer": 0,
+      "explanation": "Familia Debian → apt; familia Red Hat (RHEL, Rocky, Amazon Linux) → dnf/yum; Alpine → apk."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué son populares las imágenes Alpine en Docker?",
+      "options": [
+        "Son muy pequeñas (unos 5 MB)",
+        "Tienen escritorio",
+        "No usan kernel",
+        "Ejecutan programas de Windows"
+      ],
+      "answer": 0,
+      "explanation": "Las imágenes pequeñas se descargan y arrancan más rápido y tienen menos cosas que parchear."
+    },
+    {
+      "id": 7,
+      "question": "Escribes 'mvn' y obtienes 'command not found'. ¿Cuál es la razón más probable?",
+      "options": [
+        "No está instalado, o su carpeta no está en $PATH",
+        "El kernel se cayó",
+        "Hay que reiniciar el ordenador",
+        "mvn solo funciona en Windows"
+      ],
+      "answer": 0,
+      "explanation": "bash solo encuentra programas en las carpetas listadas en $PATH. Compruébalo con echo $PATH y which mvn."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué significa un código de salida 0?",
+      "options": [
+        "El comando tuvo éxito",
+        "El comando falló",
+        "Sin salida",
+        "Sigue ejecutándose"
+      ],
+      "answer": 0,
+      "explanation": "Cualquier valor distinto de cero es un error. Los scripts y pipelines de CI dependen de esto. Míralo con echo $?."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué tecla autocompleta comandos y nombres de archivo?",
+      "options": [
+        "Tab",
+        "Esc",
+        "Ctrl+Z",
+        "F1"
+      ],
+      "answer": 0,
+      "explanation": "Pulsa Tab dos veces para ver todas las opciones. Ahorra tiempo y errores de tipeo."
+    },
+    {
+      "id": 10,
+      "question": "Un comando está colgado y quieres detenerlo. ¿Qué pulsas?",
+      "options": [
+        "Ctrl+C",
+        "Ctrl+V",
+        "Ctrl+S",
+        "Ctrl+A"
+      ],
+      "answer": 0,
+      "explanation": "Ctrl+C envía una señal de interrupción. (Ctrl+S congela la salida de la terminal; Ctrl+Q la descongela.)"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Talking about logs and text",
+  "groups": [
+    {
+      "title": "Looking at logs",
+      "phrases": [
+        {
+          "en": "I'm tailing the logs while you reproduce the bug.",
+          "es": "Estoy siguiendo los logs mientras reproduces el bug.",
+          "audio": "audio/i-m-tailing-the-logs-while-you-reproduce-the-bug-53a168.mp3"
+        },
+        {
+          "en": "Can you grep for the order ID?",
+          "es": "¿Puedes buscar con grep el ID del pedido?",
+          "audio": "audio/can-you-grep-for-the-order-id-6daf1e.mp3"
+        },
+        {
+          "en": "Send me the full stack trace, not a screenshot.",
+          "es": "Envíame el stack trace completo, no una captura.",
+          "audio": "audio/send-me-the-full-stack-trace-not-a-screenshot-d9ff91.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Redirecting and piping",
+      "phrases": [
+        {
+          "en": "Redirect the output to a file so we can share it.",
+          "es": "Redirige la salida a un archivo para que podamos compartirla.",
+          "audio": "audio/redirect-the-output-to-a-file-so-we-can-share-it-8f74cf.mp3"
+        },
+        {
+          "en": "Pipe it into sort and count the unique lines.",
+          "es": "Pásalo a sort y cuenta las líneas únicas.",
+          "audio": "audio/pipe-it-into-sort-and-count-the-unique-lines-d3bdd8.mp3"
+        },
+        {
+          "en": "Careful, a single arrow overwrites the file.",
+          "es": "Cuidado, una sola flecha sobrescribe el archivo.",
+          "audio": "audio/careful-a-single-arrow-overwrites-the-file-dbee7c.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Reporting what you found",
+      "phrases": [
+        {
+          "en": "The error appears two hundred times since ten o'clock.",
+          "es": "El error aparece doscientas veces desde las diez.",
+          "audio": "audio/the-error-appears-two-hundred-times-since-ten-o-cl-aae0e8.mp3"
+        },
+        {
+          "en": "Most of the errors come from the payment client.",
+          "es": "La mayoría de los errores vienen del cliente de pagos.",
+          "audio": "audio/most-of-the-errors-come-from-the-payment-client-6c1bad.mp3"
+        },
+        {
+          "en": "I attached the relevant lines to the ticket.",
+          "es": "Adjunté las líneas relevantes al ticket.",
+          "audio": "audio/i-attached-the-relevant-lines-to-the-ticket-6f6dd3.mp3"
+        }
+      ]
+    }
+  ]
+}

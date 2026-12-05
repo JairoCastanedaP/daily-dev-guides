@@ -1,0 +1,125 @@
+{
+  "title": "Estrategias de ramas",
+  "questions": [
+    {
+      "id": 1,
+      "question": "En GitFlow, ¿desde dónde parten las ramas feature?",
+      "options": [
+        "develop",
+        "main",
+        "release",
+        "hotfix"
+      ],
+      "answer": 0,
+      "explanation": "Las features parten de develop y vuelven a develop; main solo recibe releases y hotfixes."
+    },
+    {
+      "id": 2,
+      "question": "En GitFlow, ¿qué contiene main?",
+      "options": [
+        "Solo versiones publicadas, cada una con un tag",
+        "Trabajo en curso",
+        "Todas las ramas feature",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "main = lo que está (o estuvo) en producción."
+    },
+    {
+      "id": 3,
+      "question": "¿Desde dónde parte una rama hotfix en GitFlow y a dónde se une?",
+      "options": [
+        "Desde main; se une a main Y a develop",
+        "Desde develop; se une a develop",
+        "Desde una feature; se une a main",
+        "Desde main; se une solo a main"
+      ],
+      "answer": 0,
+      "explanation": "Si olvidas develop, el siguiente release trae el bug de vuelta."
+    },
+    {
+      "id": 4,
+      "question": "¿Para qué sirve una rama release en GitFlow?",
+      "options": [
+        "Estabilizar una versión: solo arreglos, docs y números de versión",
+        "Añadir funcionalidades nuevas",
+        "Guardar código viejo",
+        "Ejecutar el CI"
+      ],
+      "answer": 0,
+      "explanation": "Las funcionalidades nuevas siguen entrando en develop mientras se prueba el release."
+    },
+    {
+      "id": 5,
+      "question": "¿Cuál es la regla principal de GitHub Flow?",
+      "options": [
+        "main siempre se puede desplegar; trabaja en ramas cortas unidas por pull request",
+        "Nunca usar pull requests",
+        "Tener una rama develop",
+        "Publicar una vez al año"
+      ],
+      "answer": 0,
+      "explanation": "Una rama de larga vida (main) + ramas feature de vida corta."
+    },
+    {
+      "id": 6,
+      "question": "En trunk-based development, ¿cuánto suelen vivir las ramas?",
+      "options": [
+        "De horas a uno o dos días",
+        "Meses",
+        "Para siempre",
+        "Exactamente un sprint"
+      ],
+      "answer": 0,
+      "explanation": "Algunos equipos incluso hacen commit directo al trunk (main) con pair programming y un CI fuerte."
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo unen los equipos trunk-based una funcionalidad sin terminar?",
+      "options": [
+        "Detrás de un feature flag apagado",
+        "Esperan meses",
+        "En un repositorio aparte",
+        "No usan main"
+      ],
+      "answer": 0,
+      "explanation": "El código se despliega pero oculto; encender el flag lo publica."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué estrategia encaja con una app móvil con releases versionados cada pocas semanas?",
+      "options": [
+        "GitFlow (o ramas de release)",
+        "Ninguna rama",
+        "Solo ramas hotfix",
+        "Una rama por desarrollador para siempre"
+      ],
+      "answer": 0,
+      "explanation": "Debes soportar y parchear versiones concretas que los usuarios tienen instaladas."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué estrategia encaja con un servicio web que despliega muchas veces al día?",
+      "options": [
+        "GitHub Flow / trunk-based",
+        "GitFlow con releases largos",
+        "Sin control de versiones",
+        "Merges mensuales"
+      ],
+      "answer": 0,
+      "explanation": "La entrega continua necesita merges pequeños y frecuentes a un único main desplegable."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es el mayor problema de las ramas de larga vida?",
+      "options": [
+        "Se alejan de main y causan merges grandes y dolorosos",
+        "Usan demasiado disco",
+        "GitHub las borra",
+        "No se pueden subir"
+      ],
+      "answer": 0,
+      "explanation": "El 'infierno de merges'. Integra seguido, sea cual sea la estrategia."
+    }
+  ]
+}

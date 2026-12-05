@@ -1,0 +1,57 @@
+{
+  "title": "Hotfix in GitFlow: production is broken",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "main",
+      "label": "Start from main",
+      "sub": "v2.0 in production"
+    },
+    {
+      "id": "fix",
+      "label": "Fix on hotfix branch",
+      "sub": "hotfix/2.0.1"
+    },
+    {
+      "id": "release",
+      "label": "Merge into main + tag",
+      "sub": "v2.0.1 → deploy"
+    },
+    {
+      "id": "develop",
+      "label": "Merge into develop",
+      "sub": "so the bug never returns"
+    },
+    {
+      "id": "clean",
+      "label": "Delete the branch",
+      "sub": "git branch -d"
+    }
+  ],
+  "steps": [
+    {
+      "from": "main",
+      "to": "fix",
+      "label": "not from develop!",
+      "text": "develop has unfinished features. Branch from main, which is exactly what's in production: git switch -c hotfix/2.0.1 main."
+    },
+    {
+      "from": "fix",
+      "to": "release",
+      "label": "PR + CI",
+      "text": "Commit the smallest possible fix with a test. After review, merge into main, tag it (git tag -a v2.0.1) and deploy."
+    },
+    {
+      "from": "release",
+      "to": "develop",
+      "label": "don't forget",
+      "text": "Merge the hotfix into develop too (or into the open release branch). Otherwise the next release brings the bug back."
+    },
+    {
+      "from": "develop",
+      "to": "clean",
+      "label": "done",
+      "text": "The branch has done its job: delete it locally and on the remote."
+    }
+  ]
+}

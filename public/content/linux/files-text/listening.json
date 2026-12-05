@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "lnx3-l1",
+      "textId": "lnx3-m1",
+      "questions": [
+        {
+          "q": "What does the speaker do while a colleague reproduces the bug?",
+          "options": [
+            "Writes tests",
+            "Tails the logs",
+            "Restarts the server",
+            "Calls the manager"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the speaker grep for in the other services?",
+          "options": [
+            "The user name",
+            "The request ID",
+            "The date",
+            "The error code"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx3-l2",
+      "textId": "lnx3-m2",
+      "questions": [
+        {
+          "q": "What did the speaker want to know?",
+          "options": [
+            "Which users were active",
+            "Which endpoints were the slowest",
+            "How much disk was free",
+            "Who deployed last"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which tool took the URL and the time?",
+          "options": [
+            "sed",
+            "awk",
+            "wc",
+            "cut"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx3-l3",
+      "textId": "lnx3-h1",
+      "questions": [
+        {
+          "q": "What did the developer want to do?",
+          "options": [
+            "Delete the config",
+            "Save a backup of the config",
+            "Restart the service",
+            "Change the port"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When did the problem become visible?",
+          "options": [
+            "Immediately",
+            "During a restart two hours later",
+            "The next week",
+            "Never"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which shell option did they start using?",
+          "options": [
+            "pipefail",
+            "noclobber",
+            "verbose",
+            "nounset"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

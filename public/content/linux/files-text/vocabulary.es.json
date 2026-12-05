@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "output",
+      "back": "Lo que escribe un comando",
+      "example": "Save the output to a file."
+    },
+    {
+      "front": "to redirect",
+      "back": "Enviar la salida a otro lugar, como un archivo",
+      "example": "Redirect the errors to errors.log."
+    },
+    {
+      "front": "pipe",
+      "back": "El símbolo | que conecta dos comandos",
+      "example": "Pipe the output into grep."
+    },
+    {
+      "front": "to append",
+      "back": "Añadir al final",
+      "example": "Use >> to append, not to overwrite."
+    },
+    {
+      "front": "to overwrite",
+      "back": "Reemplazar el contenido anterior",
+      "example": "Careful: > overwrites the file."
+    },
+    {
+      "front": "match",
+      "back": "Una línea o texto que coincide con un patrón",
+      "example": "grep found 312 matches."
+    },
+    {
+      "front": "stack trace",
+      "back": "La lista de llamadas a métodos cuando ocurrió una excepción",
+      "example": "Show me the full stack trace."
+    },
+    {
+      "front": "to tail a log",
+      "back": "Mirar el final de un log mientras crece",
+      "example": "I'm tailing the logs while you test."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "git7-l1",
+      "textId": "git7-m1",
+      "questions": [
+        {
+          "q": "How often do they cut a release branch?",
+          "options": [
+            "Every day",
+            "Every two weeks",
+            "Every year",
+            "Never"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What goes into the release branch while QA tests it?",
+          "options": [
+            "New features",
+            "Only bug fixes",
+            "Nothing",
+            "Design changes"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git7-l2",
+      "textId": "git7-m2",
+      "questions": [
+        {
+          "q": "How many times a day does the web team deploy?",
+          "options": [
+            "Once",
+            "About ten",
+            "A hundred",
+            "Never"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they do with unfinished features?",
+          "options": [
+            "Wait a month",
+            "Hide them behind a flag",
+            "Delete them",
+            "Keep them in a fork"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git7-l3",
+      "textId": "git7-h1",
+      "questions": [
+        {
+          "q": "What was stressful with GitFlow?",
+          "options": [
+            "The daily standup",
+            "The week before each release",
+            "Code reviews on Monday",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the new rule?",
+          "options": [
+            "No pull requests",
+            "No branch open longer than two days",
+            "One release a year",
+            "No tests"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where do they still use GitFlow?",
+          "options": [
+            "Nowhere",
+            "In the mobile app",
+            "In the web app",
+            "In the database"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

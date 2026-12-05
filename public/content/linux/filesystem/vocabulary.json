@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "directory",
+      "back": "A folder",
+      "example": "Create a directory for the logs."
+    },
+    {
+      "front": "root directory",
+      "back": "The top folder, /, that contains everything",
+      "example": "Everything starts at the root directory."
+    },
+    {
+      "front": "home directory",
+      "back": "A user's personal folder, ~",
+      "example": "Your SSH keys are in your home directory."
+    },
+    {
+      "front": "path",
+      "back": "The location of a file or folder",
+      "example": "Use the absolute path in the script."
+    },
+    {
+      "front": "parent folder",
+      "back": "The folder that contains the current one",
+      "example": "Go up to the parent folder with cd .."
+    },
+    {
+      "front": "hidden file",
+      "back": "A file whose name starts with a dot",
+      "example": "The .env file is hidden."
+    },
+    {
+      "front": "symbolic link",
+      "back": "A shortcut that points to another file or folder",
+      "example": "current is a symbolic link to the latest release."
+    },
+    {
+      "front": "disk space",
+      "back": "How much storage is used or free",
+      "example": "The server ran out of disk space."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "lnx1-l1",
+      "textId": "lnx1-m1",
+      "questions": [
+        {
+          "q": "Which distributions does the speaker mention?",
+          "options": [
+            "Windows and macOS",
+            "Ubuntu and Amazon Linux",
+            "Alpine and Fedora",
+            "Debian and Mint"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why is everything done in the terminal?",
+          "options": [
+            "The servers have no graphical desktop",
+            "The mouse is broken",
+            "It's company policy",
+            "It's cheaper"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "lnx1-l2",
+      "textId": "lnx1-m2",
+      "questions": [
+        {
+          "q": "What does the speaker do when they forget how a command works?",
+          "options": [
+            "Guesses",
+            "Uses the help flag or the man page",
+            "Asks the manager",
+            "Reboots"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the up arrow do?",
+          "options": [
+            "Scrolls the page",
+            "Repeats the last command",
+            "Opens the manual",
+            "Closes the terminal"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx1-l3",
+      "textId": "lnx1-h1",
+      "questions": [
+        {
+          "q": "Why did the colleague ask the speaker to connect to the server?",
+          "options": [
+            "To install Windows",
+            "To check why the API was slow",
+            "To delete logs",
+            "To restart it"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which command shows the name of the machine?",
+          "options": [
+            "whoami",
+            "pwd",
+            "hostname",
+            "man"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What should you never do?",
+          "options": [
+            "Read the prompt",
+            "Run commands from the internet without understanding them",
+            "Use man pages",
+            "Use SSH"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

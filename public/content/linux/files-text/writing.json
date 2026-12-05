@@ -1,0 +1,119 @@
+{
+  "fix": [
+    {
+      "id": "lnx3-f1",
+      "wrong": "I'm tailling the logs.",
+      "correct": [
+        "I'm tailing the logs."
+      ],
+      "explanation": "Spelling: tail → tailing (one l).",
+      "explanationEs": "Ortografía: tail → tailing (una l).",
+      "sub": 0
+    },
+    {
+      "id": "lnx3-f2",
+      "wrong": "Can you grep the order ID in the logs?",
+      "correct": [
+        "Can you grep for the order ID in the logs?"
+      ],
+      "explanation": "We say 'grep for' something.",
+      "explanationEs": "Se dice 'grep for' algo.",
+      "sub": 0
+    },
+    {
+      "id": "lnx3-f3",
+      "wrong": "Redirect the output in a file.",
+      "correct": [
+        "Redirect the output to a file.",
+        "Redirect the output into a file."
+      ],
+      "explanation": "Redirect something 'to' or 'into' a file.",
+      "explanationEs": "Se redirige algo 'to' o 'into' un archivo.",
+      "sub": 1
+    },
+    {
+      "id": "lnx3-f4",
+      "wrong": "Most of the errors comes from the payment client.",
+      "correct": [
+        "Most of the errors come from the payment client."
+      ],
+      "explanation": "'Errors' is plural: come.",
+      "explanationEs": "'Errors' es plural: come.",
+      "sub": 2
+    },
+    {
+      "id": "lnx3-f5",
+      "wrong": "The error appears two hundreds times.",
+      "correct": [
+        "The error appears two hundred times."
+      ],
+      "explanation": "'Hundred' has no -s after a number.",
+      "explanationEs": "'Hundred' no lleva -s después de un número.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "lnx3-g1",
+      "title": "Summarise a log investigation",
+      "titleEs": "Resume una investigación de logs",
+      "sub": [
+        2
+      ],
+      "situation": "Your manager asks in the chat what is wrong with checkout. Write a short update with what you found in the logs, how many times it happens, since when, and the next step.",
+      "situationEs": "Tu jefe pregunta en el chat qué le pasa al checkout. Escribe una actualización corta con lo que encontraste en los logs, cuántas veces pasa, desde cuándo y el siguiente paso.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Name the error",
+          "labelEs": "Nombra el error",
+          "keywords": [
+            "error",
+            "exception",
+            "timeout"
+          ]
+        },
+        {
+          "label": "Give a number",
+          "labelEs": "Da una cifra",
+          "keywords": [
+            "times",
+            "errors",
+            "requests",
+            "%"
+          ]
+        },
+        {
+          "label": "Say since when",
+          "labelEs": "Di desde cuándo",
+          "keywords": [
+            "since",
+            "started",
+            "at 10",
+            "o'clock"
+          ]
+        },
+        {
+          "label": "Mention the logs or grep",
+          "labelEs": "Menciona los logs o grep",
+          "keywords": [
+            "log",
+            "grep"
+          ]
+        },
+        {
+          "label": "Say the next step",
+          "labelEs": "Di el siguiente paso",
+          "keywords": [
+            "next",
+            "i'll",
+            "we will",
+            "we'll",
+            "contact"
+          ]
+        }
+      ],
+      "model": "Quick update on checkout: in the API logs I see SocketTimeoutException when we call the payment provider. It happened 201 times since 10:02, which is about 15% of all checkouts. Before 10:00 there are no errors, so nothing changed on our side.\n\nNext step: I'll contact the payment provider and check their status page. In the meantime, I attached the relevant log lines and the stack trace to the incident ticket."
+    }
+  ]
+}

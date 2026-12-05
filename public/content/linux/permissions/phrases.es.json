@@ -1,0 +1,65 @@
+{
+  "title": "Hablar de usuarios y permisos",
+  "groups": [
+    {
+      "title": "Describir el acceso",
+      "phrases": [
+        {
+          "en": "The file belongs to the shop user.",
+          "es": "El archivo pertenece al usuario shop.",
+          "audio": "audio/the-file-belongs-to-the-shop-user-d3f09d.mp3"
+        },
+        {
+          "en": "The group can read it, but it can't write to it.",
+          "es": "El grupo puede leerlo, pero no puede escribir en él.",
+          "audio": "audio/the-group-can-read-it-but-it-can-t-write-to-it-65d8cd.mp3"
+        },
+        {
+          "en": "Other users have no access at all.",
+          "es": "Los demás usuarios no tienen ningún acceso.",
+          "audio": "audio/other-users-have-no-access-at-all-5e5bf5.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Arreglar permisos",
+      "phrases": [
+        {
+          "en": "The app can't write to the log folder.",
+          "es": "La app no puede escribir en la carpeta de logs.",
+          "audio": "audio/the-app-can-t-write-to-the-log-folder-c1d7a7.mp3"
+        },
+        {
+          "en": "Let's change the owner instead of opening it to everyone.",
+          "es": "Cambiemos el dueño en lugar de abrirlo a todo el mundo.",
+          "audio": "audio/let-s-change-the-owner-instead-of-opening-it-to-ev-0648f7.mp3"
+        },
+        {
+          "en": "Please add me to the deploy group.",
+          "es": "Por favor, añádeme al grupo deploy.",
+          "audio": "audio/please-add-me-to-the-deploy-group-5d926c.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Hábitos de seguridad",
+      "phrases": [
+        {
+          "en": "Never run the service as root.",
+          "es": "Nunca ejecutes el servicio como root.",
+          "audio": "audio/never-run-the-service-as-root-b76e22.mp3"
+        },
+        {
+          "en": "Give it only the permissions it needs.",
+          "es": "Dale solo los permisos que necesita.",
+          "audio": "audio/give-it-only-the-permissions-it-needs-fe11ea.mp3"
+        },
+        {
+          "en": "chmod 777 is not a fix, it's a security hole.",
+          "es": "chmod 777 no es un arreglo, es un agujero de seguridad.",
+          "audio": "audio/chmod-777-is-not-a-fix-it-s-a-security-hole-57a3be.mp3"
+        }
+      ]
+    }
+  ]
+}

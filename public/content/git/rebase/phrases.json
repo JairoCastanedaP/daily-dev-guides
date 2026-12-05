@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "I rebased my branch on the latest main.",
-          "es": "Hice rebase de mi rama sobre el último main."
+          "es": "Hice rebase de mi rama sobre el último main.",
+          "audio": "audio/i-rebased-my-branch-on-the-latest-main-9b0f88.mp3"
         },
         {
           "en": "Rebase replays my commits on top of main.",
-          "es": "Rebase repite mis commits encima de main."
+          "es": "Rebase repite mis commits encima de main.",
+          "audio": "audio/rebase-replays-my-commits-on-top-of-main-327256.mp3"
         },
         {
           "en": "The history is a straight line now.",
-          "es": "El historial ahora es una línea recta."
+          "es": "El historial ahora es una línea recta.",
+          "audio": "audio/the-history-is-a-straight-line-now-cbd921.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "Let me squash these fix commits before you review.",
-          "es": "Déjame unir estos commits de arreglos antes de que revises."
+          "es": "Déjame unir estos commits de arreglos antes de que revises.",
+          "audio": "audio/let-me-squash-these-fix-commits-before-you-review-ff44eb.mp3"
         },
         {
           "en": "I'll reword the commit with the typo.",
-          "es": "Voy a cambiar el mensaje del commit con el error de tipeo."
+          "es": "Voy a cambiar el mensaje del commit con el error de tipeo.",
+          "audio": "audio/i-ll-reword-the-commit-with-the-typo-ad44d7.mp3"
         },
         {
           "en": "I dropped the commit with the debug logs.",
-          "es": "Eliminé el commit con los logs de depuración."
+          "es": "Eliminé el commit con los logs de depuración.",
+          "audio": "audio/i-dropped-the-commit-with-the-debug-logs-108100.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "Never rebase a shared branch.",
-          "es": "Nunca hagas rebase de una rama compartida."
+          "es": "Nunca hagas rebase de una rama compartida.",
+          "audio": "audio/never-rebase-a-shared-branch-bf5a5c.mp3"
         },
         {
           "en": "I'll use force with lease, because the branch is only mine.",
-          "es": "Voy a usar force with lease, porque la rama es solo mía."
+          "es": "Voy a usar force with lease, porque la rama es solo mía.",
+          "audio": "audio/i-ll-use-force-with-lease-because-the-branch-is-on-e4d0f6.mp3"
         },
         {
           "en": "If it goes wrong, I can abort the rebase.",
-          "es": "Si sale mal, puedo abortar el rebase."
+          "es": "Si sale mal, puedo abortar el rebase.",
+          "audio": "audio/if-it-goes-wrong-i-can-abort-the-rebase-08928d.mp3"
         },
         {
           "en": "Let's merge this one, because three people work on that branch.",
-          "es": "Hagamos merge de esta, porque tres personas trabajan en esa rama."
+          "es": "Hagamos merge de esta, porque tres personas trabajan en esa rama.",
+          "audio": "audio/let-s-merge-this-one-because-three-people-work-on-a07578.mp3"
         }
       ]
     }

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "permission",
+      "back": "El derecho a leer, escribir o ejecutar algo",
+      "example": "You need write permission on that folder."
+    },
+    {
+      "front": "owner",
+      "back": "El usuario al que pertenece un archivo",
+      "example": "Change the owner to the shop user."
+    },
+    {
+      "front": "group",
+      "back": "Un conjunto de usuarios que comparten permisos",
+      "example": "Add the developers to the deploy group."
+    },
+    {
+      "front": "executable",
+      "back": "Un archivo que se puede ejecutar como programa",
+      "example": "Make the script executable."
+    },
+    {
+      "front": "root",
+      "back": "La cuenta de administrador con control total",
+      "example": "Don't run the app as root."
+    },
+    {
+      "front": "privilege",
+      "back": "Un derecho especial, como actuar como administrador",
+      "example": "Give each service the least privilege it needs."
+    },
+    {
+      "front": "to grant",
+      "back": "Dar un permiso o derecho",
+      "example": "Grant read access to the group."
+    },
+    {
+      "front": "denied",
+      "back": "Rechazado, no permitido",
+      "example": "Permission denied when writing the log."
+    }
+  ]
+}

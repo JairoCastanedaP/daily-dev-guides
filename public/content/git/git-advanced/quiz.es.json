@@ -1,0 +1,125 @@
+{
+  "title": "Git avanzado",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Estás a mitad de un cambio y debes cambiar de rama con urgencia, sin hacer commit. ¿Qué usas?",
+      "options": [
+        "git stash",
+        "git reset --hard",
+        "git revert",
+        "git tag"
+      ],
+      "answer": 0,
+      "explanation": "Stash guarda los cambios y limpia el directorio de trabajo; git stash pop los trae de vuelta luego."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué diferencia hay entre git stash pop y git stash apply?",
+      "options": [
+        "pop aplica Y quita la entrada; apply la conserva en el stash",
+        "Ninguna",
+        "apply borra los cambios",
+        "pop solo funciona en main"
+      ],
+      "answer": 0,
+      "explanation": "apply es útil para aplicar el mismo stash en varias ramas."
+    },
+    {
+      "id": 3,
+      "question": "Por defecto, ¿git stash guarda archivos nuevos (sin seguimiento)?",
+      "options": [
+        "No: usa git stash -u",
+        "Sí, siempre",
+        "Solo archivos .java",
+        "Solo los archivos ocultos"
+      ],
+      "answer": 0,
+      "explanation": "-u (--include-untracked) los añade. Los archivos nuevos ya preparados se guardan incluso sin -u."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué hace git cherry-pick a1b2c3d?",
+      "options": [
+        "Copia los cambios de ese commit como un commit nuevo en la rama actual",
+        "Mueve el commit y borra el original",
+        "Une toda la rama",
+        "Borra el commit"
+      ],
+      "answer": 0,
+      "explanation": "Uso típico: llevar un arreglo concreto a main o a una rama release (un backport)."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué hace git bisect?",
+      "options": [
+        "Hace búsqueda binaria en el historial del commit que introdujo un bug",
+        "Divide un commit en dos",
+        "Divide una rama",
+        "Borra la mitad de los commits"
+      ],
+      "answer": 0,
+      "explanation": "Marcas commits como good o bad; cada respuesta reduce a la mitad el rango de búsqueda."
+    },
+    {
+      "id": 6,
+      "question": "¿Cuántos pasos necesita bisect aproximadamente para 1.000 commits?",
+      "options": [
+        "Unos 10",
+        "Unos 500",
+        "1.000",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "log2(1000) ≈ 10. Y git bisect run puede hacerlas automáticamente con un script de prueba."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué diferencia hay entre un tag ligero y uno anotado?",
+      "options": [
+        "Los tags anotados guardan autor, fecha y mensaje (úsalos para releases)",
+        "Los ligeros se suben más rápido",
+        "Ninguna",
+        "Los anotados se pueden mover"
+      ],
+      "answer": 0,
+      "explanation": "git tag -a v2.0 -m \"Version 2.0\" crea un tag anotado; git tag v2.0 uno ligero."
+    },
+    {
+      "id": 8,
+      "question": "¿git push envía tus tags?",
+      "options": [
+        "No: usa git push origin v2.0 o git push --tags",
+        "Sí, siempre",
+        "Solo los anotados",
+        "Los tags no se pueden subir"
+      ],
+      "answer": 0,
+      "explanation": "git push --follow-tags envía los tags anotados que apuntan a commits subidos."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué es un hook de Git?",
+      "options": [
+        "Un script que Git ejecuta automáticamente en ciertos eventos, como pre-commit",
+        "Un tipo de rama",
+        "Solo un webhook de GitHub",
+        "Una estrategia de merge"
+      ],
+      "answer": 0,
+      "explanation": "Viven en .git/hooks (no versionados); los equipos los comparten con herramientas como Husky, pre-commit o core.hooksPath."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué hook puede comprobar el formato del mensaje de commit?",
+      "options": [
+        "commit-msg",
+        "pre-push",
+        "post-merge",
+        "post-checkout"
+      ],
+      "answer": 0,
+      "explanation": "pre-commit revisa el código (lint, formato), commit-msg el mensaje, pre-push puede ejecutar las pruebas."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "kernel",
+      "back": "El núcleo del sistema operativo que controla el hardware",
+      "example": "Linux is, strictly, just the kernel."
+    },
+    {
+      "front": "shell",
+      "back": "El programa que lee y ejecuta tus comandos",
+      "example": "My default shell is bash."
+    },
+    {
+      "front": "distribution (distro)",
+      "back": "El kernel más herramientas, un gestor de paquetes y configuración",
+      "example": "Which distro is the server running?"
+    },
+    {
+      "front": "prompt",
+      "back": "El texto que indica que la shell espera un comando",
+      "example": "The prompt shows the current folder."
+    },
+    {
+      "front": "flag",
+      "back": "Una opción que cambia cómo funciona un comando",
+      "example": "Add the -l flag to see details."
+    },
+    {
+      "front": "to run (a command)",
+      "back": "Ejecutarlo",
+      "example": "Run this command as root."
+    },
+    {
+      "front": "package manager",
+      "back": "Una herramienta que instala y actualiza software",
+      "example": "Use the package manager, not random downloads."
+    },
+    {
+      "front": "exit code",
+      "back": "Un número que devuelve un comando: 0 significa éxito",
+      "example": "The script failed with exit code 1."
+    }
+  ]
+}

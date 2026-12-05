@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "I'll discard my changes in this file.",
-          "es": "Voy a descartar mis cambios en este archivo."
+          "es": "Voy a descartar mis cambios en este archivo.",
+          "audio": "audio/i-ll-discard-my-changes-in-this-file-d573e2.mp3"
         },
         {
           "en": "I staged it by mistake, so I'll unstage it.",
-          "es": "Lo preparé por error, así que lo voy a sacar del stage."
+          "es": "Lo preparé por error, así que lo voy a sacar del stage.",
+          "audio": "audio/i-staged-it-by-mistake-so-i-ll-unstage-it-2b3bdf.mp3"
         },
         {
           "en": "I forgot a file, so I amended the last commit.",
-          "es": "Olvidé un archivo, así que hice amend del último commit."
+          "es": "Olvidé un archivo, así que hice amend del último commit.",
+          "audio": "audio/i-forgot-a-file-so-i-amended-the-last-commit-590621.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "The commit is only local, so I can reset it.",
-          "es": "El commit es solo local, así que puedo hacer reset."
+          "es": "El commit es solo local, así que puedo hacer reset.",
+          "audio": "audio/the-commit-is-only-local-so-i-can-reset-it-27edcc.mp3"
         },
         {
           "en": "It's already on main, so let's revert it.",
-          "es": "Ya está en main, así que hagamos revert."
+          "es": "Ya está en main, así que hagamos revert.",
+          "audio": "audio/it-s-already-on-main-so-let-s-revert-it-86ca47.mp3"
         },
         {
           "en": "Reverting doesn't rewrite history.",
-          "es": "Revertir no reescribe el historial."
+          "es": "Revertir no reescribe el historial.",
+          "audio": "audio/reverting-doesn-t-rewrite-history-5c6d5c.mp3"
         }
       ]
     },
@@ -40,15 +46,18 @@
       "phrases": [
         {
           "en": "Don't panic: the commits are still in the reflog.",
-          "es": "No entres en pánico: los commits siguen en el reflog."
+          "es": "No entres en pánico: los commits siguen en el reflog.",
+          "audio": "audio/don-t-panic-the-commits-are-still-in-the-reflog-da582d.mp3"
         },
         {
           "en": "I found the lost commit and created a branch from it.",
-          "es": "Encontré el commit perdido y creé una rama desde él."
+          "es": "Encontré el commit perdido y creé una rama desde él.",
+          "audio": "audio/i-found-the-lost-commit-and-created-a-branch-from-3bfd6b.mp3"
         },
         {
           "en": "I should have committed before running reset hard.",
-          "es": "Debí hacer commit antes de ejecutar reset hard."
+          "es": "Debí hacer commit antes de ejecutar reset hard.",
+          "audio": "audio/i-should-have-committed-before-running-reset-hard-45fb44.mp3"
         }
       ]
     }

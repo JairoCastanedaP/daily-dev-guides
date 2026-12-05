@@ -7,13 +7,15 @@
         1
       ],
       "en": "I always create a branch for each ticket, so my unfinished work never breaks main. When the feature is ready and reviewed, we merge it into main and delete the branch. If main hasn't changed, it's just a fast-forward.",
-      "es": "Siempre creo una rama por cada ticket, así mi trabajo sin terminar nunca rompe main. Cuando la funcionalidad está lista y revisada, la unimos en main y borramos la rama. Si main no ha cambiado, es solo un fast-forward."
+      "es": "Siempre creo una rama por cada ticket, así mi trabajo sin terminar nunca rompe main. Cuando la funcionalidad está lista y revisada, la unimos en main y borramos la rama. Si main no ha cambiado, es solo un fast-forward.",
+      "audio": "audio/i-always-create-a-branch-for-each-ticket-so-my-unf-4b5b87.mp3"
     },
     {
       "id": "git3-m2",
       "sub": 2,
       "en": "I got a merge conflict in the login page. Both of us changed the text of the same button. I called my teammate, we agreed on the final text, I removed the conflict markers, ran the tests and finished the merge.",
-      "es": "Tuve un conflicto de merge en la página de login. Ambos cambiamos el texto del mismo botón. Llamé a mi compañero, acordamos el texto final, quité los marcadores de conflicto, corrí las pruebas y terminé el merge."
+      "es": "Tuve un conflicto de merge en la página de login. Ambos cambiamos el texto del mismo botón. Llamé a mi compañero, acordamos el texto final, quité los marcadores de conflicto, corrí las pruebas y terminé el merge.",
+      "audio": "audio/i-got-a-merge-conflict-in-the-login-page-both-of-u-c15336.mp3"
     }
   ],
   "hard": [
@@ -26,7 +28,8 @@
       "title": "The branch that lived for three months",
       "titleEs": "La rama que vivió tres meses",
       "en": "On my first project, I worked on a big redesign in a branch for almost three months. I didn't want to disturb anyone, so I never merged main into it. When I finally tried to merge, Git showed more than two hundred conflicts.\n\nIt took the whole team four days to resolve them. Some conflicts were easy, but others involved code that other people had refactored in the meantime, and I didn't understand their changes. We even introduced two bugs during the merge, because the code compiled but the logic was wrong.\n\nSince then, I follow two rules. First, I keep branches short: a few days, not months. Big features are split into small pieces that can be merged safely, sometimes behind a feature flag. Second, if a branch has to live longer, I merge main into it every day, so the conflicts are small and fresh in everyone's memory.",
-      "es": "En mi primer proyecto, trabajé en un gran rediseño en una rama durante casi tres meses. No quería molestar a nadie, así que nunca uní main en ella. Cuando por fin intenté hacer el merge, Git mostró más de doscientos conflictos.\n\nResolverlos le tomó al equipo completo cuatro días. Algunos conflictos eran fáciles, pero otros involucraban código que otras personas habían refactorizado mientras tanto, y yo no entendía sus cambios. Incluso introdujimos dos bugs durante el merge, porque el código compilaba pero la lógica estaba mal.\n\nDesde entonces sigo dos reglas. Primero, mantengo las ramas cortas: unos días, no meses. Las funcionalidades grandes se dividen en piezas pequeñas que se pueden unir con seguridad, a veces detrás de un feature flag. Segundo, si una rama tiene que vivir más, uno main en ella todos los días, así los conflictos son pequeños y están frescos en la memoria de todos."
+      "es": "En mi primer proyecto, trabajé en un gran rediseño en una rama durante casi tres meses. No quería molestar a nadie, así que nunca uní main en ella. Cuando por fin intenté hacer el merge, Git mostró más de doscientos conflictos.\n\nResolverlos le tomó al equipo completo cuatro días. Algunos conflictos eran fáciles, pero otros involucraban código que otras personas habían refactorizado mientras tanto, y yo no entendía sus cambios. Incluso introdujimos dos bugs durante el merge, porque el código compilaba pero la lógica estaba mal.\n\nDesde entonces sigo dos reglas. Primero, mantengo las ramas cortas: unos días, no meses. Las funcionalidades grandes se dividen en piezas pequeñas que se pueden unir con seguridad, a veces detrás de un feature flag. Segundo, si una rama tiene que vivir más, uno main en ella todos los días, así los conflictos son pequeños y están frescos en la memoria de todos.",
+      "audio": "audio/on-my-first-project-i-worked-on-a-big-redesign-in-80dd15.mp3"
     }
   ]
 }

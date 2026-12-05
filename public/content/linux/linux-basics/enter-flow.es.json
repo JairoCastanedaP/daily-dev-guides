@@ -1,0 +1,57 @@
+{
+  "title": "Escribes \"ls -l\" y pulsas Enter",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "read",
+      "label": "La shell lee la línea",
+      "sub": "ls -l"
+    },
+    {
+      "id": "split",
+      "label": "Separa y expande",
+      "sub": "palabras, *, ~, $VAR"
+    },
+    {
+      "id": "find",
+      "label": "Busca el programa",
+      "sub": "$PATH → /usr/bin/ls"
+    },
+    {
+      "id": "run",
+      "label": "El kernel inicia un proceso",
+      "sub": "nuevo PID"
+    },
+    {
+      "id": "done",
+      "label": "Salida + código de salida",
+      "sub": "$? = 0"
+    }
+  ],
+  "steps": [
+    {
+      "from": "read",
+      "to": "split",
+      "label": "analizar",
+      "text": "bash separa la línea por espacios en palabras: 'ls' y '-l'. También expande cosas especiales: ~ se convierte en /home/jairo, *.log en la lista de archivos que coinciden, $HOME en su valor."
+    },
+    {
+      "from": "split",
+      "to": "find",
+      "label": "¿dónde está ls?",
+      "text": "La primera palabra es el comando. Si no es un built-in de la shell (como cd), bash busca un archivo con ese nombre en cada carpeta de $PATH, en orden. 'which ls' muestra el resultado. No encontrado = 'command not found'."
+    },
+    {
+      "from": "find",
+      "to": "run",
+      "label": "fork + exec",
+      "text": "bash le pide al kernel crear un proceso nuevo que ejecute /usr/bin/ls con los argumentos ['-l']. Recibe un id de proceso (PID) y hereda la carpeta actual y las variables de entorno."
+    },
+    {
+      "from": "run",
+      "to": "done",
+      "label": "esperar",
+      "text": "ls escribe su salida en la terminal y termina con un código de salida: 0 = éxito, cualquier otro = error. echo $? lo muestra. Luego bash vuelve a mostrar el prompt."
+    }
+  ]
+}

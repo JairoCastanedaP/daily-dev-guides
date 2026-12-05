@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "to stash",
+      "back": "To store something safely for later",
+      "example": "I stashed my changes and switched branches."
+    },
+    {
+      "front": "work in progress (WIP)",
+      "back": "Work that is not finished yet",
+      "example": "The stash says: WIP on feature/login."
+    },
+    {
+      "front": "to cherry-pick",
+      "back": "To choose only the best or the needed items",
+      "example": "Cherry-pick the fix onto the release branch."
+    },
+    {
+      "front": "backport",
+      "back": "A fix copied to an older version",
+      "example": "We need a backport of this fix to 1.4."
+    },
+    {
+      "front": "to bisect",
+      "back": "To divide into two equal parts",
+      "example": "Let's bisect to find the bad commit."
+    },
+    {
+      "front": "culprit",
+      "back": "The person or thing that caused a problem",
+      "example": "Bisect found the culprit in ten steps."
+    },
+    {
+      "front": "tag",
+      "back": "A fixed name for a specific commit, like a version",
+      "example": "Tag the release as v2.0."
+    },
+    {
+      "front": "hook",
+      "back": "A script that runs automatically when something happens",
+      "example": "A pre-commit hook formats the code."
+    }
+  ]
+}

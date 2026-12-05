@@ -1,0 +1,34 @@
+{
+  "medium": [
+    {
+      "id": "lnx2-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "On our servers, every application follows the same layout. The jar lives in a folder under opt, the configuration is in etc, and the logs go to var log. When I join a new project, the first thing I check is where these three things are.",
+      "es": "En nuestros servidores, cada aplicación sigue la misma estructura. El jar vive en una carpeta dentro de opt, la configuración está en etc y los logs van a var log. Cuando me uno a un proyecto nuevo, lo primero que reviso es dónde están estas tres cosas.",
+      "audio": "audio/on-our-servers-every-application-follows-the-same-10073a.mp3"
+    },
+    {
+      "id": "lnx2-m2",
+      "sub": 2,
+      "en": "Last night the API stopped writing data because the disk was full. I checked the disks, then the size of each folder, and found a single log file of almost forty gigabytes. I emptied it, and the next day we configured log rotation so it can't happen again.",
+      "es": "Anoche la API dejó de escribir datos porque el disco estaba lleno. Revisé los discos, luego el tamaño de cada carpeta, y encontré un solo archivo de log de casi cuarenta gigabytes. Lo vacié, y al día siguiente configuramos la rotación de logs para que no vuelva a pasar.",
+      "audio": "audio/last-night-the-api-stopped-writing-data-because-th-9f6de6.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "lnx2-h1",
+      "sub": [
+        1
+      ],
+      "title": "The space that made a difference",
+      "titleEs": "El espacio que marcó la diferencia",
+      "en": "A colleague once wrote a small cleanup script to delete temporary build files. The main line removed everything inside a folder whose path was stored in a variable. It worked perfectly on his laptop for weeks.\n\nOne day, the script ran on a build server where that variable was empty. Instead of deleting a temporary folder, the command tried to delete everything from the root directory. Luckily, the script was running as a normal user, so most system folders were protected, but it still erased the build cache and several projects in the home directory.\n\nAfter that, we changed our rules. Scripts must stop if a variable is empty, paths are always checked before deleting, and nobody runs cleanup scripts as root. We also learned to list the files first with ls or find, and only then delete them. It takes ten extra seconds, and it can save a whole day.",
+      "es": "Una vez un compañero escribió un pequeño script de limpieza para borrar archivos temporales de build. La línea principal borraba todo dentro de una carpeta cuya ruta estaba guardada en una variable. Funcionó perfectamente en su portátil durante semanas.\n\nUn día, el script se ejecutó en un servidor de build donde esa variable estaba vacía. En lugar de borrar una carpeta temporal, el comando intentó borrar todo desde el directorio raíz. Por suerte, el script se ejecutaba como usuario normal, así que la mayoría de las carpetas del sistema estaban protegidas, pero aun así borró la caché de builds y varios proyectos del directorio home.\n\nDespués de eso, cambiamos nuestras reglas. Los scripts deben detenerse si una variable está vacía, las rutas siempre se comprueban antes de borrar, y nadie ejecuta scripts de limpieza como root. También aprendimos a listar primero los archivos con ls o find, y solo después borrarlos. Lleva diez segundos más, y puede salvar un día entero.",
+      "audio": "audio/a-colleague-once-wrote-a-small-cleanup-script-to-d-ceb4c0.mp3"
+    }
+  ]
+}

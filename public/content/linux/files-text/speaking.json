@@ -1,0 +1,36 @@
+{
+  "medium": [
+    {
+      "id": "lnx3-m1",
+      "sub": [
+        0
+      ],
+      "en": "When a bug is hard to reproduce, I ask a colleague to try it while I tail the logs. As soon as an error appears, I copy the request ID and grep for it in the other services. In a few minutes we usually know exactly where the request failed.",
+      "es": "Cuando un bug es difícil de reproducir, le pido a un compañero que lo intente mientras sigo los logs. En cuanto aparece un error, copio el ID de la petición y lo busco con grep en los otros servicios. En pocos minutos normalmente sabemos exactamente dónde falló la petición.",
+      "audio": "audio/when-a-bug-is-hard-to-reproduce-i-ask-a-colleague-8f4998.mp3"
+    },
+    {
+      "id": "lnx3-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "I love small pipelines. Yesterday I needed to know which endpoints were the slowest. I filtered the access log with grep, took the URL and the time with awk, sorted the results and kept the top ten. No dashboard, no spreadsheet, just one line in the terminal.",
+      "es": "Me encantan las tuberías pequeñas. Ayer necesitaba saber qué endpoints eran los más lentos. Filtré el log de acceso con grep, tomé la URL y el tiempo con awk, ordené los resultados y me quedé con los diez primeros. Sin dashboard, sin hoja de cálculo, solo una línea en la terminal.",
+      "audio": "audio/i-love-small-pipelines-yesterday-i-needed-to-know-c12fe4.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "lnx3-h1",
+      "sub": [
+        2
+      ],
+      "title": "The arrow that emptied the config",
+      "titleEs": "La flecha que vació la configuración",
+      "en": "During an incident, a developer wanted to save the current configuration of a service before changing it. He typed a command to print the file and redirect the output into a backup. In the hurry, he wrote the name of the original file after the arrow instead of the backup's name.\n\nThe shell opens the target of a redirection before running the command, so the original file was emptied immediately, and the command then read an empty file. The service kept running with the old values in memory, so nobody noticed anything. Two hours later, during a normal restart, it started without configuration and failed.\n\nWe restored the file from version control in a few minutes, but the lesson stayed. Now we copy files with cp before editing them, we use the noclobber option in our shells so that a single arrow can't overwrite an existing file, and we keep every configuration file in Git.",
+      "es": "Durante un incidente, un desarrollador quiso guardar la configuración actual de un servicio antes de cambiarla. Escribió un comando para mostrar el archivo y redirigir la salida a una copia. Con las prisas, escribió el nombre del archivo original después de la flecha en lugar del nombre de la copia.\n\nLa shell abre el destino de una redirección antes de ejecutar el comando, así que el archivo original se vació de inmediato, y luego el comando leyó un archivo vacío. El servicio siguió funcionando con los valores viejos en memoria, así que nadie notó nada. Dos horas después, durante un reinicio normal, arrancó sin configuración y falló.\n\nRestauramos el archivo desde el control de versiones en pocos minutos, pero la lección se quedó. Ahora copiamos los archivos con cp antes de editarlos, usamos la opción noclobber en nuestras shells para que una sola flecha no pueda sobrescribir un archivo existente, y guardamos cada archivo de configuración en Git.",
+      "audio": "audio/during-an-incident-a-developer-wanted-to-save-the-53dc96.mp3"
+    }
+  ]
+}

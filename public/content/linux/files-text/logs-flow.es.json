@@ -1,0 +1,57 @@
+{
+  "title": "\"Los clientes dicen que el checkout falla desde las 10:00\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "live",
+      "label": "Mirarlo en vivo",
+      "sub": "tail -f app.log"
+    },
+    {
+      "id": "grep",
+      "label": "Encontrar los errores",
+      "sub": "grep -n ERROR"
+    },
+    {
+      "id": "context",
+      "label": "Leer el stack trace",
+      "sub": "grep -A 20"
+    },
+    {
+      "id": "count",
+      "label": "Medirlo",
+      "sub": "grep -c · uniq -c"
+    },
+    {
+      "id": "share",
+      "label": "Compartir la evidencia",
+      "sub": "> incident.txt"
+    }
+  ],
+  "steps": [
+    {
+      "from": "live",
+      "to": "grep",
+      "label": "verlo pasar",
+      "text": "tail -f /var/log/shop/app.log muestra las líneas nuevas al llegar. Prueba un checkout y observa. Combina: tail -f app.log | grep --line-buffered ERROR."
+    },
+    {
+      "from": "grep",
+      "to": "context",
+      "label": "¿qué errores?",
+      "text": "grep -n 'ERROR' app.log | tail -20 lista los últimos errores con número de línea. Acota: grep -i 'checkout' o grep -E 'ERROR|WARN'."
+    },
+    {
+      "from": "context",
+      "to": "count",
+      "label": "la causa",
+      "text": "grep -A 20 'PaymentException' app.log muestra 20 líneas después (After) de cada coincidencia: el stack trace completo con 'Caused by: SocketTimeoutException'. (-B = antes, -C = ambos.)"
+    },
+    {
+      "from": "count",
+      "to": "share",
+      "label": "¿qué tan grave?",
+      "text": "grep -c 'SocketTimeoutException' app.log = 201 veces. Por minuto: grep Timeout app.log | cut -c1-5 | uniq -c. Empezó a las 10:02."
+    }
+  ]
+}

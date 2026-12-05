@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "I'm working on a separate branch for the new checkout.",
-          "es": "Estoy trabajando en una rama separada para el nuevo checkout."
+          "es": "Estoy trabajando en una rama separada para el nuevo checkout.",
+          "audio": "audio/i-m-working-on-a-separate-branch-for-the-new-check-30af79.mp3"
         },
         {
           "en": "Let's create a branch for each ticket.",
-          "es": "Creemos una rama por cada ticket."
+          "es": "Creemos una rama por cada ticket.",
+          "audio": "audio/let-s-create-a-branch-for-each-ticket-3e20b5.mp3"
         },
         {
           "en": "My branch is a few commits behind main.",
-          "es": "Mi rama está unos commits atrás de main."
+          "es": "Mi rama está unos commits atrás de main.",
+          "audio": "audio/my-branch-is-a-few-commits-behind-main-f62c21.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "I merged main into my branch to get the latest changes.",
-          "es": "Uní main en mi rama para tener los últimos cambios."
+          "es": "Uní main en mi rama para tener los últimos cambios.",
+          "audio": "audio/i-merged-main-into-my-branch-to-get-the-latest-cha-64ad16.mp3"
         },
         {
           "en": "It was a fast-forward, so there's no merge commit.",
-          "es": "Fue un fast-forward, así que no hay commit de merge."
+          "es": "Fue un fast-forward, así que no hay commit de merge.",
+          "audio": "audio/it-was-a-fast-forward-so-there-s-no-merge-commit-450205.mp3"
         },
         {
           "en": "We can delete the branch after the merge.",
-          "es": "Podemos borrar la rama después del merge."
+          "es": "Podemos borrar la rama después del merge.",
+          "audio": "audio/we-can-delete-the-branch-after-the-merge-69f0b1.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "I got a conflict in the login page.",
-          "es": "Tuve un conflicto en la página de login."
+          "es": "Tuve un conflicto en la página de login.",
+          "audio": "audio/i-got-a-conflict-in-the-login-page-b44749.mp3"
         },
         {
           "en": "We both changed the same line.",
-          "es": "Ambos cambiamos la misma línea."
+          "es": "Ambos cambiamos la misma línea.",
+          "audio": "audio/we-both-changed-the-same-line-355662.mp3"
         },
         {
           "en": "Can you help me resolve this conflict?",
-          "es": "¿Me ayudas a resolver este conflicto?"
+          "es": "¿Me ayudas a resolver este conflicto?",
+          "audio": "audio/can-you-help-me-resolve-this-conflict-be8526.mp3"
         },
         {
           "en": "I kept your version and removed the markers.",
-          "es": "Dejé tu versión y quité los marcadores."
+          "es": "Dejé tu versión y quité los marcadores.",
+          "audio": "audio/i-kept-your-version-and-removed-the-markers-248373.mp3"
         }
       ]
     }

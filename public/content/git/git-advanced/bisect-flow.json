@@ -1,0 +1,57 @@
+{
+  "title": "A bisect session: \"the export worked in v1.4, now it fails\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Start",
+      "sub": "git bisect start"
+    },
+    {
+      "id": "mark",
+      "label": "Mark the ends",
+      "sub": "bad HEAD · good v1.4"
+    },
+    {
+      "id": "test",
+      "label": "Test the middle",
+      "sub": "Git checks it out"
+    },
+    {
+      "id": "found",
+      "label": "Culprit found",
+      "sub": "first bad commit"
+    },
+    {
+      "id": "reset",
+      "label": "Finish",
+      "sub": "git bisect reset"
+    }
+  ],
+  "steps": [
+    {
+      "from": "start",
+      "to": "mark",
+      "label": "two points",
+      "text": "Tell Git where it's broken and where it worked: git bisect bad (current commit) and git bisect good v1.4."
+    },
+    {
+      "from": "mark",
+      "to": "test",
+      "label": "halve the range",
+      "text": "Git checks out the commit in the middle. Run the app or the test, then answer git bisect good or git bisect bad. Each answer halves the range: repeat until Git stops."
+    },
+    {
+      "from": "test",
+      "to": "found",
+      "label": "log2(n) rounds",
+      "text": "Git prints 'a1b2c3d is the first bad commit' with its author and message. Now you know exactly which change to read."
+    },
+    {
+      "from": "found",
+      "to": "reset",
+      "label": "back to work",
+      "text": "git bisect reset returns you to the branch you were on. Fix the bug in a new commit, with a test that would have caught it."
+    }
+  ]
+}

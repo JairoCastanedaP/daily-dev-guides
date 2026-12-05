@@ -1,0 +1,65 @@
+{
+  "title": "Hablar de archivos y carpetas",
+  "groups": [
+    {
+      "title": "Orientarse",
+      "phrases": [
+        {
+          "en": "Go to the app folder and list the files.",
+          "es": "Ve a la carpeta de la app y lista los archivos.",
+          "audio": "audio/go-to-the-app-folder-and-list-the-files-a069aa.mp3"
+        },
+        {
+          "en": "The config file is in /etc, not in the project.",
+          "es": "El archivo de configuración está en /etc, no en el proyecto.",
+          "audio": "audio/the-config-file-is-in-etc-not-in-the-project-eac93c.mp3"
+        },
+        {
+          "en": "Use the absolute path, so it works from anywhere.",
+          "es": "Usa la ruta absoluta, para que funcione desde cualquier sitio.",
+          "audio": "audio/use-the-absolute-path-so-it-works-from-anywhere-67bf18.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Gestionar archivos",
+      "phrases": [
+        {
+          "en": "Copy the jar to the releases folder.",
+          "es": "Copia el jar a la carpeta de releases.",
+          "audio": "audio/copy-the-jar-to-the-releases-folder-1c9bac.mp3"
+        },
+        {
+          "en": "Let's rename the old log before we delete it.",
+          "es": "Renombremos el log viejo antes de borrarlo.",
+          "audio": "audio/let-s-rename-the-old-log-before-we-delete-it-790037.mp3"
+        },
+        {
+          "en": "Double-check the path before you run rm.",
+          "es": "Comprueba bien la ruta antes de ejecutar rm.",
+          "audio": "audio/double-check-the-path-before-you-run-rm-602728.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Problemas de disco",
+      "phrases": [
+        {
+          "en": "The server ran out of disk space.",
+          "es": "El servidor se quedó sin espacio en disco.",
+          "audio": "audio/the-server-ran-out-of-disk-space-7aa70f.mp3"
+        },
+        {
+          "en": "The logs folder takes up forty gigabytes.",
+          "es": "La carpeta de logs ocupa cuarenta gigabytes.",
+          "audio": "audio/the-logs-folder-takes-up-forty-gigabytes-a3e968.mp3"
+        },
+        {
+          "en": "We should set up log rotation.",
+          "es": "Deberíamos configurar la rotación de logs.",
+          "audio": "audio/we-should-set-up-log-rotation-cd0ab0.mp3"
+        }
+      ]
+    }
+  ]
+}

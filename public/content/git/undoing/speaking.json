@@ -7,13 +7,15 @@
         1
       ],
       "en": "If a commit is only on my laptop, I can fix it any way I want: I amend it or reset it. But if it's already on main, I never rewrite it. I revert it instead, which adds a new commit that undoes the changes. Everybody can pull it safely.",
-      "es": "Si un commit está solo en mi portátil, puedo arreglarlo como quiera: hago amend o reset. Pero si ya está en main, nunca lo reescribo. En su lugar hago revert, que añade un commit nuevo que deshace los cambios. Todos pueden descargarlo sin problema."
+      "es": "Si un commit está solo en mi portátil, puedo arreglarlo como quiera: hago amend o reset. Pero si ya está en main, nunca lo reescribo. En su lugar hago revert, que añade un commit nuevo que deshace los cambios. Todos pueden descargarlo sin problema.",
+      "audio": "audio/if-a-commit-is-only-on-my-laptop-i-can-fix-it-any-4c1ddf.mp3"
     },
     {
       "id": "git6-m2",
       "sub": 2,
       "en": "Yesterday I ran reset hard by mistake and three commits disappeared from my branch. I opened the reflog, found the commit from before the reset, and moved my branch back to it. Five minutes later, everything was back.",
-      "es": "Ayer ejecuté reset hard por error y tres commits desaparecieron de mi rama. Abrí el reflog, encontré el commit de antes del reset y moví mi rama de vuelta a él. Cinco minutos después, todo había vuelto."
+      "es": "Ayer ejecuté reset hard por error y tres commits desaparecieron de mi rama. Abrí el reflog, encontré el commit de antes del reset y moví mi rama de vuelta a él. Cinco minutos después, todo había vuelto.",
+      "audio": "audio/yesterday-i-ran-reset-hard-by-mistake-and-three-co-d85701.mp3"
     }
   ],
   "hard": [
@@ -23,7 +25,8 @@
       "title": "The Friday release that broke checkout",
       "titleEs": "El release del viernes que rompió el checkout",
       "en": "On Friday afternoon we deployed a release, and twenty minutes later the checkout page started failing for some customers. We found the cause quickly: a commit that changed how discounts were calculated.\n\nThe first idea in the chat was to reset main to the previous commit and force push. Our tech lead stopped it immediately. Five people had already pulled main, and two of them had started new branches from it. Rewriting main would have caused chaos for all of them.\n\nInstead, we ran git revert on the discount commit. It created a new commit that undid exactly those changes, we pushed it through a quick pull request, and the pipeline deployed it. The checkout was working again in fifteen minutes, and nobody's history was broken. On Monday, the author fixed the discount logic properly in a new branch, with a test for the case that had failed.",
-      "es": "El viernes por la tarde desplegamos un release, y veinte minutos después la página de checkout empezó a fallar para algunos clientes. Encontramos la causa rápido: un commit que cambiaba cómo se calculaban los descuentos.\n\nLa primera idea en el chat fue hacer reset de main al commit anterior y hacer force push. Nuestro líder técnico lo detuvo de inmediato. Cinco personas ya habían descargado main, y dos de ellas habían empezado ramas nuevas desde ahí. Reescribir main habría causado un caos para todos.\n\nEn su lugar, ejecutamos git revert sobre el commit de descuentos. Creó un commit nuevo que deshacía exactamente esos cambios, lo subimos con un pull request rápido y el pipeline lo desplegó. El checkout volvió a funcionar en quince minutos, y no se rompió el historial de nadie. El lunes, el autor arregló bien la lógica de descuentos en una rama nueva, con una prueba para el caso que había fallado."
+      "es": "El viernes por la tarde desplegamos un release, y veinte minutos después la página de checkout empezó a fallar para algunos clientes. Encontramos la causa rápido: un commit que cambiaba cómo se calculaban los descuentos.\n\nLa primera idea en el chat fue hacer reset de main al commit anterior y hacer force push. Nuestro líder técnico lo detuvo de inmediato. Cinco personas ya habían descargado main, y dos de ellas habían empezado ramas nuevas desde ahí. Reescribir main habría causado un caos para todos.\n\nEn su lugar, ejecutamos git revert sobre el commit de descuentos. Creó un commit nuevo que deshacía exactamente esos cambios, lo subimos con un pull request rápido y el pipeline lo desplegó. El checkout volvió a funcionar en quince minutos, y no se rompió el historial de nadie. El lunes, el autor arregló bien la lógica de descuentos en una rama nueva, con una prueba para el caso que había fallado.",
+      "audio": "audio/on-friday-afternoon-we-deployed-a-release-and-twen-3acd60.mp3"
     }
   ]
 }

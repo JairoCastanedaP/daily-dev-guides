@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "directory",
+      "back": "Una carpeta",
+      "example": "Create a directory for the logs."
+    },
+    {
+      "front": "root directory",
+      "back": "La carpeta superior, /, que lo contiene todo",
+      "example": "Everything starts at the root directory."
+    },
+    {
+      "front": "home directory",
+      "back": "La carpeta personal de un usuario, ~",
+      "example": "Your SSH keys are in your home directory."
+    },
+    {
+      "front": "path",
+      "back": "La ubicación de un archivo o carpeta",
+      "example": "Use the absolute path in the script."
+    },
+    {
+      "front": "parent folder",
+      "back": "La carpeta que contiene a la actual",
+      "example": "Go up to the parent folder with cd .."
+    },
+    {
+      "front": "hidden file",
+      "back": "Un archivo cuyo nombre empieza con un punto",
+      "example": "The .env file is hidden."
+    },
+    {
+      "front": "symbolic link",
+      "back": "Un acceso directo que apunta a otro archivo o carpeta",
+      "example": "current is a symbolic link to the latest release."
+    },
+    {
+      "front": "disk space",
+      "back": "Cuánto almacenamiento está usado o libre",
+      "example": "The server ran out of disk space."
+    }
+  ]
+}

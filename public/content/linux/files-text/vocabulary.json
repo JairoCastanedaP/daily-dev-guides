@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "output",
+      "back": "What a command writes",
+      "example": "Save the output to a file."
+    },
+    {
+      "front": "to redirect",
+      "back": "To send output somewhere else, like a file",
+      "example": "Redirect the errors to errors.log."
+    },
+    {
+      "front": "pipe",
+      "back": "The | symbol that connects two commands",
+      "example": "Pipe the output into grep."
+    },
+    {
+      "front": "to append",
+      "back": "To add at the end",
+      "example": "Use >> to append, not to overwrite."
+    },
+    {
+      "front": "to overwrite",
+      "back": "To replace the old content",
+      "example": "Careful: > overwrites the file."
+    },
+    {
+      "front": "match",
+      "back": "A line or text that fits a search pattern",
+      "example": "grep found 312 matches."
+    },
+    {
+      "front": "stack trace",
+      "back": "The list of method calls when an exception happened",
+      "example": "Show me the full stack trace."
+    },
+    {
+      "front": "to tail a log",
+      "back": "To watch the end of a log as it grows",
+      "example": "I'm tailing the logs while you test."
+    }
+  ]
+}

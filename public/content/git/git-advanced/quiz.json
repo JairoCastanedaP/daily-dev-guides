@@ -1,0 +1,125 @@
+{
+  "title": "Advanced Git",
+  "questions": [
+    {
+      "id": 1,
+      "question": "You're in the middle of a change and must switch branches urgently, without committing. What do you use?",
+      "options": [
+        "git stash",
+        "git reset --hard",
+        "git revert",
+        "git tag"
+      ],
+      "answer": 0,
+      "explanation": "Stash saves the changes and cleans the working directory; git stash pop brings them back later."
+    },
+    {
+      "id": 2,
+      "question": "What is the difference between git stash pop and git stash apply?",
+      "options": [
+        "pop applies AND removes the entry; apply keeps it in the stash",
+        "No difference",
+        "apply deletes the changes",
+        "pop only works on main"
+      ],
+      "answer": 0,
+      "explanation": "apply is useful to apply the same stash on several branches."
+    },
+    {
+      "id": 3,
+      "question": "By default, does git stash save new (untracked) files?",
+      "options": [
+        "No: use git stash -u",
+        "Yes, always",
+        "Only .java files",
+        "Only hidden files"
+      ],
+      "answer": 0,
+      "explanation": "-u (--include-untracked) adds them. Staged new files are saved even without -u."
+    },
+    {
+      "id": 4,
+      "question": "What does git cherry-pick a1b2c3d do?",
+      "options": [
+        "Copies that commit's changes as a new commit on the current branch",
+        "Moves the commit and deletes the original",
+        "Merges the whole branch",
+        "Deletes the commit"
+      ],
+      "answer": 0,
+      "explanation": "Typical use: bring one bug fix to main or to a release branch (a backport)."
+    },
+    {
+      "id": 5,
+      "question": "What does git bisect do?",
+      "options": [
+        "Binary-searches history for the commit that introduced a bug",
+        "Splits a commit in two",
+        "Splits a branch",
+        "Deletes half of the commits"
+      ],
+      "answer": 0,
+      "explanation": "You mark commits good or bad; each answer halves the search range."
+    },
+    {
+      "id": 6,
+      "question": "About how many steps does bisect need for 1,000 commits?",
+      "options": [
+        "About 10",
+        "About 500",
+        "1,000",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "log2(1000) ≈ 10. And git bisect run can do them automatically with a test script."
+    },
+    {
+      "id": 7,
+      "question": "What's the difference between a lightweight and an annotated tag?",
+      "options": [
+        "Annotated tags store author, date and message (use them for releases)",
+        "Lightweight tags are faster to push",
+        "No difference",
+        "Annotated tags can move"
+      ],
+      "answer": 0,
+      "explanation": "git tag -a v2.0 -m \"Version 2.0\" creates an annotated tag; git tag v2.0 a lightweight one."
+    },
+    {
+      "id": 8,
+      "question": "Does git push send your tags?",
+      "options": [
+        "No: use git push origin v2.0 or git push --tags",
+        "Yes, always",
+        "Only annotated ones",
+        "Tags can't be pushed"
+      ],
+      "answer": 0,
+      "explanation": "git push --follow-tags sends annotated tags that point to pushed commits."
+    },
+    {
+      "id": 9,
+      "question": "What is a Git hook?",
+      "options": [
+        "A script Git runs automatically at certain events, like pre-commit",
+        "A kind of branch",
+        "A GitHub webhook only",
+        "A merge strategy"
+      ],
+      "answer": 0,
+      "explanation": "They live in .git/hooks (not versioned); teams share them with tools like Husky, pre-commit or core.hooksPath."
+    },
+    {
+      "id": 10,
+      "question": "Which hook can check the commit message format?",
+      "options": [
+        "commit-msg",
+        "pre-push",
+        "post-merge",
+        "post-checkout"
+      ],
+      "answer": 0,
+      "explanation": "pre-commit checks the code (lint, format), commit-msg the message, pre-push can run the tests."
+    }
+  ]
+}

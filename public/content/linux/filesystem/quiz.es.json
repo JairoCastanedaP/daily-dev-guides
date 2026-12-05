@@ -1,0 +1,125 @@
+{
+  "title": "Sistema de archivos y navegación",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Dónde se guardan normalmente los archivos de configuración del sistema?",
+      "options": [
+        "/etc",
+        "/var",
+        "/home",
+        "/tmp"
+      ],
+      "answer": 0,
+      "explanation": "P. ej. /etc/nginx/nginx.conf, /etc/hosts, /etc/os-release."
+    },
+    {
+      "id": 2,
+      "question": "¿Dónde sueles encontrar los logs de las aplicaciones?",
+      "options": [
+        "/var/log",
+        "/etc/log",
+        "/bin",
+        "/proc"
+      ],
+      "answer": 0,
+      "explanation": "/var guarda datos que cambian: logs, bases de datos (/var/lib), cachés."
+    },
+    {
+      "id": 3,
+      "question": "Estás en /home/jairo/app/src. ¿A dónde te lleva cd ..?",
+      "options": [
+        "/home/jairo/app",
+        "/home/jairo",
+        "/",
+        "/home/jairo/app/src/.."
+      ],
+      "answer": 0,
+      "explanation": ".. es la carpeta padre."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué ruta es absoluta?",
+      "options": [
+        "/opt/shop/config",
+        "opt/shop/config",
+        "./config",
+        "../shop"
+      ],
+      "answer": 0,
+      "explanation": "Las rutas absolutas empiezan con /; las relativas parten de la carpeta actual."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué significa ~?",
+      "options": [
+        "Tu carpeta personal",
+        "La carpeta raíz",
+        "La carpeta anterior",
+        "Una carpeta temporal"
+      ],
+      "answer": 0,
+      "explanation": "Para el usuario jairo, ~ = /home/jairo. cd sin argumentos también va al home."
+    },
+    {
+      "id": 6,
+      "question": "En ls -l, una línea que empieza con d significa…",
+      "options": [
+        "Es un directorio",
+        "Está borrado",
+        "Es un dispositivo",
+        "Se puede descargar"
+      ],
+      "answer": 0,
+      "explanation": "- = archivo normal, d = directorio, l = enlace simbólico."
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo ves archivos ocultos como .env?",
+      "options": [
+        "ls -a",
+        "ls -h",
+        "ls --hidden-off",
+        "cat -a"
+      ],
+      "answer": 0,
+      "explanation": "Los archivos cuyo nombre empieza con punto están ocultos por defecto."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué comando crea las carpetas anidadas a/b/c en un paso?",
+      "options": [
+        "mkdir -p a/b/c",
+        "mkdir a/b/c",
+        "touch a/b/c",
+        "cd -p a/b/c"
+      ],
+      "answer": 0,
+      "explanation": "-p crea también los padres y no falla si ya existen."
+    },
+    {
+      "id": 9,
+      "question": "¿Por qué es peligroso rm -rf?",
+      "options": [
+        "Borra recursivamente sin preguntar, y no hay papelera",
+        "Es lento",
+        "Solo funciona como root",
+        "Renombra archivos"
+      ],
+      "answer": 0,
+      "explanation": "Comprueba bien la ruta (pwd, ls) antes. Un espacio en el lugar equivocado puede ser un desastre."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué comando muestra el espacio libre de cada disco?",
+      "options": [
+        "df -h",
+        "du -sh",
+        "ls -lh",
+        "free -h"
+      ],
+      "answer": 0,
+      "explanation": "df = disk free (por disco). du = disk usage (por carpeta). free = RAM."
+    }
+  ]
+}

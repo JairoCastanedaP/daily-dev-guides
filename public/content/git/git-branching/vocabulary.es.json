@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "branching strategy",
+      "back": "Las reglas que sigue un equipo para crear y unir ramas",
+      "example": "Our branching strategy is GitHub Flow."
+    },
+    {
+      "front": "long-lived branch",
+      "back": "Una rama que existe mucho tiempo, como main o develop",
+      "example": "GitFlow has two long-lived branches."
+    },
+    {
+      "front": "short-lived branch",
+      "back": "Una rama que se une y se borra rápido",
+      "example": "Keep feature branches short-lived."
+    },
+    {
+      "front": "hotfix",
+      "back": "Un arreglo urgente para un bug en producción",
+      "example": "We shipped a hotfix in an hour."
+    },
+    {
+      "front": "release branch",
+      "back": "Una rama para preparar y estabilizar una versión",
+      "example": "Only bug fixes go into the release branch."
+    },
+    {
+      "front": "trunk",
+      "back": "La rama principal en la que todos integran",
+      "example": "We merge into trunk every day."
+    },
+    {
+      "front": "feature flag",
+      "back": "Un interruptor que enciende o apaga una funcionalidad sin desplegar",
+      "example": "The new checkout is behind a feature flag."
+    },
+    {
+      "front": "deployable",
+      "back": "Listo para publicarse en producción en cualquier momento",
+      "example": "main must always be deployable."
+    }
+  ]
+}

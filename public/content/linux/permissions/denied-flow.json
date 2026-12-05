@@ -1,0 +1,57 @@
+{
+  "title": "\"Permission denied\": find the cause, fix it properly",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "who",
+      "label": "Who am I?",
+      "sub": "id"
+    },
+    {
+      "id": "what",
+      "label": "Who owns it?",
+      "sub": "ls -l file"
+    },
+    {
+      "id": "path",
+      "label": "Check the whole path",
+      "sub": "namei -l path"
+    },
+    {
+      "id": "fix",
+      "label": "Smallest fix",
+      "sub": "chown / chmod / group"
+    },
+    {
+      "id": "test",
+      "label": "Test as that user",
+      "sub": "sudo -u shop …"
+    }
+  ],
+  "steps": [
+    {
+      "from": "who",
+      "to": "what",
+      "label": "uid + groups",
+      "text": "id shows your user and ALL your groups: uid=1001(jairo) groups=1001(jairo),27(sudo). If the app fails, think about the app's user (e.g. shop), not yours."
+    },
+    {
+      "from": "what",
+      "to": "path",
+      "label": "owner, group, mode",
+      "text": "ls -l /var/log/shop/app.log → -rw-r----- root root. The app runs as shop, which is neither the owner nor in the group root: it gets the 'others' bits, ---."
+    },
+    {
+      "from": "path",
+      "to": "fix",
+      "label": "every folder needs x",
+      "text": "To reach a file, you need x on EVERY folder of the path. namei -l /var/log/shop/app.log shows the permissions of each step."
+    },
+    {
+      "from": "fix",
+      "to": "test",
+      "label": "not 777!",
+      "text": "Give exactly what's needed: sudo chown -R shop:shop /var/log/shop, or add a user to a group (sudo usermod -aG shop jairo, then log in again), or chmod g+r. Never chmod 777."
+    }
+  ]
+}

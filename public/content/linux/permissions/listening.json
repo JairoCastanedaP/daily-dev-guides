@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "lnx4-l1",
+      "textId": "lnx4-m1",
+      "questions": [
+        {
+          "q": "Who owned the new log folder?",
+          "options": [
+            "The application user",
+            "root",
+            "The developer",
+            "Nobody"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did the speaker change?",
+          "options": [
+            "The port",
+            "The owner of the folder",
+            "The Java version",
+            "The password"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx4-l2",
+      "textId": "lnx4-m2",
+      "questions": [
+        {
+          "q": "Why can developers read the logs?",
+          "options": [
+            "They are root",
+            "They are in the right group",
+            "The logs are public",
+            "They use sudo"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Who can change the application files?",
+          "options": [
+            "Every developer",
+            "Only the deploy pipeline",
+            "The users",
+            "Root, logged in daily"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx4-l3",
+      "textId": "lnx4-h1",
+      "questions": [
+        {
+          "q": "What quick fix did the developer use?",
+          "options": [
+            "Restarted the server",
+            "Gave full permissions to everyone",
+            "Deleted the folder",
+            "Changed the owner"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did the audit find?",
+          "options": [
+            "A slow query",
+            "A script placed by a vulnerable plugin",
+            "A broken disk",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the real cause?",
+          "options": [
+            "A bug in Java",
+            "The folder was owned by the wrong user",
+            "The disk was full",
+            "A network problem"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

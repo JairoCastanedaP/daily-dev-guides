@@ -1,0 +1,125 @@
+{
+  "title": "Filesystem & Navigation",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Where are system configuration files usually stored?",
+      "options": [
+        "/etc",
+        "/var",
+        "/home",
+        "/tmp"
+      ],
+      "answer": 0,
+      "explanation": "E.g. /etc/nginx/nginx.conf, /etc/hosts, /etc/os-release."
+    },
+    {
+      "id": 2,
+      "question": "Where do you usually find application logs?",
+      "options": [
+        "/var/log",
+        "/etc/log",
+        "/bin",
+        "/proc"
+      ],
+      "answer": 0,
+      "explanation": "/var holds data that changes: logs, databases (/var/lib), caches."
+    },
+    {
+      "id": 3,
+      "question": "You are in /home/jairo/app/src. Where does cd .. take you?",
+      "options": [
+        "/home/jairo/app",
+        "/home/jairo",
+        "/",
+        "/home/jairo/app/src/.."
+      ],
+      "answer": 0,
+      "explanation": ".. is the parent folder."
+    },
+    {
+      "id": 4,
+      "question": "Which path is absolute?",
+      "options": [
+        "/opt/shop/config",
+        "opt/shop/config",
+        "./config",
+        "../shop"
+      ],
+      "answer": 0,
+      "explanation": "Absolute paths start with /; relative ones start from the current folder."
+    },
+    {
+      "id": 5,
+      "question": "What does ~ mean?",
+      "options": [
+        "Your home folder",
+        "The root folder",
+        "The previous folder",
+        "A temporary folder"
+      ],
+      "answer": 0,
+      "explanation": "For user jairo, ~ = /home/jairo. cd with no arguments also goes home."
+    },
+    {
+      "id": 6,
+      "question": "In ls -l, a line starting with d means…",
+      "options": [
+        "It's a directory",
+        "It's deleted",
+        "It's a device",
+        "It's downloadable"
+      ],
+      "answer": 0,
+      "explanation": "- = regular file, d = directory, l = symbolic link."
+    },
+    {
+      "id": 7,
+      "question": "How do you see hidden files like .env?",
+      "options": [
+        "ls -a",
+        "ls -h",
+        "ls --hidden-off",
+        "cat -a"
+      ],
+      "answer": 0,
+      "explanation": "Files whose name starts with a dot are hidden by default."
+    },
+    {
+      "id": 8,
+      "question": "Which command creates the nested folders a/b/c in one step?",
+      "options": [
+        "mkdir -p a/b/c",
+        "mkdir a/b/c",
+        "touch a/b/c",
+        "cd -p a/b/c"
+      ],
+      "answer": 0,
+      "explanation": "-p creates the parents too and doesn't fail if they exist."
+    },
+    {
+      "id": 9,
+      "question": "Why is rm -rf dangerous?",
+      "options": [
+        "It deletes recursively without asking, and there's no trash bin",
+        "It's slow",
+        "It only works as root",
+        "It renames files"
+      ],
+      "answer": 0,
+      "explanation": "Double-check the path (pwd, ls) first. A space in the wrong place can be a disaster."
+    },
+    {
+      "id": 10,
+      "question": "Which command shows free space on each disk?",
+      "options": [
+        "df -h",
+        "du -sh",
+        "ls -lh",
+        "free -h"
+      ],
+      "answer": 0,
+      "explanation": "df = disk free (per disk). du = disk usage (per folder). free = RAM."
+    }
+  ]
+}

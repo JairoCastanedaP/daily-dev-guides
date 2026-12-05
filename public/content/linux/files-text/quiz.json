@@ -1,0 +1,125 @@
+{
+  "title": "Working with Files & Text",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which command is best to follow a log file as new lines are written?",
+      "options": [
+        "tail -f app.log",
+        "cat app.log",
+        "head app.log",
+        "less -n app.log"
+      ],
+      "answer": 0,
+      "explanation": "-f = follow. Stop with Ctrl+C. tail -F also survives log rotation."
+    },
+    {
+      "id": 2,
+      "question": "What's the difference between > and >>?",
+      "options": [
+        "> overwrites the file, >> appends to the end",
+        "No difference",
+        ">> overwrites, > appends",
+        "> is for errors"
+      ],
+      "answer": 0,
+      "explanation": "A single > on the wrong file empties it. Be careful!"
+    },
+    {
+      "id": 3,
+      "question": "What does 2> errors.txt redirect?",
+      "options": [
+        "Only stderr (error messages)",
+        "Only stdout",
+        "Both streams",
+        "The second line"
+      ],
+      "answer": 0,
+      "explanation": "0 = stdin, 1 = stdout, 2 = stderr."
+    },
+    {
+      "id": 4,
+      "question": "How do you send both stdout and stderr to build.log?",
+      "options": [
+        "./mvnw package > build.log 2>&1",
+        "./mvnw package 2>&1 > build.log",
+        "./mvnw package | build.log",
+        "./mvnw package >> 2"
+      ],
+      "answer": 0,
+      "explanation": "Order matters: first send 1 to the file, then 2 to 'wherever 1 goes'. In bash, &> build.log does the same."
+    },
+    {
+      "id": 5,
+      "question": "What does the pipe | do?",
+      "options": [
+        "Sends the stdout of one command to the stdin of the next",
+        "Runs two commands in parallel without connection",
+        "Writes to a file",
+        "Means OR"
+      ],
+      "answer": 0,
+      "explanation": "It's the heart of the Unix philosophy: small tools combined."
+    },
+    {
+      "id": 6,
+      "question": "Which grep option ignores upper/lower case?",
+      "options": [
+        "-i",
+        "-v",
+        "-c",
+        "-r"
+      ],
+      "answer": 0,
+      "explanation": "-v inverts (lines that DON'T match), -c counts, -r searches folders recursively, -n shows line numbers."
+    },
+    {
+      "id": 7,
+      "question": "You need 10 lines after each match (a stack trace). Which option?",
+      "options": [
+        "grep -A 10",
+        "grep -B 10",
+        "grep -n 10",
+        "grep -l 10"
+      ],
+      "answer": 0,
+      "explanation": "-A = after, -B = before, -C = context (both)."
+    },
+    {
+      "id": 8,
+      "question": "Why do you need sort before uniq -c?",
+      "options": [
+        "uniq only merges repeated lines that are next to each other",
+        "uniq needs alphabetical input to run",
+        "It's faster",
+        "You don't"
+      ],
+      "answer": 0,
+      "explanation": "Classic pattern: sort | uniq -c | sort -nr = frequency table."
+    },
+    {
+      "id": 9,
+      "question": "What does sed -i 's/8080/9090/g' application.properties do?",
+      "options": [
+        "Replaces every 8080 with 9090 directly in the file",
+        "Shows lines with 8080",
+        "Deletes the file",
+        "Copies the file"
+      ],
+      "answer": 0,
+      "explanation": "Without -i it only prints the result. Use -i.bak to keep a backup."
+    },
+    {
+      "id": 10,
+      "question": "How do you count the lines of a file?",
+      "options": [
+        "wc -l file",
+        "count file",
+        "len file",
+        "cat -c file"
+      ],
+      "answer": 0,
+      "explanation": "wc = word count: -l lines, -w words, -c bytes."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "branching strategy",
+      "back": "The rules a team follows for creating and merging branches",
+      "example": "Our branching strategy is GitHub Flow."
+    },
+    {
+      "front": "long-lived branch",
+      "back": "A branch that exists for a long time, like main or develop",
+      "example": "GitFlow has two long-lived branches."
+    },
+    {
+      "front": "short-lived branch",
+      "back": "A branch that is merged and deleted quickly",
+      "example": "Keep feature branches short-lived."
+    },
+    {
+      "front": "hotfix",
+      "back": "An urgent fix for a bug in production",
+      "example": "We shipped a hotfix in an hour."
+    },
+    {
+      "front": "release branch",
+      "back": "A branch used to prepare and stabilise a version",
+      "example": "Only bug fixes go into the release branch."
+    },
+    {
+      "front": "trunk",
+      "back": "The main branch everyone integrates into",
+      "example": "We merge into trunk every day."
+    },
+    {
+      "front": "feature flag",
+      "back": "A switch that turns a feature on or off without deploying",
+      "example": "The new checkout is behind a feature flag."
+    },
+    {
+      "front": "deployable",
+      "back": "Ready to be released to production at any moment",
+      "example": "main must always be deployable."
+    }
+  ]
+}

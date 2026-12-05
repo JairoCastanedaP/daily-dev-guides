@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "I've staged the changes for the sign-up form.",
-          "es": "Preparé los cambios del formulario de registro."
+          "es": "Preparé los cambios del formulario de registro.",
+          "audio": "audio/i-ve-staged-the-changes-for-the-sign-up-form-cffb20.mp3"
         },
         {
           "en": "This commit adds email validation.",
-          "es": "Este commit agrega validación de correo."
+          "es": "Este commit agrega validación de correo.",
+          "audio": "audio/this-commit-adds-email-validation-9f7ce0.mp3"
         },
         {
           "en": "I split the refactor and the fix into two commits.",
-          "es": "Separé la refactorización y el arreglo en dos commits."
+          "es": "Separé la refactorización y el arreglo en dos commits.",
+          "audio": "audio/i-split-the-refactor-and-the-fix-into-two-commits-9b55d7.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "Let me check the diff before I commit.",
-          "es": "Déjame revisar el diff antes de hacer commit."
+          "es": "Déjame revisar el diff antes de hacer commit.",
+          "audio": "audio/let-me-check-the-diff-before-i-commit-cf3635.mp3"
         },
         {
           "en": "I almost committed a debug print.",
-          "es": "Casi hago commit de un print de depuración."
+          "es": "Casi hago commit de un print de depuración.",
+          "audio": "audio/i-almost-committed-a-debug-print-7df910.mp3"
         },
         {
           "en": "The env file should be in the gitignore.",
-          "es": "El archivo env debería estar en el gitignore."
+          "es": "El archivo env debería estar en el gitignore.",
+          "audio": "audio/the-env-file-should-be-in-the-gitignore-d607a0.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "Write the subject in the imperative mood.",
-          "es": "Escribe el asunto en modo imperativo."
+          "es": "Escribe el asunto en modo imperativo.",
+          "audio": "audio/write-the-subject-in-the-imperative-mood-665ffc.mp3"
         },
         {
           "en": "Keep the subject under fifty characters.",
-          "es": "Mantén el asunto por debajo de cincuenta caracteres."
+          "es": "Mantén el asunto por debajo de cincuenta caracteres.",
+          "audio": "audio/keep-the-subject-under-fifty-characters-943afb.mp3"
         },
         {
           "en": "Explain why in the body, not how.",
-          "es": "Explica el por qué en el cuerpo, no el cómo."
+          "es": "Explica el por qué en el cuerpo, no el cómo.",
+          "audio": "audio/explain-why-in-the-body-not-how-1684ca.mp3"
         },
         {
           "en": "Each commit should do one thing.",
-          "es": "Cada commit debería hacer una sola cosa."
+          "es": "Cada commit debería hacer una sola cosa.",
+          "audio": "audio/each-commit-should-do-one-thing-a6ed7a.mp3"
         }
       ]
     }

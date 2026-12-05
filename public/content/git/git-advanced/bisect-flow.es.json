@@ -1,0 +1,57 @@
+{
+  "title": "Una sesión de bisect: \"la exportación funcionaba en v1.4, ahora falla\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Empezar",
+      "sub": "git bisect start"
+    },
+    {
+      "id": "mark",
+      "label": "Marcar los extremos",
+      "sub": "bad HEAD · good v1.4"
+    },
+    {
+      "id": "test",
+      "label": "Probar el medio",
+      "sub": "Git lo saca"
+    },
+    {
+      "id": "found",
+      "label": "Culpable encontrado",
+      "sub": "primer commit malo"
+    },
+    {
+      "id": "reset",
+      "label": "Terminar",
+      "sub": "git bisect reset"
+    }
+  ],
+  "steps": [
+    {
+      "from": "start",
+      "to": "mark",
+      "label": "dos puntos",
+      "text": "Dile a Git dónde está roto y dónde funcionaba: git bisect bad (commit actual) y git bisect good v1.4."
+    },
+    {
+      "from": "mark",
+      "to": "test",
+      "label": "mitad del rango",
+      "text": "Git saca el commit del medio. Ejecuta la app o la prueba y responde git bisect good o git bisect bad. Cada respuesta reduce el rango a la mitad: repite hasta que Git se detenga."
+    },
+    {
+      "from": "test",
+      "to": "found",
+      "label": "log2(n) rondas",
+      "text": "Git imprime 'a1b2c3d is the first bad commit' con su autor y mensaje. Ahora sabes exactamente qué cambio leer."
+    },
+    {
+      "from": "found",
+      "to": "reset",
+      "label": "de vuelta al trabajo",
+      "text": "git bisect reset te devuelve a la rama donde estabas. Arregla el bug en un commit nuevo, con una prueba que lo habría detectado."
+    }
+  ]
+}

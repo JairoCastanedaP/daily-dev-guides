@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "kernel",
+      "back": "The core of the operating system that controls the hardware",
+      "example": "Linux is, strictly, just the kernel."
+    },
+    {
+      "front": "shell",
+      "back": "The program that reads and runs your commands",
+      "example": "My default shell is bash."
+    },
+    {
+      "front": "distribution (distro)",
+      "back": "The kernel plus tools, a package manager and settings",
+      "example": "Which distro is the server running?"
+    },
+    {
+      "front": "prompt",
+      "back": "The text that shows the shell is waiting for a command",
+      "example": "The prompt shows the current folder."
+    },
+    {
+      "front": "flag",
+      "back": "An option that changes how a command works",
+      "example": "Add the -l flag to see details."
+    },
+    {
+      "front": "to run (a command)",
+      "back": "To execute it",
+      "example": "Run this command as root."
+    },
+    {
+      "front": "package manager",
+      "back": "A tool that installs and updates software",
+      "example": "Use the package manager, not random downloads."
+    },
+    {
+      "front": "exit code",
+      "back": "A number a command returns: 0 means success",
+      "example": "The script failed with exit code 1."
+    }
+  ]
+}

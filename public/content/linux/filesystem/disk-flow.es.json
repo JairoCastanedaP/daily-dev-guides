@@ -1,0 +1,57 @@
+{
+  "title": "Alerta: \"No space left on device\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "df",
+      "label": "¿Qué disco está lleno?",
+      "sub": "df -h"
+    },
+    {
+      "id": "du",
+      "label": "¿Qué carpeta es grande?",
+      "sub": "du -sh /var/* | sort -h"
+    },
+    {
+      "id": "find",
+      "label": "¿Qué archivos?",
+      "sub": "find … -size +100M"
+    },
+    {
+      "id": "clean",
+      "label": "Limpiar con cuidado",
+      "sub": "comprimir / borrar viejos"
+    },
+    {
+      "id": "prevent",
+      "label": "Prevenirlo",
+      "sub": "logrotate"
+    }
+  ],
+  "steps": [
+    {
+      "from": "df",
+      "to": "du",
+      "label": "/ al 98%",
+      "text": "df -h muestra cada disco montado con su tamaño, espacio usado y porcentaje de uso en unidades legibles (G, M). Aquí / está al 98%."
+    },
+    {
+      "from": "du",
+      "to": "find",
+      "label": "/var/log: 41G",
+      "text": "du -sh muestra el tamaño total de cada carpeta. Ordena con sort -h y profundiza: du -sh /var/log/* | sort -h. El culpable suele ser logs, imágenes Docker o builds viejos."
+    },
+    {
+      "from": "find",
+      "to": "clean",
+      "label": "shop.log 38G",
+      "text": "find /var/log -type f -size +100M -mtime +7 lista los archivos de más de 100 MB y más de 7 días. Míralos antes de borrar nada."
+    },
+    {
+      "from": "clean",
+      "to": "prevent",
+      "label": "espacio recuperado",
+      "text": "Comprime los logs viejos (gzip) o bórralos. ⚠ Si la app aún tiene un log abierto, vacíalo con truncate -s 0 shop.log en vez de rm, o el espacio no se libera hasta reiniciar la app. Luego configura logrotate."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Hablar de estrategias de ramas",
+  "groups": [
+    {
+      "title": "Describir tu flujo de trabajo",
+      "phrases": [
+        {
+          "en": "We use GitHub Flow: short branches and pull requests.",
+          "es": "Usamos GitHub Flow: ramas cortas y pull requests.",
+          "audio": "audio/we-use-github-flow-short-branches-and-pull-request-c5df8c.mp3"
+        },
+        {
+          "en": "Feature branches start from develop.",
+          "es": "Las ramas feature parten de develop.",
+          "audio": "audio/feature-branches-start-from-develop-ec530a.mp3"
+        },
+        {
+          "en": "main is always deployable.",
+          "es": "main siempre se puede desplegar.",
+          "audio": "audio/main-is-always-deployable-3fc144.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Releases y hotfixes",
+      "phrases": [
+        {
+          "en": "We cut a release branch every two weeks.",
+          "es": "Creamos una rama release cada dos semanas.",
+          "audio": "audio/we-cut-a-release-branch-every-two-weeks-3d84b0.mp3"
+        },
+        {
+          "en": "Only bug fixes go into the release branch.",
+          "es": "Solo los arreglos entran en la rama release.",
+          "audio": "audio/only-bug-fixes-go-into-the-release-branch-66f52d.mp3"
+        },
+        {
+          "en": "Don't forget to merge the hotfix into develop too.",
+          "es": "No olvides unir el hotfix también a develop.",
+          "audio": "audio/don-t-forget-to-merge-the-hotfix-into-develop-too-358c1a.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Elegir una estrategia",
+      "phrases": [
+        {
+          "en": "Since we deploy every day, trunk-based development makes more sense.",
+          "es": "Como desplegamos cada día, trunk-based development tiene más sentido.",
+          "audio": "audio/since-we-deploy-every-day-trunk-based-development-19416a.mp3"
+        },
+        {
+          "en": "The feature isn't ready, so let's hide it behind a flag.",
+          "es": "La funcionalidad no está lista, así que escondámosla tras un flag.",
+          "audio": "audio/the-feature-isn-t-ready-so-let-s-hide-it-behind-a-9160a4.mp3"
+        },
+        {
+          "en": "This branch has been open for a month; we should merge it soon.",
+          "es": "Esta rama lleva un mes abierta; deberíamos unirla pronto.",
+          "audio": "audio/this-branch-has-been-open-for-a-month-we-should-me-c2f86c.mp3"
+        }
+      ]
+    }
+  ]
+}

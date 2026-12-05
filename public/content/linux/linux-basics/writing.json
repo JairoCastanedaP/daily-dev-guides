@@ -1,0 +1,118 @@
+{
+  "fix": [
+    {
+      "id": "lnx1-f1",
+      "wrong": "Our servers runs Ubuntu.",
+      "correct": [
+        "Our servers run Ubuntu."
+      ],
+      "explanation": "'Servers' is plural: run.",
+      "explanationEs": "'Servers' es plural: run.",
+      "sub": 0
+    },
+    {
+      "id": "lnx1-f2",
+      "wrong": "I'm logged as root.",
+      "correct": [
+        "I'm logged in as root."
+      ],
+      "explanation": "The expression is 'logged in'.",
+      "explanationEs": "La expresión es 'logged in'.",
+      "sub": 0
+    },
+    {
+      "id": "lnx1-f3",
+      "wrong": "Add the -h flag for make the sizes readable.",
+      "correct": [
+        "Add the -h flag to make the sizes readable."
+      ],
+      "explanation": "For a purpose, use 'to' + verb.",
+      "explanationEs": "Para expresar propósito se usa 'to' + verbo.",
+      "sub": 1
+    },
+    {
+      "id": "lnx1-f4",
+      "wrong": "The command failed with the exit code one.",
+      "correct": [
+        "The command failed with exit code 1.",
+        "The command failed with exit code one."
+      ],
+      "explanation": "No article before 'exit code' + number.",
+      "explanationEs": "Sin artículo antes de 'exit code' + número.",
+      "sub": 2
+    },
+    {
+      "id": "lnx1-f5",
+      "wrong": "Is installed Maven?",
+      "correct": [
+        "Is Maven installed?"
+      ],
+      "explanation": "Question order: Is + subject + participle.",
+      "explanationEs": "Orden de pregunta: Is + sujeto + participio.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "lnx1-g1",
+      "title": "Explain Linux to a new teammate",
+      "titleEs": "Explica Linux a un compañero nuevo",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "A new teammate has only used Windows. Write a short message explaining what the kernel, the shell and a distribution are, and two tips for the terminal.",
+      "situationEs": "Un compañero nuevo solo ha usado Windows. Escribe un mensaje corto explicando qué son el kernel, la shell y una distribución, y dos consejos para la terminal.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain the kernel",
+          "labelEs": "Explica el kernel",
+          "keywords": [
+            "kernel"
+          ]
+        },
+        {
+          "label": "Explain the shell",
+          "labelEs": "Explica la shell",
+          "keywords": [
+            "shell",
+            "bash"
+          ]
+        },
+        {
+          "label": "Explain a distribution",
+          "labelEs": "Explica una distribución",
+          "keywords": [
+            "distribution",
+            "distro",
+            "ubuntu"
+          ]
+        },
+        {
+          "label": "Give a terminal tip",
+          "labelEs": "Da un consejo de terminal",
+          "keywords": [
+            "tab",
+            "man",
+            "--help",
+            "up arrow",
+            "ctrl"
+          ]
+        },
+        {
+          "label": "Encourage them",
+          "labelEs": "Anímalo",
+          "keywords": [
+            "don't worry",
+            "easy",
+            "practice",
+            "you will",
+            "you'll"
+          ]
+        }
+      ],
+      "model": "Welcome! Here's a quick map. The kernel is the core of Linux: it controls the hardware, memory and processes. The shell (we use bash) is the program that reads your commands and asks the kernel to run them. A distribution, like Ubuntu, is the kernel plus tools and a package manager.\n\nTwo tips: press Tab to autocomplete names, and use --help or man when you're not sure what a command does. Don't worry, with a bit of practice you'll love the terminal."
+    }
+  ]
+}

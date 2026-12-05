@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "lnx2-l1",
+      "textId": "lnx2-m1",
+      "questions": [
+        {
+          "q": "Where does the configuration live?",
+          "options": [
+            "In opt",
+            "In etc",
+            "In var log",
+            "In the home folder"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the speaker check first in a new project?",
+          "options": [
+            "The database",
+            "Where the jar, the config and the logs are",
+            "The CI pipeline",
+            "The team chat"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx2-l2",
+      "textId": "lnx2-m2",
+      "questions": [
+        {
+          "q": "Why did the API stop writing data?",
+          "options": [
+            "The network was down",
+            "The disk was full",
+            "The database crashed",
+            "A deploy failed"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How big was the log file?",
+          "options": [
+            "Four gigabytes",
+            "Almost forty gigabytes",
+            "Forty megabytes",
+            "Four hundred gigabytes"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "lnx2-l3",
+      "textId": "lnx2-h1",
+      "questions": [
+        {
+          "q": "What was the problem with the variable?",
+          "options": [
+            "It had a typo",
+            "It was empty",
+            "It was too long",
+            "It was a number"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What protected most system folders?",
+          "options": [
+            "A backup",
+            "Running as a normal user",
+            "The firewall",
+            "Docker"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they do now before deleting?",
+          "options": [
+            "Restart the server",
+            "List the files first",
+            "Ask the manager",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

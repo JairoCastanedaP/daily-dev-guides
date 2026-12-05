@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "git7-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "Our mobile app uses GitFlow. Features start from develop, and every two weeks we cut a release branch. While QA tests the release, only bug fixes go into it. When it's ready, we merge it into main, tag the version and publish it to the stores.",
+      "es": "Nuestra app móvil usa GitFlow. Las features parten de develop, y cada dos semanas creamos una rama release. Mientras QA prueba el release, solo entran arreglos. Cuando está lista, la unimos a main, ponemos el tag de la versión y la publicamos en las tiendas.",
+      "audio": "audio/our-mobile-app-uses-gitflow-features-start-from-de-acb360.mp3"
+    },
+    {
+      "id": "git7-m2",
+      "sub": 2,
+      "en": "Our web team deploys about ten times a day, so we use trunk-based development. Branches live for a day at most, and every merge goes to production. If a feature isn't finished, we merge it anyway, but behind a feature flag that is switched off.",
+      "es": "Nuestro equipo web despliega unas diez veces al día, así que usamos trunk-based development. Las ramas viven como mucho un día, y cada merge va a producción. Si una funcionalidad no está terminada, la unimos igual, pero detrás de un feature flag apagado.",
+      "audio": "audio/our-web-team-deploys-about-ten-times-a-day-so-we-u-adfd78.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "git7-h1",
+      "sub": 2,
+      "title": "From GitFlow to trunk-based",
+      "titleEs": "De GitFlow a trunk-based",
+      "en": "When I joined the team, we used GitFlow for a web application. Releases happened once a month, and the week before each release was always stressful. Feature branches lived for weeks, and merging them into develop meant long afternoons of conflicts.\n\nWe decided to try trunk-based development. First, we improved our test suite and our pipeline, because every merge would go to production. Then we agreed on a simple rule: no branch could stay open for more than two days. Big features were split into small pull requests and hidden behind feature flags until they were complete.\n\nThe first weeks felt strange, but the results were clear. Conflicts became small and rare, reviews got faster because the pull requests were short, and we went from one release a month to several deployments a day. We still keep GitFlow for our mobile app, though, because the app stores and versioned releases fit that model better.",
+      "es": "Cuando me uní al equipo, usábamos GitFlow para una aplicación web. Los releases eran una vez al mes, y la semana antes de cada release siempre era estresante. Las ramas feature vivían semanas, y unirlas a develop significaba largas tardes de conflictos.\n\nDecidimos probar trunk-based development. Primero mejoramos nuestro conjunto de pruebas y nuestro pipeline, porque cada merge iría a producción. Luego acordamos una regla simple: ninguna rama podía estar abierta más de dos días. Las funcionalidades grandes se dividieron en pull requests pequeños y se escondieron tras feature flags hasta estar completas.\n\nLas primeras semanas se sintieron raras, pero los resultados fueron claros. Los conflictos se volvieron pequeños y raros, las revisiones fueron más rápidas porque los pull requests eran cortos, y pasamos de un release al mes a varios despliegues al día. Aun así, mantenemos GitFlow para nuestra app móvil, porque las tiendas de apps y los releases versionados encajan mejor con ese modelo.",
+      "audio": "audio/when-i-joined-the-team-we-used-gitflow-for-a-web-a-ff27fd.mp3"
+    }
+  ]
+}

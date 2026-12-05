@@ -1,0 +1,65 @@
+{
+  "title": "Talking about advanced Git",
+  "groups": [
+    {
+      "title": "Stash and cherry-pick",
+      "phrases": [
+        {
+          "en": "Let me stash my changes and look at the bug.",
+          "es": "Déjame guardar mis cambios en el stash y mirar el bug.",
+          "audio": "audio/let-me-stash-my-changes-and-look-at-the-bug-8b8f8d.mp3"
+        },
+        {
+          "en": "I'll pop the stash when I come back.",
+          "es": "Haré pop del stash cuando vuelva.",
+          "audio": "audio/i-ll-pop-the-stash-when-i-come-back-1ff642.mp3"
+        },
+        {
+          "en": "Can you cherry-pick the fix onto the release branch?",
+          "es": "¿Puedes hacer cherry-pick del arreglo a la rama release?",
+          "audio": "audio/can-you-cherry-pick-the-fix-onto-the-release-branc-07ec0f.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Finding bugs with bisect",
+      "phrases": [
+        {
+          "en": "It worked last week, so let's bisect.",
+          "es": "Funcionaba la semana pasada, así que hagamos bisect.",
+          "audio": "audio/it-worked-last-week-so-let-s-bisect-42a0fb.mp3"
+        },
+        {
+          "en": "Bisect found the culprit in seven steps.",
+          "es": "Bisect encontró al culpable en siete pasos.",
+          "audio": "audio/bisect-found-the-culprit-in-seven-steps-6d43de.mp3"
+        },
+        {
+          "en": "The first bad commit was a small refactor.",
+          "es": "El primer commit malo fue un pequeño refactor.",
+          "audio": "audio/the-first-bad-commit-was-a-small-refactor-203349.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Tags and hooks",
+      "phrases": [
+        {
+          "en": "We tag every release with its version number.",
+          "es": "Ponemos un tag a cada release con su número de versión.",
+          "audio": "audio/we-tag-every-release-with-its-version-number-2ab0df.mp3"
+        },
+        {
+          "en": "Don't forget to push the tags.",
+          "es": "No olvides subir los tags.",
+          "audio": "audio/don-t-forget-to-push-the-tags-2d3213.mp3"
+        },
+        {
+          "en": "A pre-commit hook runs the formatter automatically.",
+          "es": "Un hook pre-commit ejecuta el formateador automáticamente.",
+          "audio": "audio/a-pre-commit-hook-runs-the-formatter-automatically-2497a8.mp3"
+        }
+      ]
+    }
+  ]
+}

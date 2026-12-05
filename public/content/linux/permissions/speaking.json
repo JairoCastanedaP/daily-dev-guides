@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "lnx4-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "After the deploy, the service failed with a permission error. The new log folder belonged to root, but the application runs as its own user. I changed the owner of the folder, restarted the service, and it started writing logs again.",
+      "es": "Después del despliegue, el servicio falló con un error de permisos. La nueva carpeta de logs pertenecía a root, pero la aplicación corre con su propio usuario. Cambié el dueño de la carpeta, reinicié el servicio y volvió a escribir logs.",
+      "audio": "audio/after-the-deploy-the-service-failed-with-a-permiss-338932.mp3"
+    },
+    {
+      "id": "lnx4-m2",
+      "sub": [
+        2
+      ],
+      "en": "In our team, every service has its own user with no special privileges. Developers can read the logs because they are in the right group, but only the deploy pipeline can change the application files. Nobody logs in as root.",
+      "es": "En nuestro equipo, cada servicio tiene su propio usuario sin privilegios especiales. Los desarrolladores pueden leer los logs porque están en el grupo correcto, pero solo el pipeline de despliegue puede cambiar los archivos de la aplicación. Nadie inicia sesión como root.",
+      "audio": "audio/in-our-team-every-service-has-its-own-user-with-no-ccb357.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "lnx4-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The quick fix that became an incident",
+      "titleEs": "El arreglo rápido que se convirtió en incidente",
+      "en": "A few years ago, a developer on another team had a problem: the application couldn't write uploaded files to a folder on the server. It was late, the demo was the next morning, and he found a quick answer on the internet: give full permissions to everyone. He ran it on the whole uploads folder and the error disappeared.\n\nMonths later, a security audit found something worrying. Because the folder was writable by any user, a vulnerable plugin running as a different user had been able to place a script there. The script didn't do much damage, but it could have.\n\nThe real fix took five minutes: the folder was owned by the wrong user. We changed the owner to the application's user, set normal permissions, and added a check to our deployment that fails if any file is writable by everyone. Since then, our rule is simple: when you see 'permission denied', ask who needs access, and give exactly that, nothing more.",
+      "es": "Hace unos años, un desarrollador de otro equipo tenía un problema: la aplicación no podía escribir los archivos subidos en una carpeta del servidor. Era tarde, la demo era a la mañana siguiente, y encontró una respuesta rápida en internet: dar todos los permisos a todo el mundo. Lo ejecutó sobre toda la carpeta de subidas y el error desapareció.\n\nMeses después, una auditoría de seguridad encontró algo preocupante. Como cualquier usuario podía escribir en la carpeta, un plugin vulnerable que corría con otro usuario había podido dejar un script allí. El script no hizo mucho daño, pero podría haberlo hecho.\n\nEl arreglo real tardó cinco minutos: la carpeta pertenecía al usuario equivocado. Cambiamos el dueño al usuario de la aplicación, pusimos permisos normales y añadimos una comprobación a nuestro despliegue que falla si algún archivo es escribible por todos. Desde entonces, nuestra regla es simple: cuando veas 'permission denied', pregunta quién necesita acceso, y da exactamente eso, nada más.",
+      "audio": "audio/a-few-years-ago-a-developer-on-another-team-had-a-81452b.mp3"
+    }
+  ]
+}

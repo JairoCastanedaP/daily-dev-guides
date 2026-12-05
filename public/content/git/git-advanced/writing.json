@@ -1,0 +1,117 @@
+{
+  "fix": [
+    {
+      "id": "git8-f1",
+      "wrong": "Let me to stash my changes.",
+      "correct": [
+        "Let me stash my changes."
+      ],
+      "explanation": "After 'let me', use the verb without 'to'.",
+      "explanationEs": "Después de 'let me' el verbo va sin 'to'.",
+      "sub": 0
+    },
+    {
+      "id": "git8-f2",
+      "wrong": "Can you cherry-picked the fix?",
+      "correct": [
+        "Can you cherry-pick the fix?"
+      ],
+      "explanation": "After 'can', use the base form: cherry-pick.",
+      "explanationEs": "Después de 'can' se usa la forma base: cherry-pick.",
+      "sub": 0
+    },
+    {
+      "id": "git8-f3",
+      "wrong": "Bisect find the culprit in seven steps yesterday.",
+      "correct": [
+        "Bisect found the culprit in seven steps yesterday."
+      ],
+      "explanation": "'Yesterday' needs the past: found.",
+      "explanationEs": "'Yesterday' necesita el pasado: found.",
+      "sub": 1
+    },
+    {
+      "id": "git8-f4",
+      "wrong": "We tags every release.",
+      "correct": [
+        "We tag every release."
+      ],
+      "explanation": "With 'we', the verb has no -s: tag.",
+      "explanationEs": "Con 'we', el verbo no lleva -s: tag.",
+      "sub": 2
+    },
+    {
+      "id": "git8-f5",
+      "wrong": "A pre-commit hook run the formatter.",
+      "correct": [
+        "A pre-commit hook runs the formatter."
+      ],
+      "explanation": "'A hook' is singular: runs.",
+      "explanationEs": "'A hook' es singular: runs.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "git8-g1",
+      "title": "Report a bug you found with bisect",
+      "titleEs": "Reporta un bug que encontraste con bisect",
+      "sub": [
+        1
+      ],
+      "situation": "Write a short message to your team explaining a regression you investigated with git bisect: what broke, how you searched, which commit caused it and what you'll do next.",
+      "situationEs": "Escribe un mensaje corto a tu equipo explicando una regresión que investigaste con git bisect: qué se rompió, cómo buscaste, qué commit la causó y qué harás después.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Say what broke",
+          "labelEs": "Di qué se rompió",
+          "keywords": [
+            "broke",
+            "fails",
+            "failed",
+            "stopped working",
+            "regression"
+          ]
+        },
+        {
+          "label": "Mention bisect",
+          "labelEs": "Menciona bisect",
+          "keywords": [
+            "bisect"
+          ]
+        },
+        {
+          "label": "Mention good and bad points",
+          "labelEs": "Menciona los puntos good y bad",
+          "keywords": [
+            "good",
+            "bad",
+            "worked in",
+            "tag"
+          ]
+        },
+        {
+          "label": "Identify the commit",
+          "labelEs": "Identifica el commit",
+          "keywords": [
+            "first bad commit",
+            "commit",
+            "culprit"
+          ]
+        },
+        {
+          "label": "Say what comes next",
+          "labelEs": "Di qué sigue",
+          "keywords": [
+            "will fix",
+            "i'll",
+            "next",
+            "add a test"
+          ]
+        }
+      ],
+      "model": "Hi team, the invoice PDF has been broken since last week: the totals show the wrong currency. It worked in v2.3, so I ran git bisect between the v2.3 tag (good) and main (bad).\n\nAfter eight steps, Git found the first bad commit: 'Refactor money formatting', from Tuesday. It changed the default locale.\n\nNext, I'll fix the formatter in a new branch and add a test with two currencies, so this can't happen again. The PR should be ready this afternoon."
+    }
+  ]
+}

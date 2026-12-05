@@ -1412,45 +1412,73 @@
           "id": "linux-basics",
           "title": "Linux & the Shell",
           "summary": "Kernel, distributions, the terminal and bash.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Linux y la shell",
             "summary": "Kernel, distribuciones, la terminal y bash."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "filesystem",
           "title": "Filesystem & Navigation",
           "summary": "The directory tree, paths, ls, cd and find.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Sistema de archivos y navegación",
             "summary": "El árbol de directorios, rutas, ls, cd y find."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "files-text",
           "title": "Working with Files & Text",
           "summary": "cat, less, grep, sed, pipes and redirection.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Trabajar con archivos y texto",
             "summary": "cat, less, grep, sed, pipes y redirección."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "permissions",
           "title": "Users & Permissions",
           "summary": "Owners, groups, chmod, chown and sudo.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Usuarios y permisos",
             "summary": "Dueños, grupos, chmod, chown y sudo."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "processes",
@@ -1583,45 +1611,73 @@
           "id": "rebase",
           "title": "Rebase & Clean History",
           "summary": "Rebase, interactive rebase and squash.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Rebase e historial limpio",
             "summary": "Rebase, rebase interactivo y squash."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "undoing",
           "title": "Undoing Things",
           "summary": "restore, reset, revert and reflog.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Deshacer cambios",
             "summary": "restore, reset, revert y reflog."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "git-branching",
           "title": "Branching Strategies",
           "summary": "GitFlow, GitHub Flow and trunk-based development.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Estrategias de ramas",
             "summary": "GitFlow, GitHub Flow y trunk-based development."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "git-advanced",
           "title": "Advanced Git",
           "summary": "stash, cherry-pick, bisect, tags and hooks.",
-          "status": "soon",
+          "status": "ready",
           "level": "advanced",
           "es": {
             "title": "Git avanzado",
             "summary": "stash, cherry-pick, bisect, tags y hooks."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         }
       ]
     },

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "permission",
+      "back": "The right to read, write or execute something",
+      "example": "You need write permission on that folder."
+    },
+    {
+      "front": "owner",
+      "back": "The user a file belongs to",
+      "example": "Change the owner to the shop user."
+    },
+    {
+      "front": "group",
+      "back": "A set of users that share permissions",
+      "example": "Add the developers to the deploy group."
+    },
+    {
+      "front": "executable",
+      "back": "A file that can be run as a program",
+      "example": "Make the script executable."
+    },
+    {
+      "front": "root",
+      "back": "The administrator account with full control",
+      "example": "Don't run the app as root."
+    },
+    {
+      "front": "privilege",
+      "back": "A special right, like acting as an administrator",
+      "example": "Give each service the least privilege it needs."
+    },
+    {
+      "front": "to grant",
+      "back": "To give a permission or right",
+      "example": "Grant read access to the group."
+    },
+    {
+      "front": "denied",
+      "back": "Refused, not allowed",
+      "example": "Permission denied when writing the log."
+    }
+  ]
+}

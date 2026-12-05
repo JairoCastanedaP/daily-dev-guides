@@ -1,0 +1,57 @@
+{
+  "title": "Alert: \"No space left on device\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "df",
+      "label": "Which disk is full?",
+      "sub": "df -h"
+    },
+    {
+      "id": "du",
+      "label": "Which folder is big?",
+      "sub": "du -sh /var/* | sort -h"
+    },
+    {
+      "id": "find",
+      "label": "Which files?",
+      "sub": "find … -size +100M"
+    },
+    {
+      "id": "clean",
+      "label": "Clean safely",
+      "sub": "compress / delete old"
+    },
+    {
+      "id": "prevent",
+      "label": "Prevent it",
+      "sub": "logrotate"
+    }
+  ],
+  "steps": [
+    {
+      "from": "df",
+      "to": "du",
+      "label": "/ is 98%",
+      "text": "df -h shows each mounted disk with its size, used space and use percentage in human units (G, M). Here / is at 98%."
+    },
+    {
+      "from": "du",
+      "to": "find",
+      "label": "/var/log: 41G",
+      "text": "du -sh shows the total size of each folder. Sort with sort -h and go deeper: du -sh /var/log/* | sort -h. The culprit is usually logs, Docker images or old builds."
+    },
+    {
+      "from": "find",
+      "to": "clean",
+      "label": "shop.log 38G",
+      "text": "find /var/log -type f -size +100M -mtime +7 lists files bigger than 100 MB and older than 7 days. Look at them before deleting anything."
+    },
+    {
+      "from": "clean",
+      "to": "prevent",
+      "label": "space back",
+      "text": "Compress old logs (gzip) or delete them. ⚠ If the app still has a log open, empty it with truncate -s 0 shop.log instead of rm, or the space is not freed until the app restarts. Then configure logrotate."
+    }
+  ]
+}

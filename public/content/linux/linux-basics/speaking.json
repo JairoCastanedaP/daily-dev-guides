@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "lnx1-m1",
+      "sub": [
+        0
+      ],
+      "en": "Most of the servers I work with run Linux, usually Ubuntu or Amazon Linux. They don't have a graphical desktop, so everything is done in the terminal. At first it felt slow, but now I'm faster with the shell than with the mouse.",
+      "es": "La mayoría de los servidores con los que trabajo usan Linux, normalmente Ubuntu o Amazon Linux. No tienen escritorio gráfico, así que todo se hace en la terminal. Al principio se sentía lento, pero ahora soy más rápido con la shell que con el ratón.",
+      "audio": "audio/most-of-the-servers-i-work-with-run-linux-usually-2bae8a.mp3"
+    },
+    {
+      "id": "lnx1-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "When I don't remember how a command works, I don't guess. I run it with the help flag or I open the man page. I also use the Tab key all the time, and the up arrow to repeat the last command. Those two tricks save me hours every week.",
+      "es": "Cuando no recuerdo cómo funciona un comando, no adivino. Lo ejecuto con el flag de ayuda o abro la página man. También uso la tecla Tab todo el tiempo, y la flecha arriba para repetir el último comando. Esos dos trucos me ahorran horas cada semana.",
+      "audio": "audio/when-i-don-t-remember-how-a-command-works-i-don-t-b897a3.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "lnx1-h1",
+      "sub": [
+        0,
+        2
+      ],
+      "title": "My first day on a production server",
+      "titleEs": "Mi primer día en un servidor de producción",
+      "en": "On my first week as a backend developer, a senior colleague asked me to check why our API was slow. She gave me the name of the server and told me to connect with SSH. I opened the terminal, connected, and saw a black screen with a prompt. No windows, no icons, nothing to click.\n\nI was nervous, so I started with simple things. I ran whoami to confirm my user, hostname to be sure I was on the right machine, and pwd to see where I was. My colleague smiled and said that was exactly the right instinct: always know who you are, where you are and on which machine before you change anything.\n\nThat day I learned about ten commands. More importantly, I learned to read the prompt, to ask for help with the help flag and man pages, and to never run something I found on the internet without understanding it first, especially as root.",
+      "es": "En mi primera semana como desarrollador backend, una compañera senior me pidió revisar por qué nuestra API estaba lenta. Me dio el nombre del servidor y me dijo que me conectara por SSH. Abrí la terminal, me conecté y vi una pantalla negra con un prompt. Sin ventanas, sin iconos, nada en lo que hacer clic.\n\nEstaba nervioso, así que empecé con cosas simples. Ejecuté whoami para confirmar mi usuario, hostname para asegurarme de estar en la máquina correcta y pwd para ver dónde estaba. Mi compañera sonrió y dijo que ese era justo el instinto correcto: saber siempre quién eres, dónde estás y en qué máquina antes de cambiar nada.\n\nEse día aprendí unos diez comandos. Más importante, aprendí a leer el prompt, a pedir ayuda con el flag de ayuda y las páginas man, y a nunca ejecutar algo que encontré en internet sin entenderlo primero, sobre todo como root.",
+      "audio": "audio/on-my-first-week-as-a-backend-developer-a-senior-c-74de6d.mp3"
+    }
+  ]
+}

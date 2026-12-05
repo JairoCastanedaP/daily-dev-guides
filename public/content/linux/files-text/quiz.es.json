@@ -1,0 +1,125 @@
+{
+  "title": "Trabajar con archivos y texto",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué comando es mejor para seguir un log mientras se escriben líneas nuevas?",
+      "options": [
+        "tail -f app.log",
+        "cat app.log",
+        "head app.log",
+        "less -n app.log"
+      ],
+      "answer": 0,
+      "explanation": "-f = follow. Se detiene con Ctrl+C. tail -F además sobrevive a la rotación de logs."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué diferencia hay entre > y >>?",
+      "options": [
+        "> sobrescribe el archivo, >> añade al final",
+        "Ninguna",
+        ">> sobrescribe, > añade",
+        "> es para errores"
+      ],
+      "answer": 0,
+      "explanation": "Un solo > sobre el archivo equivocado lo vacía. ¡Cuidado!"
+    },
+    {
+      "id": 3,
+      "question": "¿Qué redirige 2> errors.txt?",
+      "options": [
+        "Solo stderr (mensajes de error)",
+        "Solo stdout",
+        "Ambos flujos",
+        "La segunda línea"
+      ],
+      "answer": 0,
+      "explanation": "0 = stdin, 1 = stdout, 2 = stderr."
+    },
+    {
+      "id": 4,
+      "question": "¿Cómo envías stdout y stderr a build.log?",
+      "options": [
+        "./mvnw package > build.log 2>&1",
+        "./mvnw package 2>&1 > build.log",
+        "./mvnw package | build.log",
+        "./mvnw package >> 2"
+      ],
+      "answer": 0,
+      "explanation": "El orden importa: primero se envía 1 al archivo, luego 2 'a donde vaya 1'. En bash, &> build.log hace lo mismo."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué hace la tubería |?",
+      "options": [
+        "Envía el stdout de un comando al stdin del siguiente",
+        "Ejecuta dos comandos en paralelo sin conexión",
+        "Escribe en un archivo",
+        "Significa O"
+      ],
+      "answer": 0,
+      "explanation": "Es el corazón de la filosofía Unix: herramientas pequeñas combinadas."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué opción de grep ignora mayúsculas/minúsculas?",
+      "options": [
+        "-i",
+        "-v",
+        "-c",
+        "-r"
+      ],
+      "answer": 0,
+      "explanation": "-v invierte (líneas que NO coinciden), -c cuenta, -r busca en carpetas recursivamente, -n muestra números de línea."
+    },
+    {
+      "id": 7,
+      "question": "Necesitas 10 líneas después de cada coincidencia (un stack trace). ¿Qué opción?",
+      "options": [
+        "grep -A 10",
+        "grep -B 10",
+        "grep -n 10",
+        "grep -l 10"
+      ],
+      "answer": 0,
+      "explanation": "-A = after (después), -B = before (antes), -C = context (ambos)."
+    },
+    {
+      "id": 8,
+      "question": "¿Por qué necesitas sort antes de uniq -c?",
+      "options": [
+        "uniq solo une líneas repetidas que están juntas",
+        "uniq necesita entrada alfabética para ejecutarse",
+        "Es más rápido",
+        "No hace falta"
+      ],
+      "answer": 0,
+      "explanation": "Patrón clásico: sort | uniq -c | sort -nr = tabla de frecuencias."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué hace sed -i 's/8080/9090/g' application.properties?",
+      "options": [
+        "Reemplaza cada 8080 por 9090 directamente en el archivo",
+        "Muestra las líneas con 8080",
+        "Borra el archivo",
+        "Copia el archivo"
+      ],
+      "answer": 0,
+      "explanation": "Sin -i solo imprime el resultado. Usa -i.bak para guardar una copia."
+    },
+    {
+      "id": 10,
+      "question": "¿Cómo cuentas las líneas de un archivo?",
+      "options": [
+        "wc -l file",
+        "count file",
+        "len file",
+        "cat -c file"
+      ],
+      "answer": 0,
+      "explanation": "wc = word count: -l líneas, -w palabras, -c bytes."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Hotfix en GitFlow: producción está rota",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "main",
+      "label": "Partir de main",
+      "sub": "v2.0 en producción"
+    },
+    {
+      "id": "fix",
+      "label": "Arreglar en la rama hotfix",
+      "sub": "hotfix/2.0.1"
+    },
+    {
+      "id": "release",
+      "label": "Merge a main + tag",
+      "sub": "v2.0.1 → deploy"
+    },
+    {
+      "id": "develop",
+      "label": "Merge a develop",
+      "sub": "para que el bug no vuelva"
+    },
+    {
+      "id": "clean",
+      "label": "Borrar la rama",
+      "sub": "git branch -d"
+    }
+  ],
+  "steps": [
+    {
+      "from": "main",
+      "to": "fix",
+      "label": "¡no desde develop!",
+      "text": "develop tiene funcionalidades sin terminar. Crea la rama desde main, que es exactamente lo que está en producción: git switch -c hotfix/2.0.1 main."
+    },
+    {
+      "from": "fix",
+      "to": "release",
+      "label": "PR + CI",
+      "text": "Haz commit del arreglo más pequeño posible con una prueba. Tras la revisión, únelo a main, ponle tag (git tag -a v2.0.1) y despliega."
+    },
+    {
+      "from": "release",
+      "to": "develop",
+      "label": "no lo olvides",
+      "text": "Une el hotfix también a develop (o a la rama release abierta). Si no, el siguiente release trae el bug de vuelta."
+    },
+    {
+      "from": "develop",
+      "to": "clean",
+      "label": "listo",
+      "text": "La rama cumplió su función: bórrala en local y en el remoto."
+    }
+  ]
+}
