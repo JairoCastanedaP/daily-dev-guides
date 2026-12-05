@@ -1,0 +1,787 @@
+{
+  "id": "meetings",
+  "title": {
+    "en": "Stand-ups and Demos",
+    "es": "Stand-ups y demos"
+  },
+  "level": "B1",
+  "minutes": 40,
+  "slides": [
+    {
+      "type": "intro",
+      "kicker": {
+        "en": "Lesson",
+        "es": "Lección"
+      },
+      "title": {
+        "en": "Stand-ups and Demos",
+        "es": "Stand-ups y demos"
+      },
+      "art": "hero.svg",
+      "objectivesTitle": {
+        "en": "By the end of this lesson, you will be able to:",
+        "es": "Al final de esta lección podrás:"
+      },
+      "objectives": [
+        {
+          "en": "give a short and clear stand-up update.",
+          "say": true,
+          "es": "dar una actualización corta y clara en el stand-up.",
+          "audio": "lessons/meetings/audio/give-a-short-and-clear-stand-up-update-6653e4.mp3"
+        },
+        {
+          "en": "talk about your plans and blockers.",
+          "say": true,
+          "es": "hablar de tus planes y bloqueos.",
+          "audio": "lessons/meetings/audio/talk-about-your-plans-and-blockers-16d1b2.mp3"
+        },
+        {
+          "en": "present your work in a sprint demo.",
+          "say": true,
+          "es": "presentar tu trabajo en una demo del sprint.",
+          "audio": "lessons/meetings/audio/present-your-work-in-a-sprint-demo-221052.mp3"
+        }
+      ]
+    },
+    {
+      "type": "warmup",
+      "kicker": {
+        "en": "Warm Up",
+        "es": "Calentamiento"
+      },
+      "instruction": {
+        "en": "Compare the two pictures and answer the question.",
+        "es": "Compara las dos imágenes y responde la pregunta."
+      },
+      "question": {
+        "en": "Which kind of meeting is more useful for your team? Why?",
+        "say": true,
+        "es": "¿Qué tipo de reunión es más útil para tu equipo? ¿Por qué?",
+        "audio": "lessons/meetings/audio/which-kind-of-meeting-is-more-useful-for-your-team-dc6634.mp3"
+      },
+      "pictures": [
+        {
+          "art": "standup.svg",
+          "label": {
+            "en": "A quick stand-up",
+            "say": true,
+            "es": "Un stand-up rápido",
+            "audio": "lessons/meetings/audio/a-quick-stand-up-ea2634.mp3"
+          }
+        },
+        {
+          "art": "longmeeting.svg",
+          "label": {
+            "en": "A long meeting",
+            "say": true,
+            "es": "Una reunión larga",
+            "audio": "lessons/meetings/audio/a-long-meeting-8c5877.mp3"
+          }
+        }
+      ],
+      "frames": [
+        {
+          "en": "Quick stand-ups are more useful because …",
+          "say": true,
+          "es": "Los stand-ups rápidos son más útiles porque …",
+          "audio": "lessons/meetings/audio/quick-stand-ups-are-more-useful-because-7b5291.mp3"
+        },
+        {
+          "en": "Long meetings are sometimes necessary when …",
+          "say": true,
+          "es": "Las reuniones largas a veces son necesarias cuando …",
+          "audio": "lessons/meetings/audio/long-meetings-are-sometimes-necessary-when-054cc8.mp3"
+        }
+      ],
+      "model": {
+        "title": {
+          "en": "Listen to a developer",
+          "es": "Escucha a un desarrollador"
+        },
+        "en": "For me, a quick stand-up is much more useful. In fifteen minutes everybody knows what the others are doing, and we can find blockers early. Long meetings are only necessary when we need to make a big decision, like changing the architecture. Even then, we always prepare an agenda first.",
+        "say": true,
+        "es": "Para mí, un stand-up rápido es mucho más útil. En quince minutos todos saben qué están haciendo los demás, y podemos encontrar bloqueos pronto. Las reuniones largas solo son necesarias cuando hay que tomar una gran decisión, como cambiar la arquitectura. Incluso entonces, siempre preparamos una agenda antes.",
+        "audio": "lessons/meetings/audio/for-me-a-quick-stand-up-is-much-more-useful-in-fif-26d4d6.mp3"
+      }
+    },
+    {
+      "type": "match",
+      "kicker": {
+        "en": "Vocabulary Match",
+        "es": "Emparejar vocabulario"
+      },
+      "instruction": {
+        "en": "First, guess what each word means. Then, match the words to their definitions.",
+        "es": "Primero, adivina qué significa cada palabra. Luego, une cada palabra con su definición."
+      },
+      "pairs": [
+        {
+          "word": {
+            "en": "blocker",
+            "say": true,
+            "es": "bloqueo",
+            "audio": "lessons/meetings/audio/blocker-b24572.mp3"
+          },
+          "def": {
+            "en": "A problem that stops your work",
+            "es": "Un problema que detiene tu trabajo"
+          }
+        },
+        {
+          "word": {
+            "en": "heads-up",
+            "say": true,
+            "es": "aviso",
+            "audio": "lessons/meetings/audio/heads-up-462285.mp3"
+          },
+          "def": {
+            "en": "A short warning about something that will happen",
+            "es": "Un aviso corto sobre algo que va a pasar"
+          }
+        },
+        {
+          "word": {
+            "en": "agenda",
+            "say": true,
+            "es": "agenda / orden del día",
+            "audio": "lessons/meetings/audio/agenda-dafd50.mp3"
+          },
+          "def": {
+            "en": "The list of topics for a meeting",
+            "es": "La lista de temas de una reunión"
+          }
+        },
+        {
+          "word": {
+            "en": "action item",
+            "say": true,
+            "es": "tarea pendiente",
+            "audio": "lessons/meetings/audio/action-item-e01278.mp3"
+          },
+          "def": {
+            "en": "A task someone agrees to do after a meeting",
+            "es": "Una tarea que alguien acepta hacer tras una reunión"
+          }
+        },
+        {
+          "word": {
+            "en": "to sync up",
+            "say": true,
+            "es": "ponerse de acuerdo / sincronizarse",
+            "audio": "lessons/meetings/audio/to-sync-up-18c8f4.mp3"
+          },
+          "def": {
+            "en": "To meet quickly to share information",
+            "es": "Reunirse rápido para compartir información"
+          }
+        },
+        {
+          "word": {
+            "en": "to follow up",
+            "say": true,
+            "es": "hacer seguimiento",
+            "audio": "lessons/meetings/audio/to-follow-up-467a5a.mp3"
+          },
+          "def": {
+            "en": "To continue or check something later",
+            "es": "Continuar o revisar algo más tarde"
+          }
+        }
+      ],
+      "order": [
+        3,
+        0,
+        5,
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "type": "fill",
+      "kicker": {
+        "en": "Vocabulary Fill in the Blank",
+        "es": "Completa con el vocabulario"
+      },
+      "instruction": {
+        "en": "Complete the sentences with the vocabulary words and answer the question.",
+        "es": "Completa las oraciones con las palabras del vocabulario y responde la pregunta."
+      },
+      "bank": [
+        "blocker",
+        "heads-up",
+        "agenda",
+        "action item",
+        "sync up",
+        "follow up"
+      ],
+      "items": [
+        {
+          "before": "The missing API contract is a",
+          "answer": "blocker",
+          "after": "for my ticket.",
+          "line": {
+            "en": "The missing API contract is a blocker for my ticket.",
+            "say": true,
+            "es": "El contrato de API que falta es un bloqueo para mi ticket.",
+            "audio": "lessons/meetings/audio/the-missing-api-contract-is-a-blocker-for-my-ticke-359c52.mp3"
+          }
+        },
+        {
+          "before": "Just a quick",
+          "answer": "heads-up",
+          "after": ": the demo moved to Friday.",
+          "line": {
+            "en": "Just a quick heads-up: the demo moved to Friday.",
+            "say": true,
+            "es": "Solo un aviso rápido: la demo se movió al viernes.",
+            "audio": "english-for-devs/daily-standup/audio/just-a-quick-heads-up-the-demo-moved-to-friday-8f6c0c.mp3"
+          }
+        },
+        {
+          "before": "Can we",
+          "answer": "sync up",
+          "after": "after the stand-up?",
+          "line": {
+            "en": "Can we sync up after the stand-up?",
+            "say": true,
+            "es": "¿Podemos hablar después del stand-up?",
+            "audio": "english-for-devs/daily-standup/audio/can-we-sync-up-after-the-stand-up-56aa2f.mp3"
+          }
+        },
+        {
+          "before": "I'll",
+          "answer": "follow up",
+          "after": "on that by email.",
+          "line": {
+            "en": "I'll follow up on that by email.",
+            "say": true,
+            "es": "Haré seguimiento de eso por correo.",
+            "audio": "english-for-devs/daily-standup/audio/i-ll-follow-up-on-that-by-email-0ab670.mp3"
+          }
+        },
+        {
+          "before": "Please send the",
+          "answer": "agenda",
+          "after": "before the meeting.",
+          "line": {
+            "en": "Please send the agenda before the meeting.",
+            "say": true,
+            "es": "Por favor, envía la agenda antes de la reunión.",
+            "audio": "lessons/meetings/audio/please-send-the-agenda-before-the-meeting-a7d9d4.mp3"
+          }
+        },
+        {
+          "before": "My",
+          "answer": "action item",
+          "after": "is to update the documentation.",
+          "line": {
+            "en": "My action item is to update the documentation.",
+            "say": true,
+            "es": "Mi tarea pendiente es actualizar la documentación.",
+            "audio": "lessons/meetings/audio/my-action-item-is-to-update-the-documentation-d64e08.mp3"
+          }
+        }
+      ],
+      "question": {
+        "en": "What was your last blocker at work? How did you solve it?",
+        "say": true,
+        "es": "¿Cuál fue tu último bloqueo en el trabajo? ¿Cómo lo resolviste?",
+        "audio": "lessons/meetings/audio/what-was-your-last-blocker-at-work-how-did-you-sol-b1b468.mp3"
+      }
+    },
+    {
+      "type": "grammar",
+      "kicker": {
+        "en": "Grammar Practice",
+        "es": "Práctica de gramática"
+      },
+      "instruction": {
+        "en": "Talking about the future: \"going to\" and \"will\". Rewrite the sentences.",
+        "es": "Hablar del futuro: \"going to\" y \"will\". Reescribe las oraciones."
+      },
+      "explain": {
+        "en": "Use \"going to\" for plans you already have (your work for today). Use \"will\" for decisions you make while you are speaking, offers and promises. In a stand-up, you use both!",
+        "es": "Usa \"going to\" para planes que ya tienes (tu trabajo de hoy). Usa \"will\" para decisiones que tomas mientras hablas, ofrecimientos y promesas. ¡En un stand-up usas los dos!"
+      },
+      "examples": [
+        {
+          "en": "Today I'm going to work on the error handling.",
+          "say": true,
+          "es": "Hoy voy a trabajar en el manejo de errores.",
+          "audio": "english-for-devs/daily-standup/audio/today-i-m-going-to-work-on-the-error-handling-687e24.mp3"
+        },
+        {
+          "en": "I'll pair with Luis on the integration.",
+          "say": true,
+          "es": "Trabajaré en pareja con Luis en la integración.",
+          "audio": "english-for-devs/daily-standup/audio/i-ll-pair-with-luis-on-the-integration-e59d2a.mp3"
+        },
+        {
+          "en": "Don't worry, I'll help you with the tests.",
+          "say": true,
+          "es": "No te preocupes, te ayudo con las pruebas.",
+          "audio": "lessons/meetings/audio/don-t-worry-i-ll-help-you-with-the-tests-044d9e.mp3"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": {
+            "en": "My plan: deploy to staging this afternoon. (going to)",
+            "es": "Mi plan: desplegar en staging esta tarde. (going to)"
+          },
+          "answers": [
+            "I'm going to deploy to staging this afternoon.",
+            "I am going to deploy to staging this afternoon.",
+            "Today I'm going to deploy to staging this afternoon."
+          ],
+          "hint": {
+            "en": "I'm going to …",
+            "es": "I'm going to …"
+          }
+        },
+        {
+          "prompt": {
+            "en": "Offer: help you with the tests. (will)",
+            "es": "Ofrecimiento: ayudarte con las pruebas. (will)"
+          },
+          "answers": [
+            "I'll help you with the tests.",
+            "I will help you with the tests."
+          ],
+          "hint": {
+            "en": "I'll …",
+            "es": "I'll …"
+          }
+        },
+        {
+          "prompt": {
+            "en": "Decision now: follow up on that by email. (will)",
+            "es": "Decisión en el momento: hacer seguimiento por correo. (will)"
+          },
+          "answers": [
+            "I'll follow up on that by email.",
+            "I will follow up on that by email."
+          ],
+          "hint": {
+            "en": "I'll …",
+            "es": "I'll …"
+          }
+        }
+      ],
+      "free": {
+        "en": "Now write your plan for tomorrow with \"going to\", and one offer to a teammate with \"will\".",
+        "es": "Ahora escribe tu plan para mañana con \"going to\" y un ofrecimiento a un compañero con \"will\"."
+      }
+    },
+    {
+      "type": "idiom",
+      "kicker": {
+        "en": "Idiom",
+        "es": "Expresión idiomática"
+      },
+      "instruction": {
+        "en": "Learn this idiom and use it.",
+        "es": "Aprende esta expresión y úsala."
+      },
+      "idiom": {
+        "en": "to be on the same page",
+        "say": true,
+        "audio": "lessons/git/audio/to-be-on-the-same-page-877d59.mp3"
+      },
+      "art": "samepage.svg",
+      "choices": [
+        {
+          "en": "To understand and agree about something",
+          "es": "Entender y estar de acuerdo sobre algo"
+        },
+        {
+          "en": "To read the same book",
+          "es": "Leer el mismo libro"
+        },
+        {
+          "en": "To sit next to each other",
+          "es": "Sentarse uno al lado del otro"
+        }
+      ],
+      "answer": 0,
+      "example": {
+        "en": "Before we start coding, let's make sure we're all on the same page.",
+        "say": true,
+        "es": "Antes de empezar a programar, asegurémonos de que todos estamos de acuerdo.",
+        "audio": "lessons/meetings/audio/before-we-start-coding-let-s-make-sure-we-re-all-o-e4dfa9.mp3"
+      },
+      "question": {
+        "en": "What do you do to keep your team on the same page?",
+        "say": true,
+        "es": "¿Qué haces para que tu equipo esté alineado?",
+        "audio": "lessons/meetings/audio/what-do-you-do-to-keep-your-team-on-the-same-page-094f8d.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Tips & Tricks",
+        "es": "Trucos y consejos"
+      },
+      "instruction": {
+        "en": "Read and listen to the advice about sprint demos. Then answer.",
+        "es": "Lee y escucha el consejo sobre las demos del sprint. Luego responde."
+      },
+      "art": "demo.svg",
+      "text": {
+        "en": "At the end of a sprint, many teams show their work in a demo. A good demo starts with the problem, not with the code: say who the feature is for and why it matters. Then show the feature working, step by step, with realistic data. Prepare it the day before, and record a short video as a backup in case something breaks. Finally, leave time for questions, and write down the feedback as action items.",
+        "say": true,
+        "es": "Al final de un sprint, muchos equipos muestran su trabajo en una demo. Una buena demo empieza por el problema, no por el código: di para quién es la funcionalidad y por qué importa. Luego muestra la funcionalidad funcionando, paso a paso, con datos realistas. Prepárala el día anterior y graba un video corto como respaldo por si algo falla. Por último, deja tiempo para preguntas y anota los comentarios como tareas pendientes.",
+        "audio": "lessons/meetings/audio/at-the-end-of-a-sprint-many-teams-show-their-work-fd1b88.mp3"
+      },
+      "glossary": [
+        {
+          "w": "feature",
+          "es": "funcionalidad"
+        },
+        {
+          "w": "matters",
+          "es": "importa"
+        },
+        {
+          "w": "realistic",
+          "es": "realista"
+        },
+        {
+          "w": "feedback",
+          "es": "comentarios"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "A good demo starts by showing the code.",
+            "es": "Una buena demo empieza mostrando el código."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "A recorded video is a good backup.",
+            "es": "Un video grabado es un buen respaldo."
+          },
+          "answer": true
+        },
+        {
+          "q": {
+            "en": "You should write down the feedback as action items.",
+            "es": "Debes anotar los comentarios como tareas pendientes."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Have you ever presented a demo? How did it go?",
+          "say": true,
+          "es": "¿Alguna vez presentaste una demo? ¿Cómo te fue?",
+          "audio": "lessons/meetings/audio/have-you-ever-presented-a-demo-how-did-it-go-19fe84.mp3"
+        },
+        {
+          "en": "What can go wrong during a live demo?",
+          "say": true,
+          "es": "¿Qué puede salir mal durante una demo en vivo?",
+          "audio": "lessons/meetings/audio/what-can-go-wrong-during-a-live-demo-faa24f.mp3"
+        },
+        {
+          "en": "How do you explain a technical feature to a client?",
+          "say": true,
+          "es": "¿Cómo explicas una funcionalidad técnica a un cliente?",
+          "audio": "lessons/meetings/audio/how-do-you-explain-a-technical-feature-to-a-client-5715f5.mp3"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "kicker": {
+        "en": "Listening",
+        "es": "Comprensión auditiva"
+      },
+      "instruction": {
+        "en": "Listen to a developer giving a stand-up update. Then answer the questions.",
+        "es": "Escucha a una desarrolladora dando su actualización en el stand-up. Luego responde las preguntas."
+      },
+      "art": "standup.svg",
+      "questions": [
+        {
+          "q": {
+            "en": "Why couldn't she reproduce the login bug?",
+            "es": "¿Por qué no podía reproducir el bug del login?"
+          },
+          "options": [
+            {
+              "en": "The test data was out of date",
+              "es": "Los datos de prueba estaban desactualizados"
+            },
+            {
+              "en": "Her laptop was broken",
+              "es": "Su portátil estaba dañado"
+            },
+            {
+              "en": "The bug was already fixed",
+              "es": "El bug ya estaba arreglado"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "en": "Where does she think the root cause is?",
+            "es": "¿Dónde cree que está la causa raíz?"
+          },
+          "options": [
+            {
+              "en": "In the database",
+              "es": "En la base de datos"
+            },
+            {
+              "en": "In the token refresh logic",
+              "es": "En la lógica de renovación del token"
+            },
+            {
+              "en": "In the front end",
+              "es": "En el front end"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "What is she waiting for?",
+            "es": "¿Qué está esperando?"
+          },
+          "options": [
+            {
+              "en": "A code review",
+              "es": "Una revisión de código"
+            },
+            {
+              "en": "A new laptop",
+              "es": "Un portátil nuevo"
+            },
+            {
+              "en": "Access to the monitoring dashboard",
+              "es": "Acceso al dashboard de monitoreo"
+            }
+          ],
+          "answer": 2
+        }
+      ],
+      "audio": {
+        "en": "Hi team, here is my update. Yesterday was a bit complicated. I was working on the login bug, but I ran into a problem with the test database: the data was out of date, so I couldn't reproduce the issue. In the end, I asked the DevOps team to refresh it, and now everything is working again.\n\nToday I'm going to continue with the login bug. I think the root cause is in the token refresh logic, so I'll start there. If I'm right, I should have a fix ready by the end of the day.\n\nI'm not blocked right now, but I'm waiting for access to the monitoring dashboard. Sara, could you check that with the security team? Thanks!",
+        "es": "Hola equipo, esta es mi actualización. Ayer fue un día un poco complicado. Estaba trabajando en el bug del login, pero me encontré con un problema en la base de datos de pruebas: los datos estaban desactualizados, así que no pude reproducir el error. Al final le pedí al equipo de DevOps que la actualizara, y ahora todo funciona de nuevo.\n\nHoy voy a seguir con el bug del login. Creo que la causa raíz está en la lógica de renovación del token, así que empezaré por ahí. Si tengo razón, debería tener la solución lista al final del día.\n\nNo estoy bloqueado por ahora, pero estoy esperando acceso al dashboard de monitoreo. Sara, ¿podrías revisarlo con el equipo de seguridad? ¡Gracias!",
+        "audio": "english-for-devs/daily-standup/audio/hi-team-here-is-my-update-yesterday-was-a-bit-comp-b50621.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Career Corner",
+        "es": "Rincón profesional"
+      },
+      "instruction": {
+        "en": "Read about this career and answer the questions.",
+        "es": "Lee sobre esta profesión y responde las preguntas."
+      },
+      "art": "scrum.svg",
+      "text": {
+        "en": "A Scrum Master helps a team work in an agile way. They organize the meetings, like the daily stand-up, the sprint planning and the retrospective, and they make sure these meetings are short and useful. But their most important job is removing blockers: when a developer is waiting for access or for another team, the Scrum Master follows up until the problem is solved. They don't tell developers how to write code; they protect the team so it can focus.",
+        "say": true,
+        "es": "Un Scrum Master ayuda a un equipo a trabajar de forma ágil. Organiza las reuniones, como el daily stand-up, la planificación del sprint y la retrospectiva, y se asegura de que sean cortas y útiles. Pero su trabajo más importante es eliminar bloqueos: cuando un desarrollador está esperando un acceso o a otro equipo, el Scrum Master hace seguimiento hasta que el problema se resuelve. No les dice a los desarrolladores cómo escribir código; protege al equipo para que pueda concentrarse.",
+        "audio": "lessons/meetings/audio/a-scrum-master-helps-a-team-work-in-an-agile-way-t-acd5f1.mp3"
+      },
+      "glossary": [
+        {
+          "w": "agile",
+          "es": "ágil"
+        },
+        {
+          "w": "retrospective",
+          "es": "retrospectiva"
+        },
+        {
+          "w": "removing",
+          "es": "eliminar / quitar"
+        },
+        {
+          "w": "focus",
+          "es": "concentrarse"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "A Scrum Master tells developers how to write code.",
+            "es": "Un Scrum Master les dice a los desarrolladores cómo escribir código."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "Removing blockers is a very important part of the job.",
+            "es": "Eliminar bloqueos es una parte muy importante del trabajo."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Does your team have a Scrum Master? What do they do?",
+          "say": true,
+          "es": "¿Tu equipo tiene Scrum Master? ¿Qué hace?",
+          "audio": "lessons/meetings/audio/does-your-team-have-a-scrum-master-what-do-they-do-b6d2b1.mp3"
+        },
+        {
+          "en": "Which meeting is the most useful for you? Why?",
+          "say": true,
+          "es": "¿Qué reunión te resulta más útil? ¿Por qué?",
+          "audio": "lessons/meetings/audio/which-meeting-is-the-most-useful-for-you-why-64eb84.mp3"
+        },
+        {
+          "en": "Would you like to be a Scrum Master? Why or why not?",
+          "say": true,
+          "es": "¿Te gustaría ser Scrum Master? ¿Por qué sí o por qué no?",
+          "audio": "lessons/meetings/audio/would-you-like-to-be-a-scrum-master-why-or-why-not-46f36d.mp3"
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "kicker": {
+        "en": "Mini Project",
+        "es": "Mini proyecto"
+      },
+      "instruction": {
+        "en": "Write your stand-up update.",
+        "es": "Escribe tu actualización para el stand-up."
+      },
+      "art": "hero.svg",
+      "situation": {
+        "en": "Tomorrow morning is the daily stand-up. Write your update: what you did yesterday, what you are going to do today, and if you have any blockers. Keep it short: about thirty seconds out loud.",
+        "es": "Mañana por la mañana es el daily stand-up. Escribe tu actualización: qué hiciste ayer, qué vas a hacer hoy y si tienes bloqueos. Que sea corta: unos treinta segundos en voz alta."
+      },
+      "guide": [
+        {
+          "en": "Yesterday",
+          "es": "Ayer"
+        },
+        {
+          "en": "Today",
+          "es": "Hoy"
+        },
+        {
+          "en": "Blockers",
+          "es": "Bloqueos"
+        },
+        {
+          "en": "A request or offer",
+          "es": "Una petición u ofrecimiento"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "Yesterday I finished the validation for the orders endpoint.",
+          "es": "Ayer terminé la validación del endpoint de pedidos.",
+          "audio": "english-for-devs/daily-standup/audio/yesterday-i-finished-the-validation-for-the-orders-4824eb.mp3"
+        },
+        {
+          "en": "Today I'm going to work on the error handling.",
+          "es": "Hoy voy a trabajar en el manejo de errores.",
+          "audio": "english-for-devs/daily-standup/audio/today-i-m-going-to-work-on-the-error-handling-687e24.mp3"
+        },
+        {
+          "en": "No blockers on my side.",
+          "es": "No tengo bloqueos.",
+          "audio": "english-for-devs/daily-standup/audio/no-blockers-on-my-side-243308.mp3"
+        }
+      ],
+      "minWords": 35,
+      "checklist": [
+        {
+          "label": {
+            "en": "Say what you did yesterday",
+            "es": "Di qué hiciste ayer"
+          },
+          "keywords": [
+            "yesterday"
+          ]
+        },
+        {
+          "label": {
+            "en": "Say your plan for today",
+            "es": "Di tu plan para hoy"
+          },
+          "keywords": [
+            "today",
+            "going to"
+          ]
+        },
+        {
+          "label": {
+            "en": "Mention blockers (or no blockers)",
+            "es": "Menciona bloqueos (o que no tienes)"
+          },
+          "keywords": [
+            "block",
+            "waiting for"
+          ]
+        },
+        {
+          "label": {
+            "en": "Make a request or an offer",
+            "es": "Haz una petición o un ofrecimiento"
+          },
+          "keywords": [
+            "could",
+            "can we",
+            "i'll",
+            "help",
+            "sync up"
+          ]
+        }
+      ],
+      "model": {
+        "en": "Yesterday I finished the validation for the orders endpoint and opened a pull request. Today I'm going to address the review comments and start the integration with the inventory service. I'm blocked by the missing API contract, so Luis, could we sync up for ten minutes after the stand-up? If anyone needs help with tests, I'll be happy to help.",
+        "say": true,
+        "audio": "lessons/meetings/audio/yesterday-i-finished-the-validation-for-the-orders-fbad2c.mp3"
+      }
+    },
+    {
+      "type": "wrapup",
+      "kicker": {
+        "en": "Wrap Up",
+        "es": "Cierre"
+      },
+      "instruction": {
+        "en": "Putting it all together. Answer out loud, then check what you can do.",
+        "es": "Todo junto. Responde en voz alta y marca lo que ya puedes hacer."
+      },
+      "prompts": [
+        {
+          "en": "Give your stand-up update for today.",
+          "say": true,
+          "es": "Da tu actualización del stand-up de hoy.",
+          "audio": "lessons/meetings/audio/give-your-stand-up-update-for-today-876eeb.mp3"
+        },
+        {
+          "en": "Tell the team about a blocker and ask for help.",
+          "say": true,
+          "es": "Cuéntale al equipo un bloqueo y pide ayuda.",
+          "audio": "lessons/meetings/audio/tell-the-team-about-a-blocker-and-ask-for-help-3d50a1.mp3"
+        },
+        {
+          "en": "Explain how you would start a demo of your last feature.",
+          "say": true,
+          "es": "Explica cómo empezarías una demo de tu última funcionalidad.",
+          "audio": "lessons/meetings/audio/explain-how-you-would-start-a-demo-of-your-last-fe-e88395.mp3"
+        }
+      ]
+    }
+  ]
+}

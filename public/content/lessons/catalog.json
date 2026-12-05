@@ -121,11 +121,12 @@
         "es": "Reuniones"
       },
       "subtitle": {
-        "en": "Daily stand-up and demos",
-        "es": "Daily stand-up y demos"
+        "en": "Stand-ups and Demos",
+        "es": "Stand-ups y demos"
       },
       "level": "B1",
-      "status": "soon"
+      "status": "ready",
+      "slides": 11
     }
   ]
 }
