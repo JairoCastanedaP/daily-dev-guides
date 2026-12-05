@@ -1,0 +1,794 @@
+{
+  "id": "spring-boot",
+  "title": {
+    "en": "Building an API",
+    "es": "Construir una API"
+  },
+  "level": "B1",
+  "minutes": 35,
+  "slides": [
+    {
+      "type": "intro",
+      "kicker": {
+        "en": "Lesson",
+        "es": "Lección"
+      },
+      "title": {
+        "en": "Building an API",
+        "es": "Construir una API"
+      },
+      "art": "hero.svg",
+      "objectivesTitle": {
+        "en": "By the end of this lesson, you will be able to:",
+        "es": "Al final de esta lección podrás:"
+      },
+      "objectives": [
+        {
+          "en": "describe how a Spring Boot API works.",
+          "say": true,
+          "es": "describir cómo funciona una API con Spring Boot.",
+          "audio": "lessons/spring-boot/audio/describe-how-a-spring-boot-api-works-3ef281.mp3"
+        },
+        {
+          "en": "talk about requests, responses and errors.",
+          "say": true,
+          "es": "hablar de peticiones, respuestas y errores.",
+          "audio": "lessons/spring-boot/audio/talk-about-requests-responses-and-errors-cab188.mp3"
+        },
+        {
+          "en": "explain a performance problem and propose a fix.",
+          "say": true,
+          "es": "explicar un problema de rendimiento y proponer un arreglo.",
+          "audio": "lessons/spring-boot/audio/explain-a-performance-problem-and-propose-a-fix-157d50.mp3"
+        }
+      ]
+    },
+    {
+      "type": "warmup",
+      "kicker": {
+        "en": "Warm Up",
+        "es": "Calentamiento"
+      },
+      "instruction": {
+        "en": "Compare the two pictures and answer the question.",
+        "es": "Compara las dos imágenes y responde la pregunta."
+      },
+      "question": {
+        "en": "Do you prefer to build everything yourself or to use a framework? Why?",
+        "say": true,
+        "es": "¿Prefieres construir todo tú mismo o usar un framework? ¿Por qué?",
+        "audio": "lessons/spring-boot/audio/do-you-prefer-to-build-everything-yourself-or-to-u-2fe280.mp3"
+      },
+      "pictures": [
+        {
+          "art": "handmade.svg",
+          "label": {
+            "en": "Everything by hand",
+            "say": true,
+            "es": "Todo a mano",
+            "audio": "lessons/spring-boot/audio/everything-by-hand-a1c3d4.mp3"
+          }
+        },
+        {
+          "art": "framework.svg",
+          "label": {
+            "en": "Using a framework",
+            "say": true,
+            "es": "Usar un framework",
+            "audio": "lessons/spring-boot/audio/using-a-framework-b764c5.mp3"
+          }
+        }
+      ],
+      "frames": [
+        {
+          "en": "I prefer to build things myself because …",
+          "say": true,
+          "es": "Prefiero construir las cosas yo mismo porque …",
+          "audio": "lessons/spring-boot/audio/i-prefer-to-build-things-myself-because-779c3e.mp3"
+        },
+        {
+          "en": "I prefer to use a framework because …",
+          "say": true,
+          "es": "Prefiero usar un framework porque …",
+          "audio": "lessons/spring-boot/audio/i-prefer-to-use-a-framework-because-167918.mp3"
+        }
+      ],
+      "model": {
+        "title": {
+          "en": "Listen to a developer",
+          "es": "Escucha a una desarrolladora"
+        },
+        "en": "Spring Boot looks at what's on the classpath and configures the beans for us. When we add the web starter, it creates an embedded Tomcat and the JSON converters. If we define our own bean, the default one backs off.",
+        "es": "Spring Boot mira lo que hay en el classpath y configura los beans por nosotros. Cuando agregamos el starter web, crea un Tomcat embebido y los conversores JSON. Si definimos nuestro propio bean, el de por defecto se retira.",
+        "audio": "spring-boot/auto-configuration/audio/spring-boot-looks-at-what-s-on-the-classpath-and-c-f1d9ca.mp3"
+      }
+    },
+    {
+      "type": "match",
+      "kicker": {
+        "en": "Vocabulary Match",
+        "es": "Emparejar vocabulario"
+      },
+      "instruction": {
+        "en": "First, guess what each word means. Then, match the words to their definitions.",
+        "es": "Primero, adivina qué significa cada palabra. Luego, une cada palabra con su definición."
+      },
+      "pairs": [
+        {
+          "word": {
+            "en": "endpoint",
+            "say": true,
+            "es": "endpoint",
+            "audio": "lessons/spring-boot/audio/endpoint-e13fe4.mp3"
+          },
+          "def": {
+            "en": "A URL where the API receives requests",
+            "es": "Una URL donde la API recibe peticiones"
+          }
+        },
+        {
+          "word": {
+            "en": "request",
+            "say": true,
+            "es": "petición",
+            "audio": "lessons/spring-boot/audio/request-088e29.mp3"
+          },
+          "def": {
+            "en": "The message a client sends to the server",
+            "es": "El mensaje que un cliente envía al servidor"
+          }
+        },
+        {
+          "word": {
+            "en": "response",
+            "say": true,
+            "es": "respuesta",
+            "audio": "lessons/spring-boot/audio/response-0ec6d1.mp3"
+          },
+          "def": {
+            "en": "The message the server sends back",
+            "es": "El mensaje que el servidor devuelve"
+          }
+        },
+        {
+          "word": {
+            "en": "status code",
+            "say": true,
+            "es": "código de estado",
+            "audio": "lessons/spring-boot/audio/status-code-6f6ab2.mp3"
+          },
+          "def": {
+            "en": "A number that says if the request worked, like 200 or 404",
+            "es": "Un número que dice si la petición funcionó, como 200 o 404"
+          }
+        },
+        {
+          "word": {
+            "en": "dependency",
+            "say": true,
+            "es": "dependencia",
+            "audio": "lessons/spring-boot/audio/dependency-de58e2.mp3"
+          },
+          "def": {
+            "en": "Something a class needs to do its job",
+            "es": "Algo que una clase necesita para hacer su trabajo"
+          }
+        },
+        {
+          "word": {
+            "en": "bean",
+            "say": true,
+            "es": "bean",
+            "audio": "lessons/spring-boot/audio/bean-a60170.mp3"
+          },
+          "def": {
+            "en": "An object that Spring creates and manages",
+            "es": "Un objeto que Spring crea y gestiona"
+          }
+        }
+      ],
+      "order": [
+        5,
+        3,
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "fill",
+      "kicker": {
+        "en": "Vocabulary Fill in the Blank",
+        "es": "Completa con el vocabulario"
+      },
+      "instruction": {
+        "en": "Complete the sentences with the vocabulary words and answer the question.",
+        "es": "Completa las oraciones con las palabras del vocabulario y responde la pregunta."
+      },
+      "bank": [
+        "endpoint",
+        "request",
+        "response",
+        "status code",
+        "dependency",
+        "bean"
+      ],
+      "items": [
+        {
+          "before": "This",
+          "answer": "endpoint",
+          "after": "needs pagination; it returns thousands of orders.",
+          "line": {
+            "en": "This endpoint needs pagination; it returns thousands of orders.",
+            "say": true,
+            "es": "Este endpoint necesita paginación; devuelve miles de pedidos.",
+            "audio": "rest-apis/resource-design/audio/this-endpoint-needs-pagination-it-returns-thousand-051712.mp3"
+          }
+        },
+        {
+          "before": "The app sends a POST",
+          "answer": "request",
+          "after": "with a JSON body.",
+          "line": {
+            "en": "The app sends a POST request with a JSON body.",
+            "say": true,
+            "es": "La app envía una petición POST con un cuerpo JSON.",
+            "audio": "lessons/spring-boot/audio/the-app-sends-a-post-request-with-a-json-body-9963fa.mp3"
+          }
+        },
+        {
+          "before": "The",
+          "answer": "response",
+          "after": "includes the new order and its ID.",
+          "line": {
+            "en": "The response includes the new order and its ID.",
+            "say": true,
+            "es": "La respuesta incluye el nuevo pedido y su ID.",
+            "audio": "lessons/spring-boot/audio/the-response-includes-the-new-order-and-its-id-57c23d.mp3"
+          }
+        },
+        {
+          "before": "Order not found should return the 404",
+          "answer": "status code",
+          "after": ", not 500.",
+          "line": {
+            "en": "Order not found should return the 404 status code, not 500.",
+            "say": true,
+            "es": "Pedido no encontrado debe devolver el código de estado 404, no 500.",
+            "audio": "lessons/spring-boot/audio/order-not-found-should-return-the-404-status-code-5238aa.mp3"
+          }
+        },
+        {
+          "before": "The order service has one",
+          "answer": "dependency",
+          "after": ": the repository.",
+          "line": {
+            "en": "The order service has one dependency: the repository.",
+            "say": true,
+            "es": "El servicio de pedidos tiene una dependencia: el repositorio.",
+            "audio": "lessons/spring-boot/audio/the-order-service-has-one-dependency-the-repositor-058df8.mp3"
+          }
+        },
+        {
+          "before": "Spring creates the payment service as a",
+          "answer": "bean",
+          "after": "and injects it.",
+          "line": {
+            "en": "Spring creates the payment service as a bean and injects it.",
+            "say": true,
+            "es": "Spring crea el servicio de pagos como un bean y lo inyecta.",
+            "audio": "lessons/spring-boot/audio/spring-creates-the-payment-service-as-a-bean-and-i-747baf.mp3"
+          }
+        }
+      ],
+      "question": {
+        "en": "Describe an endpoint you built or used recently. What did it do?",
+        "say": true,
+        "es": "Describe un endpoint que construiste o usaste hace poco. ¿Qué hacía?",
+        "audio": "lessons/spring-boot/audio/describe-an-endpoint-you-built-or-used-recently-wh-04cae5.mp3"
+      }
+    },
+    {
+      "type": "grammar",
+      "kicker": {
+        "en": "Grammar Practice",
+        "es": "Práctica de gramática"
+      },
+      "instruction": {
+        "en": "Describing a system: the passive voice. Rewrite the sentences in the passive.",
+        "es": "Describir un sistema: la voz pasiva. Reescribe las oraciones en pasiva."
+      },
+      "explain": {
+        "en": "In technical descriptions we often use the passive (be + past participle) when the action is more important than who does it. Add \"by …\" only when it matters.",
+        "es": "En descripciones técnicas usamos a menudo la pasiva (be + participio) cuando la acción importa más que quién la hace. Añade \"by …\" solo cuando importa."
+      },
+      "examples": [
+        {
+          "en": "The lines are saved and deleted together with the order.",
+          "say": true,
+          "es": "Las líneas se guardan y se borran junto con el pedido.",
+          "audio": "spring-boot/jpa-relationships/audio/the-lines-are-saved-and-deleted-together-with-the-053e40.mp3"
+        },
+        {
+          "en": "If the payment fails, the whole transaction is rolled back.",
+          "say": true,
+          "es": "Si el pago falla, toda la transacción se revierte.",
+          "audio": "spring-boot/transactions/audio/if-the-payment-fails-the-whole-transaction-is-roll-f6de23.mp3"
+        },
+        {
+          "en": "The query is derived from the method name.",
+          "say": true,
+          "es": "La consulta se deriva del nombre del método.",
+          "audio": "spring-boot/spring-data-jpa/audio/the-query-is-derived-from-the-method-name-6a2ab8.mp3"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": {
+            "en": "Spring creates the beans.",
+            "es": "Spring crea los beans."
+          },
+          "answers": [
+            "The beans are created by Spring.",
+            "The beans are created."
+          ],
+          "hint": {
+            "en": "The beans + are + created …",
+            "es": "The beans + are + created …"
+          }
+        },
+        {
+          "prompt": {
+            "en": "The service validates the request.",
+            "es": "El servicio valida la petición."
+          },
+          "answers": [
+            "The request is validated by the service.",
+            "The request is validated."
+          ],
+          "hint": {
+            "en": "The request + is + validated …",
+            "es": "The request + is + validated …"
+          }
+        },
+        {
+          "prompt": {
+            "en": "Hibernate sent the update.",
+            "es": "Hibernate envió la actualización."
+          },
+          "answers": [
+            "The update was sent by Hibernate.",
+            "The update was sent."
+          ],
+          "hint": {
+            "en": "Past: The update + was + sent …",
+            "es": "Pasado: The update + was + sent …"
+          }
+        }
+      ],
+      "free": {
+        "en": "Now describe what happens to an order in your system, using the passive.",
+        "es": "Ahora describe qué le pasa a un pedido en tu sistema, usando la pasiva."
+      }
+    },
+    {
+      "type": "idiom",
+      "kicker": {
+        "en": "Idiom",
+        "es": "Expresión idiomática"
+      },
+      "instruction": {
+        "en": "Learn this idiom and use it.",
+        "es": "Aprende esta expresión y úsala."
+      },
+      "idiom": {
+        "en": "out of the box",
+        "say": true,
+        "audio": "lessons/spring-boot/audio/out-of-the-box-e9d93d.mp3"
+      },
+      "art": "outofbox.svg",
+      "choices": [
+        {
+          "en": "Ready to use without extra setup",
+          "es": "Listo para usar sin configuración extra"
+        },
+        {
+          "en": "Very creative and original",
+          "es": "Muy creativo y original"
+        },
+        {
+          "en": "Broken when you receive it",
+          "es": "Roto cuando lo recibes"
+        }
+      ],
+      "answer": 0,
+      "example": {
+        "en": "Spring Boot gives you a working web server out of the box.",
+        "say": true,
+        "es": "Spring Boot te da un servidor web funcionando desde el principio.",
+        "audio": "lessons/spring-boot/audio/spring-boot-gives-you-a-working-web-server-out-of-f6fded.mp3"
+      },
+      "question": {
+        "en": "Which tool works well out of the box, and which one needs a lot of setup?",
+        "say": true,
+        "es": "¿Qué herramienta funciona bien desde el principio, y cuál necesita mucha configuración?",
+        "audio": "lessons/spring-boot/audio/which-tool-works-well-out-of-the-box-and-which-one-27854e.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Who's Who",
+        "es": "Quién es quién"
+      },
+      "instruction": {
+        "en": "Read and listen to the paragraph about Rod Johnson. Then answer.",
+        "es": "Lee y escucha el párrafo sobre Rod Johnson. Luego responde."
+      },
+      "art": "spring-timeline.svg",
+      "text": {
+        "en": "In 2002, an Australian developer called Rod Johnson wrote a book about building Java applications. He thought the official way was too heavy and complicated, so his book included a simpler framework. That code became the Spring Framework, first released in 2004. Ten years later, in 2014, Spring Boot arrived to make it even easier: you could start a web application in minutes, with almost no configuration. Today, most Java back ends are built with Spring.",
+        "say": true,
+        "es": "En 2002, un desarrollador australiano llamado Rod Johnson escribió un libro sobre cómo construir aplicaciones Java. Pensaba que la forma oficial era demasiado pesada y complicada, así que su libro incluía un framework más simple. Ese código se convirtió en Spring Framework, lanzado por primera vez en 2004. Diez años después, en 2014, llegó Spring Boot para hacerlo aún más fácil: podías empezar una aplicación web en minutos, casi sin configuración. Hoy, la mayoría de los back ends Java se construyen con Spring.",
+        "audio": "lessons/spring-boot/audio/in-2002-an-australian-developer-called-rod-johnson-932b0f.mp3"
+      },
+      "glossary": [
+        {
+          "w": "heavy",
+          "es": "pesado"
+        },
+        {
+          "w": "complicated",
+          "es": "complicado"
+        },
+        {
+          "w": "framework",
+          "es": "marco de trabajo"
+        },
+        {
+          "w": "configuration",
+          "es": "configuración"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "Rod Johnson thought the official way was too simple.",
+            "es": "Rod Johnson pensaba que la forma oficial era demasiado simple."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "The Spring Framework started with code from a book.",
+            "es": "Spring Framework empezó con código de un libro."
+          },
+          "answer": true
+        },
+        {
+          "q": {
+            "en": "Spring Boot came before the Spring Framework.",
+            "es": "Spring Boot llegó antes que Spring Framework."
+          },
+          "answer": false
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Why do you think Spring became so popular?",
+          "say": true,
+          "es": "¿Por qué crees que Spring se volvió tan popular?",
+          "audio": "lessons/spring-boot/audio/why-do-you-think-spring-became-so-popular-79b976.mp3"
+        },
+        {
+          "en": "Which Spring Boot feature saves you the most time?",
+          "say": true,
+          "es": "¿Qué característica de Spring Boot te ahorra más tiempo?",
+          "audio": "lessons/spring-boot/audio/which-spring-boot-feature-saves-you-the-most-time-121c1a.mp3"
+        },
+        {
+          "en": "Have you ever replaced a complicated tool with a simpler one?",
+          "say": true,
+          "es": "¿Alguna vez reemplazaste una herramienta complicada por una más simple?",
+          "audio": "lessons/spring-boot/audio/have-you-ever-replaced-a-complicated-tool-with-a-s-dfe344.mp3"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "kicker": {
+        "en": "Listening",
+        "es": "Comprensión auditiva"
+      },
+      "instruction": {
+        "en": "Listen to a developer talking about a slow page. Then answer the questions.",
+        "es": "Escucha a un desarrollador hablando de una página lenta. Luego responde las preguntas."
+      },
+      "art": "nplus1.svg",
+      "questions": [
+        {
+          "q": {
+            "en": "Why is the orders page slow?",
+            "es": "¿Por qué es lenta la página de pedidos?"
+          },
+          "options": [
+            {
+              "en": "The server is old",
+              "es": "El servidor es viejo"
+            },
+            {
+              "en": "It runs a hundred and one queries",
+              "es": "Ejecuta ciento una consultas"
+            },
+            {
+              "en": "The images are big",
+              "es": "Las imágenes son grandes"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "How are the customers loaded?",
+            "es": "¿Cómo se cargan los clientes?"
+          },
+          "options": [
+            {
+              "en": "Each one separately",
+              "es": "Cada uno por separado"
+            },
+            {
+              "en": "All in one query",
+              "es": "Todos en una consulta"
+            },
+            {
+              "en": "From a cache",
+              "es": "Desde una caché"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "en": "What does the speaker suggest?",
+            "es": "¿Qué sugiere?"
+          },
+          "options": [
+            {
+              "en": "A bigger database",
+              "es": "Una base de datos más grande"
+            },
+            {
+              "en": "Removing the customers",
+              "es": "Quitar los clientes"
+            },
+            {
+              "en": "Fetching the customers in the same query with a join",
+              "es": "Traer los clientes en la misma consulta con un join"
+            }
+          ],
+          "answer": 2
+        }
+      ],
+      "audio": {
+        "en": "The orders page is slow because it runs a hundred and one queries. One query loads the orders, and then each customer is loaded separately. Let's fetch the customers in the same query with a join.",
+        "es": "La página de órdenes es lenta porque ejecuta ciento una consultas. Una consulta carga las órdenes, y luego cada cliente se carga por separado. Traigamos los clientes en la misma consulta con un join.",
+        "audio": "spring-boot/jpa-relationships/audio/the-orders-page-is-slow-because-it-runs-a-hundred-20543f.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Career Corner",
+        "es": "Rincón profesional"
+      },
+      "instruction": {
+        "en": "Read about this career and answer the questions.",
+        "es": "Lee sobre esta profesión y responde las preguntas."
+      },
+      "art": "backend.svg",
+      "text": {
+        "en": "A backend developer builds the part of an application that users don't see: the APIs, the business rules and the connection to the database. When a user taps Pay in a mobile app, a backend service checks the order, saves it and calls the payment provider. Backend developers think a lot about performance, security and errors, because one slow query can affect thousands of users. They work closely with front end developers, who use their APIs every day.",
+        "say": true,
+        "es": "Un desarrollador backend construye la parte de una aplicación que los usuarios no ven: las APIs, las reglas de negocio y la conexión con la base de datos. Cuando un usuario toca Pagar en una app móvil, un servicio backend revisa el pedido, lo guarda y llama al proveedor de pagos. Los desarrolladores backend piensan mucho en el rendimiento, la seguridad y los errores, porque una consulta lenta puede afectar a miles de usuarios. Trabajan de cerca con los desarrolladores front end, que usan sus APIs cada día.",
+        "audio": "lessons/spring-boot/audio/a-backend-developer-builds-the-part-of-an-applicat-72c329.mp3"
+      },
+      "glossary": [
+        {
+          "w": "taps",
+          "es": "toca (pantalla)"
+        },
+        {
+          "w": "provider",
+          "es": "proveedor"
+        },
+        {
+          "w": "performance",
+          "es": "rendimiento"
+        },
+        {
+          "w": "closely",
+          "es": "de cerca"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "Backend developers build what users see on the screen.",
+            "es": "Los desarrolladores backend construyen lo que los usuarios ven en pantalla."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "One slow query can affect many users.",
+            "es": "Una consulta lenta puede afectar a muchos usuarios."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "What do you like most about backend work?",
+          "say": true,
+          "es": "¿Qué es lo que más te gusta del trabajo backend?",
+          "audio": "lessons/spring-boot/audio/what-do-you-like-most-about-backend-work-6ec9ee.mp3"
+        },
+        {
+          "en": "How do you work with the front end team?",
+          "say": true,
+          "es": "¿Cómo trabajas con el equipo de front end?",
+          "audio": "lessons/spring-boot/audio/how-do-you-work-with-the-front-end-team-211504.mp3"
+        },
+        {
+          "en": "Which is harder for you: performance, security or error handling?",
+          "say": true,
+          "es": "¿Qué te cuesta más: rendimiento, seguridad o manejo de errores?",
+          "audio": "lessons/spring-boot/audio/which-is-harder-for-you-performance-security-or-er-b05f3d.mp3"
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "kicker": {
+        "en": "Mini Project",
+        "es": "Mini proyecto"
+      },
+      "instruction": {
+        "en": "Explain a performance problem to your team.",
+        "es": "Explica un problema de rendimiento a tu equipo."
+      },
+      "art": "nplus1.svg",
+      "situation": {
+        "en": "The orders page takes eight seconds to load. You found that it runs a hundred and one queries, and you fixed it. Write a message to your team.",
+        "es": "La página de pedidos tarda ocho segundos en cargar. Descubriste que ejecuta ciento una consultas, y lo arreglaste. Escribe un mensaje a tu equipo."
+      },
+      "guide": [
+        {
+          "en": "What was the problem?",
+          "es": "¿Cuál era el problema?"
+        },
+        {
+          "en": "What was the cause?",
+          "es": "¿Cuál era la causa?"
+        },
+        {
+          "en": "How did you fix it?",
+          "es": "¿Cómo lo arreglaste?"
+        },
+        {
+          "en": "What is the result?",
+          "es": "¿Cuál es el resultado?"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "This page runs a hundred and one queries.",
+          "es": "Esta página ejecuta ciento una consultas.",
+          "audio": "spring-boot/jpa-relationships/audio/this-page-runs-a-hundred-and-one-queries-9240c7.mp3"
+        },
+        {
+          "en": "Each customer is loaded in a separate query.",
+          "es": "Cada cliente se carga en una consulta separada.",
+          "audio": "spring-boot/jpa-relationships/audio/each-customer-is-loaded-in-a-separate-query-35a98f.mp3"
+        },
+        {
+          "en": "Let's fetch the customers in the same query with a join.",
+          "es": "Traigamos los clientes en la misma consulta con un join.",
+          "audio": "spring-boot/jpa-relationships/audio/let-s-fetch-the-customers-in-the-same-query-with-a-fdbd78.mp3"
+        }
+      ],
+      "minWords": 40,
+      "checklist": [
+        {
+          "label": {
+            "en": "Describe the problem",
+            "es": "Describe el problema"
+          },
+          "keywords": [
+            "slow",
+            "seconds",
+            "took",
+            "takes"
+          ]
+        },
+        {
+          "label": {
+            "en": "Explain the cause",
+            "es": "Explica la causa"
+          },
+          "keywords": [
+            "queries",
+            "query",
+            "each customer",
+            "n+1",
+            "because"
+          ]
+        },
+        {
+          "label": {
+            "en": "Explain the fix",
+            "es": "Explica el arreglo"
+          },
+          "keywords": [
+            "join",
+            "fetch",
+            "entity graph",
+            "changed",
+            "fixed"
+          ]
+        },
+        {
+          "label": {
+            "en": "Give the result",
+            "es": "Da el resultado"
+          },
+          "keywords": [
+            "now",
+            "faster",
+            "milliseconds",
+            "ms",
+            "one query"
+          ]
+        }
+      ],
+      "model": {
+        "en": "Hi team, the orders page was taking about eight seconds to load. I turned on SQL logging and found that it ran a hundred and one queries: one for the orders, and then one for each customer. I changed the repository to fetch the customers in the same query with a join. Now the page runs one query and loads in about two hundred milliseconds. I also added a test that fails if the query count goes up.",
+        "say": true,
+        "audio": "lessons/spring-boot/audio/hi-team-the-orders-page-was-taking-about-eight-sec-533153.mp3"
+      }
+    },
+    {
+      "type": "wrapup",
+      "kicker": {
+        "en": "Wrap Up",
+        "es": "Cierre"
+      },
+      "instruction": {
+        "en": "Putting it all together. Answer out loud, then check what you can do.",
+        "es": "Todo junto. Responde en voz alta y marca lo que ya puedes hacer."
+      },
+      "prompts": [
+        {
+          "en": "Describe what happens when a request arrives at your API.",
+          "say": true,
+          "es": "Describe qué pasa cuando llega una petición a tu API.",
+          "audio": "lessons/spring-boot/audio/describe-what-happens-when-a-request-arrives-at-yo-1fb978.mp3"
+        },
+        {
+          "en": "Explain the difference between a 404 and a 500 error.",
+          "say": true,
+          "es": "Explica la diferencia entre un error 404 y uno 500.",
+          "audio": "lessons/spring-boot/audio/explain-the-difference-between-a-404-and-a-500-err-7b5888.mp3"
+        },
+        {
+          "en": "Tell your team about a slow endpoint and how you fixed it.",
+          "say": true,
+          "es": "Cuéntale a tu equipo de un endpoint lento y cómo lo arreglaste.",
+          "audio": "lessons/spring-boot/audio/tell-your-team-about-a-slow-endpoint-and-how-you-f-665a9e.mp3"
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,22 @@
       "slides": 11
     },
     {
+      "id": "spring-boot",
+      "icon": "🌱",
+      "color": "#3fb950",
+      "title": {
+        "en": "Spring Boot",
+        "es": "Spring Boot"
+      },
+      "subtitle": {
+        "en": "Building an API",
+        "es": "Construir una API"
+      },
+      "level": "B1",
+      "status": "ready",
+      "slides": 11
+    },
+    {
       "id": "linux",
       "icon": "🐧",
       "color": "#c9d1d9",
@@ -59,21 +75,6 @@
       "subtitle": {
         "en": "Ship it in a box",
         "es": "Envíalo en una caja"
-      },
-      "level": "B1",
-      "status": "soon"
-    },
-    {
-      "id": "spring-boot",
-      "icon": "🌱",
-      "color": "#3fb950",
-      "title": {
-        "en": "Spring Boot",
-        "es": "Spring Boot"
-      },
-      "subtitle": {
-        "en": "Building an API",
-        "es": "Construir una API"
       },
       "level": "B1",
       "status": "soon"
