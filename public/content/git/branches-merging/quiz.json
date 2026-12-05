@@ -1,0 +1,125 @@
+{
+  "title": "Branches & Merging",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which command creates a branch and switches to it?",
+      "options": [
+        "git switch -c feature/login",
+        "git branch feature/login",
+        "git merge feature/login",
+        "git commit -b feature/login"
+      ],
+      "answer": 0,
+      "explanation": "git branch name only creates it; you stay on the current branch. The older equivalent is git checkout -b name."
+    },
+    {
+      "id": 2,
+      "question": "You are on feature and make a commit. Which label moves?",
+      "options": [
+        "Only feature (and HEAD with it)",
+        "main and feature",
+        "Only main",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Only the branch HEAD points to moves forward."
+    },
+    {
+      "id": 3,
+      "question": "When does git merge do a fast-forward?",
+      "options": [
+        "When the current branch has no commits that the other branch doesn't have",
+        "Always",
+        "When there are conflicts",
+        "Only with --force"
+      ],
+      "answer": 0,
+      "explanation": "The label simply moves forward; no merge commit is created (unless you use --no-ff)."
+    },
+    {
+      "id": 4,
+      "question": "How many parents does a merge commit have?",
+      "options": [
+        "Two (or more)",
+        "One",
+        "None",
+        "Three, always"
+      ],
+      "answer": 0,
+      "explanation": "One from each branch being joined. That's how the graph remembers that two lines of work came together."
+    },
+    {
+      "id": 5,
+      "question": "What causes a merge conflict?",
+      "options": [
+        "Both branches changed the same lines (or one deleted a file the other changed)",
+        "Any change in the same file",
+        "Two branches with different names",
+        "Too many commits"
+      ],
+      "answer": 0,
+      "explanation": "Changes in different parts of the same file usually merge automatically."
+    },
+    {
+      "id": 6,
+      "question": "What does ======= mean in a conflicted file?",
+      "options": [
+        "It separates your version (above) from the incoming version (below)",
+        "The end of the file",
+        "A comment",
+        "An empty line in the original"
+      ],
+      "answer": 0,
+      "explanation": "<<<<<<< HEAD starts your side, >>>>>>> branch-name ends the other side. All three markers must be deleted."
+    },
+    {
+      "id": 7,
+      "question": "You're in the middle of a messy merge and want to start over. What do you run?",
+      "options": [
+        "git merge --abort",
+        "git delete merge",
+        "rm -rf .git",
+        "git push --force"
+      ],
+      "answer": 0,
+      "explanation": "It restores the state from before the merge started."
+    },
+    {
+      "id": 8,
+      "question": "git branch -d feature fails with 'not fully merged'. What does it mean?",
+      "options": [
+        "The branch has commits that aren't in the current branch; deleting it could lose them",
+        "The branch doesn't exist",
+        "You need internet",
+        "The branch is main"
+      ],
+      "answer": 0,
+      "explanation": "-d is the safe delete. -D forces it (only if you're sure you don't need those commits)."
+    },
+    {
+      "id": 9,
+      "question": "Into which branch does git merge feature merge?",
+      "options": [
+        "Into the branch you're currently on",
+        "Into feature",
+        "Into main, always",
+        "Into a new branch"
+      ],
+      "answer": 0,
+      "explanation": "First switch to the target (git switch main), then merge the other branch into it."
+    },
+    {
+      "id": 10,
+      "question": "What is a good branch name?",
+      "options": [
+        "feature/123-password-reset",
+        "my-branch",
+        "test2",
+        "Ana's stuff"
+      ],
+      "answer": 0,
+      "explanation": "A type prefix (feature/, fix/, chore/), the ticket number and a short description in kebab-case."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "A typical working session",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "status",
+      "label": "git status",
+      "sub": "where am I? what changed?"
+    },
+    {
+      "id": "diff",
+      "label": "git diff",
+      "sub": "review my changes"
+    },
+    {
+      "id": "add",
+      "label": "git add -p",
+      "sub": "stage piece by piece"
+    },
+    {
+      "id": "commit",
+      "label": "git commit",
+      "sub": "save with a clear message"
+    },
+    {
+      "id": "log",
+      "label": "git log --oneline",
+      "sub": "check the history"
+    }
+  ],
+  "steps": [
+    {
+      "from": "status",
+      "to": "diff",
+      "label": "2 files modified",
+      "text": "Start with git status: which branch you're on, and which files are untracked, modified or staged. Run it often; it's free."
+    },
+    {
+      "from": "diff",
+      "to": "add",
+      "label": "read every line",
+      "text": "git diff shows the exact lines you changed. Catch the debug print, the commented-out code or the password before they reach the history."
+    },
+    {
+      "from": "add",
+      "to": "commit",
+      "label": "y / n for each change",
+      "text": "git add -p asks about each change (hunk) one by one. You can split two unrelated changes in the same file into two commits."
+    },
+    {
+      "from": "commit",
+      "to": "log",
+      "label": "-m \"Add password strength meter\"",
+      "text": "Commit with a message in the imperative that completes 'If applied, this commit will…'. Small commits are easier to review and to revert."
+    },
+    {
+      "from": "log",
+      "to": "status",
+      "label": "repeat",
+      "text": "git log --oneline --graph shows the history compactly. Then back to work: edit, status, diff, add, commit. Several times a day."
+    }
+  ]
+}

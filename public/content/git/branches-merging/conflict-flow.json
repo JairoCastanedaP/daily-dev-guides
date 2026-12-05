@@ -1,0 +1,63 @@
+{
+  "title": "git merge feature/login → CONFLICT. Now what?",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "merge",
+      "label": "git merge feature/login",
+      "sub": "on main"
+    },
+    {
+      "id": "status",
+      "label": "git status",
+      "sub": "\"both modified: login.html\""
+    },
+    {
+      "id": "edit",
+      "label": "Edit the file",
+      "sub": "choose, then remove markers"
+    },
+    {
+      "id": "add",
+      "label": "git add login.html",
+      "sub": "mark as resolved"
+    },
+    {
+      "id": "commit",
+      "label": "git commit",
+      "sub": "the merge commit"
+    }
+  ],
+  "steps": [
+    {
+      "from": "merge",
+      "to": "status",
+      "label": "CONFLICT (content)",
+      "text": "Git merged everything it could automatically. Only lines changed by BOTH branches stop it. Don't panic: nothing is lost."
+    },
+    {
+      "from": "status",
+      "to": "edit",
+      "label": "which files?",
+      "text": "git status lists the conflicted files under 'Unmerged paths'. Open each one; your editor or IDE highlights the conflicts."
+    },
+    {
+      "from": "edit",
+      "to": "add",
+      "label": "no <<< === >>> left",
+      "text": "Decide what the code should be: yours, theirs, or a combination. Talk to the other author if you're not sure. Then delete every marker line."
+    },
+    {
+      "from": "add",
+      "to": "commit",
+      "label": "run the tests!",
+      "text": "git add tells Git the file is resolved. Compile and run the tests: a merge without textual conflicts can still break the logic."
+    },
+    {
+      "from": "commit",
+      "to": "merge",
+      "label": "done (or --abort)",
+      "text": "git commit creates the merge commit with a default message. At any point before it, git merge --abort puts everything back as it was."
+    }
+  ]
+}

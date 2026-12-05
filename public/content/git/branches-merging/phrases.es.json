@@ -1,0 +1,60 @@
+{
+  "title": "Hablar de ramas",
+  "groups": [
+    {
+      "title": "Trabajar con ramas",
+      "phrases": [
+        {
+          "en": "I'm working on a separate branch for the new checkout.",
+          "es": "Estoy trabajando en una rama separada para el nuevo checkout."
+        },
+        {
+          "en": "Let's create a branch for each ticket.",
+          "es": "Creemos una rama por cada ticket."
+        },
+        {
+          "en": "My branch is a few commits behind main.",
+          "es": "Mi rama está unos commits atrás de main."
+        }
+      ]
+    },
+    {
+      "title": "Hacer merge",
+      "phrases": [
+        {
+          "en": "I merged main into my branch to get the latest changes.",
+          "es": "Uní main en mi rama para tener los últimos cambios."
+        },
+        {
+          "en": "It was a fast-forward, so there's no merge commit.",
+          "es": "Fue un fast-forward, así que no hay commit de merge."
+        },
+        {
+          "en": "We can delete the branch after the merge.",
+          "es": "Podemos borrar la rama después del merge."
+        }
+      ]
+    },
+    {
+      "title": "Conflictos",
+      "phrases": [
+        {
+          "en": "I got a conflict in the login page.",
+          "es": "Tuve un conflicto en la página de login."
+        },
+        {
+          "en": "We both changed the same line.",
+          "es": "Ambos cambiamos la misma línea."
+        },
+        {
+          "en": "Can you help me resolve this conflict?",
+          "es": "¿Me ayudas a resolver este conflicto?"
+        },
+        {
+          "en": "I kept your version and removed the markers.",
+          "es": "Dejé tu versión y quité los marcadores."
+        }
+      ]
+    }
+  ]
+}

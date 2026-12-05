@@ -1,0 +1,125 @@
+{
+  "title": "How Git Works",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does git add do?",
+      "options": [
+        "Puts changes in the staging area for the next commit",
+        "Uploads the file to GitHub",
+        "Creates a commit",
+        "Creates a new file"
+      ],
+      "answer": 0,
+      "explanation": "add prepares; commit saves the snapshot; push sends commits to a remote."
+    },
+    {
+      "id": 2,
+      "question": "Is a commit saved on GitHub when you run git commit?",
+      "options": [
+        "No: it's only in your local repository until you push",
+        "Yes, always",
+        "Only on main",
+        "Only if you are online"
+      ],
+      "answer": 0,
+      "explanation": "Git is distributed: every clone is a full repository. Commits are local; push shares them."
+    },
+    {
+      "id": 3,
+      "question": "What does Git store in each commit?",
+      "options": [
+        "A snapshot of the whole project (reusing unchanged files)",
+        "Only the lines that changed",
+        "A zip of the folder",
+        "Only the file names"
+      ],
+      "answer": 0,
+      "explanation": "Git thinks in snapshots, not diffs. Diffs are calculated when you ask for them."
+    },
+    {
+      "id": 4,
+      "question": "What is a branch in Git?",
+      "options": [
+        "A movable pointer to a commit",
+        "A copy of all the files",
+        "A folder",
+        "A remote server"
+      ],
+      "answer": 0,
+      "explanation": "That's why creating a branch is instant and cheap: Git just writes a 41-byte file with a commit id."
+    },
+    {
+      "id": 5,
+      "question": "What is HEAD?",
+      "options": [
+        "A pointer to where you are now (usually the current branch)",
+        "The first commit",
+        "The remote server",
+        "The newest commit on GitHub"
+      ],
+      "answer": 0,
+      "explanation": "If HEAD points directly to a commit instead of a branch, you are in 'detached HEAD' state."
+    },
+    {
+      "id": 6,
+      "question": "Where is the whole history of a repository stored?",
+      "options": [
+        "In the hidden .git folder",
+        "Only on GitHub",
+        "In each file",
+        "In the README"
+      ],
+      "answer": 0,
+      "explanation": "Delete .git and the folder is just files again, with no history."
+    },
+    {
+      "id": 7,
+      "question": "What identifies a commit?",
+      "options": [
+        "A SHA hash calculated from its content, metadata and parent",
+        "A sequential number",
+        "The date",
+        "The author's name"
+      ],
+      "answer": 0,
+      "explanation": "Usually you only need the first 7 characters: git show e5f6a7b."
+    },
+    {
+      "id": 8,
+      "question": "Which command sets your name for every commit on your machine?",
+      "options": [
+        "git config --global user.name \"Ana Ruiz\"",
+        "git name \"Ana Ruiz\"",
+        "git init --user \"Ana Ruiz\"",
+        "git commit --name \"Ana Ruiz\""
+      ],
+      "answer": 0,
+      "explanation": "Also set user.email. Without --global, the setting applies only to the current repository."
+    },
+    {
+      "id": 9,
+      "question": "You changed 5 files but only want 2 of them in the next commit. What do you do?",
+      "options": [
+        "git add only those 2 files, then commit",
+        "Commit everything and delete 3 files",
+        "It's impossible",
+        "Create a new repository"
+      ],
+      "answer": 0,
+      "explanation": "That's exactly what the staging area is for: building focused commits."
+    },
+    {
+      "id": 10,
+      "question": "What does git init do?",
+      "options": [
+        "Creates a new, empty repository (.git) in the current folder",
+        "Downloads a repository",
+        "Creates a GitHub account",
+        "Makes the first commit"
+      ],
+      "answer": 0,
+      "explanation": "To download an existing one, use git clone <url>."
+    }
+  ]
+}

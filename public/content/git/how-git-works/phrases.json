@@ -1,0 +1,70 @@
+{
+  "title": "Talking about Git basics",
+  "groups": [
+    {
+      "title": "Explaining Git",
+      "phrases": [
+        {
+          "en": "Git keeps the whole history of the project.",
+          "es": "Git guarda todo el historial del proyecto.",
+          "audio": "audio/git-keeps-the-whole-history-of-the-project-e5efb9.mp3"
+        },
+        {
+          "en": "Each commit is a snapshot of all the files.",
+          "es": "Cada commit es una foto de todos los archivos.",
+          "audio": "audio/each-commit-is-a-snapshot-of-all-the-files-b12f65.mp3"
+        },
+        {
+          "en": "Commits are local until you push them.",
+          "es": "Los commits son locales hasta que les haces push.",
+          "audio": "audio/commits-are-local-until-you-push-them-1d8cd2.mp3"
+        }
+      ]
+    },
+    {
+      "title": "The three areas",
+      "phrases": [
+        {
+          "en": "First I stage the files, then I commit them.",
+          "es": "Primero preparo los archivos, luego hago commit.",
+          "audio": "audio/first-i-stage-the-files-then-i-commit-them-f4f882.mp3"
+        },
+        {
+          "en": "This file is modified but not staged yet.",
+          "es": "Este archivo está modificado pero aún no preparado.",
+          "audio": "audio/this-file-is-modified-but-not-staged-yet-20d2bb.mp3"
+        },
+        {
+          "en": "I only staged the changes for the login page.",
+          "es": "Solo preparé los cambios de la página de login.",
+          "audio": "audio/i-only-staged-the-changes-for-the-login-page-257c91.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Pointers",
+      "phrases": [
+        {
+          "en": "A branch is just a pointer to a commit.",
+          "es": "Una rama es solo un puntero a un commit.",
+          "audio": "audio/a-branch-is-just-a-pointer-to-a-commit-0fe664.mp3"
+        },
+        {
+          "en": "HEAD tells you where you are right now.",
+          "es": "HEAD te dice dónde estás ahora mismo.",
+          "audio": "audio/head-tells-you-where-you-are-right-now-8ff2ba.mp3"
+        },
+        {
+          "en": "Every commit points to its parent.",
+          "es": "Cada commit apunta a su padre.",
+          "audio": "audio/every-commit-points-to-its-parent-2ddbe9.mp3"
+        },
+        {
+          "en": "Creating a branch is instant, because Git doesn't copy any files.",
+          "es": "Crear una rama es instantáneo, porque Git no copia ningún archivo.",
+          "audio": "audio/creating-a-branch-is-instant-because-git-doesn-t-c-a7e6f7.mp3"
+        }
+      ]
+    }
+  ]
+}

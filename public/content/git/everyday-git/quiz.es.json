@@ -1,0 +1,125 @@
+{
+  "title": "Git del día a día",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Editaste app.js después de prepararlo. ¿Qué muestra git status?",
+      "options": [
+        "app.js tanto en 'Changes to be committed' como en 'Changes not staged'",
+        "Solo preparado",
+        "Solo modificado",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "La versión preparada es la que agregaste; tus ediciones más nuevas no están preparadas hasta que hagas git add de nuevo."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué comando muestra lo que irá en el próximo commit?",
+      "options": [
+        "git diff --staged",
+        "git diff",
+        "git log",
+        "git show"
+      ],
+      "answer": 0,
+      "explanation": "git diff solo compara el directorio de trabajo con el área de preparación, así que los cambios preparados no aparecen ahí."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué hace git add -p?",
+      "options": [
+        "Te deja elegir qué partes (hunks) de los cambios preparar",
+        "Hace push al remoto",
+        "Agrega todos los archivos incluidos los ignorados",
+        "Imprime los archivos"
+      ],
+      "answer": 0,
+      "explanation": "Ideal para separar cambios no relacionados de un archivo en commits distintos."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál es el mejor mensaje de commit?",
+      "options": [
+        "Add email validation to the sign-up form",
+        "changes",
+        "Added some stuff.",
+        "fixed bug and refactor and tests"
+      ],
+      "answer": 0,
+      "explanation": "Modo imperativo, específico, asunto corto, un propósito por commit."
+    },
+    {
+      "id": 5,
+      "question": "¿Para qué sirve .gitignore?",
+      "options": [
+        "Listar archivos que Git no debe seguir, como la salida del build, logs o .env",
+        "Borrar archivos",
+        "Ocultar commits",
+        "Ignorar conflictos de merge"
+      ],
+      "answer": 0,
+      "explanation": "No afecta a archivos ya seguidos: para esos, ejecuta primero git rm --cached <archivo>."
+    },
+    {
+      "id": 6,
+      "question": "Hiciste commit de .env por error (sin push aún). ¿Qué más debes hacer además de quitarlo?",
+      "options": [
+        "Agregarlo al .gitignore, y si los secretos llegaron a subirse, rotarlos",
+        "Nada",
+        "Renombrar el archivo",
+        "Borrar el repositorio"
+      ],
+      "answer": 0,
+      "explanation": "git rm --cached .env deja de seguirlo pero conserva tu archivo local. Una vez que un secreto se sube, asume que se filtró."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué hace git restore app.js?",
+      "options": [
+        "Descarta tus cambios sin preparar en app.js (se pierden)",
+        "Quita app.js del área de preparación",
+        "Restaura un commit borrado",
+        "Descarga app.js"
+      ],
+      "answer": 0,
+      "explanation": "Para quitarlo del área de preparación pero conservar los cambios: git restore --staged app.js."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué comando muestra el historial en una línea por commit dibujando las ramas?",
+      "options": [
+        "git log --oneline --graph",
+        "git status -s",
+        "git show --all",
+        "git diff --graph"
+      ],
+      "answer": 0,
+      "explanation": "Agrega --all para ver todas las ramas. git log -p muestra el diff de cada commit; git log -- file.txt muestra solo los commits que tocan ese archivo."
+    },
+    {
+      "id": 9,
+      "question": "¿Cómo ves qué cambió un commit específico?",
+      "options": [
+        "git show <hash>",
+        "git diff <hash>",
+        "git status <hash>",
+        "git open <hash>"
+      ],
+      "answer": 0,
+      "explanation": "git show imprime los metadatos del commit y su diff."
+    },
+    {
+      "id": 10,
+      "question": "Renombraste un archivo con el explorador de archivos. ¿Qué ve Git?",
+      "options": [
+        "Un archivo borrado y uno nuevo sin seguimiento, hasta que prepares ambos (ahí detecta el renombre)",
+        "Nada",
+        "Un error",
+        "El renombre de inmediato"
+      ],
+      "answer": 0,
+      "explanation": "git mv viejo nuevo lo hace en un paso y lo deja preparado."
+    }
+  ]
+}

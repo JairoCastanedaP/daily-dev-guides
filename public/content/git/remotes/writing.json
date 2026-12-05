@@ -1,0 +1,116 @@
+{
+  "fix": [
+    {
+      "id": "git4-f1",
+      "wrong": "I'll pull the latest changes before I will start.",
+      "correct": [
+        "I'll pull the latest changes before I start."
+      ],
+      "explanation": "After 'before' (time clause), use the present: before I start.",
+      "explanationEs": "Después de 'before' (oración de tiempo), se usa el presente: before I start.",
+      "sub": 0
+    },
+    {
+      "id": "git4-f2",
+      "wrong": "My push was reject.",
+      "correct": [
+        "My push was rejected."
+      ],
+      "explanation": "Passive voice: was + past participle (rejected).",
+      "explanationEs": "Voz pasiva: was + participio (rejected).",
+      "sub": 0
+    },
+    {
+      "id": "git4-f3",
+      "wrong": "Could you reviewing my pull request?",
+      "correct": [
+        "Could you review my pull request?"
+      ],
+      "explanation": "After 'could you', use the base form: review.",
+      "explanationEs": "Después de 'could you' se usa la forma base: review.",
+      "sub": 1
+    },
+    {
+      "id": "git4-f4",
+      "wrong": "The build is green, so it's ready for merge.",
+      "correct": [
+        "The build is green, so it's ready to merge.",
+        "The build is green, so it's ready to be merged."
+      ],
+      "explanation": "We say 'ready to merge'.",
+      "explanationEs": "Se dice 'ready to merge'.",
+      "sub": 1
+    },
+    {
+      "id": "git4-f5",
+      "wrong": "I've addressed to your comments.",
+      "correct": [
+        "I've addressed your comments."
+      ],
+      "explanation": "'Address' takes a direct object, no 'to'.",
+      "explanationEs": "'Address' lleva objeto directo, sin 'to'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "git4-g1",
+      "title": "Write a pull request description",
+      "titleEs": "Escribe la descripción de un pull request",
+      "sub": 1,
+      "situation": "You added a 'forgot password' feature: an endpoint that sends a reset email with a token valid for 30 minutes, plus tests. Write the pull request description: what, why, how to test, and anything reviewers should check.",
+      "situationEs": "Agregaste la funcionalidad 'olvidé mi contraseña': un endpoint que envía un correo de restablecimiento con un token válido por 30 minutos, más pruebas. Escribe la descripción del pull request: qué, por qué, cómo probarlo y qué deberían revisar los revisores.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Say what changed",
+          "labelEs": "Di qué cambió",
+          "keywords": [
+            "adds",
+            "add",
+            "endpoint"
+          ]
+        },
+        {
+          "label": "Explain why",
+          "labelEs": "Explica por qué",
+          "keywords": [
+            "because",
+            "so that",
+            "users",
+            "why"
+          ]
+        },
+        {
+          "label": "Explain how to test",
+          "labelEs": "Explica cómo probar",
+          "keywords": [
+            "test",
+            "steps",
+            "try"
+          ]
+        },
+        {
+          "label": "Mention the token expiry",
+          "labelEs": "Menciona la expiración del token",
+          "keywords": [
+            "30 minutes",
+            "expire",
+            "token"
+          ]
+        },
+        {
+          "label": "Ask reviewers to check something",
+          "labelEs": "Pide a los revisores revisar algo",
+          "keywords": [
+            "please check",
+            "review",
+            "feedback",
+            "look at"
+          ]
+        }
+      ],
+      "model": "What: adds a 'forgot password' flow. POST /api/password-reset sends an email with a reset link; the token is valid for 30 minutes and can be used only once.\n\nWhy: users currently need to contact support to reset their password (ticket #214).\n\nHow to test: run the app locally, call the endpoint with your email, open the link from MailHog and set a new password. Unit and integration tests are included.\n\nPlease check: the token generation and the expiry logic in PasswordResetService. Feedback welcome!"
+    }
+  ]
+}

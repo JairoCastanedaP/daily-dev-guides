@@ -1,0 +1,125 @@
+{
+  "title": "Remotos y pull requests",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la diferencia entre git fetch y git pull?",
+      "options": [
+        "fetch solo descarga; pull descarga y une en tu rama actual",
+        "Son iguales",
+        "fetch sube",
+        "pull solo descarga"
+      ],
+      "answer": 0,
+      "explanation": "fetch siempre es seguro: actualiza origin/* y no toca nada tuyo. Mira primero, luego une."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué es origin?",
+      "options": [
+        "El nombre por defecto del remoto desde el que clonaste",
+        "El primer commit",
+        "La rama main",
+        "Un usuario de GitHub"
+      ],
+      "answer": 0,
+      "explanation": "git remote -v lista los remotos. En los forks se suele agregar un segundo llamado upstream."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué es origin/main?",
+      "options": [
+        "Tu copia local, de solo lectura, de dónde estaba main en GitHub en el último fetch",
+        "El main en vivo de GitHub",
+        "Tu main local",
+        "Un tag"
+      ],
+      "answer": 0,
+      "explanation": "Solo se actualiza cuando haces fetch o pull. Por eso git status puede decir 'up to date' mientras GitHub tiene commits nuevos."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué hace git push -u origin feature/login la primera vez?",
+      "options": [
+        "Sube la rama y la configura para seguir a origin/feature/login, así después basta git push",
+        "Actualiza main",
+        "Borra la rama remota",
+        "Fuerza el push"
+      ],
+      "answer": 0,
+      "explanation": "-u = --set-upstream. Después git status muestra adelante/atrás para esa rama."
+    },
+    {
+      "id": 5,
+      "question": "Tu push es rechazado con 'Updates were rejected because the remote contains work that you do not have'. ¿Qué haces?",
+      "options": [
+        "git pull (o pull --rebase), resolver conflictos, probar, push otra vez",
+        "git push --force",
+        "Borrar el repositorio",
+        "Esperar un día"
+      ],
+      "answer": 0,
+      "explanation": "--force sobrescribiría los commits de tu compañero en el remoto."
+    },
+    {
+      "id": 6,
+      "question": "git status dice 'Your branch is ahead of origin/main by 3 commits'. ¿Qué significa?",
+      "options": [
+        "Tienes 3 commits locales que aún no están en el remoto",
+        "GitHub tiene 3 commits que tú no tienes",
+        "Tienes 3 conflictos",
+        "3 archivos están modificados"
+      ],
+      "answer": 0,
+      "explanation": "git push los enviará."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué es un pull request?",
+      "options": [
+        "Una solicitud para unir tu rama en otra, con discusión, revisión y verificaciones",
+        "El comando git pull",
+        "Un reporte de bug",
+        "Una descarga"
+      ],
+      "answer": 0,
+      "explanation": "Es una funcionalidad de GitHub/GitLab (GitLab lo llama merge request), no de Git en sí."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué hace bueno a un pull request?",
+      "options": [
+        "Pequeño, un solo propósito, una descripción clara y cómo probarlo",
+        "Muchos cambios no relacionados para ahorrar tiempo",
+        "Sin descripción",
+        "Miles de líneas"
+      ],
+      "answer": 0,
+      "explanation": "Los revisores encuentran más problemas en PRs pequeños, y se unen más rápido."
+    },
+    {
+      "id": 9,
+      "question": "¿Por qué git push --force es peligroso en una rama compartida?",
+      "options": [
+        "Reemplaza el historial remoto, borrando commits que otros subieron",
+        "Es lento",
+        "No funciona",
+        "Crea un commit de merge"
+      ],
+      "answer": 0,
+      "explanation": "Si de verdad debes reescribir tu PROPIA rama, usa --force-with-lease, que se niega si alguien más hizo push."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué hace git clone?",
+      "options": [
+        "Descarga todo el repositorio con su historial y configura origin",
+        "Copia solo los últimos archivos",
+        "Crea un fork en GitHub",
+        "Sube un repositorio"
+      ],
+      "answer": 0,
+      "explanation": "Después de clonar, tienes todos los commits localmente y un main local que sigue a origin/main."
+    }
+  ]
+}

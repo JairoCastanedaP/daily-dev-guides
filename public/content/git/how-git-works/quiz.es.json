@@ -1,0 +1,125 @@
+{
+  "title": "Cómo funciona Git",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué hace git add?",
+      "options": [
+        "Pone cambios en el área de preparación para el próximo commit",
+        "Sube el archivo a GitHub",
+        "Crea un commit",
+        "Crea un archivo nuevo"
+      ],
+      "answer": 0,
+      "explanation": "add prepara; commit guarda la foto; push envía los commits a un remoto."
+    },
+    {
+      "id": 2,
+      "question": "¿Un commit se guarda en GitHub cuando ejecutas git commit?",
+      "options": [
+        "No: solo está en tu repositorio local hasta que hagas push",
+        "Sí, siempre",
+        "Solo en main",
+        "Solo si estás en línea"
+      ],
+      "answer": 0,
+      "explanation": "Git es distribuido: cada clon es un repositorio completo. Los commits son locales; push los comparte."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué guarda Git en cada commit?",
+      "options": [
+        "Una foto de todo el proyecto (reutilizando los archivos sin cambios)",
+        "Solo las líneas que cambiaron",
+        "Un zip de la carpeta",
+        "Solo los nombres de los archivos"
+      ],
+      "answer": 0,
+      "explanation": "Git piensa en fotos, no en diferencias. Las diferencias se calculan cuando las pides."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué es una rama en Git?",
+      "options": [
+        "Un puntero móvil a un commit",
+        "Una copia de todos los archivos",
+        "Una carpeta",
+        "Un servidor remoto"
+      ],
+      "answer": 0,
+      "explanation": "Por eso crear una rama es instantáneo y barato: Git solo escribe un archivo de 41 bytes con el id de un commit."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué es HEAD?",
+      "options": [
+        "Un puntero a donde estás ahora (normalmente la rama actual)",
+        "El primer commit",
+        "El servidor remoto",
+        "El commit más nuevo en GitHub"
+      ],
+      "answer": 0,
+      "explanation": "Si HEAD apunta directamente a un commit en lugar de a una rama, estás en estado 'detached HEAD'."
+    },
+    {
+      "id": 6,
+      "question": "¿Dónde se guarda todo el historial de un repositorio?",
+      "options": [
+        "En la carpeta oculta .git",
+        "Solo en GitHub",
+        "En cada archivo",
+        "En el README"
+      ],
+      "answer": 0,
+      "explanation": "Borra .git y la carpeta vuelve a ser solo archivos, sin historial."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué identifica a un commit?",
+      "options": [
+        "Un hash SHA calculado a partir de su contenido, metadatos y padre",
+        "Un número secuencial",
+        "La fecha",
+        "El nombre del autor"
+      ],
+      "answer": 0,
+      "explanation": "Normalmente solo necesitas los primeros 7 caracteres: git show e5f6a7b."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué comando configura tu nombre para cada commit en tu máquina?",
+      "options": [
+        "git config --global user.name \"Ana Ruiz\"",
+        "git name \"Ana Ruiz\"",
+        "git init --user \"Ana Ruiz\"",
+        "git commit --name \"Ana Ruiz\""
+      ],
+      "answer": 0,
+      "explanation": "Configura también user.email. Sin --global, el ajuste aplica solo al repositorio actual."
+    },
+    {
+      "id": 9,
+      "question": "Cambiaste 5 archivos pero solo quieres 2 en el próximo commit. ¿Qué haces?",
+      "options": [
+        "git add solo de esos 2 archivos, luego commit",
+        "Hacer commit de todo y borrar 3 archivos",
+        "Es imposible",
+        "Crear un repositorio nuevo"
+      ],
+      "answer": 0,
+      "explanation": "Justo para eso es el área de preparación: armar commits enfocados."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué hace git init?",
+      "options": [
+        "Crea un repositorio nuevo y vacío (.git) en la carpeta actual",
+        "Descarga un repositorio",
+        "Crea una cuenta de GitHub",
+        "Hace el primer commit"
+      ],
+      "answer": 0,
+      "explanation": "Para descargar uno existente, usa git clone <url>."
+    }
+  ]
+}

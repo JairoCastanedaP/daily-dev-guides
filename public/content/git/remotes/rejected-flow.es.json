@@ -1,0 +1,63 @@
+{
+  "title": "git push → ¡rechazado! Un compañero hizo push primero",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "push",
+      "label": "git push",
+      "sub": "tus 2 commits"
+    },
+    {
+      "id": "remote",
+      "label": "GitHub",
+      "sub": "tiene 1 commit que tú no"
+    },
+    {
+      "id": "pull",
+      "label": "git pull --rebase",
+      "sub": "trae el suyo, repite los tuyos"
+    },
+    {
+      "id": "test",
+      "label": "Correr las pruebas",
+      "sub": "¿todo sigue funcionando?"
+    },
+    {
+      "id": "push2",
+      "label": "git push",
+      "sub": "ahora aceptado"
+    }
+  ],
+  "steps": [
+    {
+      "from": "push",
+      "to": "remote",
+      "label": "enviar mis commits",
+      "text": "Intentas subir tus dos commits a main (o a una rama compartida)."
+    },
+    {
+      "from": "remote",
+      "to": "push",
+      "label": "! [rejected] (fetch first)",
+      "text": "GitHub se niega: tiene un commit que tú no tienes, y aceptar los tuyos lo borraría. Esto protege el trabajo de tu compañero. NO es un error para forzar."
+    },
+    {
+      "from": "push",
+      "to": "pull",
+      "label": "integra primero",
+      "text": "git pull --rebase descarga su commit y repite los tuyos encima, manteniendo un historial lineal. Un git pull normal crearía en cambio un commit de merge."
+    },
+    {
+      "from": "pull",
+      "to": "test",
+      "label": "¿conflictos? resuélvelos",
+      "text": "Si ambos tocaron las mismas líneas, resuelve los conflictos como en un merge (luego git rebase --continue). Corre las pruebas: su cambio + el tuyo deben funcionar juntos."
+    },
+    {
+      "from": "test",
+      "to": "push2",
+      "label": "push otra vez",
+      "text": "Ahora tu rama contiene todo lo que está en GitHub más tus commits, así que el push es un fast-forward y se acepta. ⚠ Nunca uses git push --force en ramas compartidas."
+    }
+  ]
+}

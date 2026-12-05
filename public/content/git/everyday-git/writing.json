@@ -1,0 +1,111 @@
+{
+  "fix": [
+    {
+      "id": "git2-f1",
+      "wrong": "I've stage the changes.",
+      "correct": [
+        "I've staged the changes."
+      ],
+      "explanation": "Present perfect: have + past participle (staged).",
+      "explanationEs": "Presente perfecto: have + participio (staged).",
+      "sub": 0
+    },
+    {
+      "id": "git2-f2",
+      "wrong": "This commit add email validation.",
+      "correct": [
+        "This commit adds email validation."
+      ],
+      "explanation": "'This commit' is singular: adds.",
+      "explanationEs": "'This commit' es singular: adds.",
+      "sub": 0
+    },
+    {
+      "id": "git2-f3",
+      "wrong": "Let me to check the diff.",
+      "correct": [
+        "Let me check the diff."
+      ],
+      "explanation": "After 'let me', use the verb without 'to'.",
+      "explanationEs": "Después de 'let me' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "git2-f4",
+      "wrong": "Keep the subject under fifty character.",
+      "correct": [
+        "Keep the subject under fifty characters."
+      ],
+      "explanation": "'Fifty' needs a plural noun: characters.",
+      "explanationEs": "'Fifty' necesita un sustantivo plural: characters.",
+      "sub": 2
+    },
+    {
+      "id": "git2-f5",
+      "wrong": "Each commit should does one thing.",
+      "correct": [
+        "Each commit should do one thing."
+      ],
+      "explanation": "After 'should', use the base form: do.",
+      "explanationEs": "Después de 'should' se usa la forma base: do.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "git2-g1",
+      "title": "Rewrite bad commit messages",
+      "titleEs": "Reescribe mensajes de commit malos",
+      "sub": 2,
+      "situation": "Rewrite these three commit messages so they're useful: \"fix\" (it fixed a null pointer when the cart is empty), \"changes\" (it added a price filter to the product list), \"update\" (it upgraded Spring Boot to 3.4). Then add one sentence explaining your rules.",
+      "situationEs": "Reescribe estos tres mensajes de commit para que sean útiles: \"fix\" (arregló un null pointer cuando el carrito está vacío), \"changes\" (agregó un filtro de precio a la lista de productos), \"update\" (actualizó Spring Boot a 3.4). Luego agrega una frase explicando tus reglas.",
+      "minWords": 30,
+      "checklist": [
+        {
+          "label": "Fix message",
+          "labelEs": "Mensaje del arreglo",
+          "keywords": [
+            "fix",
+            "empty cart",
+            "null"
+          ]
+        },
+        {
+          "label": "Feature message",
+          "labelEs": "Mensaje de la funcionalidad",
+          "keywords": [
+            "add",
+            "price filter"
+          ]
+        },
+        {
+          "label": "Upgrade message",
+          "labelEs": "Mensaje de la actualización",
+          "keywords": [
+            "upgrade",
+            "bump",
+            "spring boot"
+          ]
+        },
+        {
+          "label": "Imperative mood",
+          "labelEs": "Modo imperativo",
+          "keywords": [
+            "imperative"
+          ]
+        },
+        {
+          "label": "Mention why or length",
+          "labelEs": "Menciona el por qué o la longitud",
+          "keywords": [
+            "why",
+            "short",
+            "50",
+            "fifty"
+          ]
+        }
+      ],
+      "model": "1. Fix null pointer when the cart is empty\n2. Add price filter to the product list\n3. Upgrade Spring Boot to 3.4\n\nMy rules: the subject uses the imperative mood, it's short (under 50 characters) and specific, and if the reason isn't obvious, the body explains why the change was needed."
+    }
+  ]
+}

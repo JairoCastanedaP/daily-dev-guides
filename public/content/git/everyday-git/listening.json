@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "git2-l1",
+      "textId": "git2-m1",
+      "questions": [
+        {
+          "q": "What does the speaker run before every commit?",
+          "options": [
+            "git push",
+            "git status and git diff",
+            "git log",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What were they about to commit?",
+          "options": [
+            "A big image",
+            "A file with a database password",
+            "A test",
+            "A README"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git2-l2",
+      "textId": "git2-m2",
+      "questions": [
+        {
+          "q": "What sentence should a good message complete?",
+          "options": [
+            "This commit was",
+            "If applied, this commit will",
+            "I changed",
+            "Today I"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the body explain?",
+          "options": [
+            "How",
+            "Why the change was needed",
+            "Who",
+            "When"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git2-l3",
+      "textId": "git2-h1",
+      "questions": [
+        {
+          "q": "Where did the bug appear?",
+          "options": [
+            "The login page",
+            "The payment page",
+            "The search",
+            "The admin panel"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why couldn't they revert the bad commit?",
+          "options": [
+            "No permissions",
+            "It also contained a needed feature",
+            "It was too old",
+            "It was deleted"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How much extra time do the rules cost?",
+          "options": [
+            "One hour per day",
+            "One extra minute per commit",
+            "Nothing",
+            "A day per week"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

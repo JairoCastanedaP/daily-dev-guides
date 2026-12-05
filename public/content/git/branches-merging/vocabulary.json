@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "branch",
+      "back": "An independent line of work",
+      "example": "I created a branch for the login page."
+    },
+    {
+      "front": "to merge",
+      "back": "To join the work of two branches",
+      "example": "We merge the feature into main."
+    },
+    {
+      "front": "conflict",
+      "back": "When two branches changed the same lines",
+      "example": "Git stopped because of a conflict."
+    },
+    {
+      "front": "fast-forward",
+      "back": "A merge where the label just moves forward",
+      "example": "It was a fast-forward, so there was no merge commit."
+    },
+    {
+      "front": "to resolve",
+      "back": "To fix a conflict by choosing the right code",
+      "example": "I resolved the conflict in the CSS file."
+    },
+    {
+      "front": "to switch",
+      "back": "To move to another branch",
+      "example": "Switch to main before merging."
+    },
+    {
+      "front": "to abort",
+      "back": "To cancel an operation and go back",
+      "example": "You can abort the merge at any time."
+    },
+    {
+      "front": "marker",
+      "back": "A line Git adds to show a conflict",
+      "example": "Delete all the conflict markers."
+    }
+  ]
+}

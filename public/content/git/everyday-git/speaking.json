@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "git2-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "Before every commit, I run git status and git diff. Last week, that habit saved me: I was about to commit a file with my database password. I added it to the gitignore and committed only the real changes.",
+      "es": "Antes de cada commit, ejecuto git status y git diff. La semana pasada, ese hábito me salvó: estaba a punto de hacer commit de un archivo con mi contraseña de la base de datos. Lo agregué al gitignore e hice commit solo de los cambios reales."
+    },
+    {
+      "id": "git2-m2",
+      "sub": 2,
+      "en": "A good commit message completes the sentence: if applied, this commit will. For example, fix the login button on mobile. The subject is short and in the imperative, and the body explains why the change was needed.",
+      "es": "Un buen mensaje de commit completa la frase: if applied, this commit will. Por ejemplo, fix the login button on mobile. El asunto es corto y en imperativo, y el cuerpo explica por qué se necesitaba el cambio."
+    }
+  ],
+  "hard": [
+    {
+      "id": "git2-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The commit called \"changes\"",
+      "titleEs": "El commit llamado \"changes\"",
+      "en": "Last month, a bug appeared in our payment page, and we needed to know when it started. We opened the log and found dozens of commits with messages like changes, fix, and update. None of them told us what they did or why.\n\nWe had to open each commit, one by one, and read the diff. Even worse, many commits mixed unrelated things: a new feature, a refactor and a formatting change, all together. When we finally found the bad line, we couldn't revert that commit, because it also contained a feature we needed.\n\nAfter that week, the team agreed on simple rules. Each commit does one thing. The subject is in the imperative and under fifty characters. The body explains why. And before committing, we review the staged diff. It takes one extra minute per commit, and it saves hours when something goes wrong.",
+      "es": "El mes pasado apareció un bug en nuestra página de pagos, y necesitábamos saber cuándo empezó. Abrimos el log y encontramos decenas de commits con mensajes como changes, fix y update. Ninguno decía qué hacía ni por qué.\n\nTuvimos que abrir cada commit, uno por uno, y leer el diff. Peor aún, muchos commits mezclaban cosas no relacionadas: una funcionalidad nueva, una refactorización y un cambio de formato, todo junto. Cuando por fin encontramos la línea mala, no pudimos revertir ese commit, porque también contenía una funcionalidad que necesitábamos.\n\nDespués de esa semana, el equipo acordó reglas simples. Cada commit hace una sola cosa. El asunto va en imperativo y con menos de cincuenta caracteres. El cuerpo explica el por qué. Y antes de hacer commit, revisamos el diff preparado. Cuesta un minuto extra por commit, y ahorra horas cuando algo sale mal."
+    }
+  ]
+}

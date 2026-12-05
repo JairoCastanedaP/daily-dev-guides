@@ -1,0 +1,63 @@
+{
+  "title": "Una sesión de trabajo típica",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "status",
+      "label": "git status",
+      "sub": "¿dónde estoy? ¿qué cambió?"
+    },
+    {
+      "id": "diff",
+      "label": "git diff",
+      "sub": "revisar mis cambios"
+    },
+    {
+      "id": "add",
+      "label": "git add -p",
+      "sub": "preparar pieza por pieza"
+    },
+    {
+      "id": "commit",
+      "label": "git commit",
+      "sub": "guardar con un mensaje claro"
+    },
+    {
+      "id": "log",
+      "label": "git log --oneline",
+      "sub": "revisar el historial"
+    }
+  ],
+  "steps": [
+    {
+      "from": "status",
+      "to": "diff",
+      "label": "2 archivos modificados",
+      "text": "Empieza con git status: en qué rama estás y qué archivos están sin seguimiento, modificados o preparados. Ejecútalo seguido; es gratis."
+    },
+    {
+      "from": "diff",
+      "to": "add",
+      "label": "lee cada línea",
+      "text": "git diff muestra las líneas exactas que cambiaste. Atrapa el print de depuración, el código comentado o la contraseña antes de que lleguen al historial."
+    },
+    {
+      "from": "add",
+      "to": "commit",
+      "label": "y / n por cada cambio",
+      "text": "git add -p pregunta por cada cambio (hunk) uno por uno. Puedes separar dos cambios no relacionados del mismo archivo en dos commits."
+    },
+    {
+      "from": "commit",
+      "to": "log",
+      "label": "-m \"Add password strength meter\"",
+      "text": "Haz commit con un mensaje en imperativo que complete 'If applied, this commit will…'. Los commits pequeños son más fáciles de revisar y de revertir."
+    },
+    {
+      "from": "log",
+      "to": "status",
+      "label": "repetir",
+      "text": "git log --oneline --graph muestra el historial de forma compacta. Luego de vuelta al trabajo: editar, status, diff, add, commit. Varias veces al día."
+    }
+  ]
+}

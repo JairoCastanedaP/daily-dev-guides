@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "git3-l1",
+      "textId": "git3-m1",
+      "questions": [
+        {
+          "q": "When does the speaker create a branch?",
+          "options": [
+            "Once a month",
+            "For each ticket",
+            "Never",
+            "Only for bugs"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happens if main hasn't changed?",
+          "options": [
+            "A conflict",
+            "It's just a fast-forward",
+            "The merge fails",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git3-l2",
+      "textId": "git3-m2",
+      "questions": [
+        {
+          "q": "Where was the conflict?",
+          "options": [
+            "The payment page",
+            "The login page",
+            "The database",
+            "The README"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they both change?",
+          "options": [
+            "The color",
+            "The text of the same button",
+            "The URL",
+            "The tests"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git3-l3",
+      "textId": "git3-h1",
+      "questions": [
+        {
+          "q": "How long did the branch live?",
+          "options": [
+            "Three days",
+            "Almost three months",
+            "A year",
+            "One week"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many conflicts did Git show?",
+          "options": [
+            "Two",
+            "More than two hundred",
+            "Twenty",
+            "None"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is one of the new rules?",
+          "options": [
+            "Never use branches",
+            "Merge main into the branch every day if it lives longer",
+            "Work alone",
+            "Avoid tests"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

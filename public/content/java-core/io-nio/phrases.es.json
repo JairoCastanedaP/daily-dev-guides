@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "We read the file line by line, so it doesn't use much memory.",
-          "es": "Leemos el archivo línea por línea, así no usa mucha memoria."
+          "es": "Leemos el archivo línea por línea, así no usa mucha memoria.",
+          "audio": "audio/we-read-the-file-line-by-line-so-it-doesn-t-use-mu-1be840.mp3"
         },
         {
           "en": "The report is written to the exports directory.",
-          "es": "El reporte se escribe en el directorio de exportaciones."
+          "es": "El reporte se escribe en el directorio de exportaciones.",
+          "audio": "audio/the-report-is-written-to-the-exports-directory-0720af.mp3"
         },
         {
           "en": "Let's create the directory if it doesn't exist.",
-          "es": "Creemos el directorio si no existe."
+          "es": "Creemos el directorio si no existe.",
+          "audio": "audio/let-s-create-the-directory-if-it-doesn-t-exist-9e0ee7.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "This path is relative to the working directory.",
-          "es": "Esta ruta es relativa al directorio de trabajo."
+          "es": "Esta ruta es relativa al directorio de trabajo.",
+          "audio": "audio/this-path-is-relative-to-the-working-directory-99fbd7.mp3"
         },
         {
           "en": "normalize removes the dots from the path.",
-          "es": "normalize quita los puntos de la ruta."
+          "es": "normalize quita los puntos de la ruta.",
+          "audio": "audio/normalize-removes-the-dots-from-the-path-7a4ed8.mp3"
         },
         {
           "en": "Creating a path doesn't check if the file exists.",
-          "es": "Crear una ruta no verifica si el archivo existe."
+          "es": "Crear una ruta no verifica si el archivo existe.",
+          "audio": "audio/creating-a-path-doesn-t-check-if-the-file-exists-cb4542.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "The copy failed because the target already exists.",
-          "es": "La copia falló porque el destino ya existe."
+          "es": "La copia falló porque el destino ya existe.",
+          "audio": "audio/the-copy-failed-because-the-target-already-exists-62482d.mp3"
         },
         {
           "en": "We forgot to close the stream, so the file stayed locked.",
-          "es": "Olvidamos cerrar el stream, así que el archivo quedó bloqueado."
+          "es": "Olvidamos cerrar el stream, así que el archivo quedó bloqueado.",
+          "audio": "audio/we-forgot-to-close-the-stream-so-the-file-stayed-l-847221.mp3"
         },
         {
           "en": "The accents look wrong because of the encoding.",
-          "es": "Las tildes se ven mal por la codificación."
+          "es": "Las tildes se ven mal por la codificación.",
+          "audio": "audio/the-accents-look-wrong-because-of-the-encoding-d2ca96.mp3"
         },
         {
           "en": "Let's use try with resources to close the file automatically.",
-          "es": "Usemos try with resources para cerrar el archivo automáticamente."
+          "es": "Usemos try with resources para cerrar el archivo automáticamente.",
+          "audio": "audio/let-s-use-try-with-resources-to-close-the-file-aut-bd3127.mp3"
         }
       ]
     }

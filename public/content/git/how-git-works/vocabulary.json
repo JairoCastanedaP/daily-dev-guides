@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "repository",
+      "back": "A project tracked by Git, with all its history",
+      "example": "Clone the repository to your laptop."
+    },
+    {
+      "front": "commit",
+      "back": "A saved snapshot of the project with a message",
+      "example": "Make a commit after each small change."
+    },
+    {
+      "front": "to stage",
+      "back": "To prepare a change for the next commit",
+      "example": "Stage only the files you want to commit."
+    },
+    {
+      "front": "snapshot",
+      "back": "A full picture of the files at one moment",
+      "example": "Each commit is a snapshot."
+    },
+    {
+      "front": "branch",
+      "back": "A movable pointer to a line of commits",
+      "example": "Create a branch for each feature."
+    },
+    {
+      "front": "hash",
+      "back": "A unique id calculated from the content",
+      "example": "Copy the hash of the commit."
+    },
+    {
+      "front": "version control",
+      "back": "A system that records changes to files over time",
+      "example": "Git is a version control system."
+    },
+    {
+      "front": "to track",
+      "back": "To follow the changes of a file",
+      "example": "Git tracks every change you commit."
+    }
+  ]
+}

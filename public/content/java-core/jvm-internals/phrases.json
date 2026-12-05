@@ -6,15 +6,18 @@
       "phrases": [
         {
           "en": "Objects live in the heap, and local variables live in the stack.",
-          "es": "Los objetos viven en el heap, y las variables locales en la pila."
+          "es": "Los objetos viven en el heap, y las variables locales en la pila.",
+          "audio": "audio/objects-live-in-the-heap-and-local-variables-live-92811d.mp3"
         },
         {
           "en": "The object can be collected because nothing references it anymore.",
-          "es": "El objeto se puede recolectar porque ya nada lo referencia."
+          "es": "El objeto se puede recolectar porque ya nada lo referencia.",
+          "audio": "audio/the-object-can-be-collected-because-nothing-refere-66492f.mp3"
         },
         {
           "en": "Most objects die young, so the young generation is collected often.",
-          "es": "La mayoría de objetos muere joven, así que la generación joven se recolecta seguido."
+          "es": "La mayoría de objetos muere joven, así que la generación joven se recolecta seguido.",
+          "audio": "audio/most-objects-die-young-so-the-young-generation-is-49733f.mp3"
         }
       ]
     },
@@ -23,15 +26,18 @@
       "phrases": [
         {
           "en": "The service crashed with an out of memory error.",
-          "es": "El servicio se cayó con un error de memoria insuficiente."
+          "es": "El servicio se cayó con un error de memoria insuficiente.",
+          "audio": "audio/the-service-crashed-with-an-out-of-memory-error-44e668.mp3"
         },
         {
           "en": "A static map keeps growing, so we have a memory leak.",
-          "es": "Un mapa estático no deja de crecer, así que tenemos una fuga de memoria."
+          "es": "Un mapa estático no deja de crecer, así que tenemos una fuga de memoria.",
+          "audio": "audio/a-static-map-keeps-growing-so-we-have-a-memory-lea-438d04.mp3"
         },
         {
           "en": "Let's take a heap dump and analyze it.",
-          "es": "Tomemos un heap dump y analicémoslo."
+          "es": "Tomemos un heap dump y analicémoslo.",
+          "audio": "audio/let-s-take-a-heap-dump-and-analyze-it-2a19bb.mp3"
         }
       ]
     },
@@ -40,19 +46,23 @@
       "phrases": [
         {
           "en": "We increased the maximum heap to two gigabytes.",
-          "es": "Aumentamos el heap máximo a dos gigabytes."
+          "es": "Aumentamos el heap máximo a dos gigabytes.",
+          "audio": "audio/we-increased-the-maximum-heap-to-two-gigabytes-cceecb.mp3"
         },
         {
           "en": "The GC pauses were too long, so we switched to ZGC.",
-          "es": "Las pausas del GC eran muy largas, así que cambiamos a ZGC."
+          "es": "Las pausas del GC eran muy largas, así que cambiamos a ZGC.",
+          "audio": "audio/the-gc-pauses-were-too-long-so-we-switched-to-zgc-5c2239.mp3"
         },
         {
           "en": "The first requests are slower because the JIT is still warming up.",
-          "es": "Las primeras peticiones son más lentas porque el JIT aún se está calentando."
+          "es": "Las primeras peticiones son más lentas porque el JIT aún se está calentando.",
+          "audio": "audio/the-first-requests-are-slower-because-the-jit-is-s-d4ba33.mp3"
         },
         {
           "en": "We shouldn't call System dot gc in production code.",
-          "es": "No deberíamos llamar a System punto gc en código de producción."
+          "es": "No deberíamos llamar a System punto gc en código de producción.",
+          "audio": "audio/we-shouldn-t-call-system-dot-gc-in-production-code-f4d56d.mp3"
         }
       ]
     }

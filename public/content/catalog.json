@@ -1511,45 +1511,73 @@
           "id": "how-git-works",
           "title": "How Git Works",
           "summary": "Snapshots, commits and the three areas.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Cómo funciona Git",
             "summary": "Snapshots, commits y las tres áreas."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "everyday-git",
           "title": "Everyday Git",
           "summary": "status, add, commit, log and diff.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Git del día a día",
             "summary": "status, add, commit, log y diff."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "branches-merging",
           "title": "Branches & Merging",
           "summary": "Creating branches, merging and resolving conflicts.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Ramas y merge",
             "summary": "Crear ramas, hacer merge y resolver conflictos."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "remotes",
           "title": "Remotes & Pull Requests",
           "summary": "clone, fetch, pull, push and pull requests.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Remotos y pull requests",
             "summary": "clone, fetch, pull, push y pull requests."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "rebase",

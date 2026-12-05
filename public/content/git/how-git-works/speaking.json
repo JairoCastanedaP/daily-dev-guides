@@ -1,0 +1,35 @@
+{
+  "medium": [
+    {
+      "id": "git1-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "Git has three areas. You edit files in the working directory, you choose what goes into the next commit with git add, and git commit saves a snapshot in the repository. Nothing leaves your laptop until you push.",
+      "es": "Git tiene tres áreas. Editas archivos en el directorio de trabajo, eliges qué entra en el próximo commit con git add, y git commit guarda una foto en el repositorio. Nada sale de tu portátil hasta que haces push.",
+      "audio": "audio/git-has-three-areas-you-edit-files-in-the-working-b84df8.mp3"
+    },
+    {
+      "id": "git1-m2",
+      "sub": 2,
+      "en": "Don't be afraid of branches. A branch is not a copy of the project; it's just a small label that points to a commit. That's why creating one is instant, even in a huge repository.",
+      "es": "No le tengas miedo a las ramas. Una rama no es una copia del proyecto; es solo una pequeña etiqueta que apunta a un commit. Por eso crear una es instantáneo, incluso en un repositorio enorme.",
+      "audio": "audio/don-t-be-afraid-of-branches-a-branch-is-not-a-copy-09eecb.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "git1-h1",
+      "sub": [
+        0,
+        1
+      ],
+      "title": "The folder called final_v3_REAL",
+      "titleEs": "La carpeta llamada final_v3_REAL",
+      "en": "Before I learned Git, I managed versions by copying folders. I had project, project_backup, project_final and, my favorite, project_final_v3_REAL. When something broke, I opened every folder and compared files by hand.\n\nThe first week with Git felt strange. I had to type commands to save my work. But soon I noticed the difference. Each commit had a message that explained why I made the change, and I could see exactly which lines changed between any two versions.\n\nThe moment I really understood it was when I broke the login page on a Friday afternoon. Instead of panicking, I looked at the log, found the last commit where everything worked, and compared it with my current version. The bug was one line. Now I commit small changes often, with clear messages, and I never copy folders again.",
+      "es": "Antes de aprender Git, manejaba las versiones copiando carpetas. Tenía project, project_backup, project_final y, mi favorita, project_final_v3_REAL. Cuando algo se rompía, abría cada carpeta y comparaba archivos a mano.\n\nLa primera semana con Git se sintió extraña. Tenía que escribir comandos para guardar mi trabajo. Pero pronto noté la diferencia. Cada commit tenía un mensaje que explicaba por qué hice el cambio, y podía ver exactamente qué líneas cambiaron entre dos versiones cualesquiera.\n\nEl momento en que realmente lo entendí fue cuando rompí la página de login un viernes por la tarde. En lugar de entrar en pánico, miré el log, encontré el último commit donde todo funcionaba y lo comparé con mi versión actual. El bug era una línea. Ahora hago commits pequeños a menudo, con mensajes claros, y nunca más copio carpetas.",
+      "audio": "audio/before-i-learned-git-i-managed-versions-by-copying-9a0edf.mp3"
+    }
+  ]
+}

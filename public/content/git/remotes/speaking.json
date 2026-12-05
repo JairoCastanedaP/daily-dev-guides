@@ -1,0 +1,35 @@
+{
+  "medium": [
+    {
+      "id": "git4-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "When my feature is ready, I push the branch and open a pull request. I describe what changed, why, and how to test it. A teammate reviews it, the pipeline runs the tests, and when everything is green, we merge it into main.",
+      "es": "Cuando mi funcionalidad está lista, subo la rama y abro un pull request. Describo qué cambió, por qué y cómo probarlo. Un compañero lo revisa, el pipeline corre las pruebas y, cuando todo está en verde, lo unimos en main.",
+      "audio": "audio/when-my-feature-is-ready-i-push-the-branch-and-ope-5c429c.mp3"
+    },
+    {
+      "id": "git4-m2",
+      "sub": 0,
+      "en": "My push was rejected this morning. A teammate had pushed to the same branch, and Git didn't want to erase their commit. I pulled with rebase, ran the tests again, and then my push went through without problems.",
+      "es": "Mi push fue rechazado esta mañana. Un compañero había hecho push a la misma rama, y Git no quería borrar su commit. Hice pull con rebase, corrí las pruebas otra vez y luego mi push pasó sin problemas.",
+      "audio": "audio/my-push-was-rejected-this-morning-a-teammate-had-p-36550d.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "git4-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The pull request nobody wanted to review",
+      "titleEs": "El pull request que nadie quería revisar",
+      "en": "A few months ago, I opened a pull request with more than three thousand changed lines. It had a new feature, a big refactor, some formatting changes and a library upgrade. I was proud of it, but nobody reviewed it for a week.\n\nWhen my tech lead finally looked at it, she asked me to split it. She explained that reviewers can't really check three thousand lines: they get tired, they skim, and the important problems are hidden among the formatting changes.\n\nI divided the work into four pull requests: the upgrade, the refactor, the formatting, and the feature itself. Each one had a short description and steps to test it. They were reviewed in two days, and the reviewers found two real bugs that nobody had noticed in the big version. Now I try to keep my pull requests under four hundred lines.",
+      "es": "Hace unos meses, abrí un pull request con más de tres mil líneas cambiadas. Tenía una funcionalidad nueva, una gran refactorización, algunos cambios de formato y una actualización de librería. Estaba orgulloso de él, pero nadie lo revisó durante una semana.\n\nCuando mi líder técnica por fin lo miró, me pidió dividirlo. Me explicó que los revisores no pueden revisar de verdad tres mil líneas: se cansan, leen por encima, y los problemas importantes quedan escondidos entre los cambios de formato.\n\nDividí el trabajo en cuatro pull requests: la actualización, la refactorización, el formato y la funcionalidad en sí. Cada uno tenía una descripción corta y pasos para probarlo. Los revisaron en dos días, y los revisores encontraron dos bugs reales que nadie había notado en la versión grande. Ahora intento mantener mis pull requests por debajo de cuatrocientas líneas.",
+      "audio": "audio/a-few-months-ago-i-opened-a-pull-request-with-more-3a3ad2.mp3"
+    }
+  ]
+}

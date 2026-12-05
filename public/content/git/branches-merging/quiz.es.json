@@ -1,0 +1,125 @@
+{
+  "title": "Ramas y merge",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué comando crea una rama y se cambia a ella?",
+      "options": [
+        "git switch -c feature/login",
+        "git branch feature/login",
+        "git merge feature/login",
+        "git commit -b feature/login"
+      ],
+      "answer": 0,
+      "explanation": "git branch nombre solo la crea; te quedas en la rama actual. El equivalente antiguo es git checkout -b nombre."
+    },
+    {
+      "id": 2,
+      "question": "Estás en feature y haces un commit. ¿Qué etiqueta se mueve?",
+      "options": [
+        "Solo feature (y HEAD con ella)",
+        "main y feature",
+        "Solo main",
+        "Ninguna"
+      ],
+      "answer": 0,
+      "explanation": "Solo avanza la rama a la que apunta HEAD."
+    },
+    {
+      "id": 3,
+      "question": "¿Cuándo hace git merge un fast-forward?",
+      "options": [
+        "Cuando la rama actual no tiene commits que la otra rama no tenga",
+        "Siempre",
+        "Cuando hay conflictos",
+        "Solo con --force"
+      ],
+      "answer": 0,
+      "explanation": "La etiqueta simplemente avanza; no se crea un commit de merge (a menos que uses --no-ff)."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuántos padres tiene un commit de merge?",
+      "options": [
+        "Dos (o más)",
+        "Uno",
+        "Ninguno",
+        "Tres, siempre"
+      ],
+      "answer": 0,
+      "explanation": "Uno de cada rama que se une. Así el grafo recuerda que dos líneas de trabajo se juntaron."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué causa un conflicto de merge?",
+      "options": [
+        "Ambas ramas cambiaron las mismas líneas (o una borró un archivo que la otra cambió)",
+        "Cualquier cambio en el mismo archivo",
+        "Dos ramas con nombres distintos",
+        "Demasiados commits"
+      ],
+      "answer": 0,
+      "explanation": "Los cambios en partes distintas del mismo archivo normalmente se unen automáticamente."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué significa ======= en un archivo en conflicto?",
+      "options": [
+        "Separa tu versión (arriba) de la versión entrante (abajo)",
+        "El final del archivo",
+        "Un comentario",
+        "Una línea vacía del original"
+      ],
+      "answer": 0,
+      "explanation": "<<<<<<< HEAD empieza tu lado, >>>>>>> nombre-rama termina el otro lado. Hay que borrar los tres marcadores."
+    },
+    {
+      "id": 7,
+      "question": "Estás en medio de un merge complicado y quieres empezar de nuevo. ¿Qué ejecutas?",
+      "options": [
+        "git merge --abort",
+        "git delete merge",
+        "rm -rf .git",
+        "git push --force"
+      ],
+      "answer": 0,
+      "explanation": "Restaura el estado de antes de que empezara el merge."
+    },
+    {
+      "id": 8,
+      "question": "git branch -d feature falla con 'not fully merged'. ¿Qué significa?",
+      "options": [
+        "La rama tiene commits que no están en la rama actual; borrarla podría perderlos",
+        "La rama no existe",
+        "Necesitas internet",
+        "La rama es main"
+      ],
+      "answer": 0,
+      "explanation": "-d es el borrado seguro. -D lo fuerza (solo si estás seguro de no necesitar esos commits)."
+    },
+    {
+      "id": 9,
+      "question": "¿En qué rama une git merge feature?",
+      "options": [
+        "En la rama en la que estás",
+        "En feature",
+        "En main, siempre",
+        "En una rama nueva"
+      ],
+      "answer": 0,
+      "explanation": "Primero cámbiate al destino (git switch main), luego une la otra rama en él."
+    },
+    {
+      "id": 10,
+      "question": "¿Cuál es un buen nombre de rama?",
+      "options": [
+        "feature/123-password-reset",
+        "my-branch",
+        "test2",
+        "Ana's stuff"
+      ],
+      "answer": 0,
+      "explanation": "Un prefijo de tipo (feature/, fix/, chore/), el número del ticket y una descripción corta en kebab-case."
+    }
+  ]
+}

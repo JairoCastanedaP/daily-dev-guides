@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "remote",
+      "back": "A copy of the repository on another server",
+      "example": "origin is the default remote."
+    },
+    {
+      "front": "to push",
+      "back": "To send your commits to a remote",
+      "example": "Push your branch before opening the PR."
+    },
+    {
+      "front": "to pull",
+      "back": "To download and merge changes from a remote",
+      "example": "Pull before you start working."
+    },
+    {
+      "front": "to fetch",
+      "back": "To download changes without merging them",
+      "example": "Fetch to see what your team pushed."
+    },
+    {
+      "front": "pull request",
+      "back": "A request to merge a branch, with review",
+      "example": "I opened a pull request for the login page."
+    },
+    {
+      "front": "reviewer",
+      "back": "The person who checks your code before it is merged",
+      "example": "The reviewer asked for a small change."
+    },
+    {
+      "front": "upstream",
+      "back": "The remote branch your local branch tracks",
+      "example": "Set the upstream with push -u."
+    },
+    {
+      "front": "to clone",
+      "back": "To download a full copy of a repository",
+      "example": "Clone the repository to start."
+    }
+  ]
+}

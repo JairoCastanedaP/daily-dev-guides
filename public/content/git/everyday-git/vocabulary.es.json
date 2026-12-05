@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "to stage",
+      "back": "Agregar un cambio al próximo commit",
+      "example": "Stage only the files for this fix."
+    },
+    {
+      "front": "untracked",
+      "back": "Un archivo que Git aún no sigue",
+      "example": "The new file is untracked."
+    },
+    {
+      "front": "diff",
+      "back": "Las líneas que cambiaron entre dos versiones",
+      "example": "Check the diff before committing."
+    },
+    {
+      "front": "hunk",
+      "back": "Un bloque de líneas cambiadas en un diff",
+      "example": "Git asks about each hunk with add -p."
+    },
+    {
+      "front": "to discard",
+      "back": "Desechar cambios",
+      "example": "restore discards your local changes."
+    },
+    {
+      "front": "imperative mood",
+      "back": "La forma verbal de las instrucciones: \"Fix\", \"Add\"",
+      "example": "Write commit messages in the imperative mood."
+    },
+    {
+      "front": "to ignore",
+      "back": "Decirle a Git que no siga ciertos archivos",
+      "example": "We ignore the build folder."
+    },
+    {
+      "front": "log",
+      "back": "La lista de commits del historial",
+      "example": "Look at the log to find the change."
+    }
+  ]
+}

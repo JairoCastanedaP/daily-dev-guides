@@ -1,0 +1,63 @@
+{
+  "title": "Qué pasa cuando ejecutas git commit -m \"Fix button color\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "index",
+      "label": "Área de preparación",
+      "sub": "lo que agregaste"
+    },
+    {
+      "id": "blobs",
+      "label": "Blobs",
+      "sub": "contenido de archivos, por hash"
+    },
+    {
+      "id": "tree",
+      "label": "Tree",
+      "sub": "estructura de carpetas"
+    },
+    {
+      "id": "commit",
+      "label": "Objeto commit",
+      "sub": "e5f6…"
+    },
+    {
+      "id": "branch",
+      "label": "main → e5f6",
+      "sub": "la rama se mueve"
+    }
+  ],
+  "steps": [
+    {
+      "from": "index",
+      "to": "blobs",
+      "label": "guarda contenidos",
+      "text": "El CONTENIDO de cada archivo se guarda como un blob nombrado por su hash SHA. Si un archivo no cambió, Git reutiliza el blob existente: sin duplicados."
+    },
+    {
+      "from": "blobs",
+      "to": "tree",
+      "label": "nombres + carpetas",
+      "text": "Un tree registra los nombres de archivos y carpetas y qué blob es cada uno. Juntos forman una foto completa del proyecto."
+    },
+    {
+      "from": "tree",
+      "to": "commit",
+      "label": "+ autor, fecha, mensaje, padre",
+      "text": "El commit apunta a ese tree y agrega metadatos: quién, cuándo, por qué (el mensaje) y su commit PADRE. Su id es el hash de todo esto."
+    },
+    {
+      "from": "commit",
+      "to": "branch",
+      "label": "mueve la etiqueta",
+      "text": "La rama actual (main) avanza al nuevo commit, y HEAD la sigue. Nada más cambia: hacer commit es local e instantáneo."
+    },
+    {
+      "from": "branch",
+      "to": "index",
+      "label": "listo para el siguiente",
+      "text": "Como el id depende del contenido Y del padre, cambiar cualquier commit viejo cambiaría todos los ids posteriores. Por eso el historial es seguro."
+    }
+  ]
+}

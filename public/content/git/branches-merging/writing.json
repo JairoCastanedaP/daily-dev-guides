@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "git3-f1",
+      "wrong": "I'm working in a separate branch.",
+      "correct": [
+        "I'm working on a separate branch."
+      ],
+      "explanation": "We work 'on' a branch.",
+      "explanationEs": "Se trabaja 'on' a branch.",
+      "sub": 0
+    },
+    {
+      "id": "git3-f2",
+      "wrong": "My branch is a few commits behind of main.",
+      "correct": [
+        "My branch is a few commits behind main."
+      ],
+      "explanation": "'Behind' doesn't need 'of'.",
+      "explanationEs": "'Behind' no necesita 'of'.",
+      "sub": 0
+    },
+    {
+      "id": "git3-f3",
+      "wrong": "We can deleting the branch after the merge.",
+      "correct": [
+        "We can delete the branch after the merge."
+      ],
+      "explanation": "After 'can', use the base form: delete.",
+      "explanationEs": "Después de 'can' se usa la forma base: delete.",
+      "sub": 1
+    },
+    {
+      "id": "git3-f4",
+      "wrong": "We both change the same line yesterday.",
+      "correct": [
+        "We both changed the same line yesterday."
+      ],
+      "explanation": "'Yesterday' needs the past: changed.",
+      "explanationEs": "'Yesterday' necesita el pasado: changed.",
+      "sub": 2
+    },
+    {
+      "id": "git3-f5",
+      "wrong": "Can you help me to resolving this conflict?",
+      "correct": [
+        "Can you help me resolve this conflict?",
+        "Can you help me to resolve this conflict?"
+      ],
+      "explanation": "'Help me' + base form (with or without 'to').",
+      "explanationEs": "'Help me' + forma base (con o sin 'to').",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "git3-g1",
+      "title": "Ask for help with a conflict",
+      "titleEs": "Pide ayuda con un conflicto",
+      "sub": 2,
+      "situation": "You're merging main into your branch and get a conflict in PaymentService.java: your teammate refactored the method you changed. Write a short chat message asking them for help, with the context they need.",
+      "situationEs": "Estás uniendo main en tu rama y tienes un conflicto en PaymentService.java: tu compañero refactorizó el método que cambiaste. Escribe un mensaje corto de chat pidiéndole ayuda, con el contexto que necesita.",
+      "minWords": 40,
+      "checklist": [
+        {
+          "label": "Mention the conflict and file",
+          "labelEs": "Menciona el conflicto y el archivo",
+          "keywords": [
+            "conflict",
+            "paymentservice"
+          ]
+        },
+        {
+          "label": "Explain what each side did",
+          "labelEs": "Explica qué hizo cada lado",
+          "keywords": [
+            "refactor",
+            "changed",
+            "my change",
+            "your change"
+          ]
+        },
+        {
+          "label": "Ask a clear question",
+          "labelEs": "Haz una pregunta clara",
+          "keywords": [
+            "could you",
+            "can you",
+            "?"
+          ]
+        },
+        {
+          "label": "Suggest a quick call or time",
+          "labelEs": "Sugiere una llamada rápida o un horario",
+          "keywords": [
+            "call",
+            "minutes",
+            "pair",
+            "today"
+          ]
+        },
+        {
+          "label": "Be polite",
+          "labelEs": "Sé cortés",
+          "keywords": [
+            "thanks",
+            "please",
+            "when you have"
+          ]
+        }
+      ],
+      "model": "Hi! I'm merging main into my branch and I got a conflict in PaymentService.java. You refactored calculateFee(), and in my branch I changed the same method to add the new currency rule.\n\nCould you take a quick look so we keep both changes correctly? Maybe a 10-minute call today when you have time? Thanks!"
+    }
+  ]
+}

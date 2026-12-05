@@ -1,0 +1,125 @@
+{
+  "title": "Everyday Git",
+  "questions": [
+    {
+      "id": 1,
+      "question": "You edited app.js after staging it. What does git status show?",
+      "options": [
+        "app.js both in 'Changes to be committed' and 'Changes not staged'",
+        "Only staged",
+        "Only modified",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "The staged version is the one you added; your newer edits are not staged until you git add again."
+    },
+    {
+      "id": 2,
+      "question": "Which command shows what will go into the next commit?",
+      "options": [
+        "git diff --staged",
+        "git diff",
+        "git log",
+        "git show"
+      ],
+      "answer": 0,
+      "explanation": "git diff alone compares the working directory with the staging area, so staged changes don't appear there."
+    },
+    {
+      "id": 3,
+      "question": "What does git add -p do?",
+      "options": [
+        "Lets you choose which parts (hunks) of the changes to stage",
+        "Pushes to the remote",
+        "Adds all files including ignored ones",
+        "Prints the files"
+      ],
+      "answer": 0,
+      "explanation": "Great for splitting unrelated changes in one file into separate commits."
+    },
+    {
+      "id": 4,
+      "question": "Which is the best commit message?",
+      "options": [
+        "Add email validation to the sign-up form",
+        "changes",
+        "Added some stuff.",
+        "fixed bug and refactor and tests"
+      ],
+      "answer": 0,
+      "explanation": "Imperative mood, specific, short subject, one purpose per commit."
+    },
+    {
+      "id": 5,
+      "question": "What is .gitignore for?",
+      "options": [
+        "Listing files Git should not track, like build output, logs or .env",
+        "Deleting files",
+        "Hiding commits",
+        "Ignoring merge conflicts"
+      ],
+      "answer": 0,
+      "explanation": "It doesn't affect files already tracked: for those, run git rm --cached <file> first."
+    },
+    {
+      "id": 6,
+      "question": "You committed .env by mistake (not pushed yet). What else must you do besides removing it?",
+      "options": [
+        "Add it to .gitignore, and if the secrets were ever pushed, rotate them",
+        "Nothing",
+        "Rename the file",
+        "Delete the repository"
+      ],
+      "answer": 0,
+      "explanation": "git rm --cached .env stops tracking it but keeps your local file. Once a secret is pushed, assume it's leaked."
+    },
+    {
+      "id": 7,
+      "question": "What does git restore app.js do?",
+      "options": [
+        "Discards your unstaged changes in app.js (they're lost)",
+        "Unstages app.js",
+        "Restores a deleted commit",
+        "Downloads app.js"
+      ],
+      "answer": 0,
+      "explanation": "To unstage but keep the changes: git restore --staged app.js."
+    },
+    {
+      "id": 8,
+      "question": "Which command shows the history as one line per commit with branches drawn?",
+      "options": [
+        "git log --oneline --graph",
+        "git status -s",
+        "git show --all",
+        "git diff --graph"
+      ],
+      "answer": 0,
+      "explanation": "Add --all to see every branch. git log -p shows the diff of each commit; git log -- file.txt shows only commits touching that file."
+    },
+    {
+      "id": 9,
+      "question": "How do you see what a specific commit changed?",
+      "options": [
+        "git show <hash>",
+        "git diff <hash>",
+        "git status <hash>",
+        "git open <hash>"
+      ],
+      "answer": 0,
+      "explanation": "git show prints the commit's metadata and its diff."
+    },
+    {
+      "id": 10,
+      "question": "You renamed a file with the file explorer. What does Git see?",
+      "options": [
+        "A deleted file and a new untracked file, until you stage both (then it detects the rename)",
+        "Nothing",
+        "An error",
+        "The rename immediately"
+      ],
+      "answer": 0,
+      "explanation": "git mv old new does it in one step and stages it."
+    }
+  ]
+}

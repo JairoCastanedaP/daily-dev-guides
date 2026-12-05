@@ -1,0 +1,117 @@
+{
+  "fix": [
+    {
+      "id": "git1-f1",
+      "wrong": "Git keep the whole history.",
+      "correct": [
+        "Git keeps the whole history."
+      ],
+      "explanation": "'Git' is third person singular: keeps.",
+      "explanationEs": "'Git' es tercera persona del singular: keeps.",
+      "sub": 0
+    },
+    {
+      "id": "git1-f2",
+      "wrong": "Commits are local until you pushes them.",
+      "correct": [
+        "Commits are local until you push them."
+      ],
+      "explanation": "With 'you', no -s: push.",
+      "explanationEs": "Con 'you', sin -s: push.",
+      "sub": 0
+    },
+    {
+      "id": "git1-f3",
+      "wrong": "This file is modified but not stage yet.",
+      "correct": [
+        "This file is modified but not staged yet."
+      ],
+      "explanation": "Passive: (is) not staged.",
+      "explanationEs": "Pasiva: (is) not staged.",
+      "sub": 1
+    },
+    {
+      "id": "git1-f4",
+      "wrong": "A branch are just a pointer.",
+      "correct": [
+        "A branch is just a pointer."
+      ],
+      "explanation": "'A branch' is singular: is.",
+      "explanationEs": "'A branch' es singular: is.",
+      "sub": 2
+    },
+    {
+      "id": "git1-f5",
+      "wrong": "Every commit point to its parent.",
+      "correct": [
+        "Every commit points to its parent."
+      ],
+      "explanation": "'Every commit' is singular: points.",
+      "explanationEs": "'Every commit' es singular: points.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "git1-g1",
+      "title": "Explain Git to a new teammate",
+      "titleEs": "Explica Git a un compañero nuevo",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "A new teammate has never used Git and asks why they can't just send the code by email. Write a short, friendly explanation of what Git does and the basic workflow.",
+      "situationEs": "Un compañero nuevo nunca ha usado Git y pregunta por qué no puede simplemente enviar el código por correo. Escribe una explicación corta y amable de qué hace Git y el flujo básico.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Mention history",
+          "labelEs": "Menciona el historial",
+          "keywords": [
+            "history",
+            "versions"
+          ]
+        },
+        {
+          "label": "Mention commits",
+          "labelEs": "Menciona los commits",
+          "keywords": [
+            "commit"
+          ]
+        },
+        {
+          "label": "Mention add or staging",
+          "labelEs": "Menciona add o el área de preparación",
+          "keywords": [
+            "add",
+            "stage",
+            "staging"
+          ]
+        },
+        {
+          "label": "Mention push or sharing",
+          "labelEs": "Menciona push o compartir",
+          "keywords": [
+            "push",
+            "share",
+            "github",
+            "remote"
+          ]
+        },
+        {
+          "label": "Be friendly",
+          "labelEs": "Sé amable",
+          "keywords": [
+            "welcome",
+            "don't worry",
+            "happy",
+            "easy",
+            "help"
+          ]
+        }
+      ],
+      "model": "Welcome! Git is a version control system: it keeps the whole history of the code, so we can see who changed what, when and why, and go back if something breaks. Email can't do that, and several people would overwrite each other's work.\n\nThe basic workflow is simple: you edit files, use git add to choose what goes into the next commit, and git commit to save a snapshot with a message. When you're ready to share, git push sends your commits to GitHub. Don't worry, I'm happy to help you with your first commits!"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "git push → rejected! A teammate pushed first",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "push",
+      "label": "git push",
+      "sub": "your 2 commits"
+    },
+    {
+      "id": "remote",
+      "label": "GitHub",
+      "sub": "has 1 commit you don't"
+    },
+    {
+      "id": "pull",
+      "label": "git pull --rebase",
+      "sub": "get theirs, replay yours"
+    },
+    {
+      "id": "test",
+      "label": "Run the tests",
+      "sub": "everything still works?"
+    },
+    {
+      "id": "push2",
+      "label": "git push",
+      "sub": "now accepted"
+    }
+  ],
+  "steps": [
+    {
+      "from": "push",
+      "to": "remote",
+      "label": "send my commits",
+      "text": "You try to push your two commits to main (or to a shared branch)."
+    },
+    {
+      "from": "remote",
+      "to": "push",
+      "label": "! [rejected] (fetch first)",
+      "text": "GitHub refuses: it has a commit you don't have, and accepting yours would erase it. This protects your teammate's work. It is NOT an error to force."
+    },
+    {
+      "from": "push",
+      "to": "pull",
+      "label": "integrate first",
+      "text": "git pull --rebase downloads their commit and replays yours on top, keeping a linear history. A plain git pull would create a merge commit instead."
+    },
+    {
+      "from": "pull",
+      "to": "test",
+      "label": "conflicts? resolve them",
+      "text": "If both touched the same lines, resolve the conflicts like in a merge (then git rebase --continue). Run the tests: their change + yours must work together."
+    },
+    {
+      "from": "test",
+      "to": "push2",
+      "label": "push again",
+      "text": "Now your branch contains everything that's on GitHub plus your commits, so the push is a fast-forward and it's accepted. ⚠ Never use git push --force on shared branches."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "branch",
+      "back": "Una línea de trabajo independiente",
+      "example": "I created a branch for the login page."
+    },
+    {
+      "front": "to merge",
+      "back": "Unir el trabajo de dos ramas",
+      "example": "We merge the feature into main."
+    },
+    {
+      "front": "conflict",
+      "back": "Cuando dos ramas cambiaron las mismas líneas",
+      "example": "Git stopped because of a conflict."
+    },
+    {
+      "front": "fast-forward",
+      "back": "Un merge donde la etiqueta solo avanza",
+      "example": "It was a fast-forward, so there was no merge commit."
+    },
+    {
+      "front": "to resolve",
+      "back": "Arreglar un conflicto eligiendo el código correcto",
+      "example": "I resolved the conflict in the CSS file."
+    },
+    {
+      "front": "to switch",
+      "back": "Moverse a otra rama",
+      "example": "Switch to main before merging."
+    },
+    {
+      "front": "to abort",
+      "back": "Cancelar una operación y volver atrás",
+      "example": "You can abort the merge at any time."
+    },
+    {
+      "front": "marker",
+      "back": "Una línea que Git agrega para mostrar un conflicto",
+      "example": "Delete all the conflict markers."
+    }
+  ]
+}

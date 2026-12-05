@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "git4-l1",
+      "textId": "git4-m1",
+      "questions": [
+        {
+          "q": "What does the speaker describe in the pull request?",
+          "options": [
+            "Only the title",
+            "What changed, why and how to test it",
+            "Nothing",
+            "The lines of code"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When do they merge into main?",
+          "options": [
+            "Immediately",
+            "When everything is green",
+            "On Fridays",
+            "Never"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git4-l2",
+      "textId": "git4-m2",
+      "questions": [
+        {
+          "q": "Why was the push rejected?",
+          "options": [
+            "No internet",
+            "A teammate had pushed to the same branch",
+            "Wrong password",
+            "The branch was deleted"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did the speaker do?",
+          "options": [
+            "Forced the push",
+            "Pulled with rebase and ran the tests",
+            "Deleted the branch",
+            "Waited"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git4-l3",
+      "textId": "git4-h1",
+      "questions": [
+        {
+          "q": "How many lines did the big pull request have?",
+          "options": [
+            "Three hundred",
+            "More than three thousand",
+            "Thirty",
+            "Four hundred"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many pull requests did they create?",
+          "options": [
+            "Two",
+            "Four",
+            "Ten",
+            "One"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What size does the speaker aim for now?",
+          "options": [
+            "Under four hundred lines",
+            "Over three thousand lines",
+            "Exactly one line",
+            "No limit"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Talking about remotes and pull requests",
+  "groups": [
+    {
+      "title": "Syncing",
+      "phrases": [
+        {
+          "en": "I'll pull the latest changes before I start.",
+          "es": "Voy a hacer pull de los últimos cambios antes de empezar.",
+          "audio": "audio/i-ll-pull-the-latest-changes-before-i-start-454ef5.mp3"
+        },
+        {
+          "en": "My push was rejected because someone pushed first.",
+          "es": "Mi push fue rechazado porque alguien hizo push primero.",
+          "audio": "audio/my-push-was-rejected-because-someone-pushed-first-b2ae99.mp3"
+        },
+        {
+          "en": "My branch is two commits ahead of origin.",
+          "es": "Mi rama está dos commits adelante de origin.",
+          "audio": "audio/my-branch-is-two-commits-ahead-of-origin-f5252e.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Pull requests",
+      "phrases": [
+        {
+          "en": "I've opened a pull request for the password reset.",
+          "es": "Abrí un pull request para el restablecimiento de contraseña.",
+          "audio": "audio/i-ve-opened-a-pull-request-for-the-password-reset-1e56f2.mp3"
+        },
+        {
+          "en": "Could you review my pull request when you have time?",
+          "es": "¿Podrías revisar mi pull request cuando tengas tiempo?",
+          "audio": "audio/could-you-review-my-pull-request-when-you-have-tim-5ed05c.mp3"
+        },
+        {
+          "en": "The build is green, so it's ready to merge.",
+          "es": "El build está en verde, así que está listo para unir.",
+          "audio": "audio/the-build-is-green-so-it-s-ready-to-merge-e4ceca.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Review comments",
+      "phrases": [
+        {
+          "en": "Nice work! Just one small suggestion.",
+          "es": "¡Buen trabajo! Solo una pequeña sugerencia.",
+          "audio": "audio/nice-work-just-one-small-suggestion-d0c9df.mp3"
+        },
+        {
+          "en": "Could you split this into two pull requests?",
+          "es": "¿Podrías dividir esto en dos pull requests?",
+          "audio": "audio/could-you-split-this-into-two-pull-requests-746b6f.mp3"
+        },
+        {
+          "en": "I've addressed your comments and pushed the changes.",
+          "es": "Atendí tus comentarios y subí los cambios.",
+          "audio": "audio/i-ve-addressed-your-comments-and-pushed-the-change-b5e28f.mp3"
+        },
+        {
+          "en": "Approved, feel free to merge.",
+          "es": "Aprobado, puedes hacer merge.",
+          "audio": "audio/approved-feel-free-to-merge-bddc31.mp3"
+        }
+      ]
+    }
+  ]
+}

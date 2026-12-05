@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "git1-l1",
+      "textId": "git1-m1",
+      "questions": [
+        {
+          "q": "How many areas does Git have?",
+          "options": [
+            "Two",
+            "Three",
+            "Four",
+            "One"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When does your work leave your laptop?",
+          "options": [
+            "When you commit",
+            "When you push",
+            "When you add",
+            "Never"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git1-l2",
+      "textId": "git1-m2",
+      "questions": [
+        {
+          "q": "What is a branch, according to the speaker?",
+          "options": [
+            "A copy of the project",
+            "A small label that points to a commit",
+            "A folder",
+            "A server"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why is creating a branch instant?",
+          "options": [
+            "It's cached",
+            "Git doesn't copy the project",
+            "It's done on GitHub",
+            "It isn't"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git1-l3",
+      "textId": "git1-h1",
+      "questions": [
+        {
+          "q": "How did the speaker manage versions before Git?",
+          "options": [
+            "With email",
+            "By copying folders",
+            "With a database",
+            "On paper"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What broke on a Friday afternoon?",
+          "options": [
+            "The server",
+            "The login page",
+            "The database",
+            "The laptop"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How did they find the bug?",
+          "options": [
+            "By guessing",
+            "Comparing with the last working commit",
+            "Asking a friend",
+            "Restarting"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

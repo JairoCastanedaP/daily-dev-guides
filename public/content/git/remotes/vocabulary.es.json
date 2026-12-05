@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "remote",
+      "back": "Una copia del repositorio en otro servidor",
+      "example": "origin is the default remote."
+    },
+    {
+      "front": "to push",
+      "back": "Enviar tus commits a un remoto",
+      "example": "Push your branch before opening the PR."
+    },
+    {
+      "front": "to pull",
+      "back": "Descargar y unir cambios de un remoto",
+      "example": "Pull before you start working."
+    },
+    {
+      "front": "to fetch",
+      "back": "Descargar cambios sin unirlos",
+      "example": "Fetch to see what your team pushed."
+    },
+    {
+      "front": "pull request",
+      "back": "Una solicitud para unir una rama, con revisión",
+      "example": "I opened a pull request for the login page."
+    },
+    {
+      "front": "reviewer",
+      "back": "La persona que revisa tu código antes de unirlo",
+      "example": "The reviewer asked for a small change."
+    },
+    {
+      "front": "upstream",
+      "back": "La rama remota que sigue tu rama local",
+      "example": "Set the upstream with push -u."
+    },
+    {
+      "front": "to clone",
+      "back": "Descargar una copia completa de un repositorio",
+      "example": "Clone the repository to start."
+    }
+  ]
+}

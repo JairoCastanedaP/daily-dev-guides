@@ -1,0 +1,63 @@
+{
+  "title": "What happens when you run git commit -m \"Fix button color\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "index",
+      "label": "Staging area",
+      "sub": "what you added"
+    },
+    {
+      "id": "blobs",
+      "label": "Blobs",
+      "sub": "file contents, by hash"
+    },
+    {
+      "id": "tree",
+      "label": "Tree",
+      "sub": "folder structure"
+    },
+    {
+      "id": "commit",
+      "label": "Commit object",
+      "sub": "e5f6…"
+    },
+    {
+      "id": "branch",
+      "label": "main → e5f6",
+      "sub": "the branch moves"
+    }
+  ],
+  "steps": [
+    {
+      "from": "index",
+      "to": "blobs",
+      "label": "store contents",
+      "text": "Each file's CONTENT is stored as a blob named by its SHA hash. If a file didn't change, Git reuses the existing blob: no duplicate."
+    },
+    {
+      "from": "blobs",
+      "to": "tree",
+      "label": "names + folders",
+      "text": "A tree records the file names and folders and which blob each one is. Together they form a full snapshot of the project."
+    },
+    {
+      "from": "tree",
+      "to": "commit",
+      "label": "+ author, date, message, parent",
+      "text": "The commit points to that tree and adds metadata: who, when, why (the message) and its PARENT commit. Its id is the hash of all this."
+    },
+    {
+      "from": "commit",
+      "to": "branch",
+      "label": "move the label",
+      "text": "The current branch (main) moves forward to the new commit, and HEAD follows it. Nothing else changes: committing is local and instant."
+    },
+    {
+      "from": "branch",
+      "to": "index",
+      "label": "ready for the next one",
+      "text": "Because the id depends on the content AND the parent, changing any old commit would change every id after it. That's why history is safe."
+    }
+  ]
+}

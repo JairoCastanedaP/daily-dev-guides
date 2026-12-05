@@ -1,0 +1,63 @@
+{
+  "title": "git merge feature/login → CONFLICT. ¿Y ahora qué?",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "merge",
+      "label": "git merge feature/login",
+      "sub": "en main"
+    },
+    {
+      "id": "status",
+      "label": "git status",
+      "sub": "\"both modified: login.html\""
+    },
+    {
+      "id": "edit",
+      "label": "Editar el archivo",
+      "sub": "elegir y quitar marcadores"
+    },
+    {
+      "id": "add",
+      "label": "git add login.html",
+      "sub": "marcar como resuelto"
+    },
+    {
+      "id": "commit",
+      "label": "git commit",
+      "sub": "el commit de merge"
+    }
+  ],
+  "steps": [
+    {
+      "from": "merge",
+      "to": "status",
+      "label": "CONFLICT (content)",
+      "text": "Git unió automáticamente todo lo que pudo. Solo lo detienen las líneas que cambiaron AMBAS ramas. Sin pánico: no se pierde nada."
+    },
+    {
+      "from": "status",
+      "to": "edit",
+      "label": "¿qué archivos?",
+      "text": "git status lista los archivos en conflicto bajo 'Unmerged paths'. Abre cada uno; tu editor o IDE resalta los conflictos."
+    },
+    {
+      "from": "edit",
+      "to": "add",
+      "label": "sin <<< === >>>",
+      "text": "Decide cómo debe quedar el código: el tuyo, el de ellos o una combinación. Habla con el otro autor si no estás seguro. Luego borra cada línea de marcador."
+    },
+    {
+      "from": "add",
+      "to": "commit",
+      "label": "¡corre las pruebas!",
+      "text": "git add le dice a Git que el archivo está resuelto. Compila y corre las pruebas: un merge sin conflictos de texto aún puede romper la lógica."
+    },
+    {
+      "from": "commit",
+      "to": "merge",
+      "label": "listo (o --abort)",
+      "text": "git commit crea el commit de merge con un mensaje por defecto. En cualquier momento antes, git merge --abort deja todo como estaba."
+    }
+  ]
+}

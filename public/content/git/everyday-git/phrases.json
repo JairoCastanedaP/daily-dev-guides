@@ -1,0 +1,60 @@
+{
+  "title": "Talking about daily Git work",
+  "groups": [
+    {
+      "title": "Describing your changes",
+      "phrases": [
+        {
+          "en": "I've staged the changes for the sign-up form.",
+          "es": "Preparé los cambios del formulario de registro."
+        },
+        {
+          "en": "This commit adds email validation.",
+          "es": "Este commit agrega validación de correo."
+        },
+        {
+          "en": "I split the refactor and the fix into two commits.",
+          "es": "Separé la refactorización y el arreglo en dos commits."
+        }
+      ]
+    },
+    {
+      "title": "Checking before committing",
+      "phrases": [
+        {
+          "en": "Let me check the diff before I commit.",
+          "es": "Déjame revisar el diff antes de hacer commit."
+        },
+        {
+          "en": "I almost committed a debug print.",
+          "es": "Casi hago commit de un print de depuración."
+        },
+        {
+          "en": "The env file should be in the gitignore.",
+          "es": "El archivo env debería estar en el gitignore."
+        }
+      ]
+    },
+    {
+      "title": "Writing good messages",
+      "phrases": [
+        {
+          "en": "Write the subject in the imperative mood.",
+          "es": "Escribe el asunto en modo imperativo."
+        },
+        {
+          "en": "Keep the subject under fifty characters.",
+          "es": "Mantén el asunto por debajo de cincuenta caracteres."
+        },
+        {
+          "en": "Explain why in the body, not how.",
+          "es": "Explica el por qué en el cuerpo, no el cómo."
+        },
+        {
+          "en": "Each commit should do one thing.",
+          "es": "Cada commit debería hacer una sola cosa."
+        }
+      ]
+    }
+  ]
+}

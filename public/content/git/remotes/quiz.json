@@ -1,0 +1,125 @@
+{
+  "title": "Remotes & Pull Requests",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the difference between git fetch and git pull?",
+      "options": [
+        "fetch only downloads; pull downloads and merges into your current branch",
+        "They are the same",
+        "fetch uploads",
+        "pull only downloads"
+      ],
+      "answer": 0,
+      "explanation": "fetch is always safe: it updates origin/* and touches nothing of yours. Look first, then merge."
+    },
+    {
+      "id": 2,
+      "question": "What is origin?",
+      "options": [
+        "The default name for the remote you cloned from",
+        "The first commit",
+        "The main branch",
+        "A GitHub user"
+      ],
+      "answer": 0,
+      "explanation": "git remote -v lists remotes. Forks often add a second one called upstream."
+    },
+    {
+      "id": 3,
+      "question": "What is origin/main?",
+      "options": [
+        "Your local, read-only copy of where main was on GitHub at the last fetch",
+        "The live main on GitHub",
+        "Your local main",
+        "A tag"
+      ],
+      "answer": 0,
+      "explanation": "It only updates when you fetch or pull. That's why git status can say 'up to date' while GitHub has new commits."
+    },
+    {
+      "id": 4,
+      "question": "What does git push -u origin feature/login do the first time?",
+      "options": [
+        "Pushes the branch and sets it to track origin/feature/login, so later just git push works",
+        "Updates main",
+        "Deletes the remote branch",
+        "Forces the push"
+      ],
+      "answer": 0,
+      "explanation": "-u = --set-upstream. Afterwards git status shows ahead/behind for that branch."
+    },
+    {
+      "id": 5,
+      "question": "Your push is rejected with 'Updates were rejected because the remote contains work that you do not have'. What do you do?",
+      "options": [
+        "git pull (or pull --rebase), resolve conflicts, test, push again",
+        "git push --force",
+        "Delete the repository",
+        "Wait a day"
+      ],
+      "answer": 0,
+      "explanation": "--force would overwrite your teammate's commits on the remote."
+    },
+    {
+      "id": 6,
+      "question": "git status says 'Your branch is ahead of origin/main by 3 commits'. What does it mean?",
+      "options": [
+        "You have 3 local commits that aren't on the remote yet",
+        "GitHub has 3 commits you don't have",
+        "You have 3 conflicts",
+        "3 files are modified"
+      ],
+      "answer": 0,
+      "explanation": "git push will send them."
+    },
+    {
+      "id": 7,
+      "question": "What is a pull request?",
+      "options": [
+        "A request to merge your branch into another, with discussion, review and checks",
+        "The git pull command",
+        "A bug report",
+        "A download"
+      ],
+      "answer": 0,
+      "explanation": "It's a feature of GitHub/GitLab (GitLab calls it a merge request), not of Git itself."
+    },
+    {
+      "id": 8,
+      "question": "What makes a good pull request?",
+      "options": [
+        "Small, one purpose, a clear description and how to test it",
+        "Many unrelated changes to save time",
+        "No description",
+        "Thousands of lines"
+      ],
+      "answer": 0,
+      "explanation": "Reviewers find more problems in small PRs, and they get merged faster."
+    },
+    {
+      "id": 9,
+      "question": "Why is git push --force dangerous on a shared branch?",
+      "options": [
+        "It replaces the remote history, deleting commits others pushed",
+        "It's slow",
+        "It doesn't work",
+        "It creates a merge commit"
+      ],
+      "answer": 0,
+      "explanation": "If you really must rewrite your OWN branch, use --force-with-lease, which refuses if someone else pushed."
+    },
+    {
+      "id": 10,
+      "question": "What does git clone do?",
+      "options": [
+        "Downloads the whole repository with its history and sets origin",
+        "Copies only the latest files",
+        "Creates a fork on GitHub",
+        "Uploads a repository"
+      ],
+      "answer": 0,
+      "explanation": "After cloning, you have every commit locally and a local main tracking origin/main."
+    }
+  ]
+}
