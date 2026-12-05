@@ -1,0 +1,125 @@
+{
+  "title": "SQL esencial",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿En qué orden evalúa la base de datos estas cláusulas?",
+      "options": [
+        "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY",
+        "SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY",
+        "WHERE → FROM → SELECT → ORDER BY",
+        "Depende del driver"
+      ],
+      "answer": 0,
+      "explanation": "Ese es el orden lógico; SELECT va en quinto lugar."
+    },
+    {
+      "id": 2,
+      "question": "¿Por qué falla 'SELECT total * 1.19 AS gross FROM orders WHERE gross > 100'?",
+      "options": [
+        "El alias aún no existe cuando se ejecuta WHERE",
+        "No se puede multiplicar en SQL",
+        "AS no es válido",
+        "100 necesita comillas"
+      ],
+      "answer": 0,
+      "explanation": "Repite la expresión en el WHERE, o usa una subconsulta/CTE. En ORDER BY el alias sí funciona."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué diferencia hay entre WHERE y HAVING?",
+      "options": [
+        "WHERE filtra filas antes de agrupar; HAVING filtra grupos después",
+        "Son iguales",
+        "HAVING es más rápido",
+        "WHERE solo funciona con números"
+      ],
+      "answer": 0,
+      "explanation": "Las funciones de agregación como SUM() van en HAVING."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué condición encuentra pedidos sin cliente?",
+      "options": [
+        "customer_id IS NULL",
+        "customer_id = NULL",
+        "customer_id = ''",
+        "customer_id = 0"
+      ],
+      "answer": 0,
+      "explanation": "'= NULL' nunca es verdadero: devuelve 0 filas sin error."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué pasa con 'DELETE FROM orders;'?",
+      "options": [
+        "Borra todas las filas de la tabla",
+        "Falla sin WHERE",
+        "Borra la estructura de la tabla",
+        "Borra solo la primera fila"
+      ],
+      "answer": 0,
+      "explanation": "Escribe siempre primero el WHERE y pruébalo con un SELECT."
+    },
+    {
+      "id": 6,
+      "question": "Una consulta no tiene ORDER BY. ¿Está garantizado el orden de las filas?",
+      "options": [
+        "No, puede cambiar en cualquier momento",
+        "Sí, por clave primaria",
+        "Sí, por orden de inserción",
+        "Solo en Oracle"
+      ],
+      "answer": 0,
+      "explanation": "Si el orden importa (¡paginación!), dilo con ORDER BY."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué cuenta COUNT(*) comparado con COUNT(customer_id)?",
+      "options": [
+        "Todas las filas vs. filas donde customer_id no es NULL",
+        "Lo mismo",
+        "Columnas vs. filas",
+        "Valores distintos"
+      ],
+      "answer": 0,
+      "explanation": "COUNT(columna) ignora los NULL; COUNT(DISTINCT columna) cuenta valores distintos."
+    },
+    {
+      "id": 8,
+      "question": "¿Cómo obtienes solo las 10 primeras filas en PostgreSQL y en Oracle 12c+?",
+      "options": [
+        "LIMIT 10 / FETCH FIRST 10 ROWS ONLY",
+        "TOP 10 en ambos",
+        "WHERE ROWNUM < 10 en ambos",
+        "MAX 10"
+      ],
+      "answer": 0,
+      "explanation": "FETCH FIRST es SQL estándar y también funciona en PostgreSQL."
+    },
+    {
+      "id": 9,
+      "question": "¿Por qué el código Java debería usar parámetros (?) de PreparedStatement en vez de concatenar valores?",
+      "options": [
+        "Para evitar la inyección SQL (y reutilizar el plan)",
+        "Porque es más corto",
+        "JDBC no permite concatenar",
+        "Para devolver más filas"
+      ],
+      "answer": 0,
+      "explanation": "Los valores se envían aparte y nunca se interpretan como SQL."
+    },
+    {
+      "id": 10,
+      "question": "Quieres los clientes con más de 2 pedidos. ¿Qué consulta?",
+      "options": [
+        "SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) > 2",
+        "SELECT customer_id FROM orders WHERE COUNT(*) > 2",
+        "SELECT customer_id FROM orders ORDER BY COUNT(*)",
+        "SELECT COUNT(customer_id > 2) FROM orders"
+      ],
+      "answer": 0,
+      "explanation": "Una condición sobre un agregado va en HAVING."
+    }
+  ]
+}

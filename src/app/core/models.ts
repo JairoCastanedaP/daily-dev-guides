@@ -33,7 +33,7 @@ export interface Catalog {
 
 /* ---------- Guide segments and widgets ---------- */
 
-export type WidgetType = 'flow' | 'flashcards' | 'phrases' | 'uml' | 'http' | 'interview';
+export type WidgetType = 'flow' | 'flashcards' | 'phrases' | 'uml' | 'http' | 'interview' | 'sql';
 
 export type GuideSegment =
   | { kind: 'html'; html: string }
@@ -161,6 +161,48 @@ export interface HttpDiagram {
   client?: string;
   server?: string;
   exchanges: HttpExchange[];
+}
+
+/** A table of data shown by the SQL widget. NULL is written as null. */
+export interface SqlTable {
+  name: string;
+  columns: string[];
+  rows: (string | number | null)[][];
+}
+
+/** One step of an animated SQL query. */
+export interface SqlStep {
+  /** Indexes of the query lines to highlight. */
+  lines?: number[];
+  text: string;
+  /** Rows that pass (green) and rows that are filtered out (dimmed), per table name. */
+  keep?: Record<string, number[]>;
+  drop?: Record<string, number[]>;
+  /** Colored groups of rows per table (GROUP BY, or matching rows of a JOIN): table -> [[rows of group 0], ...]. */
+  groups?: Record<string, number[][]>;
+  /** Cells to highlight: table -> [[row, column], ...]. */
+  cells?: Record<string, [number, number][]>;
+  /** Replaces the source tables from this step on (e.g. after an UPDATE). */
+  tables?: SqlTable[];
+  /** The (partial) result so far. */
+  result?: SqlTable;
+  /** Group color of each result row, matching "groups". */
+  resultGroups?: (number | null)[];
+}
+
+export interface SqlQuery {
+  /** Tab label, e.g. "Filter". */
+  label: string;
+  sql: string;
+  /** Source tables for this query (names from the diagram), in order. */
+  tables: string[];
+  steps: SqlStep[];
+}
+
+export interface SqlDiagram {
+  title: string;
+  tables: SqlTable[];
+  queries: SqlQuery[];
 }
 
 export interface Flashcard {

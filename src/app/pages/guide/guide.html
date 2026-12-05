@@ -44,6 +44,9 @@
                 @case ('http') {
                   <app-http-exchange [src]="segment.src" />
                 }
+                @case ('sql') {
+                  <app-sql-query [src]="segment.src" />
+                }
                 @case ('interview') {
                   <app-interview [src]="segment.src" />
                 }

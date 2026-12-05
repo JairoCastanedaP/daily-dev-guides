@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "query",
+      "back": "A request for data written in SQL",
+      "example": "This query returns all paid orders."
+    },
+    {
+      "front": "row",
+      "back": "One record in a table",
+      "example": "The table has seven rows."
+    },
+    {
+      "front": "column",
+      "back": "One field of every row, with a name and a type",
+      "example": "Add an index on the status column."
+    },
+    {
+      "front": "to filter",
+      "back": "To keep only the items that match a condition",
+      "example": "WHERE filters the rows."
+    },
+    {
+      "front": "to group",
+      "back": "To put items with the same value together",
+      "example": "We group the orders by customer."
+    },
+    {
+      "front": "aggregate function",
+      "back": "A function that turns many rows into one value",
+      "example": "SUM and COUNT are aggregate functions."
+    },
+    {
+      "front": "primary key",
+      "back": "The column that identifies each row uniquely",
+      "example": "Update the row by its primary key."
+    },
+    {
+      "front": "to affect (rows)",
+      "back": "To change rows as a result of a statement",
+      "example": "The update affected only one row."
+    }
+  ]
+}

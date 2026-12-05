@@ -259,6 +259,9 @@ const TEXTS = {
     httpResponse: 'Response',
     httpClient: 'Client',
     httpServer: 'Server',
+    sqlTables: 'Tables',
+    sqlResult: 'Result',
+    sqlRows: 'rows',
   },
   es: {
     switchTo: 'English',
@@ -508,6 +511,9 @@ const TEXTS = {
     httpResponse: 'Respuesta',
     httpClient: 'Cliente',
     httpServer: 'Servidor',
+    sqlTables: 'Tablas',
+    sqlResult: 'Resultado',
+    sqlRows: 'filas',
   },
 } as const;
 

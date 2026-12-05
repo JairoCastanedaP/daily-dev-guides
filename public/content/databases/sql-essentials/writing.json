@@ -1,0 +1,114 @@
+{
+  "fix": [
+    {
+      "id": "db1-f1",
+      "wrong": "The query return all the paid orders.",
+      "correct": [
+        "The query returns all the paid orders."
+      ],
+      "explanation": "Third person singular needs -s: the query returns.",
+      "explanationEs": "La tercera persona del singular lleva -s: the query returns.",
+      "sub": 0
+    },
+    {
+      "id": "db1-f2",
+      "wrong": "We filter the rows and after we group them.",
+      "correct": [
+        "We filter the rows and then we group them.",
+        "We filter the rows and then group them."
+      ],
+      "explanation": "Use 'then' (or 'afterwards') for the next step, not 'after' alone.",
+      "explanationEs": "Usa 'then' (o 'afterwards') para el siguiente paso, no 'after' solo.",
+      "sub": 0
+    },
+    {
+      "id": "db1-f3",
+      "wrong": "The statement affected to one row.",
+      "correct": [
+        "The statement affected one row."
+      ],
+      "explanation": "'Affect' takes a direct object, without 'to'.",
+      "explanationEs": "'Affect' lleva objeto directo, sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "db1-f4",
+      "wrong": "The query don't return rows.",
+      "correct": [
+        "The query doesn't return any rows.",
+        "The query doesn't return rows.",
+        "The query returns no rows."
+      ],
+      "explanation": "With 'the query' (it), use doesn't.",
+      "explanationEs": "Con 'the query' (it), usa doesn't.",
+      "sub": 2
+    },
+    {
+      "id": "db1-f5",
+      "wrong": "Without ORDER BY, the order isn't guarantee.",
+      "correct": [
+        "Without ORDER BY, the order isn't guaranteed."
+      ],
+      "explanation": "Passive voice: be + past participle (guaranteed).",
+      "explanationEs": "Voz pasiva: be + participio (guaranteed).",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "db1-g1",
+      "title": "Explain a query in a code review",
+      "titleEs": "Explica una consulta en una revisión de código",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "A teammate asks what your new report query does. Explain the tables it reads, how it filters, how it groups, and one thing you checked to make sure the result is correct.",
+      "situationEs": "Un compañero pregunta qué hace tu nueva consulta del informe. Explica qué tablas lee, cómo filtra, cómo agrupa y una cosa que comprobaste para asegurarte de que el resultado es correcto.",
+      "minWords": 45,
+      "checklist": [
+        {
+          "label": "Say what it returns",
+          "labelEs": "Di qué devuelve",
+          "keywords": [
+            "returns",
+            "shows",
+            "gives"
+          ]
+        },
+        {
+          "label": "Explain the filter",
+          "labelEs": "Explica el filtro",
+          "keywords": [
+            "where",
+            "filter",
+            "exclude",
+            "only"
+          ]
+        },
+        {
+          "label": "Explain the grouping",
+          "labelEs": "Explica la agrupación",
+          "keywords": [
+            "group",
+            "per customer",
+            "having"
+          ]
+        },
+        {
+          "label": "Mention a check",
+          "labelEs": "Menciona una comprobación",
+          "keywords": [
+            "checked",
+            "tested",
+            "compared",
+            "verified",
+            "null"
+          ]
+        }
+      ],
+      "model": "This query returns the total spent per customer this month. It reads the orders table and filters out the cancelled orders in the WHERE clause, so they are removed before the grouping. Then it groups the rows by customer and keeps only the customers who spent more than one hundred, with HAVING. I checked the result against the accounting report, and I also verified that orders without a customer don't break the totals."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+/* ==========================================================
+   SQL query widget
+   ========================================================== */
+
+.sql-tag {
+  background: color-mix(in srgb, #e3b341 24%, transparent);
+  color: #d29922;
+}
+
+.sql-num {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--border);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.sql-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 14px;
+  align-items: start;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sql-code {
+  margin: 0;
+  padding: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0d1117;
+  color: #e4e7ee;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  overflow-x: auto;
+
+  code {
+    display: block;
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+
+  .sql-line {
+    display: block;
+    padding: 0 14px;
+    border-left: 3px solid transparent;
+    white-space: pre;
+    transition: opacity 0.3s ease, background 0.3s ease;
+
+    &.dim {
+      opacity: 0.38;
+    }
+    &.hl {
+      border-left-color: #e3b341;
+      background: rgb(227 179 65 / 0.14);
+    }
+  }
+  .kw { color: #ff7b72; font-weight: 700; }
+  .fn { color: #d2a8ff; }
+  .str { color: #a5d6ff; }
+  .num { color: #79c0ff; }
+  .cm { color: #8b949e; font-style: italic; }
+}
+
+.sql-tables {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sql-table-card,
+.sql-result {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.sql-table-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sql-count {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.72rem;
+}
+
+.sql-scroll {
+  overflow-x: auto;
+}
+
+.sql-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+
+  th,
+  td {
+    padding: 4px 10px;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    text-align: left;
+    white-space: nowrap;
+  }
+  th {
+    color: var(--muted);
+    font-weight: 700;
+    background: color-mix(in srgb, var(--border) 35%, transparent);
+  }
+  tr {
+    transition: background 0.35s ease, opacity 0.35s ease;
+    border-left: 3px solid transparent;
+  }
+  td.null {
+    color: var(--muted);
+    font-style: italic;
+  }
+  td.cell {
+    background: rgb(227 179 65 / 0.35);
+    font-weight: 800;
+  }
+
+  tr.keep {
+    background: rgb(26 157 91 / 0.2);
+    box-shadow: inset 3px 0 0 #1a9d5b;
+  }
+  tr.drop {
+    opacity: 0.35;
+    text-decoration: line-through;
+  }
+  tr.g0 { background: rgb(47 125 225 / 0.22); box-shadow: inset 3px 0 0 #2f7de1; }
+  tr.g1 { background: rgb(137 87 229 / 0.22); box-shadow: inset 3px 0 0 #8957e5; }
+  tr.g2 { background: rgb(210 153 34 / 0.24); box-shadow: inset 3px 0 0 #d29922; }
+  tr.g3 { background: rgb(31 155 180 / 0.22); box-shadow: inset 3px 0 0 #1f9bb4; }
+  tr.g4 { background: rgb(229 83 75 / 0.2); box-shadow: inset 3px 0 0 #e5534b; }
+  tr.g5 { background: rgb(26 157 91 / 0.2); box-shadow: inset 3px 0 0 #1a9d5b; }
+}
+
+.sql-result {
+  margin-top: 12px;
+  border-color: var(--accent);
+
+  &.fresh tr.in {
+    animation: sql-row-in 0.45s ease-out both;
+  }
+  &.fresh tr.in:nth-child(2) { animation-delay: 0.08s; }
+  &.fresh tr.in:nth-child(3) { animation-delay: 0.16s; }
+  &.fresh tr.in:nth-child(4) { animation-delay: 0.24s; }
+  &.fresh tr.in:nth-child(5) { animation-delay: 0.32s; }
+  &.fresh tr.in:nth-child(n + 6) { animation-delay: 0.4s; }
+}
+
+@keyframes sql-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sql-result.fresh tr.in {
+    animation: none;
+  }
+}

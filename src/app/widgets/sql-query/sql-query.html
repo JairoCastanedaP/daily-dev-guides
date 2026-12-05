@@ -1,0 +1,112 @@
+@let t = i18n.t();
+@if (diagram(); as d) {
+  <figure class="widget sql">
+    <figcaption class="widget-title">
+      <span class="widget-tag sql-tag">SQL</span>
+      {{ d.title }}
+    </figcaption>
+
+    @if (d.queries.length > 1) {
+      <div class="http-tabs" role="tablist">
+        @for (q of d.queries; track $index; let i = $index) {
+          <button type="button" role="tab" [class.on]="tab() === i" [attr.aria-selected]="tab() === i" (click)="selectTab(i)">
+            <span class="sql-num">{{ i + 1 }}</span>
+            {{ q.label }}
+          </button>
+        }
+      </div>
+    }
+
+    @if (query(); as q) {
+      <div class="sql-grid">
+        <pre class="sql-code" aria-label="SQL"><code>@for (line of sqlLines(); track $index; let i = $index) {<span [class]="lineClass(i)">@for (tk of line; track $index) {<span [class]="tk.kind">{{ tk.text }}</span>}</span>}</code></pre>
+
+        <div class="sql-tables">
+          @for (tb of tables(); track tb.name) {
+            <div class="sql-table-card">
+              <div class="sql-table-name">🗄️ {{ tb.name }}</div>
+              <div class="sql-scroll">
+                <table class="sql-table">
+                  <thead>
+                    <tr>
+                      @for (c of tb.columns; track $index) {
+                        <th>{{ c }}</th>
+                      }
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (r of tb.rows; track $index; let ri = $index) {
+                      <tr [class]="rowClass(tb.name, ri)">
+                        @for (v of r; track $index; let ci = $index) {
+                          <td [class.null]="isNull(v)" [class.cell]="cellOn(tb.name, ri, ci)">{{ isNull(v) ? 'NULL' : v }}</td>
+                        }
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      @if (result(); as res) {
+        <div class="sql-result" [class.fresh]="res.fresh">
+          <div class="sql-table-name">
+            ⬇️ {{ t.sqlResult }}
+            <span class="sql-count">{{ res.table.rows.length }} {{ t.sqlRows }}</span>
+          </div>
+          <div class="sql-scroll">
+            <table class="sql-table">
+              <thead>
+                <tr>
+                  @for (c of res.table.columns; track $index) {
+                    <th>{{ c }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of res.table.rows; track $index + ':' + r.join('|'); let ri = $index) {
+                  <tr [class]="'in ' + resultRowClass(ri)">
+                    @for (v of r; track $index) {
+                      <td [class.null]="isNull(v)">{{ isNull(v) ? 'NULL' : v }}</td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+
+      @if (current(); as s) {
+        <div class="flow-caption" aria-live="polite">
+          <span class="flow-step">{{ t.step }} {{ step() + 1 }} {{ t.of }} {{ total() }}</span>
+          <p>{{ s.text }}</p>
+        </div>
+      }
+
+      <div class="flow-controls">
+        <button class="btn" type="button" (click)="prev()" [disabled]="step() === 0">{{ t.back }}</button>
+        <button class="btn primary" type="button" (click)="togglePlay()">
+          {{ playing() ? t.pause : isLast() ? t.replay : t.play }}
+        </button>
+        <button class="btn" type="button" (click)="next()" [disabled]="isLast()">{{ t.next }}</button>
+        <div class="flow-dots" role="tablist" aria-label="Steps">
+          @for (s of q.steps; track $index; let i = $index) {
+            <button
+              type="button"
+              class="flow-dot"
+              [class.active]="i === step()"
+              [class.done]="i < step()"
+              [attr.aria-label]="t.goToStep + ' ' + (i + 1)"
+              (click)="goTo(i)"
+            ></button>
+          }
+        </div>
+      </div>
+    }
+  </figure>
+} @else if (diagram() === null) {
+  <p class="muted">{{ t.loadError }}</p>
+}

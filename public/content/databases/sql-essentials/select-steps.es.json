@@ -1,0 +1,631 @@
+{
+  "title": "Mira cómo se ejecuta una consulta, cláusula por cláusula",
+  "tables": [
+    {
+      "name": "orders",
+      "columns": [
+        "id",
+        "customer_id",
+        "total",
+        "status"
+      ],
+      "rows": [
+        [
+          101,
+          1,
+          120,
+          "PAID"
+        ],
+        [
+          102,
+          2,
+          45,
+          "NEW"
+        ],
+        [
+          103,
+          1,
+          300,
+          "PAID"
+        ],
+        [
+          104,
+          3,
+          80,
+          "CANCELLED"
+        ],
+        [
+          105,
+          1,
+          60,
+          "NEW"
+        ],
+        [
+          106,
+          2,
+          210,
+          "PAID"
+        ],
+        [
+          107,
+          null,
+          30,
+          "NEW"
+        ]
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "label": "Filtrar y ordenar",
+      "sql": "SELECT id, total\nFROM orders\nWHERE status = 'PAID'\nORDER BY total DESC;",
+      "tables": [
+        "orders"
+      ],
+      "steps": [
+        {
+          "lines": [
+            1
+          ],
+          "text": "FROM se ejecuta primero: la base de datos toma las 7 filas de la tabla orders."
+        },
+        {
+          "lines": [
+            2
+          ],
+          "keep": {
+            "orders": [
+              0,
+              2,
+              5
+            ]
+          },
+          "drop": {
+            "orders": [
+              1,
+              3,
+              4,
+              6
+            ]
+          },
+          "text": "WHERE se queda solo con las filas donde la condición es verdadera: los tres pedidos PAID. Los textos van entre comillas simples."
+        },
+        {
+          "lines": [
+            0
+          ],
+          "keep": {
+            "orders": [
+              0,
+              2,
+              5
+            ]
+          },
+          "drop": {
+            "orders": [
+              1,
+              3,
+              4,
+              6
+            ]
+          },
+          "cells": {
+            "orders": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                2
+              ]
+            ]
+          },
+          "result": {
+            "name": "result",
+            "columns": [
+              "id",
+              "total"
+            ],
+            "rows": [
+              [
+                101,
+                120
+              ],
+              [
+                103,
+                300
+              ],
+              [
+                106,
+                210
+              ]
+            ]
+          },
+          "text": "SELECT elige las columnas. Solo id y total viajan a tu aplicación: menos datos por la red."
+        },
+        {
+          "lines": [
+            3
+          ],
+          "result": {
+            "name": "result",
+            "columns": [
+              "id",
+              "total"
+            ],
+            "rows": [
+              [
+                103,
+                300
+              ],
+              [
+                106,
+                210
+              ],
+              [
+                101,
+                120
+              ]
+            ]
+          },
+          "text": "ORDER BY total DESC ordena de mayor a menor. Sin ORDER BY, el orden de las filas NO está garantizado."
+        }
+      ]
+    },
+    {
+      "label": "Agrupar y contar",
+      "sql": "SELECT customer_id,\n       COUNT(*)   AS orders,\n       SUM(total) AS spent\nFROM orders\nWHERE status <> 'CANCELLED'\nGROUP BY customer_id\nHAVING SUM(total) > 100;",
+      "tables": [
+        "orders"
+      ],
+      "steps": [
+        {
+          "lines": [
+            3,
+            4
+          ],
+          "keep": {
+            "orders": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ]
+          },
+          "drop": {
+            "orders": [
+              3
+            ]
+          },
+          "text": "FROM y WHERE: el pedido cancelado 104 se quita ANTES de agrupar."
+        },
+        {
+          "lines": [
+            5
+          ],
+          "groups": {
+            "orders": [
+              [
+                0,
+                2,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                6
+              ]
+            ]
+          },
+          "drop": {
+            "orders": [
+              3
+            ]
+          },
+          "text": "GROUP BY junta las filas con el mismo customer_id. El pedido sin cliente (NULL) forma su propio grupo."
+        },
+        {
+          "lines": [
+            0,
+            1,
+            2
+          ],
+          "groups": {
+            "orders": [
+              [
+                0,
+                2,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                6
+              ]
+            ]
+          },
+          "drop": {
+            "orders": [
+              3
+            ]
+          },
+          "result": {
+            "name": "result",
+            "columns": [
+              "customer_id",
+              "orders",
+              "spent"
+            ],
+            "rows": [
+              [
+                1,
+                3,
+                480
+              ],
+              [
+                2,
+                2,
+                255
+              ],
+              [
+                null,
+                1,
+                30
+              ]
+            ]
+          },
+          "resultGroups": [
+            0,
+            1,
+            2
+          ],
+          "text": "COUNT(*) y SUM(total) se calculan para cada grupo: una fila de resultado por grupo."
+        },
+        {
+          "lines": [
+            6
+          ],
+          "groups": {
+            "orders": [
+              [
+                0,
+                2,
+                4
+              ],
+              [
+                1,
+                5
+              ]
+            ]
+          },
+          "drop": {
+            "orders": [
+              3,
+              6
+            ]
+          },
+          "result": {
+            "name": "result",
+            "columns": [
+              "customer_id",
+              "orders",
+              "spent"
+            ],
+            "rows": [
+              [
+                1,
+                3,
+                480
+              ],
+              [
+                2,
+                2,
+                255
+              ]
+            ]
+          },
+          "resultGroups": [
+            0,
+            1
+          ],
+          "text": "HAVING filtra los GRUPOS: el grupo NULL solo gastó 30, así que desaparece. No puedes escribir SUM() en un WHERE."
+        }
+      ]
+    },
+    {
+      "label": "Actualizar una fila",
+      "sql": "-- run the WHERE as a SELECT first!\nUPDATE orders\nSET status = 'PAID'\nWHERE id = 105;",
+      "tables": [
+        "orders"
+      ],
+      "steps": [
+        {
+          "lines": [
+            3
+          ],
+          "keep": {
+            "orders": [
+              4
+            ]
+          },
+          "text": "WHERE id = 105 encuentra exactamente una fila. Buscar por clave primaria es la forma más segura de actualizar."
+        },
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "tables": [
+            {
+              "name": "orders",
+              "columns": [
+                "id",
+                "customer_id",
+                "total",
+                "status"
+              ],
+              "rows": [
+                [
+                  101,
+                  1,
+                  120,
+                  "PAID"
+                ],
+                [
+                  102,
+                  2,
+                  45,
+                  "NEW"
+                ],
+                [
+                  103,
+                  1,
+                  300,
+                  "PAID"
+                ],
+                [
+                  104,
+                  3,
+                  80,
+                  "CANCELLED"
+                ],
+                [
+                  105,
+                  1,
+                  60,
+                  "PAID"
+                ],
+                [
+                  106,
+                  2,
+                  210,
+                  "PAID"
+                ],
+                [
+                  107,
+                  null,
+                  30,
+                  "NEW"
+                ]
+              ]
+            }
+          ],
+          "cells": {
+            "orders": [
+              [
+                4,
+                3
+              ]
+            ]
+          },
+          "result": {
+            "name": "result",
+            "columns": [
+              "rows updated"
+            ],
+            "rows": [
+              [
+                1
+              ]
+            ]
+          },
+          "text": "SET cambia el status solo de esa fila. La base de datos responde con el número de filas afectadas: 1."
+        },
+        {
+          "lines": [
+            0
+          ],
+          "tables": [
+            {
+              "name": "orders",
+              "columns": [
+                "id",
+                "customer_id",
+                "total",
+                "status"
+              ],
+              "rows": [
+                [
+                  101,
+                  1,
+                  120,
+                  "PAID"
+                ],
+                [
+                  102,
+                  2,
+                  45,
+                  "PAID"
+                ],
+                [
+                  103,
+                  1,
+                  300,
+                  "PAID"
+                ],
+                [
+                  104,
+                  3,
+                  80,
+                  "PAID"
+                ],
+                [
+                  105,
+                  1,
+                  60,
+                  "PAID"
+                ],
+                [
+                  106,
+                  2,
+                  210,
+                  "PAID"
+                ],
+                [
+                  107,
+                  null,
+                  30,
+                  "PAID"
+                ]
+              ]
+            }
+          ],
+          "cells": {
+            "orders": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                6,
+                3
+              ]
+            ]
+          },
+          "result": {
+            "name": "result",
+            "columns": [
+              "rows updated"
+            ],
+            "rows": [
+              [
+                7
+              ]
+            ]
+          },
+          "text": "¿Y si olvidas el WHERE? Todas las filas pasan a PAID. Dentro de una transacción aún puedes hacer ROLLBACK; con auto-commit, ya está guardado."
+        }
+      ]
+    },
+    {
+      "label": "La trampa del NULL",
+      "sql": "SELECT id FROM orders\nWHERE customer_id = NULL;   -- ✗\n\nSELECT id FROM orders\nWHERE customer_id IS NULL;  -- ✓",
+      "tables": [
+        "orders"
+      ],
+      "steps": [
+        {
+          "lines": [
+            0,
+            1
+          ],
+          "drop": {
+            "orders": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "result": {
+            "name": "result",
+            "columns": [
+              "id"
+            ],
+            "rows": []
+          },
+          "text": "\"= NULL\" nunca es verdadero: NULL significa \"desconocido\", y comparar con algo desconocido da desconocido. Resultado: 0 filas, ¡y sin error!"
+        },
+        {
+          "lines": [
+            3,
+            4
+          ],
+          "keep": {
+            "orders": [
+              6
+            ]
+          },
+          "drop": {
+            "orders": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "result": {
+            "name": "result",
+            "columns": [
+              "id"
+            ],
+            "rows": [
+              [
+                107
+              ]
+            ]
+          },
+          "text": "Usa IS NULL (o IS NOT NULL). Ahora sí aparece el pedido 107 de un invitado."
+        }
+      ]
+    }
+  ]
+}

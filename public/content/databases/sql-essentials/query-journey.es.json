@@ -1,0 +1,51 @@
+{
+  "title": "El viaje de una consulta",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "Tu app Java",
+      "sub": "driver JDBC"
+    },
+    {
+      "id": "parser",
+      "label": "Parser",
+      "sub": "sintaxis y nombres"
+    },
+    {
+      "id": "planner",
+      "label": "Optimizador",
+      "sub": "elige un plan"
+    },
+    {
+      "id": "exec",
+      "label": "Ejecutor",
+      "sub": "lee los datos"
+    }
+  ],
+  "steps": [
+    {
+      "from": "app",
+      "to": "parser",
+      "label": "texto SQL + parámetros",
+      "text": "Tu aplicación envía el texto SQL por una conexión (normalmente de un pool como HikariCP). Con un PreparedStatement, los valores viajan aparte como parámetros: eso es lo que evita la inyección SQL."
+    },
+    {
+      "from": "parser",
+      "to": "planner",
+      "label": "un árbol de consulta válido",
+      "text": "El parser revisa la sintaxis y que las tablas y columnas existan. Un error como SELEC o una columna inexistente falla aquí, antes de tocar ningún dato."
+    },
+    {
+      "from": "planner",
+      "to": "exec",
+      "label": "el plan más barato",
+      "text": "SQL dice QUÉ quieres, no CÓMO. El optimizador usa estadísticas de las tablas para decidir cómo: leer toda la tabla o usar un índice; qué algoritmo de join; en qué orden. Puedes ver su decisión con EXPLAIN."
+    },
+    {
+      "from": "exec",
+      "to": "app",
+      "label": "filas (un ResultSet)",
+      "text": "El ejecutor corre el plan, lee páginas de memoria o de disco y devuelve las filas. En Java las lees de un ResultSet, o JPA las convierte en objetos."
+    }
+  ]
+}

@@ -1137,12 +1137,19 @@
           "id": "sql-essentials",
           "title": "SQL Essentials",
           "summary": "SELECT, INSERT, UPDATE, DELETE, GROUP BY and HAVING.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "SQL esencial",
             "summary": "SELECT, INSERT, UPDATE, DELETE, GROUP BY y HAVING."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "joins-subqueries",

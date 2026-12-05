@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "db1-l1",
+      "textId": "db1-m1",
+      "questions": [
+        {
+          "q": "Why were the numbers too high?",
+          "options": [
+            "The query used the wrong table",
+            "It didn't exclude the cancelled orders",
+            "There were duplicates",
+            "The database was slow"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where did they add the condition?",
+          "options": [
+            "In the HAVING clause",
+            "In the ORDER BY",
+            "In the WHERE clause",
+            "In the application"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "db1-l2",
+      "textId": "db1-m2",
+      "questions": [
+        {
+          "q": "What was wrong with the query?",
+          "options": [
+            "It compared with equals null",
+            "It had no FROM",
+            "It used the wrong column",
+            "It was too slow"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What should you write instead?",
+          "options": [
+            "equals zero",
+            "is null",
+            "not equal",
+            "like null"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "db1-l3",
+      "textId": "db1-h1",
+      "questions": [
+        {
+          "q": "Why couldn't they undo the update?",
+          "options": [
+            "The backup was missing",
+            "Auto-commit was on",
+            "The table was locked",
+            "They had no access"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How did they fix the data?",
+          "options": [
+            "They called the bank",
+            "From the nightly backup and the audit log",
+            "They deleted the orders",
+            "They waited for Monday"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they do now before a manual change?",
+          "options": [
+            "Restart the database",
+            "Run a select with the same WHERE",
+            "Ask the client",
+            "Disable the service"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

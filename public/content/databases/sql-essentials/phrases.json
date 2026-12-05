@@ -1,0 +1,65 @@
+{
+  "title": "Talking about queries",
+  "groups": [
+    {
+      "title": "Describing a query",
+      "phrases": [
+        {
+          "en": "This query returns all the paid orders, sorted by total.",
+          "es": "Esta consulta devuelve todos los pedidos pagados, ordenados por total.",
+          "audio": "audio/this-query-returns-all-the-paid-orders-sorted-by-t-4d7ff8.mp3"
+        },
+        {
+          "en": "We filter the rows first, and then we group them by customer.",
+          "es": "Primero filtramos las filas y luego las agrupamos por cliente.",
+          "audio": "audio/we-filter-the-rows-first-and-then-we-group-them-by-dc5f6a.mp3"
+        },
+        {
+          "en": "The condition on the sum goes in the HAVING clause.",
+          "es": "La condición sobre la suma va en la cláusula HAVING.",
+          "audio": "audio/the-condition-on-the-sum-goes-in-the-having-clause-cf3c5e.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Changing data safely",
+      "phrases": [
+        {
+          "en": "Before running the update, I check the WHERE with a SELECT.",
+          "es": "Antes de ejecutar el update, reviso el WHERE con un SELECT.",
+          "audio": "audio/before-running-the-update-i-check-the-where-with-a-30ed26.mp3"
+        },
+        {
+          "en": "The statement affected only one row.",
+          "es": "La sentencia afectó solo a una fila.",
+          "audio": "audio/the-statement-affected-only-one-row-89caec.mp3"
+        },
+        {
+          "en": "Careful: without a WHERE, it updates every row.",
+          "es": "Cuidado: sin WHERE, actualiza todas las filas.",
+          "audio": "audio/careful-without-a-where-it-updates-every-row-791d4d.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Common problems",
+      "phrases": [
+        {
+          "en": "The query returns no rows because it compares with NULL.",
+          "es": "La consulta no devuelve filas porque compara con NULL.",
+          "audio": "audio/the-query-returns-no-rows-because-it-compares-with-ecfb3d.mp3"
+        },
+        {
+          "en": "Without ORDER BY, the order isn't guaranteed.",
+          "es": "Sin ORDER BY, el orden no está garantizado.",
+          "audio": "audio/without-order-by-the-order-isn-t-guaranteed-98dc88.mp3"
+        },
+        {
+          "en": "We only select the columns we need.",
+          "es": "Solo seleccionamos las columnas que necesitamos.",
+          "audio": "audio/we-only-select-the-columns-we-need-735177.mp3"
+        }
+      ]
+    }
+  ]
+}

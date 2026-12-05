@@ -1,0 +1,125 @@
+{
+  "title": "SQL Essentials",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In which order does the database evaluate these clauses?",
+      "options": [
+        "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY",
+        "SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY",
+        "WHERE → FROM → SELECT → ORDER BY",
+        "It depends on the driver"
+      ],
+      "answer": 0,
+      "explanation": "That's the logical order; SELECT comes fifth."
+    },
+    {
+      "id": 2,
+      "question": "Why does 'SELECT total * 1.19 AS gross FROM orders WHERE gross > 100' fail?",
+      "options": [
+        "The alias doesn't exist yet when WHERE runs",
+        "You can't multiply in SQL",
+        "AS is not valid",
+        "100 needs quotes"
+      ],
+      "answer": 0,
+      "explanation": "Repeat the expression in WHERE, or use a subquery/CTE. In ORDER BY the alias works."
+    },
+    {
+      "id": 3,
+      "question": "What's the difference between WHERE and HAVING?",
+      "options": [
+        "WHERE filters rows before grouping; HAVING filters groups after",
+        "They are the same",
+        "HAVING is faster",
+        "WHERE only works with numbers"
+      ],
+      "answer": 0,
+      "explanation": "Aggregates like SUM() go in HAVING."
+    },
+    {
+      "id": 4,
+      "question": "Which condition finds orders without a customer?",
+      "options": [
+        "customer_id IS NULL",
+        "customer_id = NULL",
+        "customer_id = ''",
+        "customer_id = 0"
+      ],
+      "answer": 0,
+      "explanation": "'= NULL' is never true: it returns 0 rows without an error."
+    },
+    {
+      "id": 5,
+      "question": "What happens with 'DELETE FROM orders;'?",
+      "options": [
+        "It deletes every row in the table",
+        "It fails without WHERE",
+        "It deletes the table structure",
+        "It deletes only the first row"
+      ],
+      "answer": 0,
+      "explanation": "Always write the WHERE first and test it with a SELECT."
+    },
+    {
+      "id": 6,
+      "question": "A query has no ORDER BY. Is the order of the rows guaranteed?",
+      "options": [
+        "No, it can change at any time",
+        "Yes, by primary key",
+        "Yes, by insertion order",
+        "Only in Oracle"
+      ],
+      "answer": 0,
+      "explanation": "If the order matters (pagination!), say it with ORDER BY."
+    },
+    {
+      "id": 7,
+      "question": "What does COUNT(*) count compared to COUNT(customer_id)?",
+      "options": [
+        "All rows vs. rows where customer_id is not NULL",
+        "The same",
+        "Columns vs. rows",
+        "Distinct values"
+      ],
+      "answer": 0,
+      "explanation": "COUNT(column) ignores NULLs; COUNT(DISTINCT column) counts different values."
+    },
+    {
+      "id": 8,
+      "question": "How do you get only the first 10 rows in PostgreSQL and in Oracle 12c+?",
+      "options": [
+        "LIMIT 10 / FETCH FIRST 10 ROWS ONLY",
+        "TOP 10 in both",
+        "WHERE ROWNUM < 10 in both",
+        "MAX 10"
+      ],
+      "answer": 0,
+      "explanation": "FETCH FIRST is standard SQL and also works in PostgreSQL."
+    },
+    {
+      "id": 9,
+      "question": "Why should Java code use PreparedStatement parameters (?) instead of concatenating values?",
+      "options": [
+        "To prevent SQL injection (and reuse the plan)",
+        "Because it's shorter",
+        "JDBC doesn't allow concatenation",
+        "To return more rows"
+      ],
+      "answer": 0,
+      "explanation": "Values are sent separately, never interpreted as SQL."
+    },
+    {
+      "id": 10,
+      "question": "You want the customers with more than 2 orders. Which query?",
+      "options": [
+        "SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) > 2",
+        "SELECT customer_id FROM orders WHERE COUNT(*) > 2",
+        "SELECT customer_id FROM orders ORDER BY COUNT(*)",
+        "SELECT COUNT(customer_id > 2) FROM orders"
+      ],
+      "answer": 0,
+      "explanation": "A condition on an aggregate goes in HAVING."
+    }
+  ]
+}

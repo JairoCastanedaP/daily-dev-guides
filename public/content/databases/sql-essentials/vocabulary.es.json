@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "query",
+      "back": "Una petición de datos escrita en SQL",
+      "example": "This query returns all paid orders."
+    },
+    {
+      "front": "row",
+      "back": "Un registro de una tabla",
+      "example": "The table has seven rows."
+    },
+    {
+      "front": "column",
+      "back": "Un campo de cada fila, con nombre y tipo",
+      "example": "Add an index on the status column."
+    },
+    {
+      "front": "to filter",
+      "back": "Quedarse solo con los elementos que cumplen una condición",
+      "example": "WHERE filters the rows."
+    },
+    {
+      "front": "to group",
+      "back": "Juntar los elementos con el mismo valor",
+      "example": "We group the orders by customer."
+    },
+    {
+      "front": "aggregate function",
+      "back": "Una función que convierte muchas filas en un valor",
+      "example": "SUM and COUNT are aggregate functions."
+    },
+    {
+      "front": "primary key",
+      "back": "La columna que identifica cada fila de forma única",
+      "example": "Update the row by its primary key."
+    },
+    {
+      "front": "to affect (rows)",
+      "back": "Cambiar filas como resultado de una sentencia",
+      "example": "The update affected only one row."
+    }
+  ]
+}

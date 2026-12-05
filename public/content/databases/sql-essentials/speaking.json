@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "db1-m1",
+      "sub": [
+        0
+      ],
+      "en": "Our report showed the total sales per customer, but the numbers were too high. The query was correct, except for one detail: it didn't exclude the cancelled orders. We added a condition to the WHERE clause, so the cancelled orders are removed before the grouping, and now the totals match the accounting system.",
+      "es": "Nuestro informe mostraba las ventas totales por cliente, pero los números eran demasiado altos. La consulta era correcta, salvo un detalle: no excluía los pedidos cancelados. Añadimos una condición al WHERE, así que los pedidos cancelados se quitan antes de agrupar, y ahora los totales coinciden con el sistema contable.",
+      "audio": "audio/our-report-showed-the-total-sales-per-customer-but-b4c5ae.mp3"
+    },
+    {
+      "id": "db1-m2",
+      "sub": [
+        2
+      ],
+      "en": "I spent an hour debugging a query that returned nothing. The data was there, I could see it in the table. The problem was the condition: I had written customer id equals null. In SQL, null is not a value, so you need to write is null. Since then, it's the first thing I check.",
+      "es": "Pasé una hora depurando una consulta que no devolvía nada. Los datos estaban ahí, los veía en la tabla. El problema era la condición: había escrito customer id igual a null. En SQL, null no es un valor, así que hay que escribir is null. Desde entonces, es lo primero que reviso.",
+      "audio": "audio/i-spent-an-hour-debugging-a-query-that-returned-no-83d2f7.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "db1-h1",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "title": "The update without a WHERE",
+      "titleEs": "El update sin WHERE",
+      "en": "It was a Friday afternoon, and a support ticket asked to mark one order as paid. A developer opened a connection to the production database, wrote the update, and pressed run before finishing the last line. The statement had no WHERE clause, and the database answered politely: forty-two thousand rows updated.\n\nAuto-commit was on, so there was no transaction to roll back. Every order in the system was now paid, including the ones that were still waiting for the bank. The team stopped the payment service, and spent the evening restoring the status column from the nightly backup and the audit log.\n\nOn Monday they changed three things. Nobody connects to production with a user that can update data; changes go through a reviewed script. Every manual change starts with a select that uses the same WHERE, to see how many rows will be affected. And the SQL client now runs in manual commit mode, so a mistake can be undone with a rollback.",
+      "es": "Era un viernes por la tarde, y un ticket de soporte pedía marcar un pedido como pagado. Un desarrollador abrió una conexión a la base de datos de producción, escribió el update y lo ejecutó antes de terminar la última línea. La sentencia no tenía WHERE, y la base de datos respondió amablemente: cuarenta y dos mil filas actualizadas.\n\nEl auto-commit estaba activado, así que no había transacción que deshacer. Todos los pedidos del sistema estaban ahora pagados, incluidos los que aún esperaban al banco. El equipo detuvo el servicio de pagos y pasó la noche restaurando la columna status desde la copia nocturna y el log de auditoría.\n\nEl lunes cambiaron tres cosas. Nadie se conecta a producción con un usuario que pueda modificar datos; los cambios van en un script revisado. Cada cambio manual empieza con un select que usa el mismo WHERE, para ver cuántas filas se verán afectadas. Y el cliente SQL ahora funciona en modo de commit manual, para que un error se pueda deshacer con un rollback.",
+      "audio": "audio/it-was-a-friday-afternoon-and-a-support-ticket-ask-0e545c.mp3"
+    }
+  ]
+}

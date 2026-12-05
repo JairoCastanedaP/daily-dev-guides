@@ -1,0 +1,51 @@
+{
+  "title": "The journey of a query",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "Your Java app",
+      "sub": "JDBC driver"
+    },
+    {
+      "id": "parser",
+      "label": "Parser",
+      "sub": "syntax and names"
+    },
+    {
+      "id": "planner",
+      "label": "Optimizer",
+      "sub": "chooses a plan"
+    },
+    {
+      "id": "exec",
+      "label": "Executor",
+      "sub": "reads the data"
+    }
+  ],
+  "steps": [
+    {
+      "from": "app",
+      "to": "parser",
+      "label": "SQL text + parameters",
+      "text": "Your application sends the SQL text over a connection (usually from a pool like HikariCP). With a PreparedStatement, the values travel separately as parameters: that's what prevents SQL injection."
+    },
+    {
+      "from": "parser",
+      "to": "planner",
+      "label": "a valid query tree",
+      "text": "The parser checks the syntax and that the tables and columns exist. A typo like SELEC or a missing column fails here, before touching any data."
+    },
+    {
+      "from": "planner",
+      "to": "exec",
+      "label": "the cheapest plan",
+      "text": "SQL says WHAT you want, not HOW. The optimizer uses statistics about the tables to choose how: read the whole table, or use an index; which join algorithm; in which order. You can see its decision with EXPLAIN."
+    },
+    {
+      "from": "exec",
+      "to": "app",
+      "label": "rows (a ResultSet)",
+      "text": "The executor runs the plan, reads pages from memory or disk, and sends the rows back. In Java you read them from a ResultSet, or JPA turns them into objects."
+    }
+  ]
+}
