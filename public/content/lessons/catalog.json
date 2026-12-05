@@ -1,6 +1,22 @@
 {
   "lessons": [
     {
+      "id": "java-core",
+      "icon": "☕",
+      "color": "#e8a33d",
+      "title": {
+        "en": "Java Core",
+        "es": "Java Core"
+      },
+      "subtitle": {
+        "en": "Talking About Your Code",
+        "es": "Hablar de tu código"
+      },
+      "level": "B1",
+      "status": "ready",
+      "slides": 11
+    },
+    {
       "id": "linux",
       "icon": "🐧",
       "color": "#c9d1d9",
@@ -25,11 +41,12 @@
         "es": "Git"
       },
       "subtitle": {
-        "en": "Working with branches",
-        "es": "Trabajar con ramas"
+        "en": "Teamwork with Branches",
+        "es": "Trabajo en equipo con ramas"
       },
       "level": "B1",
-      "status": "soon"
+      "status": "ready",
+      "slides": 11
     },
     {
       "id": "docker",

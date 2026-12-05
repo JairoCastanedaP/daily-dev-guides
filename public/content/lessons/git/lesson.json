@@ -1,0 +1,792 @@
+{
+  "id": "git",
+  "title": {
+    "en": "Teamwork with Branches",
+    "es": "Trabajo en equipo con ramas"
+  },
+  "level": "B1",
+  "minutes": 35,
+  "slides": [
+    {
+      "type": "intro",
+      "kicker": {
+        "en": "Lesson",
+        "es": "Lección"
+      },
+      "title": {
+        "en": "Teamwork with Branches",
+        "es": "Trabajo en equipo con ramas"
+      },
+      "art": "hero.svg",
+      "objectivesTitle": {
+        "en": "By the end of this lesson, you will be able to:",
+        "es": "Al final de esta lección podrás:"
+      },
+      "objectives": [
+        {
+          "en": "describe your team's Git workflow.",
+          "say": true,
+          "es": "describir el flujo de trabajo con Git de tu equipo.",
+          "audio": "lessons/git/audio/describe-your-team-s-git-workflow-92213d.mp3"
+        },
+        {
+          "en": "talk about a merge conflict and how you solved it.",
+          "say": true,
+          "es": "hablar de un conflicto de merge y cómo lo resolviste.",
+          "audio": "lessons/git/audio/talk-about-a-merge-conflict-and-how-you-solved-it-5fc377.mp3"
+        },
+        {
+          "en": "make polite requests about pull requests.",
+          "say": true,
+          "es": "hacer peticiones amables sobre pull requests.",
+          "audio": "lessons/git/audio/make-polite-requests-about-pull-requests-ef12a9.mp3"
+        }
+      ]
+    },
+    {
+      "type": "warmup",
+      "kicker": {
+        "en": "Warm Up",
+        "es": "Calentamiento"
+      },
+      "instruction": {
+        "en": "Compare the two pictures and answer the question.",
+        "es": "Compara las dos imágenes y responde la pregunta."
+      },
+      "question": {
+        "en": "How did you keep versions of your work before you used Git? Which way is better?",
+        "say": true,
+        "es": "¿Cómo guardabas versiones de tu trabajo antes de usar Git? ¿Qué forma es mejor?",
+        "audio": "lessons/git/audio/how-did-you-keep-versions-of-your-work-before-you-45eff9.mp3"
+      },
+      "pictures": [
+        {
+          "art": "folders.svg",
+          "label": {
+            "en": "Copying folders",
+            "say": true,
+            "es": "Copiar carpetas",
+            "audio": "lessons/git/audio/copying-folders-213799.mp3"
+          }
+        },
+        {
+          "art": "history.svg",
+          "label": {
+            "en": "Git history",
+            "say": true,
+            "es": "Historial de Git",
+            "audio": "lessons/git/audio/git-history-d3bb58.mp3"
+          }
+        }
+      ],
+      "frames": [
+        {
+          "en": "Before Git, I used to …",
+          "say": true,
+          "es": "Antes de Git, yo solía …",
+          "audio": "lessons/git/audio/before-git-i-used-to-9efbe4.mp3"
+        },
+        {
+          "en": "Git is better than copying folders because …",
+          "say": true,
+          "es": "Git es mejor que copiar carpetas porque …",
+          "audio": "lessons/git/audio/git-is-better-than-copying-folders-because-3c5db1.mp3"
+        }
+      ],
+      "model": {
+        "title": {
+          "en": "Listen to a developer",
+          "es": "Escucha a una desarrolladora"
+        },
+        "en": "Before I learned Git, I managed versions by copying folders. I had project, project_backup, project_final and, my favorite, project_final_v3_REAL. When something broke, I opened every folder and compared files by hand.\n\nThe first week with Git felt strange. I had to type commands to save my work. But soon I noticed the difference. Each commit had a message that explained why I made the change, and I could see exactly which lines changed between any two versions.\n\nThe moment I really understood it was when I broke the login page on a Friday afternoon. Instead of panicking, I looked at the log, found the last commit where everything worked, and compared it with my current version. The bug was one line. Now I commit small changes often, with clear messages, and I never copy folders again.",
+        "es": "Antes de aprender Git, manejaba las versiones copiando carpetas. Tenía project, project_backup, project_final y, mi favorita, project_final_v3_REAL. Cuando algo se rompía, abría cada carpeta y comparaba archivos a mano.\n\nLa primera semana con Git se sintió extraña. Tenía que escribir comandos para guardar mi trabajo. Pero pronto noté la diferencia. Cada commit tenía un mensaje que explicaba por qué hice el cambio, y podía ver exactamente qué líneas cambiaron entre dos versiones cualesquiera.\n\nEl momento en que realmente lo entendí fue cuando rompí la página de login un viernes por la tarde. En lugar de entrar en pánico, miré el log, encontré el último commit donde todo funcionaba y lo comparé con mi versión actual. El bug era una línea. Ahora hago commits pequeños a menudo, con mensajes claros, y nunca más copio carpetas.",
+        "audio": "git/how-git-works/audio/before-i-learned-git-i-managed-versions-by-copying-9a0edf.mp3"
+      }
+    },
+    {
+      "type": "match",
+      "kicker": {
+        "en": "Vocabulary Match",
+        "es": "Emparejar vocabulario"
+      },
+      "instruction": {
+        "en": "First, guess what each word means. Then, match the words to their definitions.",
+        "es": "Primero, adivina qué significa cada palabra. Luego, une cada palabra con su definición."
+      },
+      "pairs": [
+        {
+          "word": {
+            "en": "commit",
+            "say": true,
+            "es": "commit",
+            "audio": "lessons/git/audio/commit-4015b5.mp3"
+          },
+          "def": {
+            "en": "A saved snapshot of your changes, with a message",
+            "es": "Una instantánea guardada de tus cambios, con un mensaje"
+          }
+        },
+        {
+          "word": {
+            "en": "branch",
+            "say": true,
+            "es": "rama",
+            "audio": "lessons/git/audio/branch-10d735.mp3"
+          },
+          "def": {
+            "en": "A separate line of work that points to a commit",
+            "es": "Una línea de trabajo separada que apunta a un commit"
+          }
+        },
+        {
+          "word": {
+            "en": "merge",
+            "say": true,
+            "es": "fusionar (merge)",
+            "audio": "lessons/git/audio/merge-14091a.mp3"
+          },
+          "def": {
+            "en": "To join the changes of two branches",
+            "es": "Unir los cambios de dos ramas"
+          }
+        },
+        {
+          "word": {
+            "en": "conflict",
+            "say": true,
+            "es": "conflicto",
+            "audio": "lessons/git/audio/conflict-ae2145.mp3"
+          },
+          "def": {
+            "en": "When Git can't combine two changes to the same lines",
+            "es": "Cuando Git no puede combinar dos cambios en las mismas líneas"
+          }
+        },
+        {
+          "word": {
+            "en": "pull request",
+            "say": true,
+            "es": "pull request",
+            "audio": "lessons/git/audio/pull-request-51ae8d.mp3"
+          },
+          "def": {
+            "en": "A request to review and merge your branch",
+            "es": "Una petición para revisar y fusionar tu rama"
+          }
+        },
+        {
+          "word": {
+            "en": "repository",
+            "say": true,
+            "es": "repositorio",
+            "audio": "lessons/git/audio/repository-7d98ad.mp3"
+          },
+          "def": {
+            "en": "The project folder with its whole history",
+            "es": "La carpeta del proyecto con todo su historial"
+          }
+        }
+      ],
+      "order": [
+        2,
+        5,
+        0,
+        3,
+        1,
+        4
+      ]
+    },
+    {
+      "type": "fill",
+      "kicker": {
+        "en": "Vocabulary Fill in the Blank",
+        "es": "Completa con el vocabulario"
+      },
+      "instruction": {
+        "en": "Complete the sentences with the vocabulary words and answer the question.",
+        "es": "Completa las oraciones con las palabras del vocabulario y responde la pregunta."
+      },
+      "bank": [
+        "commit",
+        "branch",
+        "merge",
+        "conflict",
+        "pull request",
+        "repository"
+      ],
+      "items": [
+        {
+          "before": "Let's create a",
+          "answer": "branch",
+          "after": "for each ticket.",
+          "line": {
+            "en": "Let's create a branch for each ticket.",
+            "say": true,
+            "es": "Creemos una rama para cada ticket.",
+            "audio": "git/branches-merging/audio/let-s-create-a-branch-for-each-ticket-3e20b5.mp3"
+          }
+        },
+        {
+          "before": "This",
+          "answer": "commit",
+          "after": "adds email validation.",
+          "line": {
+            "en": "This commit adds email validation.",
+            "say": true,
+            "es": "Este commit añade la validación del email.",
+            "audio": "git/everyday-git/audio/this-commit-adds-email-validation-9f7ce0.mp3"
+          }
+        },
+        {
+          "before": "I got a",
+          "answer": "conflict",
+          "after": "in the login page.",
+          "line": {
+            "en": "I got a conflict in the login page.",
+            "say": true,
+            "es": "Tuve un conflicto en la página de login.",
+            "audio": "git/branches-merging/audio/i-got-a-conflict-in-the-login-page-b44749.mp3"
+          }
+        },
+        {
+          "before": "I've opened a",
+          "answer": "pull request",
+          "after": "for the password reset.",
+          "line": {
+            "en": "I've opened a pull request for the password reset.",
+            "say": true,
+            "es": "Abrí un pull request para el restablecimiento de contraseña.",
+            "audio": "git/remotes/audio/i-ve-opened-a-pull-request-for-the-password-reset-1e56f2.mp3"
+          }
+        },
+        {
+          "before": "We can delete the branch after the",
+          "answer": "merge",
+          "after": ".",
+          "line": {
+            "en": "We can delete the branch after the merge.",
+            "say": true,
+            "es": "Podemos borrar la rama después del merge.",
+            "audio": "git/branches-merging/audio/we-can-delete-the-branch-after-the-merge-69f0b1.mp3"
+          }
+        },
+        {
+          "before": "Clone the",
+          "answer": "repository",
+          "after": "and run the tests.",
+          "line": {
+            "en": "Clone the repository and run the tests.",
+            "say": true,
+            "es": "Clona el repositorio y ejecuta los tests.",
+            "audio": "lessons/git/audio/clone-the-repository-and-run-the-tests-6933ae.mp3"
+          }
+        }
+      ],
+      "question": {
+        "en": "How does your team work with branches?",
+        "say": true,
+        "es": "¿Cómo trabaja tu equipo con las ramas?",
+        "audio": "lessons/git/audio/how-does-your-team-work-with-branches-e914fd.mp3"
+      }
+    },
+    {
+      "type": "grammar",
+      "kicker": {
+        "en": "Grammar Practice",
+        "es": "Práctica de gramática"
+      },
+      "instruction": {
+        "en": "Polite requests. Change the direct instructions into polite requests.",
+        "es": "Peticiones amables. Convierte las instrucciones directas en peticiones amables."
+      },
+      "explain": {
+        "en": "In a team, we soften our requests. Use \"Could you + base verb?\" or \"Would you mind + verb-ing?\". Add \"please\" or \"when you have time\" to sound even friendlier.",
+        "es": "En un equipo suavizamos las peticiones. Usa \"Could you + verbo base?\" o \"Would you mind + verbo-ing?\". Añade \"please\" o \"when you have time\" para sonar aún más amable."
+      },
+      "examples": [
+        {
+          "en": "Could you review my pull request when you have time?",
+          "say": true,
+          "es": "¿Podrías revisar mi pull request cuando tengas tiempo?",
+          "audio": "git/remotes/audio/could-you-review-my-pull-request-when-you-have-tim-5ed05c.mp3"
+        },
+        {
+          "en": "Can you help me resolve this conflict?",
+          "say": true,
+          "es": "¿Me ayudas a resolver este conflicto?",
+          "audio": "git/branches-merging/audio/can-you-help-me-resolve-this-conflict-be8526.mp3"
+        },
+        {
+          "en": "Can you cherry-pick the fix onto the release branch?",
+          "say": true,
+          "es": "¿Puedes hacer cherry-pick del arreglo a la rama de release?",
+          "audio": "git/git-advanced/audio/can-you-cherry-pick-the-fix-onto-the-release-branc-07ec0f.mp3"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": {
+            "en": "Review my pull request. (Could you)",
+            "es": "Revisa mi pull request. (Could you)"
+          },
+          "answers": [
+            "Could you review my pull request?",
+            "Could you please review my pull request?"
+          ],
+          "hint": {
+            "en": "Could you + review …?",
+            "es": "Could you + review …?"
+          }
+        },
+        {
+          "prompt": {
+            "en": "Split this into two pull requests. (Could you)",
+            "es": "Divide esto en dos pull requests. (Could you)"
+          },
+          "answers": [
+            "Could you split this into two pull requests?",
+            "Could you please split this into two pull requests?"
+          ],
+          "hint": {
+            "en": "Could you + split …?",
+            "es": "Could you + split …?"
+          }
+        },
+        {
+          "prompt": {
+            "en": "Merge the hotfix into develop. (Would you mind)",
+            "es": "Fusiona el hotfix en develop. (Would you mind)"
+          },
+          "answers": [
+            "Would you mind merging the hotfix into develop?"
+          ],
+          "hint": {
+            "en": "Would you mind + merging …?",
+            "es": "Would you mind + merging …?"
+          }
+        }
+      ],
+      "free": {
+        "en": "Now write your own polite request to a teammate about Git.",
+        "es": "Ahora escribe tu propia petición amable a un compañero sobre Git."
+      }
+    },
+    {
+      "type": "idiom",
+      "kicker": {
+        "en": "Idiom",
+        "es": "Expresión idiomática"
+      },
+      "instruction": {
+        "en": "Learn this idiom and use it.",
+        "es": "Aprende esta expresión y úsala."
+      },
+      "idiom": {
+        "en": "to be on the same page",
+        "say": true,
+        "audio": "lessons/git/audio/to-be-on-the-same-page-877d59.mp3"
+      },
+      "art": "samepage.svg",
+      "choices": [
+        {
+          "en": "To agree and understand something in the same way",
+          "es": "Estar de acuerdo y entender algo de la misma manera"
+        },
+        {
+          "en": "To read the same documentation",
+          "es": "Leer la misma documentación"
+        },
+        {
+          "en": "To work in the same office",
+          "es": "Trabajar en la misma oficina"
+        }
+      ],
+      "answer": 0,
+      "example": {
+        "en": "Before we merge, let's make sure we're on the same page.",
+        "say": true,
+        "es": "Antes de fusionar, asegurémonos de que estamos de acuerdo.",
+        "audio": "lessons/git/audio/before-we-merge-let-s-make-sure-we-re-on-the-same-1d880d.mp3"
+      },
+      "question": {
+        "en": "What does your team do to stay on the same page?",
+        "say": true,
+        "es": "¿Qué hace tu equipo para estar alineado?",
+        "audio": "lessons/git/audio/what-does-your-team-do-to-stay-on-the-same-page-b1275c.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Who's Who",
+        "es": "Quién es quién"
+      },
+      "instruction": {
+        "en": "Read and listen to the paragraph about GitHub. Then answer.",
+        "es": "Lee y escucha el párrafo sobre GitHub. Luego responde."
+      },
+      "art": "github-timeline.svg",
+      "text": {
+        "en": "Linus Torvalds created Git in 2005, but it became popular thanks to a website. In 2008, a few developers in San Francisco launched GitHub, a place to host Git repositories online and work on them together. GitHub made the pull request part of everyday work: you push a branch, ask your team to review it, and discuss every line. In 2018, Microsoft bought GitHub. Today, more than one hundred million developers use it.",
+        "say": true,
+        "es": "Linus Torvalds creó Git en 2005, pero se hizo popular gracias a un sitio web. En 2008, unos desarrolladores de San Francisco lanzaron GitHub, un lugar para alojar repositorios Git en línea y trabajar en ellos juntos. GitHub convirtió el pull request en parte del trabajo diario: subes una rama, pides a tu equipo que la revise y discuten cada línea. En 2018, Microsoft compró GitHub. Hoy, más de cien millones de desarrolladores lo usan.",
+        "audio": "lessons/git/audio/linus-torvalds-created-git-in-2005-but-it-became-p-62e56b.mp3"
+      },
+      "glossary": [
+        {
+          "w": "launched",
+          "es": "lanzaron"
+        },
+        {
+          "w": "host",
+          "es": "alojar"
+        },
+        {
+          "w": "everyday",
+          "es": "diario"
+        },
+        {
+          "w": "bought",
+          "es": "compró"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "GitHub created Git.",
+            "es": "GitHub creó Git."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "Pull requests let a team discuss changes before merging.",
+            "es": "Los pull requests permiten a un equipo discutir cambios antes de fusionarlos."
+          },
+          "answer": true
+        },
+        {
+          "q": {
+            "en": "Microsoft bought GitHub in 2018.",
+            "es": "Microsoft compró GitHub en 2018."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Which platform does your team use: GitHub, GitLab or Bitbucket?",
+          "say": true,
+          "es": "¿Qué plataforma usa tu equipo: GitHub, GitLab o Bitbucket?",
+          "audio": "lessons/git/audio/which-platform-does-your-team-use-github-gitlab-or-ab41a2.mp3"
+        },
+        {
+          "en": "Have you ever contributed to an open source project?",
+          "say": true,
+          "es": "¿Alguna vez has contribuido a un proyecto de código abierto?",
+          "audio": "lessons/git/audio/have-you-ever-contributed-to-an-open-source-projec-09b9d8.mp3"
+        },
+        {
+          "en": "What makes a good pull request description?",
+          "say": true,
+          "es": "¿Qué hace que una descripción de pull request sea buena?",
+          "audio": "lessons/git/audio/what-makes-a-good-pull-request-description-8725ac.mp3"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "kicker": {
+        "en": "Listening",
+        "es": "Comprensión auditiva"
+      },
+      "instruction": {
+        "en": "Listen to a developer talking about a merge conflict. Then answer the questions.",
+        "es": "Escucha a un desarrollador hablando de un conflicto de merge. Luego responde las preguntas."
+      },
+      "art": "conflict.svg",
+      "questions": [
+        {
+          "q": {
+            "en": "Where was the conflict?",
+            "es": "¿Dónde estaba el conflicto?"
+          },
+          "options": [
+            {
+              "en": "In the login page",
+              "es": "En la página de login"
+            },
+            {
+              "en": "In the database",
+              "es": "En la base de datos"
+            },
+            {
+              "en": "In the README",
+              "es": "En el README"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "en": "What did both developers change?",
+            "es": "¿Qué cambiaron los dos desarrolladores?"
+          },
+          "options": [
+            {
+              "en": "The color of the page",
+              "es": "El color de la página"
+            },
+            {
+              "en": "The text of the same button",
+              "es": "El texto del mismo botón"
+            },
+            {
+              "en": "The password rules",
+              "es": "Las reglas de contraseña"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "What did the speaker do before finishing the merge?",
+            "es": "¿Qué hizo antes de terminar el merge?"
+          },
+          "options": [
+            {
+              "en": "Deleted the branch",
+              "es": "Borró la rama"
+            },
+            {
+              "en": "Asked the manager",
+              "es": "Le preguntó al jefe"
+            },
+            {
+              "en": "Removed the markers and ran the tests",
+              "es": "Quitó los marcadores y ejecutó los tests"
+            }
+          ],
+          "answer": 2
+        }
+      ],
+      "audio": {
+        "en": "I got a merge conflict in the login page. Both of us changed the text of the same button. I called my teammate, we agreed on the final text, I removed the conflict markers, ran the tests and finished the merge.",
+        "es": "Tuve un conflicto de merge en la página de login. Ambos cambiamos el texto del mismo botón. Llamé a mi compañero, acordamos el texto final, quité los marcadores de conflicto, corrí las pruebas y terminé el merge.",
+        "audio": "git/branches-merging/audio/i-got-a-merge-conflict-in-the-login-page-both-of-u-c15336.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Career Corner",
+        "es": "Rincón profesional"
+      },
+      "instruction": {
+        "en": "Read about this role and answer the questions.",
+        "es": "Lee sobre este rol y responde las preguntas."
+      },
+      "art": "maintainer.svg",
+      "text": {
+        "en": "An open source maintainer looks after a public project that anyone can use. Maintainers review pull requests from people all over the world, answer issues and decide what goes into the next release. Many of them do it in their free time, without pay, so being kind and clear in comments is very important. Today, some companies pay developers to maintain the projects they depend on.",
+        "say": true,
+        "es": "Un mantenedor de código abierto cuida un proyecto público que cualquiera puede usar. Los mantenedores revisan pull requests de personas de todo el mundo, responden issues y deciden qué entra en la siguiente versión. Muchos lo hacen en su tiempo libre, sin cobrar, así que ser amable y claro en los comentarios es muy importante. Hoy, algunas empresas pagan a desarrolladores para mantener los proyectos de los que dependen.",
+        "audio": "lessons/git/audio/an-open-source-maintainer-looks-after-a-public-pro-2b3030.mp3"
+      },
+      "glossary": [
+        {
+          "w": "looks after",
+          "es": "cuida"
+        },
+        {
+          "w": "issues",
+          "es": "incidencias"
+        },
+        {
+          "w": "release",
+          "es": "versión"
+        },
+        {
+          "w": "depend",
+          "es": "dependen"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "Maintainers only review code from their colleagues.",
+            "es": "Los mantenedores solo revisan código de sus colegas."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "Many maintainers work on their projects for free.",
+            "es": "Muchos mantenedores trabajan en sus proyectos gratis."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Why do you think people maintain projects for free?",
+          "say": true,
+          "es": "¿Por qué crees que la gente mantiene proyectos gratis?",
+          "audio": "lessons/git/audio/why-do-you-think-people-maintain-projects-for-free-0085ff.mp3"
+        },
+        {
+          "en": "Which open source project would you like to contribute to?",
+          "say": true,
+          "es": "¿A qué proyecto de código abierto te gustaría contribuir?",
+          "audio": "lessons/git/audio/which-open-source-project-would-you-like-to-contri-12328d.mp3"
+        },
+        {
+          "en": "How would you say no to a pull request politely?",
+          "say": true,
+          "es": "¿Cómo rechazarías un pull request con amabilidad?",
+          "audio": "lessons/git/audio/how-would-you-say-no-to-a-pull-request-politely-2bfe1f.mp3"
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "kicker": {
+        "en": "Mini Project",
+        "es": "Mini proyecto"
+      },
+      "instruction": {
+        "en": "Write the description of your pull request.",
+        "es": "Escribe la descripción de tu pull request."
+      },
+      "art": "history.svg",
+      "situation": {
+        "en": "You fixed a bug: the password reset email was sent twice. Write the description of your pull request for your team.",
+        "es": "Arreglaste un bug: el email de restablecer contraseña se enviaba dos veces. Escribe la descripción de tu pull request para tu equipo."
+      },
+      "guide": [
+        {
+          "en": "What does it change?",
+          "es": "¿Qué cambia?"
+        },
+        {
+          "en": "Why?",
+          "es": "¿Por qué?"
+        },
+        {
+          "en": "How can we test it?",
+          "es": "¿Cómo se prueba?"
+        },
+        {
+          "en": "What should we review carefully?",
+          "es": "¿Qué revisar con cuidado?"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "I've opened a pull request for the password reset.",
+          "es": "Abrí un pull request para el restablecimiento de contraseña.",
+          "audio": "git/remotes/audio/i-ve-opened-a-pull-request-for-the-password-reset-1e56f2.mp3"
+        },
+        {
+          "en": "Each commit should do one thing.",
+          "es": "Cada commit debería hacer una sola cosa.",
+          "audio": "git/everyday-git/audio/each-commit-should-do-one-thing-a6ed7a.mp3"
+        },
+        {
+          "en": "Could you review my pull request when you have time?",
+          "es": "¿Podrías revisar mi pull request cuando tengas tiempo?",
+          "audio": "git/remotes/audio/could-you-review-my-pull-request-when-you-have-tim-5ed05c.mp3"
+        }
+      ],
+      "minWords": 40,
+      "checklist": [
+        {
+          "label": {
+            "en": "Say what it changes",
+            "es": "Di qué cambia"
+          },
+          "keywords": [
+            "fix",
+            "fixes",
+            "change",
+            "adds",
+            "removes"
+          ]
+        },
+        {
+          "label": {
+            "en": "Explain why",
+            "es": "Explica por qué"
+          },
+          "keywords": [
+            "because",
+            "cause",
+            "so that",
+            "was sent twice",
+            "twice"
+          ]
+        },
+        {
+          "label": {
+            "en": "Explain how to test",
+            "es": "Explica cómo probar"
+          },
+          "keywords": [
+            "test",
+            "steps",
+            "run",
+            "try"
+          ]
+        },
+        {
+          "label": {
+            "en": "Ask for a review",
+            "es": "Pide una revisión"
+          },
+          "keywords": [
+            "review",
+            "please",
+            "feedback",
+            "could you"
+          ]
+        }
+      ],
+      "model": {
+        "en": "This pull request fixes the password reset email, which was sent twice. The cause was a double click on the button: the form was submitted two times. Now the button is disabled after the first click, and the service ignores a second request within one minute. To test it, request a reset and click the button several times; you should get only one email. Could you review the service change carefully? Thanks!",
+        "say": true,
+        "audio": "lessons/git/audio/this-pull-request-fixes-the-password-reset-email-w-85f810.mp3"
+      }
+    },
+    {
+      "type": "wrapup",
+      "kicker": {
+        "en": "Wrap Up",
+        "es": "Cierre"
+      },
+      "instruction": {
+        "en": "Putting it all together. Answer out loud, then check what you can do.",
+        "es": "Todo junto. Responde en voz alta y marca lo que ya puedes hacer."
+      },
+      "prompts": [
+        {
+          "en": "Describe your team's Git workflow, from a new branch to the merge.",
+          "say": true,
+          "es": "Describe el flujo de Git de tu equipo, desde una rama nueva hasta el merge.",
+          "audio": "lessons/git/audio/describe-your-team-s-git-workflow-from-a-new-branc-aa4090.mp3"
+        },
+        {
+          "en": "Tell the story of a merge conflict and how you solved it.",
+          "say": true,
+          "es": "Cuenta la historia de un conflicto de merge y cómo lo resolviste.",
+          "audio": "lessons/git/audio/tell-the-story-of-a-merge-conflict-and-how-you-sol-d6df69.mp3"
+        },
+        {
+          "en": "Ask a teammate politely to review your pull request.",
+          "say": true,
+          "es": "Pide amablemente a un compañero que revise tu pull request.",
+          "audio": "lessons/git/audio/ask-a-teammate-politely-to-review-your-pull-reques-233911.mp3"
+        }
+      ]
+    }
+  ]
+}

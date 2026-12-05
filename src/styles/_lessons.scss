@@ -852,8 +852,9 @@ main.main:has(.lesson) {
 }
 
 .ls-reading {
-  margin: 12px 0;
-  font-size: 1.08rem;
+  margin: 10px 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
 
   .key {
     border-bottom: 2px dotted var(--ls-accent);
@@ -982,13 +983,13 @@ main.main:has(.lesson) {
 
 /* ---------- Fill in the blank ---------- */
 .ls-fill {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   padding-left: 22px;
 
   li {
-    margin-bottom: 12px;
+    margin-bottom: 6px;
     font-size: 1.05rem;
-    line-height: 2;
+    line-height: 1.85;
   }
 }
 
@@ -1394,7 +1395,7 @@ main.main:has(.lesson) {
 }
 
 .ls-stars {
-  font-size: 2.4rem;
+  font-size: 2rem;
   letter-spacing: 6px;
 
   span {
@@ -1423,7 +1424,7 @@ main.main:has(.lesson) {
   li {
     display: flex;
     justify-content: space-between;
-    padding: 4px 0;
+    padding: 2px 0;
     border-bottom: 1px solid color-mix(in srgb, var(--ls-accent) 20%, transparent);
   }
 }

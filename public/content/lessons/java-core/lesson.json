@@ -1,0 +1,793 @@
+{
+  "id": "java-core",
+  "title": {
+    "en": "Talking About Your Code",
+    "es": "Hablar de tu código"
+  },
+  "level": "B1",
+  "minutes": 35,
+  "slides": [
+    {
+      "type": "intro",
+      "kicker": {
+        "en": "Lesson",
+        "es": "Lección"
+      },
+      "title": {
+        "en": "Talking About Your Code",
+        "es": "Hablar de tu código"
+      },
+      "art": "hero.svg",
+      "objectivesTitle": {
+        "en": "By the end of this lesson, you will be able to:",
+        "es": "Al final de esta lección podrás:"
+      },
+      "objectives": [
+        {
+          "en": "describe classes, objects and methods.",
+          "say": true,
+          "es": "describir clases, objetos y métodos.",
+          "audio": "lessons/java-core/audio/describe-classes-objects-and-methods-4001eb.mp3"
+        },
+        {
+          "en": "explain a bug and what caused it.",
+          "say": true,
+          "es": "explicar un bug y qué lo causó.",
+          "audio": "lessons/java-core/audio/explain-a-bug-and-what-caused-it-8909c2.mp3"
+        },
+        {
+          "en": "give kind and useful feedback in a code review.",
+          "say": true,
+          "es": "dar feedback amable y útil en una revisión de código.",
+          "audio": "lessons/java-core/audio/give-kind-and-useful-feedback-in-a-code-review-792ff3.mp3"
+        }
+      ]
+    },
+    {
+      "type": "warmup",
+      "kicker": {
+        "en": "Warm Up",
+        "es": "Calentamiento"
+      },
+      "instruction": {
+        "en": "Compare the two pictures and answer the question.",
+        "es": "Compara las dos imágenes y responde la pregunta."
+      },
+      "question": {
+        "en": "Do you prefer to code alone or with a partner? Why?",
+        "say": true,
+        "es": "¿Prefieres programar solo o con un compañero? ¿Por qué?",
+        "audio": "lessons/java-core/audio/do-you-prefer-to-code-alone-or-with-a-partner-why-8f2502.mp3"
+      },
+      "pictures": [
+        {
+          "art": "alone.svg",
+          "label": {
+            "en": "Coding alone",
+            "say": true,
+            "es": "Programar solo",
+            "audio": "lessons/java-core/audio/coding-alone-92995a.mp3"
+          }
+        },
+        {
+          "art": "pair.svg",
+          "label": {
+            "en": "Pair programming",
+            "say": true,
+            "es": "Programación en pareja",
+            "audio": "lessons/java-core/audio/pair-programming-b61063.mp3"
+          }
+        }
+      ],
+      "frames": [
+        {
+          "en": "I prefer to code alone because …",
+          "say": true,
+          "es": "Prefiero programar solo porque …",
+          "audio": "lessons/java-core/audio/i-prefer-to-code-alone-because-6f7703.mp3"
+        },
+        {
+          "en": "I prefer pair programming because …",
+          "say": true,
+          "es": "Prefiero programar en pareja porque …",
+          "audio": "lessons/java-core/audio/i-prefer-pair-programming-because-8678d9.mp3"
+        }
+      ],
+      "model": {
+        "title": {
+          "en": "Listen to a developer",
+          "es": "Escucha a una desarrolladora"
+        },
+        "en": "I usually code alone in the morning, when I need to focus. But when a problem is difficult, I ask a teammate to pair with me. Two people see more mistakes, and we usually finish faster.",
+        "say": true,
+        "es": "Normalmente programo sola por la mañana, cuando necesito concentrarme. Pero cuando un problema es difícil, le pido a un compañero que programe conmigo. Dos personas ven más errores, y normalmente terminamos antes.",
+        "audio": "lessons/java-core/audio/i-usually-code-alone-in-the-morning-when-i-need-to-a6a55f.mp3"
+      }
+    },
+    {
+      "type": "match",
+      "kicker": {
+        "en": "Vocabulary Match",
+        "es": "Emparejar vocabulario"
+      },
+      "instruction": {
+        "en": "First, guess what each word means. Then, match the words to their definitions.",
+        "es": "Primero, adivina qué significa cada palabra. Luego, une cada palabra con su definición."
+      },
+      "pairs": [
+        {
+          "word": {
+            "en": "class",
+            "say": true,
+            "es": "clase",
+            "audio": "lessons/java-core/audio/class-8d767b.mp3"
+          },
+          "def": {
+            "en": "A blueprint that describes a type of object",
+            "es": "Un plano que describe un tipo de objeto"
+          }
+        },
+        {
+          "word": {
+            "en": "object",
+            "say": true,
+            "es": "objeto",
+            "audio": "lessons/java-core/audio/object-161530.mp3"
+          },
+          "def": {
+            "en": "An instance created from a class",
+            "es": "Una instancia creada a partir de una clase"
+          }
+        },
+        {
+          "word": {
+            "en": "method",
+            "say": true,
+            "es": "método",
+            "audio": "lessons/java-core/audio/method-bfbaf8.mp3"
+          },
+          "def": {
+            "en": "A block of code that performs an action",
+            "es": "Un bloque de código que realiza una acción"
+          }
+        },
+        {
+          "word": {
+            "en": "field",
+            "say": true,
+            "es": "campo / atributo",
+            "audio": "lessons/java-core/audio/field-2da0b6.mp3"
+          },
+          "def": {
+            "en": "A variable that stores the state of an object",
+            "es": "Una variable que guarda el estado de un objeto"
+          }
+        },
+        {
+          "word": {
+            "en": "exception",
+            "say": true,
+            "es": "excepción",
+            "audio": "lessons/java-core/audio/exception-5d42ad.mp3"
+          },
+          "def": {
+            "en": "An event that interrupts the normal flow of a program",
+            "es": "Un evento que interrumpe el flujo normal de un programa"
+          }
+        },
+        {
+          "word": {
+            "en": "bug",
+            "say": true,
+            "es": "bug / error",
+            "audio": "lessons/java-core/audio/bug-688585.mp3"
+          },
+          "def": {
+            "en": "A mistake in the code that causes wrong behavior",
+            "es": "Un error en el código que causa un comportamiento incorrecto"
+          }
+        }
+      ],
+      "order": [
+        4,
+        2,
+        0,
+        5,
+        3,
+        1
+      ]
+    },
+    {
+      "type": "fill",
+      "kicker": {
+        "en": "Vocabulary Fill in the Blank",
+        "es": "Completa con el vocabulario"
+      },
+      "instruction": {
+        "en": "Complete the sentences with the vocabulary words and answer the question.",
+        "es": "Completa las oraciones con las palabras del vocabulario y responde la pregunta."
+      },
+      "bank": [
+        "class",
+        "object",
+        "method",
+        "field",
+        "exception",
+        "bug"
+      ],
+      "items": [
+        {
+          "before": "The Order",
+          "answer": "class",
+          "after": "has three fields and two methods.",
+          "line": {
+            "en": "The Order class has three fields and two methods.",
+            "say": true,
+            "es": "La clase Order tiene tres campos y dos métodos.",
+            "audio": "java-core/oop/audio/the-order-class-has-three-fields-and-two-methods-4c8273.mp3"
+          }
+        },
+        {
+          "before": "Each",
+          "answer": "object",
+          "after": "has its own state.",
+          "line": {
+            "en": "Each object has its own state.",
+            "say": true,
+            "es": "Cada objeto tiene su propio estado.",
+            "audio": "java-core/oop/audio/each-object-has-its-own-state-901495.mp3"
+          }
+        },
+        {
+          "before": "The method throws an",
+          "answer": "exception",
+          "after": "when the quantity is negative.",
+          "line": {
+            "en": "The method throws an exception when the quantity is negative.",
+            "say": true,
+            "es": "El método lanza una excepción cuando la cantidad es negativa.",
+            "audio": "java-core/exceptions/audio/the-method-throws-an-exception-when-the-quantity-i-5f0c9d.mp3"
+          }
+        },
+        {
+          "before": "Dog extends Animal and overrides the speak",
+          "answer": "method",
+          "after": ".",
+          "line": {
+            "en": "Dog extends Animal and overrides the speak method.",
+            "say": true,
+            "es": "Dog extiende Animal y sobrescribe el método speak.",
+            "audio": "java-core/oop/audio/dog-extends-animal-and-overrides-the-speak-method-27482e.mp3"
+          }
+        },
+        {
+          "before": "Let's make the",
+          "answer": "field",
+          "after": "private and add a method instead.",
+          "line": {
+            "en": "Let's make the field private and add a method instead.",
+            "say": true,
+            "es": "Hagamos el campo privado y añadamos un método en su lugar.",
+            "audio": "java-core/oop/audio/let-s-make-the-field-private-and-add-a-method-inst-176ee8.mp3"
+          }
+        },
+        {
+          "before": "We found the",
+          "answer": "bug",
+          "after": "in the code that calculates the discount.",
+          "line": {
+            "en": "We found the bug in the code that calculates the discount.",
+            "say": true,
+            "es": "Encontramos el bug en el código que calcula el descuento.",
+            "audio": "lessons/java-core/audio/we-found-the-bug-in-the-code-that-calculates-the-d-4ee83e.mp3"
+          }
+        }
+      ],
+      "question": {
+        "en": "Tell us about the last bug you fixed. What caused it?",
+        "say": true,
+        "es": "Cuéntanos del último bug que arreglaste. ¿Qué lo causó?",
+        "audio": "lessons/java-core/audio/tell-us-about-the-last-bug-you-fixed-what-caused-i-b1091d.mp3"
+      }
+    },
+    {
+      "type": "grammar",
+      "kicker": {
+        "en": "Grammar Practice",
+        "es": "Práctica de gramática"
+      },
+      "instruction": {
+        "en": "Talking about recent work: the present perfect. Rewrite the sentences with the word in brackets.",
+        "es": "Hablar del trabajo reciente: el present perfect. Reescribe las oraciones con la palabra entre paréntesis."
+      },
+      "explain": {
+        "en": "Use the present perfect (have / has + past participle) for recent actions with a result now, often with just, already and yet. Use the past simple when you say when it happened: yesterday, last week.",
+        "es": "Usa el present perfect (have / has + participio) para acciones recientes con un resultado ahora, a menudo con just, already y yet. Usa el pasado simple cuando dices cuándo pasó: yesterday, last week."
+      },
+      "examples": [
+        {
+          "en": "I've addressed your comments and pushed the changes.",
+          "say": true,
+          "es": "Atendí tus comentarios y subí los cambios.",
+          "audio": "git/remotes/audio/i-ve-addressed-your-comments-and-pushed-the-change-b5e28f.mp3"
+        },
+        {
+          "en": "I've opened a pull request for the password reset.",
+          "say": true,
+          "es": "Abrí un pull request para el restablecimiento de contraseña.",
+          "audio": "git/remotes/audio/i-ve-opened-a-pull-request-for-the-password-reset-1e56f2.mp3"
+        },
+        {
+          "en": "We found the problem yesterday, after the demo.",
+          "say": true,
+          "es": "Encontramos el problema ayer, después de la demo.",
+          "audio": "lessons/java-core/audio/we-found-the-problem-yesterday-after-the-demo-824f5a.mp3"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": {
+            "en": "I fixed the bug. (just)",
+            "es": "Arreglé el bug. (just)"
+          },
+          "answers": [
+            "I've just fixed the bug.",
+            "I have just fixed the bug."
+          ],
+          "hint": {
+            "en": "have + just + past participle",
+            "es": "have + just + participio"
+          }
+        },
+        {
+          "prompt": {
+            "en": "She reviewed my pull request. (already)",
+            "es": "Ella revisó mi pull request. (already)"
+          },
+          "answers": [
+            "She has already reviewed my pull request.",
+            "She's already reviewed my pull request."
+          ],
+          "hint": {
+            "en": "has + already + reviewed",
+            "es": "has + already + reviewed"
+          }
+        },
+        {
+          "prompt": {
+            "en": "Did you run the tests? (yet)",
+            "es": "¿Ejecutaste los tests? (yet)"
+          },
+          "answers": [
+            "Have you run the tests yet?"
+          ],
+          "hint": {
+            "en": "Have you + past participle … yet?",
+            "es": "Have you + participio … yet?"
+          }
+        }
+      ],
+      "free": {
+        "en": "Now write a sentence about something you have just done at work.",
+        "es": "Ahora escribe una oración sobre algo que acabas de hacer en el trabajo."
+      }
+    },
+    {
+      "type": "idiom",
+      "kicker": {
+        "en": "Idiom",
+        "es": "Expresión idiomática"
+      },
+      "instruction": {
+        "en": "Learn this idiom and use it.",
+        "es": "Aprende esta expresión y úsala."
+      },
+      "idiom": {
+        "en": "to cut corners",
+        "say": true,
+        "audio": "lessons/java-core/audio/to-cut-corners-5bd48d.mp3"
+      },
+      "art": "corners.svg",
+      "choices": [
+        {
+          "en": "To do something quickly and badly, skipping important steps",
+          "es": "Hacer algo rápido y mal, saltándose pasos importantes"
+        },
+        {
+          "en": "To make a design look more modern",
+          "es": "Hacer que un diseño se vea más moderno"
+        },
+        {
+          "en": "To delete old code from a project",
+          "es": "Borrar código viejo de un proyecto"
+        }
+      ],
+      "answer": 0,
+      "example": {
+        "en": "We cut corners on the tests, and the bug went to production.",
+        "say": true,
+        "es": "Hicimos los tests a medias, y el bug llegó a producción.",
+        "audio": "lessons/java-core/audio/we-cut-corners-on-the-tests-and-the-bug-went-to-pr-fcdb61.mp3"
+      },
+      "question": {
+        "en": "Have you ever had to cut corners because of a deadline? What happened?",
+        "say": true,
+        "es": "¿Alguna vez tuviste que hacer algo a medias por una fecha límite? ¿Qué pasó?",
+        "audio": "lessons/java-core/audio/have-you-ever-had-to-cut-corners-because-of-a-dead-718b13.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Who's Who",
+        "es": "Quién es quién"
+      },
+      "instruction": {
+        "en": "Read and listen to the paragraph about James Gosling. Then answer.",
+        "es": "Lee y escucha el párrafo sobre James Gosling. Luego responde."
+      },
+      "art": "java-timeline.svg",
+      "text": {
+        "en": "In 1991, James Gosling and a small team at Sun Microsystems started a project for smart devices, like TV boxes. They created a new language and called it Oak, after a tree outside Gosling's office. In 1995, it was renamed Java and released with a famous promise: write once, run anywhere. A Java program runs on a virtual machine, so the same code works on Windows, Linux or Mac. Today, Java runs banking systems, Android apps and millions of servers.",
+        "say": true,
+        "es": "En 1991, James Gosling y un pequeño equipo de Sun Microsystems empezaron un proyecto para dispositivos inteligentes, como decodificadores de TV. Crearon un nuevo lenguaje y lo llamaron Oak, por un árbol que había fuera de la oficina de Gosling. En 1995 se renombró Java y se lanzó con una famosa promesa: escribe una vez, ejecuta en cualquier parte. Un programa Java corre sobre una máquina virtual, así que el mismo código funciona en Windows, Linux o Mac. Hoy, Java hace funcionar sistemas bancarios, apps Android y millones de servidores.",
+        "audio": "lessons/java-core/audio/in-1991-james-gosling-and-a-small-team-at-sun-micr-775130.mp3"
+      },
+      "glossary": [
+        {
+          "w": "smart devices",
+          "es": "dispositivos inteligentes"
+        },
+        {
+          "w": "renamed",
+          "es": "renombrado"
+        },
+        {
+          "w": "released",
+          "es": "lanzado"
+        },
+        {
+          "w": "promise",
+          "es": "promesa"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "Java was first called Oak.",
+            "es": "Java se llamó primero Oak."
+          },
+          "answer": true
+        },
+        {
+          "q": {
+            "en": "The project started for web servers.",
+            "es": "El proyecto empezó para servidores web."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "A Java program only runs on Windows.",
+            "es": "Un programa Java solo corre en Windows."
+          },
+          "answer": false
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Why was \"write once, run anywhere\" so important in 1995?",
+          "say": true,
+          "es": "¿Por qué era tan importante \"escribe una vez, ejecuta en cualquier parte\" en 1995?",
+          "audio": "lessons/java-core/audio/why-was-write-once-run-anywhere-so-important-in-19-49bc28.mp3"
+        },
+        {
+          "en": "Which Java version do you use at work, and why?",
+          "say": true,
+          "es": "¿Qué versión de Java usas en el trabajo y por qué?",
+          "audio": "lessons/java-core/audio/which-java-version-do-you-use-at-work-and-why-761e88.mp3"
+        },
+        {
+          "en": "Which other programming language would you like to learn?",
+          "say": true,
+          "es": "¿Qué otro lenguaje de programación te gustaría aprender?",
+          "audio": "lessons/java-core/audio/which-other-programming-language-would-you-like-to-b9299d.mp3"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "kicker": {
+        "en": "Listening",
+        "es": "Comprensión auditiva"
+      },
+      "instruction": {
+        "en": "Listen to a developer talking about a bug. Then answer the questions.",
+        "es": "Escucha a un desarrollador hablando de un bug. Luego responde las preguntas."
+      },
+      "art": "loginbug.svg",
+      "questions": [
+        {
+          "q": {
+            "en": "What was failing?",
+            "es": "¿Qué fallaba?"
+          },
+          "options": [
+            {
+              "en": "The payment page",
+              "es": "La página de pago"
+            },
+            {
+              "en": "The login check, for some users",
+              "es": "La comprobación del login, para algunos usuarios"
+            },
+            {
+              "en": "The search",
+              "es": "La búsqueda"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "What does the double equals sign compare?",
+            "es": "¿Qué compara el doble signo igual?"
+          },
+          "options": [
+            {
+              "en": "The text",
+              "es": "El texto"
+            },
+            {
+              "en": "The length",
+              "es": "La longitud"
+            },
+            {
+              "en": "The references",
+              "es": "Las referencias"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "en": "What else do they do before comparing now?",
+            "es": "¿Qué más hacen ahora antes de comparar?"
+          },
+          "options": [
+            {
+              "en": "They strip the spaces",
+              "es": "Quitan los espacios"
+            },
+            {
+              "en": "They encrypt the email",
+              "es": "Cifran el email"
+            },
+            {
+              "en": "They restart the server",
+              "es": "Reinician el servidor"
+            }
+          ],
+          "answer": 0
+        }
+      ],
+      "audio": {
+        "en": "The login check was failing for some users. We were comparing the emails with the double equals sign, which compares references, not the text. We changed it to equals ignore case, and we also strip the spaces before we compare.",
+        "es": "La verificación del login fallaba para algunos usuarios. Comparábamos los correos con el doble signo igual, que compara referencias, no el texto. Lo cambiamos a equals ignore case, y además quitamos los espacios antes de comparar.",
+        "audio": "java-core/strings/audio/the-login-check-was-failing-for-some-users-we-were-1eac98.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Career Corner",
+        "es": "Rincón profesional"
+      },
+      "instruction": {
+        "en": "Read about this career and answer the questions.",
+        "es": "Lee sobre esta profesión y responde las preguntas."
+      },
+      "art": "review.svg",
+      "text": {
+        "en": "A tech lead is a senior developer who guides a team. Tech leads still write code, but they also review pull requests, help developers when they get stuck and make technical decisions with the team. Good tech leads explain the reasons behind their decisions and give feedback in a kind way. The role needs both technical skills and communication skills.",
+        "say": true,
+        "es": "Un tech lead es un desarrollador sénior que guía a un equipo. Los tech leads siguen escribiendo código, pero también revisan pull requests, ayudan a los desarrolladores cuando se atascan y toman decisiones técnicas con el equipo. Los buenos tech leads explican las razones de sus decisiones y dan feedback de forma amable. El puesto necesita habilidades técnicas y de comunicación.",
+        "audio": "lessons/java-core/audio/a-tech-lead-is-a-senior-developer-who-guides-a-tea-64eb1a.mp3"
+      },
+      "glossary": [
+        {
+          "w": "guides",
+          "es": "guía"
+        },
+        {
+          "w": "stuck",
+          "es": "atascado"
+        },
+        {
+          "w": "decisions",
+          "es": "decisiones"
+        },
+        {
+          "w": "kind",
+          "es": "amable"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "Tech leads stop writing code.",
+            "es": "Los tech leads dejan de escribir código."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "Giving kind feedback is part of the job.",
+            "es": "Dar feedback amable es parte del trabajo."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "What makes a good code review?",
+          "say": true,
+          "es": "¿Qué hace que una revisión de código sea buena?",
+          "audio": "lessons/java-core/audio/what-makes-a-good-code-review-bd6274.mp3"
+        },
+        {
+          "en": "Would you like to be a tech lead one day? Why or why not?",
+          "say": true,
+          "es": "¿Te gustaría ser tech lead algún día? ¿Por qué sí o por qué no?",
+          "audio": "lessons/java-core/audio/would-you-like-to-be-a-tech-lead-one-day-why-or-wh-06c46c.mp3"
+        },
+        {
+          "en": "Which is harder for you: technical skills or communication skills?",
+          "say": true,
+          "es": "¿Qué te cuesta más: las habilidades técnicas o las de comunicación?",
+          "audio": "lessons/java-core/audio/which-is-harder-for-you-technical-skills-or-commun-64d6b5.mp3"
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "kicker": {
+        "en": "Mini Project",
+        "es": "Mini proyecto"
+      },
+      "instruction": {
+        "en": "Write a code review comment.",
+        "es": "Escribe un comentario de revisión de código."
+      },
+      "art": "review.svg",
+      "situation": {
+        "en": "A teammate's pull request compares two strings with the double equals sign, and it catches Exception without logging it. Write a friendly review comment.",
+        "es": "El pull request de un compañero compara dos strings con el doble signo igual, y captura Exception sin registrarla en el log. Escribe un comentario de revisión amable."
+      },
+      "guide": [
+        {
+          "en": "Start with something positive",
+          "es": "Empieza con algo positivo"
+        },
+        {
+          "en": "Explain each problem",
+          "es": "Explica cada problema"
+        },
+        {
+          "en": "Suggest a fix",
+          "es": "Sugiere un arreglo"
+        },
+        {
+          "en": "End in a kind way",
+          "es": "Termina de forma amable"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "Nice work! Just one small suggestion.",
+          "es": "¡Buen trabajo! Solo una pequeña sugerencia.",
+          "audio": "git/remotes/audio/nice-work-just-one-small-suggestion-d0c9df.mp3"
+        },
+        {
+          "en": "We should compare strings with equals, not with the double equals sign.",
+          "es": "Deberíamos comparar strings con equals, no con el doble signo igual.",
+          "audio": "java-core/strings/audio/we-should-compare-strings-with-equals-not-with-the-ca7a55.mp3"
+        },
+        {
+          "en": "Please don't swallow the exception; at least log it.",
+          "es": "Por favor no te tragues la excepción; al menos regístrala en el log.",
+          "audio": "java-core/exceptions/audio/please-don-t-swallow-the-exception-at-least-log-it-056ecc.mp3"
+        }
+      ],
+      "minWords": 40,
+      "checklist": [
+        {
+          "label": {
+            "en": "Start positive",
+            "es": "Empieza en positivo"
+          },
+          "keywords": [
+            "nice",
+            "great",
+            "thanks",
+            "good",
+            "looks"
+          ]
+        },
+        {
+          "label": {
+            "en": "Explain the string problem",
+            "es": "Explica el problema del string"
+          },
+          "keywords": [
+            "==",
+            "double equals",
+            "equals",
+            "reference"
+          ]
+        },
+        {
+          "label": {
+            "en": "Explain the exception problem",
+            "es": "Explica el problema de la excepción"
+          },
+          "keywords": [
+            "exception",
+            "log",
+            "swallow",
+            "catch"
+          ]
+        },
+        {
+          "label": {
+            "en": "Suggest politely",
+            "es": "Sugiere con amabilidad"
+          },
+          "keywords": [
+            "could",
+            "suggest",
+            "instead",
+            "should",
+            "maybe"
+          ]
+        }
+      ],
+      "model": {
+        "en": "Nice work, the new validation is much easier to read! Just two small suggestions. First, on line twelve we compare the codes with the double equals sign, which compares references; could we use equals instead? Second, the catch block swallows the exception, so we would never see the error. Could we at least log it? Thanks!",
+        "say": true,
+        "audio": "lessons/java-core/audio/nice-work-the-new-validation-is-much-easier-to-rea-0f6d80.mp3"
+      }
+    },
+    {
+      "type": "wrapup",
+      "kicker": {
+        "en": "Wrap Up",
+        "es": "Cierre"
+      },
+      "instruction": {
+        "en": "Putting it all together. Answer out loud, then check what you can do.",
+        "es": "Todo junto. Responde en voz alta y marca lo que ya puedes hacer."
+      },
+      "prompts": [
+        {
+          "en": "Explain the difference between a class and an object.",
+          "say": true,
+          "es": "Explica la diferencia entre una clase y un objeto.",
+          "audio": "lessons/java-core/audio/explain-the-difference-between-a-class-and-an-obje-7869f1.mp3"
+        },
+        {
+          "en": "Describe a bug you have fixed, and what caused it.",
+          "say": true,
+          "es": "Describe un bug que hayas arreglado y qué lo causó.",
+          "audio": "lessons/java-core/audio/describe-a-bug-you-have-fixed-and-what-caused-it-c9f569.mp3"
+        },
+        {
+          "en": "Give a kind code review comment to a teammate.",
+          "say": true,
+          "es": "Da un comentario de revisión amable a un compañero.",
+          "audio": "lessons/java-core/audio/give-a-kind-code-review-comment-to-a-teammate-5685ea.mp3"
+        }
+      ]
+    }
+  ]
+}

@@ -201,6 +201,7 @@ export class MatchSlideView {
         </li>
       }
     </ol>
+    @if (!allDone()) {
     <div class="ls-bank">
       @for (w of s.bank; track w) {
         <button
@@ -216,6 +217,7 @@ export class MatchSlideView {
         </button>
       }
     </div>
+    }
     @if (allDone()) {
       <div class="ls-reveal">
         <p class="ls-done-msg">✓ {{ t.correct }} {{ firstTry() }}/{{ s.items.length }}</p>
