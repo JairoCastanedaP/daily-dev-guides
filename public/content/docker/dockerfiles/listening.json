@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "dkr3-l1",
+      "textId": "dkr3-m1",
+      "questions": [
+        {
+          "q": "How long is their Dockerfile?",
+          "options": [
+            "Three lines",
+            "Eight lines",
+            "Fifty lines",
+            "One page"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the last line do?",
+          "options": [
+            "Creates a user",
+            "Runs java with the jar",
+            "Copies the source",
+            "Installs Maven"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr3-l2",
+      "textId": "dkr3-m2",
+      "questions": [
+        {
+          "q": "How much longer did each deployment take?",
+          "options": [
+            "One second",
+            "Ten seconds",
+            "One minute",
+            "Ten minutes"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the fix?",
+          "options": [
+            "A bigger server",
+            "Using the exec form",
+            "Removing the entrypoint",
+            "Restarting Docker"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr3-l3",
+      "textId": "dkr3-h1",
+      "questions": [
+        {
+          "q": "What did the auditor find in the image?",
+          "options": [
+            "Only a JRE and a jar",
+            "The whole project, including a .env with a password",
+            "A virus",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why was the .env copied?",
+          "options": [
+            "Someone copied it on purpose",
+            "COPY of everything and no .dockerignore",
+            "Maven did it",
+            "The registry added it"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How big is the final image now?",
+          "options": [
+            "One gigabyte",
+            "Two hundred and fifty megabytes",
+            "Fifty megabytes",
+            "Two gigabytes"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

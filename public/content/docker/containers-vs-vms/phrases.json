@@ -1,0 +1,65 @@
+{
+  "title": "Explaining containers",
+  "groups": [
+    {
+      "title": "Comparing",
+      "phrases": [
+        {
+          "en": "A container shares the kernel with the host, so it's much lighter than a VM.",
+          "es": "Un contenedor comparte el kernel con el anfitrión, así que es mucho más ligero que una VM.",
+          "audio": "audio/a-container-shares-the-kernel-with-the-host-so-it-53100e.mp3"
+        },
+        {
+          "en": "A virtual machine has its own operating system.",
+          "es": "Una máquina virtual tiene su propio sistema operativo.",
+          "audio": "audio/a-virtual-machine-has-its-own-operating-system-fee84f.mp3"
+        },
+        {
+          "en": "Containers start in seconds instead of minutes.",
+          "es": "Los contenedores arrancan en segundos en lugar de minutos.",
+          "audio": "audio/containers-start-in-seconds-instead-of-minutes-074ccc.mp3"
+        }
+      ]
+    },
+    {
+      "title": "How it works",
+      "phrases": [
+        {
+          "en": "Under the hood, a container is just a Linux process.",
+          "es": "Por dentro, un contenedor es solo un proceso de Linux.",
+          "audio": "audio/under-the-hood-a-container-is-just-a-linux-process-9c2577.mp3"
+        },
+        {
+          "en": "Namespaces isolate it, and cgroups limit its resources.",
+          "es": "Los namespaces lo aíslan y los cgroups limitan sus recursos.",
+          "audio": "audio/namespaces-isolate-it-and-cgroups-limit-its-resour-be79fe.mp3"
+        },
+        {
+          "en": "On a Mac, Docker runs a small Linux VM in the background.",
+          "es": "En un Mac, Docker ejecuta una pequeña VM Linux en segundo plano.",
+          "audio": "audio/on-a-mac-docker-runs-a-small-linux-vm-in-the-backg-06d556.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Why we use them",
+      "phrases": [
+        {
+          "en": "We build the image once and run it everywhere.",
+          "es": "Construimos la imagen una vez y la ejecutamos en todas partes.",
+          "audio": "audio/we-build-the-image-once-and-run-it-everywhere-8d9c29.mp3"
+        },
+        {
+          "en": "It removes the classic 'it works on my machine' problem.",
+          "es": "Elimina el clásico problema de 'en mi máquina funciona'.",
+          "audio": "audio/it-removes-the-classic-it-works-on-my-machine-prob-d6b2c4.mp3"
+        },
+        {
+          "en": "New developers can start the whole stack with one command.",
+          "es": "Los desarrolladores nuevos pueden levantar todo con un solo comando.",
+          "audio": "audio/new-developers-can-start-the-whole-stack-with-one-4cb7d5.mp3"
+        }
+      ]
+    }
+  ]
+}

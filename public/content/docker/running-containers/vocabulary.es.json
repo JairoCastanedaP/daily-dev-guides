@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "to publish a port",
+      "back": "Hacer accesible desde el anfitrión un puerto del contenedor",
+      "example": "We publish port 8080 with -p."
+    },
+    {
+      "front": "detached",
+      "back": "Ejecutándose en segundo plano, sin bloquear la terminal",
+      "example": "Run it detached with -d."
+    },
+    {
+      "front": "environment variable",
+      "back": "Un valor con nombre que se da a un proceso desde fuera",
+      "example": "The profile comes from an environment variable."
+    },
+    {
+      "front": "exit code",
+      "back": "El número que devuelve un proceso al terminar",
+      "example": "Exit code 137 means it was killed."
+    },
+    {
+      "front": "restart policy",
+      "back": "La regla que decide si Docker reinicia un contenedor",
+      "example": "The restart policy is unless-stopped."
+    },
+    {
+      "front": "to tail logs",
+      "back": "Seguir las líneas nuevas del log según aparecen",
+      "example": "Tail the logs while you test it."
+    },
+    {
+      "front": "one-off",
+      "back": "Que se hace una vez, no permanente",
+      "example": "Use --rm for one-off containers."
+    },
+    {
+      "front": "to spin up",
+      "back": "Arrancar algo rápidamente",
+      "example": "I spun up a Postgres container for the tests."
+    }
+  ]
+}

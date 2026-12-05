@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "dkr2-l1",
+      "textId": "dkr2-m1",
+      "questions": [
+        {
+          "q": "How long did the builds take before the fix?",
+          "options": [
+            "Thirty seconds",
+            "Almost four minutes",
+            "Ten minutes",
+            "One hour"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they copy first?",
+          "options": [
+            "The source code",
+            "The pom",
+            "The jar",
+            "The tests"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr2-l2",
+      "textId": "dkr2-m2",
+      "questions": [
+        {
+          "q": "According to the speaker, what is a tag?",
+          "options": [
+            "A hash",
+            "A label that can move",
+            "A container",
+            "A registry"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do the production servers use?",
+          "options": [
+            "latest",
+            "The digest",
+            "The branch name",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr2-l3",
+      "textId": "dkr2-h1",
+      "questions": [
+        {
+          "q": "Why did the services fail on Monday?",
+          "options": [
+            "Someone changed the code",
+            "The base image behind 'latest' had changed",
+            "The network was down",
+            "The disk was full"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the bot do?",
+          "options": [
+            "Deploys to production",
+            "Opens a pull request for new base image versions",
+            "Deletes old images",
+            "Writes the logs"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How do the deployment files reference images now?",
+          "options": [
+            "By name only",
+            "By digest",
+            "By date",
+            "By size"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

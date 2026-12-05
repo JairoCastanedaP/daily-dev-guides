@@ -1,0 +1,125 @@
+{
+  "title": "Dockerfiles for Java",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which base image is enough to RUN an already built Spring Boot jar?",
+      "options": [
+        "A JRE image such as eclipse-temurin:21-jre",
+        "A Maven image",
+        "A full Ubuntu desktop",
+        "openjdk:latest"
+      ],
+      "answer": 0,
+      "explanation": "The JDK and Maven are only needed to build."
+    },
+    {
+      "id": 2,
+      "question": "What does EXPOSE 8080 do?",
+      "options": [
+        "It documents the port; you still publish it with -p",
+        "It opens the port on the host",
+        "It starts the app on 8080",
+        "It blocks other ports"
+      ],
+      "answer": 0,
+      "explanation": "docker run -p 8080:8080 is what makes it reachable."
+    },
+    {
+      "id": 3,
+      "question": "Why prefer ENTRYPOINT [\"java\",\"-jar\",\"app.jar\"] over ENTRYPOINT java -jar app.jar?",
+      "options": [
+        "In exec form java is PID 1 and receives SIGTERM for a graceful shutdown",
+        "It's shorter",
+        "It runs faster",
+        "Shell form doesn't work on Linux"
+      ],
+      "answer": 0,
+      "explanation": "In shell form, /bin/sh is PID 1 and usually doesn't forward the signal."
+    },
+    {
+      "id": 4,
+      "question": "What's the difference between RUN and CMD/ENTRYPOINT?",
+      "options": [
+        "RUN executes at build time; CMD/ENTRYPOINT define what runs when the container starts",
+        "No difference",
+        "RUN runs on every docker run",
+        "CMD runs at build time"
+      ],
+      "answer": 0,
+      "explanation": "RUN apt-get install … happens once, inside the image."
+    },
+    {
+      "id": 5,
+      "question": "ENTRYPOINT [\"java\",\"-jar\",\"app.jar\"] and CMD [\"--server.port=9090\"]. What runs?",
+      "options": [
+        "java -jar app.jar --server.port=9090",
+        "Only the CMD",
+        "Only the ENTRYPOINT",
+        "An error"
+      ],
+      "answer": 0,
+      "explanation": "CMD gives default arguments; docker run image --debug replaces them."
+    },
+    {
+      "id": 6,
+      "question": "What is the build context in 'docker build -t shop .'?",
+      "options": [
+        "The current folder (.), sent to the builder; COPY can only read from it",
+        "The image name",
+        "The Docker Hub account",
+        "The container's filesystem"
+      ],
+      "answer": 0,
+      "explanation": "COPY ../secret.txt fails: it's outside the context."
+    },
+    {
+      "id": 7,
+      "question": "Why add .env and .git to .dockerignore?",
+      "options": [
+        "To avoid leaking secrets into the image and to keep the context small and the cache stable",
+        "Docker can't read them",
+        "Git requires it",
+        "To make the jar smaller"
+      ],
+      "answer": 0,
+      "explanation": "With COPY . . they would end up inside a layer."
+    },
+    {
+      "id": 8,
+      "question": "What does a multi-stage build give you for a Java app?",
+      "options": [
+        "Build with JDK + Maven, ship only a JRE + the jar",
+        "Two containers at runtime",
+        "Faster Java code",
+        "Automatic tests"
+      ],
+      "answer": 0,
+      "explanation": "COPY --from=build /app/target/*.jar app.jar"
+    },
+    {
+      "id": 9,
+      "question": "Which instruction makes the container run as a non-root user?",
+      "options": [
+        "USER app",
+        "RUN sudo",
+        "WORKDIR /home",
+        "EXPOSE 1001"
+      ],
+      "answer": 0,
+      "explanation": "Create the user first (useradd / adduser) and give it the needed folders."
+    },
+    {
+      "id": 10,
+      "question": "How do you pass JVM options without changing the image?",
+      "options": [
+        "docker run -e JAVA_TOOL_OPTIONS=\"-Xmx512m\" …",
+        "Rebuild the image for each value",
+        "Edit the jar",
+        "It's impossible"
+      ],
+      "answer": 0,
+      "explanation": "The JVM reads JAVA_TOOL_OPTIONS automatically; Spring reads SPRING_* variables."
+    }
+  ]
+}

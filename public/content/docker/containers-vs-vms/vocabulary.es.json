@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "container",
+      "back": "Un proceso aislado que se ejecuta a partir de una imagen",
+      "example": "The API runs in a container."
+    },
+    {
+      "front": "virtual machine (VM)",
+      "back": "Un ordenador emulado con su propio sistema operativo",
+      "example": "Our database still runs on a VM."
+    },
+    {
+      "front": "host",
+      "back": "La máquina donde se ejecutan los contenedores o las VMs",
+      "example": "The host has 16 GB of RAM."
+    },
+    {
+      "front": "kernel",
+      "back": "El núcleo del sistema operativo",
+      "example": "Containers share the host kernel."
+    },
+    {
+      "front": "hypervisor",
+      "back": "Software que crea y ejecuta máquinas virtuales",
+      "example": "KVM is the hypervisor on that server."
+    },
+    {
+      "front": "overhead",
+      "back": "Coste extra en recursos o tiempo",
+      "example": "Containers have very little overhead."
+    },
+    {
+      "front": "to ship",
+      "back": "Entregar software allí donde se ejecuta",
+      "example": "We ship the app as an image."
+    },
+    {
+      "front": "isolation",
+      "back": "Mantener cosas separadas para que no se afecten",
+      "example": "Namespaces give process isolation."
+    }
+  ]
+}

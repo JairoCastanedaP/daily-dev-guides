@@ -1,0 +1,57 @@
+{
+  "title": "What really happens on \"docker run\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "cli",
+      "label": "docker CLI",
+      "sub": "docker run -p 8080:8080 shop:1.4.0"
+    },
+    {
+      "id": "daemon",
+      "label": "Docker daemon",
+      "sub": "dockerd"
+    },
+    {
+      "id": "registry",
+      "label": "Registry",
+      "sub": "only if the image is missing"
+    },
+    {
+      "id": "runtime",
+      "label": "containerd + runc",
+      "sub": "low-level runtime"
+    },
+    {
+      "id": "kernel",
+      "label": "Linux kernel",
+      "sub": "namespaces + cgroups"
+    }
+  ],
+  "steps": [
+    {
+      "from": "cli",
+      "to": "daemon",
+      "label": "REST call over a socket",
+      "text": "The docker command is only a client. It sends an HTTP request to the daemon through /var/run/docker.sock. That is why you need to be in the docker group (or use sudo)."
+    },
+    {
+      "from": "daemon",
+      "to": "registry",
+      "label": "pull shop:1.4.0",
+      "text": "If the image is not on the machine yet, the daemon downloads it from the registry, layer by layer. Layers it already has are skipped."
+    },
+    {
+      "from": "daemon",
+      "to": "runtime",
+      "label": "create + start",
+      "text": "The daemon prepares the filesystem (image layers + a thin writable layer), the network and the port mapping, then asks containerd, which uses runc to create the container."
+    },
+    {
+      "from": "runtime",
+      "to": "kernel",
+      "label": "clone() + cgroup limits",
+      "text": "runc asks the kernel for new namespaces and a cgroup, then starts your ENTRYPOINT (java -jar app.jar) as PID 1 inside them. From here it is a normal Linux process; runc exits."
+    }
+  ]
+}

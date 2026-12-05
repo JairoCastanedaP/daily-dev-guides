@@ -1,0 +1,57 @@
+{
+  "title": "What \"docker pull eclipse-temurin:21-jre\" does",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "name",
+      "label": "Resolve the name",
+      "sub": "docker.io/library/eclipse-temurin:21-jre"
+    },
+    {
+      "id": "index",
+      "label": "Image index",
+      "sub": "one manifest per platform"
+    },
+    {
+      "id": "manifest",
+      "label": "Manifest",
+      "sub": "config + list of layers"
+    },
+    {
+      "id": "layers",
+      "label": "Layers",
+      "sub": "download only the missing ones"
+    },
+    {
+      "id": "ready",
+      "label": "Image ready",
+      "sub": "docker images"
+    }
+  ],
+  "steps": [
+    {
+      "from": "name",
+      "to": "index",
+      "label": "tag → digest",
+      "text": "Short names are expanded: no registry means docker.io, no namespace means library, no tag means latest. The registry answers which digest the tag points to right now."
+    },
+    {
+      "from": "index",
+      "to": "manifest",
+      "label": "linux/amd64 or linux/arm64",
+      "text": "Most official images are multi-platform. Docker picks the manifest for your CPU: amd64 on most servers, arm64 on Apple Silicon Macs and Graviton instances."
+    },
+    {
+      "from": "manifest",
+      "to": "layers",
+      "label": "4 layers, 2 already here",
+      "text": "The manifest lists each layer by its sha256. If a layer is already on disk (shared with another image), it says 'Already exists' and is not downloaded again."
+    },
+    {
+      "from": "layers",
+      "to": "ready",
+      "label": "verify + extract",
+      "text": "Each layer is checked against its hash and extracted. The image is now local: docker run starts instantly, and docker images shows it with its size."
+    }
+  ]
+}

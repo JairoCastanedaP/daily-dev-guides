@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "dkr1-l1",
+      "textId": "dkr1-m1",
+      "questions": [
+        {
+          "q": "According to the speaker, what is a container really?",
+          "options": [
+            "A small virtual machine",
+            "A process with walls around it",
+            "A new kernel",
+            "A server"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why does a container start fast?",
+          "options": [
+            "It has a faster CPU",
+            "It is just a process, without its own OS",
+            "It is compiled",
+            "It uses less disk"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr1-l2",
+      "textId": "dkr1-m2",
+      "questions": [
+        {
+          "q": "How long did the setup take before Docker?",
+          "options": [
+            "Ten minutes",
+            "Two days",
+            "One week",
+            "One hour"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they deploy to production?",
+          "options": [
+            "A different image",
+            "The same image",
+            "Only the jar",
+            "The source code"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr1-l3",
+      "textId": "dkr1-h1",
+      "questions": [
+        {
+          "q": "What was wrong in the reports?",
+          "options": [
+            "Prices",
+            "Dates were one hour wrong",
+            "Names",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the real cause?",
+          "options": [
+            "A bug in the code",
+            "Different time zone and Java version on the servers",
+            "The database",
+            "The network"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What changes between environments now?",
+          "options": [
+            "The image",
+            "Only the configuration",
+            "The Java version",
+            "Everything"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

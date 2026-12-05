@@ -1,0 +1,36 @@
+{
+  "medium": [
+    {
+      "id": "dkr2-m1",
+      "sub": [
+        1
+      ],
+      "en": "Our Docker builds took almost four minutes, even for a one-line change. The problem was the order of the Dockerfile: we copied the whole project before running Maven, so every change downloaded all the dependencies again. We copied the pom first, and now most builds take less than thirty seconds.",
+      "es": "Nuestras builds de Docker tardaban casi cuatro minutos, incluso por un cambio de una línea. El problema era el orden del Dockerfile: copiábamos todo el proyecto antes de ejecutar Maven, así que cada cambio volvía a descargar todas las dependencias. Copiamos primero el pom, y ahora la mayoría de builds tardan menos de treinta segundos.",
+      "audio": "audio/our-docker-builds-took-almost-four-minutes-even-fo-873f87.mp3"
+    },
+    {
+      "id": "dkr2-m2",
+      "sub": [
+        2
+      ],
+      "en": "A tag is just a label, and labels can move. If you deploy the tag called latest today and again next week, you might get two different images. That's why we tag every image with its version and commit, and the production servers use the digest.",
+      "es": "Un tag es solo una etiqueta, y las etiquetas se pueden mover. Si despliegas hoy el tag llamado latest y otra vez la semana que viene, puedes obtener dos imágenes distintas. Por eso etiquetamos cada imagen con su versión y su commit, y los servidores de producción usan el digest.",
+      "audio": "audio/a-tag-is-just-a-label-and-labels-can-move-if-you-d-a783d6.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "dkr2-h1",
+      "sub": [
+        0,
+        2
+      ],
+      "title": "The Monday morning surprise",
+      "titleEs": "La sorpresa del lunes por la mañana",
+      "en": "One Monday morning, three of our services failed to start after a routine deployment. Nobody had changed their code. The logs showed a strange error about a missing library, and the images had been built on Friday afternoon.\n\nIt took us an hour to understand it. Our Dockerfiles started from a base image tagged latest. During the weekend, the maintainers had published a new version with a different operating system underneath, and a native library we needed was no longer included. The tag was the same, but the image behind it was completely different.\n\nWe fixed it in two steps. First, every Dockerfile now uses an exact version of the base image, and a bot opens a pull request when a new version is available, so updates are tested before they reach production. Second, our deployment files reference images by digest, not only by tag. Since then, the same deployment always runs exactly the same bytes, and upgrades happen when we decide, not when someone else publishes.",
+      "es": "Un lunes por la mañana, tres de nuestros servicios no arrancaron tras un despliegue rutinario. Nadie había cambiado su código. Los logs mostraban un error extraño sobre una librería que faltaba, y las imágenes se habían construido el viernes por la tarde.\n\nTardamos una hora en entenderlo. Nuestros Dockerfiles partían de una imagen base con el tag latest. Durante el fin de semana, los mantenedores habían publicado una versión nueva con otro sistema operativo debajo, y una librería nativa que necesitábamos ya no venía incluida. El tag era el mismo, pero la imagen detrás era completamente distinta.\n\nLo arreglamos en dos pasos. Primero, cada Dockerfile usa ahora una versión exacta de la imagen base, y un bot abre un pull request cuando hay una versión nueva, así las actualizaciones se prueban antes de llegar a producción. Segundo, nuestros archivos de despliegue referencian las imágenes por digest, no solo por tag. Desde entonces, el mismo despliegue siempre ejecuta exactamente los mismos bytes, y las actualizaciones ocurren cuando nosotros decidimos, no cuando otro publica.",
+      "audio": "audio/one-monday-morning-three-of-our-services-failed-to-e84787.mp3"
+    }
+  ]
+}

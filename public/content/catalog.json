@@ -1722,45 +1722,73 @@
           "id": "containers-vs-vms",
           "title": "Containers vs. Virtual Machines",
           "summary": "What a container really is and why it changed deployments.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Contenedores vs. máquinas virtuales",
             "summary": "Qué es realmente un contenedor y por qué cambió los despliegues."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "images-layers",
           "title": "Images & Layers",
           "summary": "Images, tags, layers and the build cache.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Imágenes y capas",
             "summary": "Imágenes, tags, capas y la caché de construcción."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
-          "id": "docker",
+          "id": "dockerfiles",
           "title": "Dockerfiles for Java",
           "summary": "Write a Dockerfile for a Spring Boot app, step by step.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Dockerfiles para Java",
             "summary": "Escribe un Dockerfile para una app Spring Boot, paso a paso."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "running-containers",
           "title": "Running Containers",
           "summary": "run, ports, environment variables, logs and exec.",
-          "status": "soon",
+          "status": "ready",
           "level": "basic",
           "es": {
             "title": "Ejecutar contenedores",
             "summary": "run, puertos, variables de entorno, logs y exec."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "volumes-networks",

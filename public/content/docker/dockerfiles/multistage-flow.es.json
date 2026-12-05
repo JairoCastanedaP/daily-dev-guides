@@ -1,0 +1,57 @@
+{
+  "title": "Del código fuente a la imagen, dentro de Docker (multi-stage)",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "src",
+      "label": "Tu proyecto",
+      "sub": "pom.xml + src/"
+    },
+    {
+      "id": "build",
+      "label": "Etapa \"build\"",
+      "sub": "FROM maven:3.9-eclipse-temurin-21"
+    },
+    {
+      "id": "jar",
+      "label": "shop.jar",
+      "sub": "/app/target/shop.jar"
+    },
+    {
+      "id": "runtime",
+      "label": "Etapa final",
+      "sub": "FROM eclipse-temurin:21-jre"
+    },
+    {
+      "id": "image",
+      "label": "Imagen shop:1.4.0",
+      "sub": "solo JRE + jar"
+    }
+  ],
+  "steps": [
+    {
+      "from": "src",
+      "to": "build",
+      "label": "COPY pom.xml, luego src",
+      "text": "La primera etapa tiene Maven y un JDK completo. Copia el pom, descarga dependencias (en caché) y luego copia el código. Nadie necesita Java ni Maven instalados en la máquina de CI."
+    },
+    {
+      "from": "build",
+      "to": "jar",
+      "label": "RUN mvn -o package",
+      "text": "Maven compila, ejecuta (o se salta) los tests y crea el jar dentro de la etapa de build. Esta etapa pesa unos 800 MB: JDK, Maven, el repositorio .m2…"
+    },
+    {
+      "from": "jar",
+      "to": "runtime",
+      "label": "COPY --from=build",
+      "text": "La etapa final parte de una imagen JRE pequeña y copia SOLO el jar desde la etapa de build. Maven, el JDK y el código fuente se quedan atrás."
+    },
+    {
+      "from": "runtime",
+      "to": "image",
+      "label": "≈ 250 MB en vez de 800 MB",
+      "text": "Solo la última etapa se convierte en la imagen. Más pequeña para subir y bajar, arranca más rápido y con menos herramientas para un atacante. La optimizarás más en 'Optimizar imágenes Java'."
+    }
+  ]
+}

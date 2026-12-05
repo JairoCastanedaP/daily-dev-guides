@@ -1,0 +1,125 @@
+{
+  "title": "Images & Layers",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the difference between an image and a container?",
+      "options": [
+        "An image is a read-only template; a container is a running instance of it",
+        "They are the same thing",
+        "A container is a stopped image",
+        "An image runs code, a container stores it"
+      ],
+      "answer": 0,
+      "explanation": "Like a class and its objects: one image, many containers."
+    },
+    {
+      "id": 2,
+      "question": "Which Dockerfile instructions create filesystem layers?",
+      "options": [
+        "RUN, COPY and ADD",
+        "Only FROM",
+        "ENV and EXPOSE",
+        "All of them create big layers"
+      ],
+      "answer": 0,
+      "explanation": "ENV, EXPOSE, CMD… only add metadata."
+    },
+    {
+      "id": 3,
+      "question": "You write a file inside a running container and then remove the container. What happens to the file?",
+      "options": [
+        "It's gone: it lived in the container's writable layer",
+        "It is saved into the image",
+        "It moves to Docker Hub",
+        "It stays in /tmp on the host"
+      ],
+      "answer": 0,
+      "explanation": "Data you want to keep goes into a volume."
+    },
+    {
+      "id": 4,
+      "question": "You changed one Java file. Why does 'COPY . .' before 'RUN mvn package' make builds slow?",
+      "options": [
+        "The COPY layer changes, so every later step, including downloading dependencies, runs again",
+        "COPY is always slow",
+        "Maven doesn't support Docker",
+        "It disables the cache forever"
+      ],
+      "answer": 0,
+      "explanation": "Copy pom.xml and resolve dependencies first, then copy src."
+    },
+    {
+      "id": 5,
+      "question": "In ghcr.io/acme/shop:1.4.0, what is '1.4.0'?",
+      "options": [
+        "The tag",
+        "The registry",
+        "The digest",
+        "The namespace"
+      ],
+      "answer": 0,
+      "explanation": "ghcr.io = registry, acme = namespace, shop = repository."
+    },
+    {
+      "id": 6,
+      "question": "Why is using ':latest' in production risky?",
+      "options": [
+        "It can point to a different image tomorrow, so deployments are not reproducible",
+        "It is always the oldest version",
+        "It's not allowed",
+        "It's slower to download"
+      ],
+      "answer": 0,
+      "explanation": "Use explicit version tags, or pin the digest."
+    },
+    {
+      "id": 7,
+      "question": "What identifies an image's content exactly and can never change?",
+      "options": [
+        "The digest (sha256:…)",
+        "The tag",
+        "The container name",
+        "The image size"
+      ],
+      "answer": 0,
+      "explanation": "Pull by digest: docker pull shop@sha256:9f2c…"
+    },
+    {
+      "id": 8,
+      "question": "Why did 'docker pull' print 'Already exists' for some layers?",
+      "options": [
+        "Those layers were already on disk, shared with another image",
+        "The download failed",
+        "The image is corrupt",
+        "The tag already exists"
+      ],
+      "answer": 0,
+      "explanation": "Using the same base image across services saves disk and network."
+    },
+    {
+      "id": 9,
+      "question": "You delete a big file in a later RUN line. Does the image get smaller?",
+      "options": [
+        "No: the file still exists in the earlier layer",
+        "Yes, always",
+        "Only with --squash in every case",
+        "Only on Windows"
+      ],
+      "answer": 0,
+      "explanation": "Download, use and delete in the same RUN, or use a multi-stage build."
+    },
+    {
+      "id": 10,
+      "question": "Which command shows the layers of an image and their sizes?",
+      "options": [
+        "docker history shop:1.4.0",
+        "docker ps",
+        "docker logs shop",
+        "docker layers"
+      ],
+      "answer": 0,
+      "explanation": "Tools like dive show the files added in each layer."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Ejecutar contenedores",
+  "questions": [
+    {
+      "id": 1,
+      "question": "En -p 8081:8080, ¿qué número es el puerto del anfitrión?",
+      "options": [
+        "8081 (ANFITRIÓN:CONTENEDOR)",
+        "8080",
+        "Ambos",
+        "Ninguno"
+      ],
+      "answer": 0,
+      "explanation": "Abres localhost:8081; la app dentro sigue escuchando en el 8080."
+    },
+    {
+      "id": 2,
+      "question": "Ejecutaste un contenedor con -d. ¿Cómo ves su salida?",
+      "options": [
+        "docker logs -f shop",
+        "cat /var/log/shop",
+        "docker ps",
+        "No tiene salida"
+      ],
+      "answer": 0,
+      "explanation": "Las apps en contenedores deben escribir logs en stdout/stderr, no en archivos."
+    },
+    {
+      "id": 3,
+      "question": "docker ps no muestra nada, pero acabas de arrancar un contenedor. ¿Por qué?",
+      "options": [
+        "Terminó; docker ps -a muestra también los parados",
+        "Docker está roto",
+        "Está pausado",
+        "Necesitas sudo"
+      ],
+      "answer": 0,
+      "explanation": "Luego lee docker logs para ver por qué."
+    },
+    {
+      "id": 4,
+      "question": "¿Cómo abres un shell dentro de un contenedor en ejecución?",
+      "options": [
+        "docker exec -it shop sh",
+        "docker ssh shop",
+        "docker run shop sh",
+        "docker attach --shell"
+      ],
+      "answer": 0,
+      "explanation": "docker run crearía un contenedor NUEVO; exec entra en el que existe."
+    },
+    {
+      "id": 5,
+      "question": "Tu app en un contenedor no llega a la base de datos en localhost:5432 de tu portátil. ¿Por qué?",
+      "options": [
+        "Dentro del contenedor, localhost es el propio contenedor",
+        "PostgreSQL no soporta Docker",
+        "El puerto 5432 está reservado",
+        "Java no puede usar redes"
+      ],
+      "answer": 0,
+      "explanation": "Usa host.docker.internal, o ejecuta la BD como contenedor en la misma red."
+    },
+    {
+      "id": 6,
+      "question": "Un contenedor terminó con exit code 137. ¿Qué suele significar?",
+      "options": [
+        "Lo mataron (SIGKILL), a menudo por superar su límite de memoria",
+        "Salida normal",
+        "Un error de sintaxis",
+        "Falta la imagen"
+      ],
+      "answer": 0,
+      "explanation": "Revisa docker inspect: State.OOMKilled."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué hace --rm en 'docker run --rm …'?",
+      "options": [
+        "Elimina el contenedor automáticamente al terminar",
+        "Elimina la imagen",
+        "Elimina todos los volúmenes del anfitrión",
+        "Reinicia si falla"
+      ],
+      "answer": 0,
+      "explanation": "Perfecto para comandos puntuales: docker run --rm alpine ping -c1 google.com."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué comando detiene un contenedor de forma ordenada?",
+      "options": [
+        "docker stop shop (SIGTERM, luego SIGKILL a los 10 s)",
+        "docker kill shop",
+        "docker rm -f shop",
+        "docker pause shop"
+      ],
+      "answer": 0,
+      "explanation": "docker stop -t 30 le da más tiempo a la app."
+    },
+    {
+      "id": 9,
+      "question": "Necesitas que la app vuelva tras reiniciar el servidor. ¿Qué añades?",
+      "options": [
+        "--restart unless-stopped",
+        "--rm",
+        "-it",
+        "--name"
+      ],
+      "answer": 0,
+      "explanation": "En producción, normalmente lo hace un orquestador (Kubernetes, ECS, Compose)."
+    },
+    {
+      "id": 10,
+      "question": "¿Dónde van opciones como -p y -e en docker run?",
+      "options": [
+        "Antes del nombre de la imagen",
+        "Después del nombre de la imagen",
+        "En cualquier sitio",
+        "Solo en el Dockerfile"
+      ],
+      "answer": 0,
+      "explanation": "Todo lo que va después de la imagen se pasa al comando del contenedor."
+    }
+  ]
+}

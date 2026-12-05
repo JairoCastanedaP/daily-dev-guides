@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "image",
+      "back": "A read-only template used to create containers",
+      "example": "We pushed a new image to the registry."
+    },
+    {
+      "front": "layer",
+      "back": "One read-only slice of an image filesystem",
+      "example": "The JRE layer is shared by all our services."
+    },
+    {
+      "front": "tag",
+      "back": "A human-readable label that points to an image",
+      "example": "Tag the image with the release version."
+    },
+    {
+      "front": "digest",
+      "back": "The unique hash of an image content",
+      "example": "Production pins the image by digest."
+    },
+    {
+      "front": "base image",
+      "back": "The image your Dockerfile starts FROM",
+      "example": "We use a slim JRE base image."
+    },
+    {
+      "front": "build cache",
+      "back": "Stored layers reused when nothing changed",
+      "example": "The build cache made the build take 20 seconds."
+    },
+    {
+      "front": "to invalidate",
+      "back": "To make something no longer valid",
+      "example": "Copying the source invalidates the cache."
+    },
+    {
+      "front": "to pull / to push",
+      "back": "To download / upload an image from / to a registry",
+      "example": "CI pushes the image; the server pulls it."
+    }
+  ]
+}

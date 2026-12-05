@@ -1,0 +1,125 @@
+{
+  "title": "Contenedores vs. máquinas virtuales",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la diferencia principal entre un contenedor y una máquina virtual?",
+      "options": [
+        "Los contenedores comparten el kernel del anfitrión; cada VM ejecuta su propio SO completo",
+        "Los contenedores siempre son más seguros",
+        "Las VMs no pueden ejecutar Linux",
+        "No hay diferencia"
+      ],
+      "answer": 0,
+      "explanation": "Por eso los contenedores son más pequeños y arrancan en segundos."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué características del kernel hacen posible un contenedor?",
+      "options": [
+        "Namespaces y cgroups",
+        "La JVM y el heap",
+        "SSH y cron",
+        "BIOS y UEFI"
+      ],
+      "answer": 0,
+      "explanation": "Los namespaces aíslan lo que ve un proceso; los cgroups limitan lo que usa."
+    },
+    {
+      "id": 3,
+      "question": "Dentro de un contenedor, ¿qué PID tiene normalmente tu proceso java?",
+      "options": [
+        "1",
+        "0",
+        "4321",
+        "No tiene PID"
+      ],
+      "answer": 0,
+      "explanation": "El PID 1 tiene tareas especiales: recibe SIGTERM con docker stop y debe gestionarlo."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué limita la memoria que puede usar un contenedor?",
+      "options": [
+        "Un cgroup, configurado con --memory",
+        "El tamaño de la imagen",
+        "La línea FROM del Dockerfile",
+        "Nada, nunca"
+      ],
+      "answer": 0,
+      "explanation": "Sin --memory un contenedor puede usar toda la memoria del anfitrión."
+    },
+    {
+      "id": 5,
+      "question": "Necesitas ejecutar una app solo para Windows en un servidor Linux. ¿Mejor opción?",
+      "options": [
+        "Una máquina virtual con Windows",
+        "Un contenedor Linux",
+        "Una imagen más grande",
+        "docker run --windows"
+      ],
+      "answer": 0,
+      "explanation": "Los contenedores comparten el kernel del anfitrión, así que un anfitrión Linux ejecuta contenedores Linux."
+    },
+    {
+      "id": 6,
+      "question": "¿Con qué habla el comando docker (CLI)?",
+      "options": [
+        "Con el daemon de Docker, a través de un socket",
+        "Directamente con la CPU",
+        "Solo con Docker Hub",
+        "Con la JVM"
+      ],
+      "answer": 0,
+      "explanation": "/var/run/docker.sock: acceso a él es prácticamente acceso root."
+    },
+    {
+      "id": 7,
+      "question": "¿Por qué los contenedores arrancan mucho más rápido que las VMs?",
+      "options": [
+        "No hay un SO que arrancar: solo se inicia un proceso",
+        "Usan una CPU más rápida",
+        "Se saltan la JVM",
+        "Están compilados"
+      ],
+      "answer": 0,
+      "explanation": "Tu app Java sigue necesitando su propio tiempo de arranque, claro."
+    },
+    {
+      "id": 8,
+      "question": "¿Cómo ejecuta Docker Desktop contenedores Linux en un portátil Mac o Windows?",
+      "options": [
+        "Dentro de una pequeña máquina virtual Linux",
+        "De forma nativa, sin Linux",
+        "Traduciéndolos a .exe",
+        "No puede"
+      ],
+      "answer": 0,
+      "explanation": "Contenedores y VMs se combinan a menudo: los servidores en la nube son VMs que ejecutan contenedores."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué resuelve el 'en mi máquina funciona'?",
+      "options": [
+        "Ejecutar la misma imagen en todas partes, cambiando solo la configuración",
+        "Construir una imagen distinta para cada entorno",
+        "Instalar Java a mano en cada servidor",
+        "Usar un portátil más grande"
+      ],
+      "answer": 0,
+      "explanation": "Construye una vez y promueve el mismo digest de pruebas a producción."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué afirmación sobre el aislamiento es verdadera?",
+      "options": [
+        "Las VMs aíslan más porque cada una tiene su propio kernel",
+        "Los contenedores no pueden ver la red",
+        "Los contenedores corren en un kernel separado",
+        "El aislamiento no importa"
+      ],
+      "answer": 0,
+      "explanation": "Un fallo del kernel puede afectar a todos los contenedores del anfitrión, así que no los ejecutes como root."
+    }
+  ]
+}

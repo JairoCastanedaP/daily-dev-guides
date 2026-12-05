@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "dkr4-m1",
+      "sub": [
+        0
+      ],
+      "en": "For the integration tests, I don't install anything on my laptop anymore. I just spin up a Postgres container, publish the port, and pass the password as an environment variable. When I finish, I stop it and remove it. My laptop stays clean, and every developer uses the same version.",
+      "es": "Para los tests de integración, ya no instalo nada en mi portátil. Solo levanto un contenedor de Postgres, publico el puerto y paso la contraseña como variable de entorno. Cuando termino, lo detengo y lo elimino. Mi portátil se mantiene limpio, y todos los desarrolladores usan la misma versión.",
+      "audio": "audio/for-the-integration-tests-i-don-t-install-anything-6b9c49.mp3"
+    },
+    {
+      "id": "dkr4-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "My new colleague said that the container didn't start at all. In fact, it started and stopped after three seconds. The logs showed that the application couldn't connect to the database, because the URL used localhost. Inside the container, localhost is the container itself, not the laptop.",
+      "es": "Mi nuevo compañero dijo que el contenedor no arrancaba en absoluto. En realidad, arrancaba y se paraba a los tres segundos. Los logs mostraban que la aplicación no podía conectar con la base de datos, porque la URL usaba localhost. Dentro del contenedor, localhost es el propio contenedor, no el portátil.",
+      "audio": "audio/my-new-colleague-said-that-the-container-didn-t-st-1468d8.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "dkr4-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The container that died every night",
+      "titleEs": "El contenedor que moría cada noche",
+      "en": "We had a small reporting service running in a container on a single server. Every morning, the reports were missing, and the container had been restarted during the night. During the day, everything looked fine, so for a week we simply blamed the network.\n\nThen I looked more carefully. The command docker ps showed that the container had been up for only six hours, and docker inspect showed an exit code of one hundred and thirty-seven, with the flag OOMKilled set to true. The container had a memory limit of one gigabyte, but the nightly report loaded a whole month of data into memory.\n\nThere were actually two problems. The first was the memory: we limited the Java heap to seventy-five percent of the container and changed the report to read the data in pages. The second was that nobody noticed the restarts, because the restart policy brought the container back silently. Now we have an alert on restarts, and we check docker logs with the previous container's output before assuming it's the network.",
+      "es": "Teníamos un pequeño servicio de informes corriendo en un contenedor en un único servidor. Cada mañana faltaban los informes, y el contenedor se había reiniciado durante la noche. Durante el día todo parecía bien, así que durante una semana simplemente culpamos a la red.\n\nEntonces miré con más cuidado. El comando docker ps mostraba que el contenedor llevaba arriba solo seis horas, y docker inspect mostraba un código de salida de ciento treinta y siete, con el indicador OOMKilled en true. El contenedor tenía un límite de memoria de un gigabyte, pero el informe nocturno cargaba un mes entero de datos en memoria.\n\nEn realidad había dos problemas. El primero era la memoria: limitamos el heap de Java al setenta y cinco por ciento del contenedor y cambiamos el informe para leer los datos por páginas. El segundo era que nadie notaba los reinicios, porque la política de reinicio devolvía el contenedor en silencio. Ahora tenemos una alerta para los reinicios, y revisamos docker logs con la salida del contenedor anterior antes de suponer que es la red.",
+      "audio": "audio/we-had-a-small-reporting-service-running-in-a-cont-3d877c.mp3"
+    }
+  ]
+}

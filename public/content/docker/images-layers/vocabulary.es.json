@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "image",
+      "back": "Una plantilla de solo lectura para crear contenedores",
+      "example": "We pushed a new image to the registry."
+    },
+    {
+      "front": "layer",
+      "back": "Una porción de solo lectura del sistema de archivos de una imagen",
+      "example": "The JRE layer is shared by all our services."
+    },
+    {
+      "front": "tag",
+      "back": "Una etiqueta legible que apunta a una imagen",
+      "example": "Tag the image with the release version."
+    },
+    {
+      "front": "digest",
+      "back": "El hash único del contenido de una imagen",
+      "example": "Production pins the image by digest."
+    },
+    {
+      "front": "base image",
+      "back": "La imagen de la que parte tu Dockerfile (FROM)",
+      "example": "We use a slim JRE base image."
+    },
+    {
+      "front": "build cache",
+      "back": "Capas guardadas que se reutilizan si nada cambió",
+      "example": "The build cache made the build take 20 seconds."
+    },
+    {
+      "front": "to invalidate",
+      "back": "Hacer que algo deje de ser válido",
+      "example": "Copying the source invalidates the cache."
+    },
+    {
+      "front": "to pull / to push",
+      "back": "Descargar / subir una imagen de / a un registro",
+      "example": "CI pushes the image; the server pulls it."
+    }
+  ]
+}

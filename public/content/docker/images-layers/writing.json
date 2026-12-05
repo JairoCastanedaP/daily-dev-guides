@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "dkr2-f1",
+      "wrong": "The image is made from read-only layers.",
+      "correct": [
+        "The image is made of read-only layers."
+      ],
+      "explanation": "'Made of' = its parts; 'made from' = a transformed material.",
+      "explanationEs": "'Made of' = sus partes; 'made from' = un material transformado.",
+      "sub": 0
+    },
+    {
+      "id": "dkr2-f2",
+      "wrong": "Every containers has its own writable layer.",
+      "correct": [
+        "Every container has its own writable layer."
+      ],
+      "explanation": "'Every' takes a singular noun.",
+      "explanationEs": "'Every' va con un sustantivo en singular.",
+      "sub": 0
+    },
+    {
+      "id": "dkr2-f3",
+      "wrong": "The build was taking three minutes, now it takes twenty seconds.",
+      "correct": [
+        "The build used to take three minutes; now it takes twenty seconds."
+      ],
+      "explanation": "'Used to' for a past habit that is no longer true.",
+      "explanationEs": "'Used to' para un hábito pasado que ya no es cierto.",
+      "sub": 1
+    },
+    {
+      "id": "dkr2-f4",
+      "wrong": "Don't deploy the latest in production.",
+      "correct": [
+        "Don't deploy 'latest' to production."
+      ],
+      "explanation": "'latest' is the tag's name (no article); we deploy TO production.",
+      "explanationEs": "'latest' es el nombre del tag (sin artículo); se despliega TO production.",
+      "sub": 2
+    },
+    {
+      "id": "dkr2-f5",
+      "wrong": "If you will pin the digest, you get the same image.",
+      "correct": [
+        "If you pin the digest, you get the same image."
+      ],
+      "explanation": "No 'will' in the if-clause.",
+      "explanationEs": "Sin 'will' en la oración con if.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "dkr2-g1",
+      "title": "Review a Dockerfile",
+      "titleEs": "Revisa un Dockerfile",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "A teammate's pull request has a Dockerfile that starts FROM openjdk:latest, copies the whole project and then runs mvn package. Write a friendly review comment with two improvements and why.",
+      "situationEs": "El pull request de un compañero tiene un Dockerfile que parte FROM openjdk:latest, copia todo el proyecto y luego ejecuta mvn package. Escribe un comentario de revisión amable con dos mejoras y por qué.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Be friendly",
+          "labelEs": "Sé amable",
+          "keywords": [
+            "thanks",
+            "nice",
+            "great",
+            "looks good",
+            "could we",
+            "suggest"
+          ]
+        },
+        {
+          "label": "Mention the tag problem",
+          "labelEs": "Menciona el problema del tag",
+          "keywords": [
+            "latest",
+            "version",
+            "pin",
+            "tag"
+          ]
+        },
+        {
+          "label": "Mention the cache / order",
+          "labelEs": "Menciona la caché / el orden",
+          "keywords": [
+            "cache",
+            "pom",
+            "order",
+            "dependencies"
+          ]
+        },
+        {
+          "label": "Explain why",
+          "labelEs": "Explica por qué",
+          "keywords": [
+            "because",
+            "so that",
+            "otherwise",
+            "this way"
+          ]
+        }
+      ],
+      "model": "Thanks, this looks good overall! Two small suggestions:\n\n1. Could we use an exact base image version, for example eclipse-temurin:21-jre, instead of openjdk:latest? 'latest' can change at any time, so two builds of the same commit could produce different images.\n\n2. If we copy pom.xml and run mvn dependency:go-offline before copying src, the dependencies stay in the build cache. This way a code change takes seconds to build instead of minutes."
+    }
+  ]
+}

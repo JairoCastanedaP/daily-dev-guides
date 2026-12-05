@@ -1,0 +1,65 @@
+{
+  "title": "Ejecutar y depurar contenedores",
+  "groups": [
+    {
+      "title": "Ejecutar",
+      "phrases": [
+        {
+          "en": "Run it in the background and publish port 8080.",
+          "es": "Ejecútalo en segundo plano y publica el puerto 8080.",
+          "audio": "audio/run-it-in-the-background-and-publish-port-8080-c545c6.mp3"
+        },
+        {
+          "en": "I spun up a Postgres container for the integration tests.",
+          "es": "Levanté un contenedor de Postgres para los tests de integración.",
+          "audio": "audio/i-spun-up-a-postgres-container-for-the-integration-342b05.mp3"
+        },
+        {
+          "en": "We pass the profile as an environment variable.",
+          "es": "Pasamos el perfil como variable de entorno.",
+          "audio": "audio/we-pass-the-profile-as-an-environment-variable-3d3b8c.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Depurar",
+      "phrases": [
+        {
+          "en": "The container keeps exiting right after it starts.",
+          "es": "El contenedor se sigue parando justo después de arrancar.",
+          "audio": "audio/the-container-keeps-exiting-right-after-it-starts-9a9012.mp3"
+        },
+        {
+          "en": "Let me check the logs and the exit code.",
+          "es": "Déjame revisar los logs y el código de salida.",
+          "audio": "audio/let-me-check-the-logs-and-the-exit-code-418e69.mp3"
+        },
+        {
+          "en": "Can you open a shell in the container and check the variables?",
+          "es": "¿Puedes abrir un shell en el contenedor y revisar las variables?",
+          "audio": "audio/can-you-open-a-shell-in-the-container-and-check-th-b4ed9d.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Explicar la causa",
+      "phrases": [
+        {
+          "en": "Inside the container, localhost points to the container itself.",
+          "es": "Dentro del contenedor, localhost apunta al propio contenedor.",
+          "audio": "audio/inside-the-container-localhost-points-to-the-conta-325bbd.mp3"
+        },
+        {
+          "en": "Exit code 137 means it was killed, probably because of memory.",
+          "es": "El código 137 significa que lo mataron, probablemente por memoria.",
+          "audio": "audio/exit-code-137-means-it-was-killed-probably-because-f6f22a.mp3"
+        },
+        {
+          "en": "Port 8080 was already in use on the host, so I mapped it to 8081.",
+          "es": "El puerto 8080 ya estaba en uso en el anfitrión, así que lo mapeé al 8081.",
+          "audio": "audio/port-8080-was-already-in-use-on-the-host-so-i-mapp-2a95e3.mp3"
+        }
+      ]
+    }
+  ]
+}

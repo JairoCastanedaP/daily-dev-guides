@@ -1,0 +1,125 @@
+{
+  "title": "Dockerfiles para Java",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué imagen base basta para EJECUTAR un jar de Spring Boot ya construido?",
+      "options": [
+        "Una imagen JRE como eclipse-temurin:21-jre",
+        "Una imagen de Maven",
+        "Un Ubuntu de escritorio completo",
+        "openjdk:latest"
+      ],
+      "answer": 0,
+      "explanation": "El JDK y Maven solo se necesitan para construir."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué hace EXPOSE 8080?",
+      "options": [
+        "Documenta el puerto; igual lo publicas con -p",
+        "Abre el puerto en el anfitrión",
+        "Arranca la app en el 8080",
+        "Bloquea otros puertos"
+      ],
+      "answer": 0,
+      "explanation": "docker run -p 8080:8080 es lo que lo hace accesible."
+    },
+    {
+      "id": 3,
+      "question": "¿Por qué preferir ENTRYPOINT [\"java\",\"-jar\",\"app.jar\"] a ENTRYPOINT java -jar app.jar?",
+      "options": [
+        "En forma exec java es el PID 1 y recibe SIGTERM para un apagado ordenado",
+        "Es más corto",
+        "Se ejecuta más rápido",
+        "La forma shell no funciona en Linux"
+      ],
+      "answer": 0,
+      "explanation": "En forma shell, /bin/sh es el PID 1 y normalmente no reenvía la señal."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué diferencia hay entre RUN y CMD/ENTRYPOINT?",
+      "options": [
+        "RUN se ejecuta al construir; CMD/ENTRYPOINT definen lo que corre cuando arranca el contenedor",
+        "Ninguna",
+        "RUN se ejecuta en cada docker run",
+        "CMD se ejecuta al construir"
+      ],
+      "answer": 0,
+      "explanation": "RUN apt-get install … ocurre una vez, dentro de la imagen."
+    },
+    {
+      "id": 5,
+      "question": "ENTRYPOINT [\"java\",\"-jar\",\"app.jar\"] y CMD [\"--server.port=9090\"]. ¿Qué se ejecuta?",
+      "options": [
+        "java -jar app.jar --server.port=9090",
+        "Solo el CMD",
+        "Solo el ENTRYPOINT",
+        "Un error"
+      ],
+      "answer": 0,
+      "explanation": "CMD da argumentos por defecto; docker run imagen --debug los reemplaza."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué es el contexto de build en 'docker build -t shop .'?",
+      "options": [
+        "La carpeta actual (.), enviada al builder; COPY solo puede leer de ella",
+        "El nombre de la imagen",
+        "La cuenta de Docker Hub",
+        "El sistema de archivos del contenedor"
+      ],
+      "answer": 0,
+      "explanation": "COPY ../secret.txt falla: está fuera del contexto."
+    },
+    {
+      "id": 7,
+      "question": "¿Por qué añadir .env y .git a .dockerignore?",
+      "options": [
+        "Para no filtrar secretos en la imagen y mantener el contexto pequeño y la caché estable",
+        "Docker no puede leerlos",
+        "Git lo exige",
+        "Para hacer el jar más pequeño"
+      ],
+      "answer": 0,
+      "explanation": "Con COPY . . acabarían dentro de una capa."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué te da un build multi-stage para una app Java?",
+      "options": [
+        "Construir con JDK + Maven, entregar solo un JRE + el jar",
+        "Dos contenedores en ejecución",
+        "Código Java más rápido",
+        "Tests automáticos"
+      ],
+      "answer": 0,
+      "explanation": "COPY --from=build /app/target/*.jar app.jar"
+    },
+    {
+      "id": 9,
+      "question": "¿Qué instrucción hace que el contenedor corra con un usuario sin root?",
+      "options": [
+        "USER app",
+        "RUN sudo",
+        "WORKDIR /home",
+        "EXPOSE 1001"
+      ],
+      "answer": 0,
+      "explanation": "Crea primero el usuario (useradd / adduser) y dale las carpetas necesarias."
+    },
+    {
+      "id": 10,
+      "question": "¿Cómo pasas opciones de la JVM sin cambiar la imagen?",
+      "options": [
+        "docker run -e JAVA_TOOL_OPTIONS=\"-Xmx512m\" …",
+        "Reconstruir la imagen para cada valor",
+        "Editar el jar",
+        "Es imposible"
+      ],
+      "answer": 0,
+      "explanation": "La JVM lee JAVA_TOOL_OPTIONS automáticamente; Spring lee las variables SPRING_*."
+    }
+  ]
+}

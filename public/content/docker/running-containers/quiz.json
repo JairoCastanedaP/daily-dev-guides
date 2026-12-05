@@ -1,0 +1,125 @@
+{
+  "title": "Running Containers",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In -p 8081:8080, which number is the host port?",
+      "options": [
+        "8081 (HOST:CONTAINER)",
+        "8080",
+        "Both",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanation": "You open localhost:8081; the app inside still listens on 8080."
+    },
+    {
+      "id": 2,
+      "question": "You ran a container with -d. How do you see its output?",
+      "options": [
+        "docker logs -f shop",
+        "cat /var/log/shop",
+        "docker ps",
+        "It has no output"
+      ],
+      "answer": 0,
+      "explanation": "Apps in containers should log to stdout/stderr, not to files."
+    },
+    {
+      "id": 3,
+      "question": "docker ps shows nothing, but you just started a container. Why?",
+      "options": [
+        "It exited; docker ps -a shows stopped containers too",
+        "Docker is broken",
+        "It's paused",
+        "You need sudo"
+      ],
+      "answer": 0,
+      "explanation": "Then read docker logs to see why."
+    },
+    {
+      "id": 4,
+      "question": "How do you open a shell inside a running container?",
+      "options": [
+        "docker exec -it shop sh",
+        "docker ssh shop",
+        "docker run shop sh",
+        "docker attach --shell"
+      ],
+      "answer": 0,
+      "explanation": "docker run would create a NEW container; exec enters the existing one."
+    },
+    {
+      "id": 5,
+      "question": "Your app in a container can't reach the database at localhost:5432 running on your laptop. Why?",
+      "options": [
+        "Inside the container, localhost is the container itself",
+        "PostgreSQL doesn't support Docker",
+        "Port 5432 is reserved",
+        "Java can't use networks"
+      ],
+      "answer": 0,
+      "explanation": "Use host.docker.internal, or run the DB as a container on the same network."
+    },
+    {
+      "id": 6,
+      "question": "A container ended with exit code 137. What does it usually mean?",
+      "options": [
+        "It was killed (SIGKILL), often for exceeding its memory limit",
+        "Normal exit",
+        "A syntax error",
+        "The image is missing"
+      ],
+      "answer": 0,
+      "explanation": "Check docker inspect: State.OOMKilled."
+    },
+    {
+      "id": 7,
+      "question": "What does --rm do in 'docker run --rm …'?",
+      "options": [
+        "Removes the container automatically when it exits",
+        "Removes the image",
+        "Removes all volumes on the host",
+        "Restarts on failure"
+      ],
+      "answer": 0,
+      "explanation": "Perfect for one-off commands: docker run --rm alpine ping -c1 google.com."
+    },
+    {
+      "id": 8,
+      "question": "Which command stops a container gracefully?",
+      "options": [
+        "docker stop shop (SIGTERM, then SIGKILL after 10 s)",
+        "docker kill shop",
+        "docker rm -f shop",
+        "docker pause shop"
+      ],
+      "answer": 0,
+      "explanation": "docker stop -t 30 gives the app more time."
+    },
+    {
+      "id": 9,
+      "question": "You need the app to come back after the server reboots. What do you add?",
+      "options": [
+        "--restart unless-stopped",
+        "--rm",
+        "-it",
+        "--name"
+      ],
+      "answer": 0,
+      "explanation": "In production, an orchestrator (Kubernetes, ECS, Compose) usually does this."
+    },
+    {
+      "id": 10,
+      "question": "Where do options like -p and -e go in docker run?",
+      "options": [
+        "Before the image name",
+        "After the image name",
+        "Anywhere",
+        "In the Dockerfile only"
+      ],
+      "answer": 0,
+      "explanation": "Anything after the image is passed to the container's command."
+    }
+  ]
+}

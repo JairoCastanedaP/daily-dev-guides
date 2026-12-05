@@ -1,0 +1,108 @@
+{
+  "fix": [
+    {
+      "id": "dkr3-f1",
+      "wrong": "We start of a slim JRE image.",
+      "correct": [
+        "We start from a slim JRE image."
+      ],
+      "explanation": "'Start from' an image (the origin).",
+      "explanationEs": "'Start from' una imagen (el origen).",
+      "sub": 0
+    },
+    {
+      "id": "dkr3-f2",
+      "wrong": "The entrypoint just run java with the jar.",
+      "correct": [
+        "The entrypoint just runs java with the jar."
+      ],
+      "explanation": "Third person singular: runs.",
+      "explanationEs": "Tercera persona del singular: runs.",
+      "sub": 0
+    },
+    {
+      "id": "dkr3-f3",
+      "wrong": "Could we to use the exec form here?",
+      "correct": [
+        "Could we use the exec form here?"
+      ],
+      "explanation": "After modal verbs (could, should), no 'to'.",
+      "explanationEs": "Después de verbos modales (could, should), sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "dkr3-f4",
+      "wrong": "EXPOSE don't publish the port.",
+      "correct": [
+        "EXPOSE doesn't publish the port."
+      ],
+      "explanation": "Singular subject: doesn't.",
+      "explanationEs": "Sujeto singular: doesn't.",
+      "sub": 1
+    },
+    {
+      "id": "dkr3-f5",
+      "wrong": "The final image only contain the runtime and the jar.",
+      "correct": [
+        "The final image only contains the runtime and the jar."
+      ],
+      "explanation": "Third person singular: contains.",
+      "explanationEs": "Tercera persona del singular: contains.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "dkr3-g1",
+      "title": "Document your Dockerfile",
+      "titleEs": "Documenta tu Dockerfile",
+      "sub": [
+        0,
+        2
+      ],
+      "situation": "Write a short 'Docker' section for your project's README: how the image is built (stages), what the final image contains, how to build it and how to run it with a different profile.",
+      "situationEs": "Escribe una sección 'Docker' corta para el README de tu proyecto: cómo se construye la imagen (etapas), qué contiene la imagen final, cómo construirla y cómo ejecutarla con otro perfil.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain the stages",
+          "labelEs": "Explica las etapas",
+          "keywords": [
+            "stage",
+            "maven",
+            "multi-stage",
+            "first"
+          ]
+        },
+        {
+          "label": "Say what the final image contains",
+          "labelEs": "Di qué contiene la imagen final",
+          "keywords": [
+            "jre",
+            "jar",
+            "contains",
+            "only"
+          ]
+        },
+        {
+          "label": "Show the build command",
+          "labelEs": "Muestra el comando de build",
+          "keywords": [
+            "docker build"
+          ]
+        },
+        {
+          "label": "Show how to run / change profile",
+          "labelEs": "Muestra cómo ejecutar / cambiar perfil",
+          "keywords": [
+            "docker run",
+            "spring_profiles_active",
+            "-e",
+            "profile"
+          ]
+        }
+      ],
+      "model": "## Docker\n\nThe image is built with a multi-stage Dockerfile. The first stage uses Maven and JDK 21 to compile the project and create the jar. The final stage starts from eclipse-temurin:21-jre and only contains the jar, running as a non-root user.\n\nBuild it:\n\n    docker build -t shop:dev .\n\nRun it with the dev profile:\n\n    docker run -p 8080:8080 -e SPRING_PROFILES_ACTIVE=dev shop:dev\n\nThe app is available at http://localhost:8080."
+    }
+  ]
+}

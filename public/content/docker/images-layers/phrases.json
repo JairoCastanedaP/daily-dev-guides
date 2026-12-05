@@ -1,0 +1,65 @@
+{
+  "title": "Talking about images",
+  "groups": [
+    {
+      "title": "Images and layers",
+      "phrases": [
+        {
+          "en": "An image is made of read-only layers.",
+          "es": "Una imagen está formada por capas de solo lectura.",
+          "audio": "audio/an-image-is-made-of-read-only-layers-355f33.mp3"
+        },
+        {
+          "en": "Every container gets its own writable layer.",
+          "es": "Cada contenedor tiene su propia capa de escritura.",
+          "audio": "audio/every-container-gets-its-own-writable-layer-c1e4ce.mp3"
+        },
+        {
+          "en": "Both services share the same base image, so it's only downloaded once.",
+          "es": "Ambos servicios comparten la misma imagen base, así que solo se descarga una vez.",
+          "audio": "audio/both-services-share-the-same-base-image-so-it-s-on-07683b.mp3"
+        }
+      ]
+    },
+    {
+      "title": "The build cache",
+      "phrases": [
+        {
+          "en": "Copy the pom first so the dependencies stay cached.",
+          "es": "Copia el pom primero para que las dependencias queden en caché.",
+          "audio": "audio/copy-the-pom-first-so-the-dependencies-stay-cached-7432c4.mp3"
+        },
+        {
+          "en": "Changing that line invalidates every layer after it.",
+          "es": "Cambiar esa línea invalida todas las capas que vienen después.",
+          "audio": "audio/changing-that-line-invalidates-every-layer-after-i-c25057.mp3"
+        },
+        {
+          "en": "The build went from three minutes to twenty seconds.",
+          "es": "La build pasó de tres minutos a veinte segundos.",
+          "audio": "audio/the-build-went-from-three-minutes-to-twenty-second-817161.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Tags and versions",
+      "phrases": [
+        {
+          "en": "Please don't deploy 'latest' to production.",
+          "es": "Por favor, no despliegues 'latest' en producción.",
+          "audio": "audio/please-don-t-deploy-latest-to-production-16c270.mp3"
+        },
+        {
+          "en": "We tag every image with the version and the commit hash.",
+          "es": "Etiquetamos cada imagen con la versión y el hash del commit.",
+          "audio": "audio/we-tag-every-image-with-the-version-and-the-commit-bd1f7d.mp3"
+        },
+        {
+          "en": "If you pin the digest, you always get exactly the same image.",
+          "es": "Si fijas el digest, siempre obtienes exactamente la misma imagen.",
+          "audio": "audio/if-you-pin-the-digest-you-always-get-exactly-the-s-92943f.mp3"
+        }
+      ]
+    }
+  ]
+}

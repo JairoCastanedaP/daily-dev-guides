@@ -1,0 +1,36 @@
+{
+  "medium": [
+    {
+      "id": "dkr3-m1",
+      "sub": [
+        0
+      ],
+      "en": "Our Dockerfile is only eight lines long. We start from a JRE image, create a user, copy the jar and switch to that user. The last line runs java with the jar. It's simple, but every line has a reason, and new developers understand it in a few minutes.",
+      "es": "Nuestro Dockerfile tiene solo ocho líneas. Partimos de una imagen JRE, creamos un usuario, copiamos el jar y cambiamos a ese usuario. La última línea ejecuta java con el jar. Es simple, pero cada línea tiene una razón, y los desarrolladores nuevos lo entienden en pocos minutos.",
+      "audio": "audio/our-dockerfile-is-only-eight-lines-long-we-start-f-920d7a.mp3"
+    },
+    {
+      "id": "dkr3-m2",
+      "sub": [
+        1
+      ],
+      "en": "Every deployment took exactly ten seconds longer than expected, and some requests failed during the restart. The reason was one line: the entrypoint used the shell form, so Java never received the stop signal. Docker waited ten seconds and then killed it. We changed it to the exec form, and the problem disappeared.",
+      "es": "Cada despliegue tardaba exactamente diez segundos más de lo esperado, y algunas peticiones fallaban durante el reinicio. La razón era una línea: el entrypoint usaba la forma shell, así que Java nunca recibía la señal de parada. Docker esperaba diez segundos y luego lo mataba. Lo cambiamos a la forma exec, y el problema desapareció.",
+      "audio": "audio/every-deployment-took-exactly-ten-seconds-longer-t-149763.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "dkr3-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The password inside the image",
+      "titleEs": "La contraseña dentro de la imagen",
+      "en": "During a security review, an auditor asked us a simple question: can you show me what is inside your production image? We expected to see a JRE and a jar. Instead, we found the whole project: the source code, the Git history, test files and, worst of all, a .env file with the database password.\n\nThe Dockerfile used one instruction that copied everything from the project folder, and there was no .dockerignore file. Somebody had created the .env file for local testing, and it was silently copied into every image we had built for months. Anyone who could pull the image could read the password.\n\nWe fixed it the same day. We rotated the password, added a .dockerignore file, and changed the Dockerfile to a multi-stage build: the first stage compiles the project with Maven, and the final image only receives the jar. Now our CI also scans each image for secrets before pushing it. The final image went from almost one gigabyte to two hundred and fifty megabytes, and it contains nothing we don't need.",
+      "es": "Durante una revisión de seguridad, un auditor nos hizo una pregunta sencilla: ¿pueden mostrarme qué hay dentro de su imagen de producción? Esperábamos ver un JRE y un jar. En cambio, encontramos todo el proyecto: el código fuente, el historial de Git, archivos de test y, lo peor de todo, un archivo .env con la contraseña de la base de datos.\n\nEl Dockerfile usaba una instrucción que copiaba todo desde la carpeta del proyecto, y no había archivo .dockerignore. Alguien había creado el .env para pruebas locales, y se copió en silencio en cada imagen que construimos durante meses. Cualquiera que pudiera descargar la imagen podía leer la contraseña.\n\nLo arreglamos el mismo día. Rotamos la contraseña, añadimos un .dockerignore y cambiamos el Dockerfile a un build multi-stage: la primera etapa compila el proyecto con Maven, y la imagen final solo recibe el jar. Ahora nuestro CI también escanea cada imagen en busca de secretos antes de subirla. La imagen final pasó de casi un gigabyte a doscientos cincuenta megabytes, y no contiene nada que no necesitemos.",
+      "audio": "audio/during-a-security-review-an-auditor-asked-us-a-sim-b2b72e.mp3"
+    }
+  ]
+}

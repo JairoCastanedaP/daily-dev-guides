@@ -1,0 +1,38 @@
+{
+  "medium": [
+    {
+      "id": "dkr1-m1",
+      "sub": [
+        0,
+        1
+      ],
+      "en": "People often say that a container is a small virtual machine, but that isn't really true. A virtual machine has its own operating system and its own kernel. A container is just a process on the host, with some walls around it. That's why it starts so fast and uses so little memory.",
+      "es": "La gente suele decir que un contenedor es una pequeña máquina virtual, pero no es del todo cierto. Una máquina virtual tiene su propio sistema operativo y su propio kernel. Un contenedor es solo un proceso en el anfitrión, con algunas paredes alrededor. Por eso arranca tan rápido y usa tan poca memoria.",
+      "audio": "audio/people-often-say-that-a-container-is-a-small-virtu-cba2d9.mp3"
+    },
+    {
+      "id": "dkr1-m2",
+      "sub": [
+        2
+      ],
+      "en": "Before we used Docker, a new developer needed two days to install Java, the database and the message broker. Now they clone the repository, run one command, and the whole stack is ready in ten minutes. And it is exactly the same image that we deploy to production.",
+      "es": "Antes de usar Docker, un desarrollador nuevo necesitaba dos días para instalar Java, la base de datos y el broker de mensajes. Ahora clona el repositorio, ejecuta un comando y todo está listo en diez minutos. Y es exactamente la misma imagen que desplegamos en producción.",
+      "audio": "audio/before-we-used-docker-a-new-developer-needed-two-d-d66fd2.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "dkr1-h1",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "title": "The bug that only happened in production",
+      "titleEs": "El bug que solo pasaba en producción",
+      "en": "A few years ago, we had a bug that nobody could reproduce. Dates in some reports were one hour wrong, but only in production. On every laptop, and on the test server, the reports were perfect. We spent almost a week reading code and adding logs.\n\nIn the end, the problem wasn't in the code at all. The production servers had been installed by another team, with a different time zone and an older version of Java. The test server had been installed later, with newer packages. The same jar behaved differently because the machines around it were different.\n\nThat was the moment we moved to containers. Now the image contains the exact Java version, the time zone and every library. We build it once in the pipeline, test that image, and deploy the very same image to production. Only the configuration changes, through environment variables. We haven't had a 'works on my machine' bug since then.",
+      "es": "Hace unos años tuvimos un bug que nadie podía reproducir. Las fechas de algunos informes salían con una hora de error, pero solo en producción. En todos los portátiles, y en el servidor de pruebas, los informes eran perfectos. Pasamos casi una semana leyendo código y añadiendo logs.\n\nAl final, el problema no estaba en el código. Los servidores de producción los había instalado otro equipo, con otra zona horaria y una versión más antigua de Java. El servidor de pruebas se instaló después, con paquetes más nuevos. El mismo jar se comportaba distinto porque las máquinas a su alrededor eran distintas.\n\nEse fue el momento en que pasamos a contenedores. Ahora la imagen contiene la versión exacta de Java, la zona horaria y todas las librerías. La construimos una vez en el pipeline, probamos esa imagen y desplegamos exactamente la misma imagen en producción. Solo cambia la configuración, mediante variables de entorno. Desde entonces no hemos tenido ningún bug de 'en mi máquina funciona'.",
+      "audio": "audio/a-few-years-ago-we-had-a-bug-that-nobody-could-rep-20941e.mp3"
+    }
+  ]
+}

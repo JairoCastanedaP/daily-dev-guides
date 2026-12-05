@@ -1,0 +1,65 @@
+{
+  "title": "Escribir y revisar Dockerfiles",
+  "groups": [
+    {
+      "title": "Describir un Dockerfile",
+      "phrases": [
+        {
+          "en": "We start from a slim JRE image.",
+          "es": "Partimos de una imagen JRE ligera.",
+          "audio": "audio/we-start-from-a-slim-jre-image-eb3c56.mp3"
+        },
+        {
+          "en": "Then we copy the jar and switch to a non-root user.",
+          "es": "Luego copiamos el jar y cambiamos a un usuario sin root.",
+          "audio": "audio/then-we-copy-the-jar-and-switch-to-a-non-root-user-cec1d4.mp3"
+        },
+        {
+          "en": "The entrypoint just runs java with the jar.",
+          "es": "El entrypoint solo ejecuta java con el jar.",
+          "audio": "audio/the-entrypoint-just-runs-java-with-the-jar-42e2a0.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Revisar",
+      "phrases": [
+        {
+          "en": "Could we use the exec form here, so Java receives the signal?",
+          "es": "¿Podríamos usar la forma exec aquí, para que Java reciba la señal?",
+          "audio": "audio/could-we-use-the-exec-form-here-so-java-receives-t-57c0cd.mp3"
+        },
+        {
+          "en": "I think the .env file is ending up in the image.",
+          "es": "Creo que el archivo .env está acabando en la imagen.",
+          "audio": "audio/i-think-the-env-file-is-ending-up-in-the-image-9f2857.mp3"
+        },
+        {
+          "en": "EXPOSE doesn't publish the port; you still need -p.",
+          "es": "EXPOSE no publica el puerto; sigues necesitando -p.",
+          "audio": "audio/expose-doesn-t-publish-the-port-you-still-need-p-abdb59.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Explicar los builds multi-stage",
+      "phrases": [
+        {
+          "en": "The first stage builds the jar with Maven.",
+          "es": "La primera etapa construye el jar con Maven.",
+          "audio": "audio/the-first-stage-builds-the-jar-with-maven-0f2903.mp3"
+        },
+        {
+          "en": "The final image only contains the runtime and the jar.",
+          "es": "La imagen final solo contiene el runtime y el jar.",
+          "audio": "audio/the-final-image-only-contains-the-runtime-and-the-b48b0d.mp3"
+        },
+        {
+          "en": "That way, Maven and the source code never reach production.",
+          "es": "Así, Maven y el código fuente nunca llegan a producción.",
+          "audio": "audio/that-way-maven-and-the-source-code-never-reach-pro-23d65e.mp3"
+        }
+      ]
+    }
+  ]
+}

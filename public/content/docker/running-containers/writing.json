@@ -1,0 +1,106 @@
+{
+  "fix": [
+    {
+      "id": "dkr4-f1",
+      "wrong": "Run it in background.",
+      "correct": [
+        "Run it in the background."
+      ],
+      "explanation": "'In the background' needs 'the'.",
+      "explanationEs": "'In the background' necesita 'the'.",
+      "sub": 0
+    },
+    {
+      "id": "dkr4-f2",
+      "wrong": "The container keeps to exit after it starts.",
+      "correct": [
+        "The container keeps exiting after it starts."
+      ],
+      "explanation": "'Keep' + -ing for something that repeats.",
+      "explanationEs": "'Keep' + -ing para algo que se repite.",
+      "sub": 1
+    },
+    {
+      "id": "dkr4-f3",
+      "wrong": "Let me to check the logs.",
+      "correct": [
+        "Let me check the logs."
+      ],
+      "explanation": "'Let me' + base verb, without 'to'.",
+      "explanationEs": "'Let me' + verbo base, sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "dkr4-f4",
+      "wrong": "Inside the container, localhost point to the container.",
+      "correct": [
+        "Inside the container, localhost points to the container."
+      ],
+      "explanation": "Third person singular: points.",
+      "explanationEs": "Tercera persona del singular: points.",
+      "sub": 2
+    },
+    {
+      "id": "dkr4-f5",
+      "wrong": "The port 8080 was already using.",
+      "correct": [
+        "Port 8080 was already in use.",
+        "Port 8080 was already being used."
+      ],
+      "explanation": "'In use' (or passive 'being used'); no article before 'Port 8080'.",
+      "explanationEs": "'In use' (o pasiva 'being used'); sin artículo antes de 'Port 8080'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "dkr4-g1",
+      "title": "Help a teammate on chat",
+      "titleEs": "Ayuda a un compañero por chat",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "A teammate writes: 'I ran docker run -d shop:dev but nothing works and docker ps is empty'. Reply with the commands to investigate and the most likely cause (the app connects to localhost for the database).",
+      "situationEs": "Un compañero escribe: 'Ejecuté docker run -d shop:dev pero nada funciona y docker ps está vacío'. Responde con los comandos para investigar y la causa más probable (la app conecta a localhost para la base de datos).",
+      "minWords": 45,
+      "checklist": [
+        {
+          "label": "Mention docker ps -a",
+          "labelEs": "Menciona docker ps -a",
+          "keywords": [
+            "ps -a"
+          ]
+        },
+        {
+          "label": "Mention docker logs",
+          "labelEs": "Menciona docker logs",
+          "keywords": [
+            "docker logs",
+            "logs"
+          ]
+        },
+        {
+          "label": "Explain the localhost problem",
+          "labelEs": "Explica el problema de localhost",
+          "keywords": [
+            "localhost",
+            "host.docker.internal",
+            "itself"
+          ]
+        },
+        {
+          "label": "Offer a next step",
+          "labelEs": "Ofrece un siguiente paso",
+          "keywords": [
+            "try",
+            "let me know",
+            "then",
+            "should work"
+          ]
+        }
+      ],
+      "model": "Hi! docker ps only shows running containers, so it probably started and exited. Try docker ps -a to see its status and then docker logs <id> to see the error.\n\nMy guess: the app can't reach the database. Inside the container, localhost is the container itself, not your laptop. Try with -e SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/shop and it should work. Let me know!"
+    }
+  ]
+}

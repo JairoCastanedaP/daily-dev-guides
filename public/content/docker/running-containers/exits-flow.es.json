@@ -1,0 +1,57 @@
+{
+  "title": "\"Mi contenedor se para justo después de arrancar\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "ps",
+      "label": "¿Está ahí?",
+      "sub": "docker ps -a"
+    },
+    {
+      "id": "logs",
+      "label": "¿Qué dijo?",
+      "sub": "docker logs shop"
+    },
+    {
+      "id": "inspect",
+      "label": "¿Cómo terminó?",
+      "sub": "docker inspect shop"
+    },
+    {
+      "id": "shell",
+      "label": "Mirar dentro",
+      "sub": "docker run -it --entrypoint sh"
+    },
+    {
+      "id": "fix",
+      "label": "Arreglar y volver a ejecutar",
+      "sub": "docker rm shop && docker run …"
+    }
+  ],
+  "steps": [
+    {
+      "from": "ps",
+      "to": "logs",
+      "label": "Exited (1) 3 seconds ago",
+      "text": "docker ps no muestra nada porque solo lista los contenedores en ejecución. docker ps -a lo muestra con estado 'Exited (1)': la app arrancó y falló."
+    },
+    {
+      "from": "logs",
+      "to": "inspect",
+      "label": "Failed to configure a DataSource",
+      "text": "Los logs sobreviven mientras el contenedor exista, aunque esté parado. Aquí Spring Boot dice que no puede conectar con la base de datos: la URL apunta a localhost:5432."
+    },
+    {
+      "from": "inspect",
+      "to": "shell",
+      "label": "ExitCode 1 · OOMKilled false",
+      "text": "docker inspect -f '{{.State.ExitCode}} {{.State.OOMKilled}}' shop te dice cómo terminó: 1 = error de la app, 137 = matado (a menudo memoria), 143 = SIGTERM, una parada normal."
+    },
+    {
+      "from": "shell",
+      "to": "fix",
+      "label": "env | grep SPRING",
+      "text": "Arranca la misma imagen con un shell en lugar de java para revisar archivos y variables. Dentro de un contenedor, localhost es el propio contenedor: la URL de la BD debe usar host.docker.internal o el nombre del contenedor de la BD."
+    }
+  ]
+}

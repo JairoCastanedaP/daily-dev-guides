@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "dkr4-l1",
+      "textId": "dkr4-m1",
+      "questions": [
+        {
+          "q": "What does the speaker run for integration tests?",
+          "options": [
+            "A local installation",
+            "A Postgres container",
+            "A cloud database",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How is the password passed?",
+          "options": [
+            "In the image",
+            "As an environment variable",
+            "In a file on the laptop",
+            "By email"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr4-l2",
+      "textId": "dkr4-m2",
+      "questions": [
+        {
+          "q": "What really happened to the container?",
+          "options": [
+            "It never started",
+            "It started and stopped after three seconds",
+            "It ran for hours",
+            "It was paused"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why couldn't the app connect?",
+          "options": [
+            "Wrong password",
+            "The URL used localhost",
+            "No network",
+            "The DB was down"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr4-l3",
+      "textId": "dkr4-h1",
+      "questions": [
+        {
+          "q": "What exit code did docker inspect show?",
+          "options": [
+            "One",
+            "One hundred and thirty-seven",
+            "Zero",
+            "One hundred and forty-three"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did it run out of memory?",
+          "options": [
+            "A memory leak in Docker",
+            "The nightly report loaded a whole month of data",
+            "Too many users",
+            "The network"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did nobody notice the restarts?",
+          "options": [
+            "There were no logs",
+            "The restart policy brought it back silently",
+            "It happened on weekends",
+            "The server was off"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

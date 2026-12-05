@@ -1,0 +1,57 @@
+{
+  "title": "Qué hace \"docker pull eclipse-temurin:21-jre\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "name",
+      "label": "Resolver el nombre",
+      "sub": "docker.io/library/eclipse-temurin:21-jre"
+    },
+    {
+      "id": "index",
+      "label": "Índice de imagen",
+      "sub": "un manifiesto por plataforma"
+    },
+    {
+      "id": "manifest",
+      "label": "Manifiesto",
+      "sub": "config + lista de capas"
+    },
+    {
+      "id": "layers",
+      "label": "Capas",
+      "sub": "descargar solo las que faltan"
+    },
+    {
+      "id": "ready",
+      "label": "Imagen lista",
+      "sub": "docker images"
+    }
+  ],
+  "steps": [
+    {
+      "from": "name",
+      "to": "index",
+      "label": "tag → digest",
+      "text": "Los nombres cortos se expanden: sin registro significa docker.io, sin namespace significa library, sin tag significa latest. El registro responde a qué digest apunta el tag en este momento."
+    },
+    {
+      "from": "index",
+      "to": "manifest",
+      "label": "linux/amd64 o linux/arm64",
+      "text": "La mayoría de imágenes oficiales son multiplataforma. Docker elige el manifiesto de tu CPU: amd64 en la mayoría de servidores, arm64 en Macs con Apple Silicon e instancias Graviton."
+    },
+    {
+      "from": "manifest",
+      "to": "layers",
+      "label": "4 capas, 2 ya están",
+      "text": "El manifiesto lista cada capa por su sha256. Si una capa ya está en disco (compartida con otra imagen), dice 'Already exists' y no se vuelve a descargar."
+    },
+    {
+      "from": "layers",
+      "to": "ready",
+      "label": "verificar + extraer",
+      "text": "Cada capa se verifica contra su hash y se extrae. La imagen ya es local: docker run arranca al instante, y docker images la muestra con su tamaño."
+    }
+  ]
+}

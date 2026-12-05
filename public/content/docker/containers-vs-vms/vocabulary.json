@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "container",
+      "back": "An isolated process that runs from an image",
+      "example": "The API runs in a container."
+    },
+    {
+      "front": "virtual machine (VM)",
+      "back": "An emulated computer with its own operating system",
+      "example": "Our database still runs on a VM."
+    },
+    {
+      "front": "host",
+      "back": "The machine where containers or VMs run",
+      "example": "The host has 16 GB of RAM."
+    },
+    {
+      "front": "kernel",
+      "back": "The core of the operating system",
+      "example": "Containers share the host kernel."
+    },
+    {
+      "front": "hypervisor",
+      "back": "Software that creates and runs virtual machines",
+      "example": "KVM is the hypervisor on that server."
+    },
+    {
+      "front": "overhead",
+      "back": "Extra cost in resources or time",
+      "example": "Containers have very little overhead."
+    },
+    {
+      "front": "to ship",
+      "back": "To deliver software to where it runs",
+      "example": "We ship the app as an image."
+    },
+    {
+      "front": "isolation",
+      "back": "Keeping things separate so they do not affect each other",
+      "example": "Namespaces give process isolation."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Imágenes y capas",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué diferencia hay entre una imagen y un contenedor?",
+      "options": [
+        "Una imagen es una plantilla de solo lectura; un contenedor es una instancia en ejecución de ella",
+        "Son lo mismo",
+        "Un contenedor es una imagen detenida",
+        "Una imagen ejecuta código, un contenedor lo guarda"
+      ],
+      "answer": 0,
+      "explanation": "Como una clase y sus objetos: una imagen, muchos contenedores."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué instrucciones del Dockerfile crean capas del sistema de archivos?",
+      "options": [
+        "RUN, COPY y ADD",
+        "Solo FROM",
+        "ENV y EXPOSE",
+        "Todas crean capas grandes"
+      ],
+      "answer": 0,
+      "explanation": "ENV, EXPOSE, CMD… solo añaden metadatos."
+    },
+    {
+      "id": 3,
+      "question": "Escribes un archivo dentro de un contenedor en ejecución y luego eliminas el contenedor. ¿Qué pasa con el archivo?",
+      "options": [
+        "Desaparece: vivía en la capa de escritura del contenedor",
+        "Se guarda en la imagen",
+        "Se mueve a Docker Hub",
+        "Se queda en /tmp del anfitrión"
+      ],
+      "answer": 0,
+      "explanation": "Los datos que quieres conservar van a un volumen."
+    },
+    {
+      "id": 4,
+      "question": "Cambiaste un archivo Java. ¿Por qué 'COPY . .' antes de 'RUN mvn package' hace las builds lentas?",
+      "options": [
+        "La capa COPY cambia, así que cada paso posterior, incluida la descarga de dependencias, se vuelve a ejecutar",
+        "COPY siempre es lento",
+        "Maven no soporta Docker",
+        "Desactiva la caché para siempre"
+      ],
+      "answer": 0,
+      "explanation": "Copia pom.xml y resuelve las dependencias primero, luego copia src."
+    },
+    {
+      "id": 5,
+      "question": "En ghcr.io/acme/shop:1.4.0, ¿qué es '1.4.0'?",
+      "options": [
+        "El tag",
+        "El registro",
+        "El digest",
+        "El namespace"
+      ],
+      "answer": 0,
+      "explanation": "ghcr.io = registro, acme = namespace, shop = repositorio."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué es arriesgado usar ':latest' en producción?",
+      "options": [
+        "Puede apuntar a otra imagen mañana, así que los despliegues no son reproducibles",
+        "Siempre es la versión más antigua",
+        "No está permitido",
+        "Es más lento de descargar"
+      ],
+      "answer": 0,
+      "explanation": "Usa tags de versión explícitos, o fija el digest."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué identifica el contenido de una imagen exactamente y nunca puede cambiar?",
+      "options": [
+        "El digest (sha256:…)",
+        "El tag",
+        "El nombre del contenedor",
+        "El tamaño de la imagen"
+      ],
+      "answer": 0,
+      "explanation": "Descarga por digest: docker pull shop@sha256:9f2c…"
+    },
+    {
+      "id": 8,
+      "question": "¿Por qué 'docker pull' imprimió 'Already exists' para algunas capas?",
+      "options": [
+        "Esas capas ya estaban en disco, compartidas con otra imagen",
+        "La descarga falló",
+        "La imagen está corrupta",
+        "El tag ya existe"
+      ],
+      "answer": 0,
+      "explanation": "Usar la misma imagen base en todos los servicios ahorra disco y red."
+    },
+    {
+      "id": 9,
+      "question": "Borras un archivo grande en una línea RUN posterior. ¿La imagen se hace más pequeña?",
+      "options": [
+        "No: el archivo sigue existiendo en la capa anterior",
+        "Sí, siempre",
+        "Solo con --squash en todos los casos",
+        "Solo en Windows"
+      ],
+      "answer": 0,
+      "explanation": "Descarga, usa y borra en el mismo RUN, o usa un build multi-stage."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué comando muestra las capas de una imagen y sus tamaños?",
+      "options": [
+        "docker history shop:1.4.0",
+        "docker ps",
+        "docker logs shop",
+        "docker layers"
+      ],
+      "answer": 0,
+      "explanation": "Herramientas como dive muestran los archivos añadidos en cada capa."
+    }
+  ]
+}

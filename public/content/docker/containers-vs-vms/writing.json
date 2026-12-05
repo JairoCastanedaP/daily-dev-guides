@@ -1,0 +1,114 @@
+{
+  "fix": [
+    {
+      "id": "dkr1-f1",
+      "wrong": "A container is more light than a virtual machine.",
+      "correct": [
+        "A container is lighter than a virtual machine."
+      ],
+      "explanation": "Short adjectives take -er: lighter, not 'more light'.",
+      "explanationEs": "Los adjetivos cortos llevan -er: lighter, no 'more light'.",
+      "sub": 0
+    },
+    {
+      "id": "dkr1-f2",
+      "wrong": "Containers start in seconds instead minutes.",
+      "correct": [
+        "Containers start in seconds instead of minutes."
+      ],
+      "explanation": "'Instead of' always needs 'of' before a noun.",
+      "explanationEs": "'Instead of' siempre necesita 'of' antes de un sustantivo.",
+      "sub": 0
+    },
+    {
+      "id": "dkr1-f3",
+      "wrong": "The container share the kernel with the host.",
+      "correct": [
+        "The container shares the kernel with the host.",
+        "Containers share the kernel with the host."
+      ],
+      "explanation": "Third person singular: shares.",
+      "explanationEs": "Tercera persona del singular: shares.",
+      "sub": 1
+    },
+    {
+      "id": "dkr1-f4",
+      "wrong": "We build the image one time and we run it in everywhere.",
+      "correct": [
+        "We build the image once and run it everywhere."
+      ],
+      "explanation": "'Once' is more natural than 'one time'; 'everywhere' takes no preposition.",
+      "explanationEs": "'Once' es más natural que 'one time'; 'everywhere' no lleva preposición.",
+      "sub": 2
+    },
+    {
+      "id": "dkr1-f5",
+      "wrong": "It works in my machine.",
+      "correct": [
+        "It works on my machine."
+      ],
+      "explanation": "We say 'on my machine' / 'on the server'.",
+      "explanationEs": "Se dice 'on my machine' / 'on the server'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "dkr1-g1",
+      "title": "Explain containers to your manager",
+      "titleEs": "Explica los contenedores a tu jefe",
+      "sub": [
+        0,
+        2
+      ],
+      "situation": "Your manager (not technical) asks why the team wants to move the Java services from VMs to containers. Write a short message: what a container is, the difference with a VM and two benefits.",
+      "situationEs": "Tu jefe (no técnico) pregunta por qué el equipo quiere pasar los servicios Java de VMs a contenedores. Escribe un mensaje corto: qué es un contenedor, la diferencia con una VM y dos beneficios.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Say what a container is",
+          "labelEs": "Di qué es un contenedor",
+          "keywords": [
+            "container is",
+            "package",
+            "process",
+            "image"
+          ]
+        },
+        {
+          "label": "Compare with a VM",
+          "labelEs": "Compara con una VM",
+          "keywords": [
+            "virtual machine",
+            "vm",
+            "operating system",
+            "kernel"
+          ]
+        },
+        {
+          "label": "Give a benefit (speed / cost)",
+          "labelEs": "Da un beneficio (velocidad / coste)",
+          "keywords": [
+            "faster",
+            "seconds",
+            "cheaper",
+            "less memory",
+            "lighter"
+          ]
+        },
+        {
+          "label": "Give a benefit (consistency)",
+          "labelEs": "Da un beneficio (consistencia)",
+          "keywords": [
+            "same image",
+            "everywhere",
+            "my machine",
+            "consistent",
+            "same"
+          ]
+        }
+      ],
+      "model": "Hi Ana,\n\nA container is a way to package our application together with everything it needs: the right Java version, libraries and settings. A virtual machine carries a whole operating system, while a container shares the server's system, so it is much lighter.\n\nTwo benefits for us: first, the services start in seconds and we can run more of them on the same servers, which reduces costs. Second, we test exactly the same image that goes to production, so we avoid the 'it works on my machine' problems we had last quarter."
+    }
+  ]
+}

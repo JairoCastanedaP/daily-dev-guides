@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "Dockerfile",
+      "back": "Un archivo de texto con las instrucciones para construir una imagen",
+      "example": "The Dockerfile lives in the project root."
+    },
+    {
+      "front": "instruction",
+      "back": "Una línea de un Dockerfile, como FROM o COPY",
+      "example": "Each RUN instruction creates a layer."
+    },
+    {
+      "front": "build context",
+      "back": "Los archivos que se envían a Docker al construir",
+      "example": "Keep the build context small."
+    },
+    {
+      "front": "entrypoint",
+      "back": "El comando que se ejecuta al arrancar el contenedor",
+      "example": "The entrypoint starts the jar."
+    },
+    {
+      "front": "multi-stage build",
+      "back": "Un Dockerfile con varias etapas FROM; solo se entrega la última",
+      "example": "A multi-stage build keeps Maven out of the image."
+    },
+    {
+      "front": "graceful shutdown",
+      "back": "Detenerse limpiamente, terminando antes el trabajo actual",
+      "example": "Exec form allows a graceful shutdown."
+    },
+    {
+      "front": "to override",
+      "back": "Reemplazar un valor por defecto",
+      "example": "You can override CMD on docker run."
+    },
+    {
+      "front": "non-root user",
+      "back": "Un usuario sin permisos de administrador",
+      "example": "The app runs as a non-root user."
+    }
+  ]
+}

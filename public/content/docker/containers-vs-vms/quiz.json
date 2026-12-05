@@ -1,0 +1,125 @@
+{
+  "title": "Containers vs. Virtual Machines",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the main difference between a container and a virtual machine?",
+      "options": [
+        "Containers share the host kernel; each VM runs its own full OS",
+        "Containers are always more secure",
+        "VMs can't run Linux",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "That's why containers are smaller and start in seconds."
+    },
+    {
+      "id": 2,
+      "question": "Which kernel features make a container possible?",
+      "options": [
+        "Namespaces and cgroups",
+        "The JVM and the heap",
+        "SSH and cron",
+        "BIOS and UEFI"
+      ],
+      "answer": 0,
+      "explanation": "Namespaces isolate what a process sees; cgroups limit what it uses."
+    },
+    {
+      "id": 3,
+      "question": "Inside a container, your java process usually has which PID?",
+      "options": [
+        "1",
+        "0",
+        "4321",
+        "It has no PID"
+      ],
+      "answer": 0,
+      "explanation": "PID 1 has special duties: it receives SIGTERM on docker stop and must handle it."
+    },
+    {
+      "id": 4,
+      "question": "What limits the memory a container can use?",
+      "options": [
+        "A cgroup, set with --memory",
+        "The image size",
+        "The Dockerfile FROM line",
+        "Nothing, ever"
+      ],
+      "answer": 0,
+      "explanation": "Without --memory a container can use all the host's memory."
+    },
+    {
+      "id": 5,
+      "question": "You need to run a Windows-only app on a Linux server. Best option?",
+      "options": [
+        "A virtual machine with Windows",
+        "A Linux container",
+        "A bigger image",
+        "docker run --windows"
+      ],
+      "answer": 0,
+      "explanation": "Containers share the host kernel, so a Linux host runs Linux containers."
+    },
+    {
+      "id": 6,
+      "question": "What does the docker command (CLI) talk to?",
+      "options": [
+        "The Docker daemon, through a socket",
+        "Directly to the CPU",
+        "Docker Hub only",
+        "The JVM"
+      ],
+      "answer": 0,
+      "explanation": "/var/run/docker.sock: access to it is practically root access."
+    },
+    {
+      "id": 7,
+      "question": "Why do containers start much faster than VMs?",
+      "options": [
+        "There's no OS to boot: it's just starting a process",
+        "They use a faster CPU",
+        "They skip the JVM",
+        "They are compiled"
+      ],
+      "answer": 0,
+      "explanation": "Your Java app still needs its own startup time, of course."
+    },
+    {
+      "id": 8,
+      "question": "How does Docker Desktop run Linux containers on a Mac or Windows laptop?",
+      "options": [
+        "Inside a small Linux virtual machine",
+        "Natively, without Linux",
+        "By translating them to .exe",
+        "It can't"
+      ],
+      "answer": 0,
+      "explanation": "Containers and VMs are often combined: cloud servers are VMs running containers."
+    },
+    {
+      "id": 9,
+      "question": "What solves 'it works on my machine'?",
+      "options": [
+        "Running the same image everywhere, changing only the configuration",
+        "Building a different image for each environment",
+        "Installing Java by hand on each server",
+        "Using a bigger laptop"
+      ],
+      "answer": 0,
+      "explanation": "Build once, promote the same digest from test to production."
+    },
+    {
+      "id": 10,
+      "question": "Which statement about isolation is true?",
+      "options": [
+        "VMs isolate more strongly because each has its own kernel",
+        "Containers can't see the network",
+        "Containers run in a separate kernel",
+        "Isolation doesn't matter"
+      ],
+      "answer": 0,
+      "explanation": "A kernel bug can affect every container on the host, so don't run them as root."
+    }
+  ]
+}
