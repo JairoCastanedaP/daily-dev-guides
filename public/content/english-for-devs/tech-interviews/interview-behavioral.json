@@ -1,0 +1,276 @@
+{
+  "title": "The behavioral interview with the manager",
+  "titleEs": "La entrevista de comportamiento con la gerente",
+  "intro": "The manager wants real stories: conflicts, mistakes, pressure. Answer with STAR (situation, task, action, result) and always use 'I'.",
+  "introEs": "La gerente quiere historias reales: conflictos, errores, presión. Responde con STAR (situación, tarea, acción, resultado) y usa siempre 'I'.",
+  "interviewer": {
+    "name": "Laura",
+    "role": "Manager",
+    "roleEs": "Gerente",
+    "look": "c"
+  },
+  "candidate": {
+    "name": "Alex",
+    "role": "Backend developer",
+    "roleEs": "Desarrollador backend"
+  },
+  "stages": [
+    {
+      "en": "Intro",
+      "es": "Inicio"
+    },
+    {
+      "en": "Teamwork",
+      "es": "Trabajo en equipo"
+    },
+    {
+      "en": "Mistakes",
+      "es": "Errores"
+    },
+    {
+      "en": "Pressure",
+      "es": "Presión"
+    },
+    {
+      "en": "Closing",
+      "es": "Cierre"
+    }
+  ],
+  "steps": [
+    {
+      "who": "interviewer",
+      "stage": 0,
+      "en": "Hi Alex, I'm Laura, the engineering manager. Today I'd like to hear some real stories from your experience.",
+      "es": "Hola Alex, soy Laura, la gerente de ingeniería. Hoy me gustaría escuchar algunas historias reales de tu experiencia.",
+      "audio": "audio/hi-alex-i-m-laura-the-engineering-manager-today-i-fa0b95.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 0,
+      "en": "Hi Laura, sounds good. I'm ready.",
+      "es": "Hola Laura, me parece bien. Estoy listo.",
+      "audio": "audio/hi-laura-sounds-good-i-m-ready-72a49a.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 1,
+      "en": "Tell me about a time you disagreed with a teammate. How did you handle it?",
+      "es": "Cuéntame de una vez que no estuviste de acuerdo con un compañero. ¿Cómo lo manejaste?",
+      "tip": "'Tell me about a time…' = a behavioral question. Answer with a real story: Situation, Task, Action, Result.",
+      "tipEs": "'Tell me about a time…' = una pregunta de comportamiento. Responde con una historia real: Situación, Tarea, Acción, Resultado.",
+      "audio": "audio/tell-me-about-a-time-you-disagreed-with-a-teammate-be7686.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 1,
+      "en": "In my last project, a teammate wanted to add a new database just for one feature. I disagreed, because it meant more maintenance. Instead of arguing in the meeting, I prepared a short comparison of both options, and we reviewed it together. We decided to use PostgreSQL, and we delivered the feature a week earlier.",
+      "es": "En mi último proyecto, un compañero quería añadir una base de datos nueva solo para una funcionalidad. No estaba de acuerdo, porque significaba más mantenimiento. En lugar de discutir en la reunión, preparé una comparación corta de ambas opciones y la revisamos juntos. Decidimos usar PostgreSQL, y entregamos la funcionalidad una semana antes.",
+      "options": [
+        {
+          "en": "My teammate was wrong, so I told the manager, and he had to change his idea.",
+          "es": "Mi compañero estaba equivocado, así que se lo dije al gerente, y tuvo que cambiar su idea.",
+          "rating": "bad",
+          "why": "Escalating first and saying 'he was wrong' sounds like poor collaboration.",
+          "whyEs": "Escalar primero y decir 'estaba equivocado' suena a mala colaboración."
+        },
+        {
+          "en": "I always agree with everybody. I don't like conflicts.",
+          "es": "Siempre estoy de acuerdo con todos. No me gustan los conflictos.",
+          "rating": "ok",
+          "why": "Avoiding the question doesn't help: healthy disagreement is normal. Tell a real story.",
+          "whyEs": "Evitar la pregunta no ayuda: el desacuerdo sano es normal. Cuenta una historia real."
+        },
+        {
+          "en": "In my last project, a teammate wanted to add a new database just for one feature. I disagreed, because it meant more maintenance. Instead of arguing in the meeting, I prepared a short comparison of both options, and we reviewed it together. We decided to use PostgreSQL, and we delivered the feature a week earlier.",
+          "es": "En mi último proyecto, un compañero quería añadir una base de datos nueva solo para una funcionalidad. No estaba de acuerdo, porque significaba más mantenimiento. En lugar de discutir en la reunión, preparé una comparación corta de ambas opciones y la revisamos juntos. Decidimos usar PostgreSQL, y entregamos la funcionalidad una semana antes.",
+          "rating": "best",
+          "why": "A complete STAR story: the situation, your position, a constructive action and a measurable result.",
+          "whyEs": "Una historia STAR completa: la situación, tu postura, una acción constructiva y un resultado medible."
+        }
+      ],
+      "audio": "audio/in-my-last-project-a-teammate-wanted-to-add-a-new-876238.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 2,
+      "en": "Tell me about a mistake you made at work.",
+      "es": "Cuéntame de un error que cometiste en el trabajo.",
+      "audio": "audio/tell-me-about-a-mistake-you-made-at-work-7a3158.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 2,
+      "en": "Once, I deployed a change without checking a database migration, and the login stopped working for ten minutes. I rolled it back immediately and told the team. Then I added a migration check to our pipeline, so it can't happen again. I learned to always test migrations in staging.",
+      "es": "Una vez, desplegué un cambio sin revisar una migración de base de datos, y el login dejó de funcionar durante diez minutos. Lo revertí de inmediato y avisé al equipo. Luego añadí una verificación de migraciones a nuestro pipeline, para que no pueda volver a pasar. Aprendí a probar siempre las migraciones en staging.",
+      "tip": "Own the mistake, show how you fixed it fast, and what you changed so it doesn't happen again.",
+      "tipEs": "Asume el error, muestra cómo lo arreglaste rápido y qué cambiaste para que no vuelva a pasar.",
+      "options": [
+        {
+          "en": "Once, I deployed a change without checking a database migration, and the login stopped working for ten minutes. I rolled it back immediately and told the team. Then I added a migration check to our pipeline, so it can't happen again. I learned to always test migrations in staging.",
+          "es": "Una vez, desplegué un cambio sin revisar una migración de base de datos, y el login dejó de funcionar durante diez minutos. Lo revertí de inmediato y avisé al equipo. Luego añadí una verificación de migraciones a nuestro pipeline, para que no pueda volver a pasar. Aprendí a probar siempre las migraciones en staging.",
+          "rating": "best",
+          "why": "Honest, takes responsibility, fast reaction, a lasting improvement and a lesson.",
+          "whyEs": "Honesto, asume la responsabilidad, reacción rápida, una mejora duradera y una lección."
+        },
+        {
+          "en": "Once production failed, but it was QA's fault, because they didn't test it.",
+          "es": "Una vez falló producción, pero fue culpa de QA, porque no lo probaron.",
+          "rating": "bad",
+          "why": "Blaming others is the worst answer here. They want to see ownership.",
+          "whyEs": "Culpar a otros es la peor respuesta aquí. Quieren ver que asumes la responsabilidad."
+        },
+        {
+          "en": "I never make big mistakes. I'm very careful.",
+          "es": "Nunca cometo errores grandes. Soy muy cuidadoso.",
+          "rating": "ok",
+          "why": "Nobody believes it. A real (small) mistake plus a lesson is much more convincing.",
+          "whyEs": "Nadie se lo cree. Un error real (pequeño) más una lección es mucho más convincente."
+        }
+      ],
+      "audio": "audio/once-i-deployed-a-change-without-checking-a-databa-3618b8.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 3,
+      "en": "How do you deal with tight deadlines?",
+      "es": "¿Cómo manejas los plazos muy ajustados?",
+      "audio": "audio/how-do-you-deal-with-tight-deadlines-0dd473.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 3,
+      "en": "First, I make sure I understand what's really essential. Then I talk to the product owner early: if we can't deliver everything, we agree on what goes first. For example, last quarter we split a big feature into two releases, and we met the first deadline.",
+      "es": "Primero, me aseguro de entender qué es realmente esencial. Luego hablo con el product owner pronto: si no podemos entregar todo, acordamos qué va primero. Por ejemplo, el trimestre pasado dividimos una funcionalidad grande en dos releases, y cumplimos el primer plazo.",
+      "options": [
+        {
+          "en": "I work more hours, weekends too, no problem.",
+          "es": "Trabajo más horas, también los fines de semana, no hay problema.",
+          "rating": "ok",
+          "why": "It sounds committed, but not sustainable. Show how you prioritize and communicate.",
+          "whyEs": "Suena comprometido, pero no es sostenible. Muestra cómo priorizas y comunicas."
+        },
+        {
+          "en": "First, I make sure I understand what's really essential. Then I talk to the product owner early: if we can't deliver everything, we agree on what goes first. For example, last quarter we split a big feature into two releases, and we met the first deadline.",
+          "es": "Primero, me aseguro de entender qué es realmente esencial. Luego hablo con el product owner pronto: si no podemos entregar todo, acordamos qué va primero. Por ejemplo, el trimestre pasado dividimos una funcionalidad grande en dos releases, y cumplimos el primer plazo.",
+          "rating": "best",
+          "why": "A method (prioritize, communicate early, cut scope) plus a short example.",
+          "whyEs": "Un método (priorizar, comunicar pronto, recortar alcance) más un ejemplo corto."
+        },
+        {
+          "en": "I don't like deadlines. The code is ready when it's ready.",
+          "es": "No me gustan los plazos. El código está listo cuando está listo.",
+          "rating": "bad",
+          "why": "Ignores the business. Deadlines exist: show that you can negotiate scope.",
+          "whyEs": "Ignora el negocio. Los plazos existen: muestra que sabes negociar el alcance."
+        }
+      ],
+      "audio": "audio/first-i-make-sure-i-understand-what-s-really-essen-210749.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 3,
+      "en": "What would you say is your biggest weakness?",
+      "es": "¿Cuál dirías que es tu mayor debilidad?",
+      "audio": "audio/what-would-you-say-is-your-biggest-weakness-f67ed5.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 3,
+      "en": "Sometimes I spend too much time polishing code that's already good enough. I'm working on it by setting time limits and asking for early feedback in pull requests.",
+      "es": "A veces paso demasiado tiempo puliendo código que ya es suficientemente bueno. Estoy trabajando en ello poniéndome límites de tiempo y pidiendo feedback temprano en los pull requests.",
+      "tip": "A real (but not critical) weakness + what you're doing to improve it.",
+      "tipEs": "Una debilidad real (pero no crítica) + lo que haces para mejorarla.",
+      "options": [
+        {
+          "en": "I'm a perfectionist.",
+          "es": "Soy perfeccionista.",
+          "rating": "ok",
+          "why": "A cliché with no detail. Explain the effect and how you manage it.",
+          "whyEs": "Un cliché sin detalle. Explica el efecto y cómo lo manejas."
+        },
+        {
+          "en": "I don't have weaknesses.",
+          "es": "No tengo debilidades.",
+          "rating": "bad",
+          "why": "Shows no self-awareness. Everyone has something to improve.",
+          "whyEs": "No muestra autoconocimiento. Todos tenemos algo que mejorar."
+        },
+        {
+          "en": "Sometimes I spend too much time polishing code that's already good enough. I'm working on it by setting time limits and asking for early feedback in pull requests.",
+          "es": "A veces paso demasiado tiempo puliendo código que ya es suficientemente bueno. Estoy trabajando en ello poniéndome límites de tiempo y pidiendo feedback temprano en los pull requests.",
+          "rating": "best",
+          "why": "Honest, specific and focused on improvement.",
+          "whyEs": "Honesta, concreta y enfocada en mejorar."
+        }
+      ],
+      "audio": "audio/sometimes-i-spend-too-much-time-polishing-code-tha-cb1601.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 4,
+      "en": "Why should we hire you?",
+      "es": "¿Por qué deberíamos contratarte?",
+      "audio": "audio/why-should-we-hire-you-4ef131.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 4,
+      "en": "Because I combine solid backend experience with Java and Spring with a real interest in your domain. I've already solved problems similar to yours, like payment reliability, and I communicate well with product and other teams. I think I could add value from the first months.",
+      "es": "Porque combino una experiencia sólida en backend con Java y Spring con un interés real en su sector. Ya he resuelto problemas parecidos a los suyos, como la fiabilidad de los pagos, y me comunico bien con producto y con otros equipos. Creo que podría aportar valor desde los primeros meses.",
+      "options": [
+        {
+          "en": "Because I combine solid backend experience with Java and Spring with a real interest in your domain. I've already solved problems similar to yours, like payment reliability, and I communicate well with product and other teams. I think I could add value from the first months.",
+          "es": "Porque combino una experiencia sólida en backend con Java y Spring con un interés real en su sector. Ya he resuelto problemas parecidos a los suyos, como la fiabilidad de los pagos, y me comunico bien con producto y con otros equipos. Creo que podría aportar valor desde los primeros meses.",
+          "rating": "best",
+          "why": "Connects your experience to their problems, with confidence and no exaggeration.",
+          "whyEs": "Conecta tu experiencia con sus problemas, con seguridad y sin exagerar."
+        },
+        {
+          "en": "Because I'm better than the other candidates.",
+          "es": "Porque soy mejor que los otros candidatos.",
+          "rating": "bad",
+          "why": "You don't know the other candidates. Talk about what YOU bring to THEIR needs.",
+          "whyEs": "No conoces a los otros candidatos. Habla de lo que TÚ aportas a SUS necesidades."
+        },
+        {
+          "en": "Because I really need this job, please.",
+          "es": "Porque de verdad necesito este trabajo, por favor.",
+          "rating": "ok",
+          "why": "Honest, but it's about your needs, not theirs. Connect your skills with their problems.",
+          "whyEs": "Honesto, pero habla de tus necesidades, no de las suyas. Conecta tus habilidades con sus problemas."
+        }
+      ],
+      "audio": "audio/because-i-combine-solid-backend-experience-with-ja-68c133.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 4,
+      "en": "Thank you, Alex. Any final questions?",
+      "es": "Gracias, Alex. ¿Alguna pregunta final?",
+      "audio": "audio/thank-you-alex-any-final-questions-a62f49.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 4,
+      "en": "Yes: what would success look like for this role in the first three months?",
+      "es": "Sí: ¿cómo se vería el éxito en este puesto durante los primeros tres meses?",
+      "tip": "A great closing question: it shows you are already thinking about doing the job well.",
+      "tipEs": "Una gran pregunta de cierre: muestra que ya piensas en hacer bien el trabajo.",
+      "audio": "audio/yes-what-would-success-look-like-for-this-role-in-67193c.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 4,
+      "en": "Great question. Mainly, understanding our system and shipping your first features with the team. We'll get back to you by Friday. Thanks again!",
+      "es": "Gran pregunta. Principalmente, entender nuestro sistema y sacar tus primeras funcionalidades con el equipo. Te daremos una respuesta antes del viernes. ¡Gracias de nuevo!",
+      "audio": "audio/great-question-mainly-understanding-our-system-and-6cbe3f.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 4,
+      "en": "Thank you, Laura. I really enjoyed the conversation. Have a nice day!",
+      "es": "Gracias, Laura. Disfruté mucho la conversación. ¡Que tengas un buen día!",
+      "audio": "audio/thank-you-laura-i-really-enjoyed-the-conversation-f236c9.mp3"
+    }
+  ]
+}

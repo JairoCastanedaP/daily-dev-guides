@@ -1,0 +1,317 @@
+@let tx = t();
+<section class="widget iv" [class]="'widget iv look-' + (script()?.interviewer?.look ?? 'a')">
+  @if (script(); as s) {
+    <div class="widget-title">
+      <span class="widget-tag">{{ tx.tag }}</span>
+      <span>{{ text(s.title, s.titleEs) }}</span>
+    </div>
+
+    <!-- Mode + stages -->
+    <div class="iv-top">
+      <div class="segmented" role="group">
+        <button type="button" [class.on]="mode() === 'watch'" (click)="setMode('watch')">{{ tx.watch }}</button>
+        <button type="button" [class.on]="mode() === 'play'" (click)="setMode('play')">{{ tx.play }}</button>
+      </div>
+      <ol class="iv-stages">
+        @for (stage of s.stages; track $index) {
+          <li>
+            <button
+              type="button"
+              [class.on]="stageIndex() === $index"
+              [class.done]="stageIndex() > $index"
+              [disabled]="index() < 0"
+              (click)="jumpToStage($index)"
+            >
+              <span class="n">{{ $index + 1 }}</span> {{ text(stage.en, stage.es) }}
+            </button>
+          </li>
+        }
+      </ol>
+    </div>
+
+    <!-- The scene -->
+    <div class="iv-stage">
+      <svg viewBox="0 0 640 300" role="img" [attr.aria-label]="text(s.title, s.titleEs)">
+        <!-- room -->
+        <rect class="wall" x="0" y="0" width="640" height="300" />
+        <rect class="floor" x="0" y="250" width="640" height="50" />
+        <g class="window">
+          <rect x="250" y="26" width="140" height="104" rx="6" class="frame" />
+          <rect x="257" y="33" width="126" height="90" rx="3" class="sky" />
+          <path class="city" d="M257 123 V92 h14 v-20 h12 v28 h10 v-38 h16 v38 h10 v-14 h14 v-22 h12 v36 h14 v-12 h14 V123 Z" />
+          <circle class="sun" cx="358" cy="52" r="9" />
+          <line x1="320" y1="33" x2="320" y2="123" class="frame-line" />
+        </g>
+        <g class="clock">
+          <circle cx="64" cy="56" r="20" />
+          <line x1="64" y1="56" x2="64" y2="43" class="hand" />
+          <line x1="64" y1="56" x2="74" y2="60" class="hand min" />
+        </g>
+        <g class="plant">
+          <path d="M586 236 l6 -30 h28 l6 30 Z" class="pot" />
+          <path d="M606 206 C 590 180, 572 170, 566 150 C 586 158, 600 172, 606 206 Z" class="leaf" />
+          <path d="M606 206 C 612 176, 628 162, 634 140 C 618 160, 608 176, 606 206 Z" class="leaf" />
+          <path d="M606 206 C 600 176, 604 150, 610 128 C 616 150, 614 178, 606 206 Z" class="leaf dark" />
+        </g>
+        <g class="poster">
+          <rect x="430" y="34" width="70" height="46" rx="4" />
+          <text x="465" y="54" text-anchor="middle">{{ '{ code }' }}</text>
+          <text x="465" y="70" text-anchor="middle" class="small">ship it 🚀</text>
+        </g>
+
+        <!-- interviewer -->
+        <g
+          class="char interviewer"
+          [class.talking]="speaker() === 'interviewer'"
+          [class.listening]="speaker() === 'candidate'"
+        >
+          <rect class="chair" x="116" y="118" width="108" height="120" rx="16" />
+          <path class="shirt" d="M112 238 Q116 172 170 164 Q224 172 228 238 Z" />
+          <path class="collar" d="M158 166 L170 186 L182 166" />
+          <rect class="skin" x="161" y="146" width="18" height="22" rx="6" />
+          <g class="head">
+            <path class="hair back" d="M128 120 Q128 70 170 70 Q212 70 212 120 L218 172 Q204 166 198 152 L142 152 Q136 166 122 172 Z" />
+            <circle class="skin" cx="170" cy="116" r="34" />
+            <path class="hair" d="M136 112 Q138 78 170 78 Q202 78 204 112 Q192 92 166 96 Q150 98 136 112 Z" />
+            <circle class="cheek" cx="152" cy="128" r="6" />
+            <circle class="cheek" cx="188" cy="128" r="6" />
+            <g class="eyes">
+              <ellipse class="eye" cx="158" cy="117" rx="3.6" ry="4.6" />
+              <ellipse class="eye" cx="182" cy="117" rx="3.6" ry="4.6" />
+            </g>
+            <g class="glasses">
+              <circle cx="158" cy="117" r="10" />
+              <circle cx="182" cy="117" r="10" />
+              <line x1="168" y1="117" x2="172" y2="117" />
+            </g>
+            <path class="brow" d="M150 104 q8 -5 16 0" />
+            <path class="brow" d="M174 104 q8 -5 16 0" />
+            <path class="mouth-closed" d="M162 134 Q170 141 178 134" />
+            <ellipse class="mouth-open" cx="170" cy="136" rx="6.5" ry="5" />
+          </g>
+          <path class="arm" d="M122 196 Q118 222 146 226" />
+          <path class="arm" d="M218 196 Q222 222 196 226" />
+        </g>
+
+        <!-- candidate -->
+        <g
+          class="char candidate"
+          [class.talking]="speaker() === 'candidate'"
+          [class.listening]="speaker() === 'interviewer'"
+          [class.thinking]="awaitingChoice()"
+        >
+          <rect class="chair" x="416" y="118" width="108" height="120" rx="16" />
+          <path class="shirt" d="M412 238 Q416 172 470 164 Q524 172 528 238 Z" />
+          <path class="hood" d="M444 170 Q470 190 496 170" />
+          <rect class="skin" x="461" y="146" width="18" height="22" rx="6" />
+          <g class="head">
+            <circle class="skin" cx="470" cy="116" r="34" />
+            <path class="hair" d="M436 112 Q434 76 470 74 Q508 74 505 112 Q500 92 482 90 Q462 98 446 94 Q438 100 436 112 Z" />
+            <circle class="ear skin" cx="436" cy="120" r="6" />
+            <circle class="ear skin" cx="504" cy="120" r="6" />
+            <g class="eyes">
+              <ellipse class="eye" cx="458" cy="118" rx="3.6" ry="4.6" />
+              <ellipse class="eye" cx="482" cy="118" rx="3.6" ry="4.6" />
+            </g>
+            <path class="brow" d="M450 106 q8 -4 16 0" />
+            <path class="brow" d="M474 106 q8 -4 16 0" />
+            <path class="mouth-closed" d="M462 135 Q470 141 478 135" />
+            <ellipse class="mouth-open" cx="470" cy="137" rx="6.5" ry="5" />
+          </g>
+          <path class="arm" d="M422 196 Q418 222 446 226" />
+          <path class="arm" d="M518 196 Q522 222 496 226" />
+          <g class="think">
+            <circle cx="514" cy="80" r="4" />
+            <circle cx="527" cy="66" r="6" />
+            <circle cx="545" cy="48" r="9" />
+          </g>
+        </g>
+
+        <!-- table + objects -->
+        <rect class="table" x="40" y="222" width="560" height="16" rx="4" />
+        <rect class="table-front" x="60" y="238" width="520" height="40" />
+        <g class="laptop">
+          <path d="M190 178 L258 178 L262 222 L186 222 Z" />
+          <circle cx="224" cy="198" r="5" class="logo" />
+        </g>
+        <g class="mug">
+          <rect x="540" y="200" width="22" height="22" rx="4" />
+          <path d="M562 205 q9 0 9 7 q0 7 -9 7" />
+          <path class="steam" d="M546 194 q-4 -6 0 -12 q4 -6 0 -12" />
+          <path class="steam" d="M556 194 q-4 -6 0 -12 q4 -6 0 -12" />
+        </g>
+        <path class="paper" d="M420 214 l40 -4 l3 12 l-40 4 Z" />
+        <g class="tag">
+          <rect x="92" y="248" width="156" height="24" rx="5" />
+          <text x="170" y="264" text-anchor="middle">{{ s.interviewer.name }} · {{ text(s.interviewer.role, s.interviewer.roleEs) }}</text>
+        </g>
+        <g class="tag">
+          <rect x="410" y="248" width="120" height="24" rx="5" />
+          <text x="470" y="264" text-anchor="middle">{{ s.candidate.name }} ({{ tx.you }})</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Bubble / cover / summary -->
+    @if (index() < 0) {
+      <div class="iv-cover">
+        <p>{{ text(s.intro, s.introEs) }}</p>
+        <p class="muted">{{ mode() === 'watch' ? tx.watchHint : tx.playHint }}</p>
+        <button type="button" class="btn primary" (click)="start()">{{ tx.start }}</button>
+      </div>
+    } @else if (finished()) {
+      <div class="iv-summary">
+        <h4>{{ tx.finished }}</h4>
+        @if (mode() === 'play') {
+          @let r = results();
+          <p class="iv-score">
+            <strong>{{ r.best }} / {{ r.total }}</strong> {{ tx.best }}
+            <span class="stars">
+              @for (x of [1, 2, 3]; track x) {
+                <span [class.lit]="r.total && r.best / r.total >= x / 3">★</span>
+              }
+            </span>
+          </p>
+          @if (r.toReview.length) {
+            <p class="muted">{{ tx.review }}</p>
+            <ul class="iv-review">
+              @for (item of r.toReview; track $index) {
+                <li>
+                  <span class="bad">“{{ item.option!.en }}”</span>
+                  <span class="why">{{ text(item.option!.why, item.option!.whyEs) }}</span>
+                  <span class="good">✅ “{{ item.step.en }}”</span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p>{{ tx.perfect }}</p>
+          }
+        }
+        <div class="iv-actions">
+          <button type="button" class="btn primary" (click)="restart()">{{ tx.restart }}</button>
+          @if (mode() === 'play') {
+            <button type="button" class="btn" (click)="watchModel()">{{ tx.rewatch }}</button>
+          }
+        </div>
+      </div>
+    } @else if (step(); as st) {
+      <div class="iv-bubble" [class.right]="st.who === 'candidate'">
+        <span class="who">{{ nameOf(st.who) }}</span>
+        @if (awaitingChoice()) {
+          <p class="line thinking">🤔 {{ tx.yourTurn }}</p>
+          <div class="iv-options">
+            @for (o of st.options; track $index) {
+              <button type="button" (click)="choose($index)">
+                <span class="letter">{{ 'ABC'[$index] }}</span> {{ o.en }}
+                @if (showEs()) {
+                  <span class="es">{{ o.es }}</span>
+                }
+              </button>
+            }
+          </div>
+        } @else {
+          @if (chosen(); as c) {
+            <div class="iv-feedback" [class]="'iv-feedback ' + c.rating">
+              <strong>{{ tx.ratings[c.rating] }}</strong>
+              @if (c.rating !== 'best') {
+                <span class="mine">“{{ c.en }}”</span>
+              }
+              <span>{{ text(c.why, c.whyEs) }}</span>
+            </div>
+          }
+          <p class="line" [attr.aria-label]="st.en">
+            {{ visibleText() }}@if (words() < lineWords().length) {<span class="caret">▍</span>}
+          </p>
+          @if (showEs()) {
+            <p class="es">{{ st.es }}</p>
+          }
+          @if (st.tip && words() >= lineWords().length) {
+            <p class="iv-tip"><strong>💡 {{ tx.tip }}:</strong> {{ text(st.tip, st.tipEs) }}</p>
+          }
+          @if (chosen() && !playing() && speaker() === null) {
+            <div class="iv-actions">
+              <button type="button" class="btn" (click)="hearBest()">{{ tx.hearBest }}</button>
+              <button type="button" class="btn primary" (click)="continueAfterChoice()">{{ tx.continue }}</button>
+            </div>
+          }
+          @if (st.who === 'candidate' && words() >= lineWords().length && speaker() === null) {
+            <div class="iv-mic">
+              @switch (mic()) {
+                @case ('recording') {
+                  <button type="button" class="btn rec" (click)="stopRecording()">{{ tx.stopRec }}</button>
+                  <span class="meter"><span [style.width.%]="micLevel() * 100"></span></span>
+                  <span class="muted">{{ tx.recording }}</span>
+                }
+                @case ('processing') {
+                  <span class="muted">⏳ {{ tx.processing }}
+                    @if (engine.status() === 'loading') {
+                      ({{ engine.progress() }}%)
+                    }
+                  </span>
+                }
+                @case ('result') {
+                  @if (micResult(); as r) {
+                    <span class="score" [class.high]="r.score >= 75" [class.mid]="r.score >= 50 && r.score < 75">
+                      {{ tx.yourScore }}: <strong>{{ r.score }}</strong>
+                    </span>
+                    <span class="words">
+                      @for (w of r.words; track $index) {
+                        <span [class]="w.status">{{ w.text }}</span>{{ ' ' }}
+                      }
+                    </span>
+                    <button type="button" class="btn" (click)="record()">{{ tx.tryAgain }}</button>
+                  }
+                }
+                @case ('error') {
+                  <span class="muted">{{ tx.micError }}</span>
+                  <button type="button" class="btn" (click)="record()">{{ tx.tryAgain }}</button>
+                }
+                @default {
+                  <button type="button" class="btn" (click)="record()">{{ tx.sayIt }}</button>
+                  @if (engine.status() !== 'ready') {
+                    <span class="muted small">{{ tx.modelNote }}</span>
+                  }
+                }
+              }
+            </div>
+          }
+        }
+      </div>
+    }
+
+    <!-- Controls -->
+    @if (index() >= 0 && !finished()) {
+      <div class="iv-controls">
+        <button type="button" class="icon" [attr.aria-label]="tx.prev" [title]="tx.prev" (click)="prev()">⏮</button>
+        <button type="button" class="btn primary" [disabled]="awaitingChoice()" (click)="togglePlay()">
+          {{ playing() ? tx.pause : tx.resume }}
+        </button>
+        <button type="button" class="icon" [attr.aria-label]="tx.replay" [title]="tx.replay" [disabled]="awaitingChoice()" (click)="replay()">🔁</button>
+        <button type="button" class="icon" [attr.aria-label]="tx.next" [title]="tx.next" (click)="next()">⏭</button>
+        <span class="count">{{ index() + 1 }} / {{ steps().length }}</span>
+        <label class="toggle"><input type="checkbox" [checked]="slow()" (change)="toggleSlow()" /> {{ tx.slow }}</label>
+        <label class="toggle"><input type="checkbox" [checked]="showEs()" (change)="showEs.set(!showEs())" /> {{ tx.translation }}</label>
+      </div>
+    }
+
+    <!-- Transcript -->
+    @if (history().length) {
+      <button type="button" class="iv-log-toggle" (click)="showLog.set(!showLog())">
+        {{ showLog() ? tx.hideTranscript : tx.showTranscript }} ({{ history().length }})
+      </button>
+      @if (showLog()) {
+        <ol class="iv-log">
+          @for (line of history(); track line.i) {
+            <li [class.me]="line.who === 'candidate'">
+              <span class="who">{{ nameOf(line.who) }}</span>
+              <span>{{ line.en }}</span>
+              @if (showEs()) {
+                <span class="es">{{ line.es }}</span>
+              }
+            </li>
+          }
+        </ol>
+      }
+    }
+  }
+</section>

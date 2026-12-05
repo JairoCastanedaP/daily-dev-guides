@@ -12,6 +12,7 @@ import { FlowDiagramWidget } from '../../widgets/flow-diagram/flow-diagram';
 import { PhrasesWidget } from '../../widgets/phrases/phrases';
 import { UmlDiagramWidget } from '../../widgets/uml-diagram/uml-diagram';
 import { HttpExchangeWidget } from '../../widgets/http-exchange/http-exchange';
+import { InterviewWidget } from '../../widgets/interview/interview';
 
 type GuideState =
   | { status: 'loading' }
@@ -20,7 +21,7 @@ type GuideState =
 
 @Component({
   selector: 'app-guide',
-  imports: [RouterLink, FlowDiagramWidget, FlashcardsWidget, PhrasesWidget, UmlDiagramWidget, HttpExchangeWidget],
+  imports: [RouterLink, FlowDiagramWidget, FlashcardsWidget, PhrasesWidget, UmlDiagramWidget, HttpExchangeWidget, InterviewWidget],
   templateUrl: './guide.html',
 })
 export class Guide {

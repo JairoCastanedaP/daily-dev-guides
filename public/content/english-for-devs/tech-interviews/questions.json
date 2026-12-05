@@ -1,0 +1,65 @@
+{
+  "title": "Common interview questions",
+  "cards": [
+    {
+      "front": "Tell me about yourself.",
+      "back": "Your professional story in 60 s: present → past → future. They evaluate clarity and confidence.",
+      "example": "I'm a backend developer with six years of experience…"
+    },
+    {
+      "front": "Why are you leaving your current job?",
+      "back": "Your motivation. Stay positive: talk about what you want, never criticize your employer.",
+      "example": "I've learned a lot there, but I'm ready for a bigger challenge."
+    },
+    {
+      "front": "Why do you want to work here?",
+      "back": "Your research and fit. Mention something specific about the company.",
+      "example": "I read your engineering blog, and I liked how you…"
+    },
+    {
+      "front": "Tell me about a challenging project.",
+      "back": "Ownership and impact. Answer with STAR and finish with a number.",
+      "example": "In my last project, our checkout was too slow, so I…"
+    },
+    {
+      "front": "Tell me about a time you disagreed with someone.",
+      "back": "Collaboration. Show respect, data and a good outcome.",
+      "example": "I disagreed, so I prepared a short comparison and we reviewed it together."
+    },
+    {
+      "front": "Tell me about a mistake you made.",
+      "back": "Honesty and learning. Own it, fix it, prevent it.",
+      "example": "I deployed without checking a migration. I rolled it back and…"
+    },
+    {
+      "front": "What's your biggest weakness?",
+      "back": "Self-awareness. A real weakness + what you're doing about it.",
+      "example": "Sometimes I polish code too much, so now I set time limits."
+    },
+    {
+      "front": "How do you handle tight deadlines?",
+      "back": "Prioritization and communication. Talk about scope, not only extra hours.",
+      "example": "First, I agree with the product owner on what's essential."
+    },
+    {
+      "front": "Where do you see yourself in five years?",
+      "back": "Ambition that fits the company. Growth, not 'in your chair'.",
+      "example": "I'd like to grow into a senior role and mentor other developers."
+    },
+    {
+      "front": "What are your salary expectations?",
+      "back": "Preparation. A researched range, said calmly, open to discussion.",
+      "example": "Based on the market, I'm looking for something in the range of…"
+    },
+    {
+      "front": "Why should we hire you?",
+      "back": "Your value for THEM. Connect your skills with their problems.",
+      "example": "Because I've already solved problems similar to yours, like…"
+    },
+    {
+      "front": "Do you have any questions for us?",
+      "back": "Interest and judgment. Always ask 2–3 questions about the team and the role.",
+      "example": "What would success look like in the first three months?"
+    }
+  ]
+}

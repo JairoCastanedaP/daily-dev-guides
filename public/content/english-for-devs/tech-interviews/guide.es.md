@@ -4,6 +4,8 @@
 
 Los entrevistadores no esperan un inglés perfecto. Quieren saber si puedes **comunicarte con el equipo**: explicar tus ideas, preguntar cuando algo no está claro y hablar de compromisos (*trade-offs*). Preparar algunas respuestas con anticipación hace una gran diferencia.
 
+> 🎬 **Esta guía tiene tres simulaciones animadas de entrevista.** Usa **👀 Ver** para escuchar una entrevista modelo, y luego **🎯 Tu turno** para elegir las mejores respuestas, recibir retroalimentación y **decirlas en voz alta** con el micrófono.
+
 ## Las etapas de una entrevista técnica
 
 ![Las cinco etapas de una entrevista técnica: introducción, experiencia, preguntas técnicas, live coding y tus preguntas](interview-stages.es.svg)
@@ -15,6 +17,14 @@ Los entrevistadores no esperan un inglés perfecto. Quieren saber si puedes **co
 | **3. Preguntas técnicas** | *What's the difference between…?* | Conocimiento, razonamiento |
 | **4. Live coding** | *Solve this problem while you explain.* | Resolución de problemas, comunicación |
 | **5. Tus preguntas** | *Do you have any questions for us?* | Interés, curiosidad |
+
+### 🎬 Simulación 1: la llamada con la reclutadora
+
+El primer filtro: quién eres, por qué buscas cambio, salario y fecha de inicio.
+
+```widget
+{ "type": "interview", "src": "interview-screening.json" }
+```
 
 ## "Tell me about yourself": presente → pasado → futuro
 
@@ -35,6 +45,14 @@ Para preguntas como *"Tell me about a time when…"* (cuéntame de una vez en qu
 ![El método STAR: situación, tarea, acción y resultado, con un ejemplo](star.es.svg)
 
 > Usa **"I"**, no solo "we": el entrevistador quiere conocer **tu** aporte. Y termina siempre con un **resultado**, idealmente con un número.
+
+### 🎬 Simulación 2: la entrevista de comportamiento
+
+Conflictos, errores, plazos y debilidades: cada respuesta es una historia STAR.
+
+```widget
+{ "type": "interview", "src": "interview-behavioral.json" }
+```
 
 ## Gramática en 2 minutos
 
@@ -60,18 +78,26 @@ Para preguntas como *"Tell me about a time when…"* (cuéntame de una vez en qu
 - *RabbitMQ is **simpler than** Kafka for task queues, but Kafka is **better for** replaying events.*
 - ***The trade-off is** more memory in exchange for faster lookups.*
 
+### 🎬 Simulación 3: la ronda técnica
+
+Tu arquitectura, REST y transacciones, un problema resuelto en voz alta, y un honesto "no lo he usado".
+
+```widget
+{ "type": "interview", "src": "interview-technical.json" }
+```
+
 ## Frases para practicar
 
 ```widget
 { "type": "phrases", "src": "phrases.json" }
 ```
 
-## Una entrevista simulada
+## Las 12 preguntas que casi siempre escucharás
 
-Sigue una entrevista completa paso a paso, desde la presentación hasta tus preguntas:
+Gira cada tarjeta: qué evalúa **realmente** el entrevistador, y una buena primera frase para empezar tu respuesta.
 
 ```widget
-{ "type": "flow", "src": "dialogue.json" }
+{ "type": "flashcards", "src": "questions.json" }
 ```
 
 ## Cuando no sabes (o no entiendes)
@@ -97,6 +123,17 @@ Prepara siempre **dos o tres**. Muestran interés y te ayudan a decidir:
 - *What do you enjoy most about working here?*
 
 > Evita empezar por el salario o las vacaciones en una ronda técnica; normalmente hay una conversación aparte para eso.
+
+## Entrevistas remotas: checklist
+
+| Antes | Durante |
+| --- | --- |
+| Prueba cámara, micrófono y el enlace de la reunión 10 minutos antes | Mira a la cámara cuando hablas, no tu propia cara |
+| Habitación tranquila, fondo neutro, portátil cargado | Las pausas cortas están bien: *"Let me think for a moment."* |
+| Cierra notificaciones y otras apps; comparte solo una ventana | Si algo falla, dilo: *"Sorry, you froze for a second."* |
+| Ten tu CV, la oferta y tus preguntas en papel | Toma notas cortas, y sonríe: tu voz suena más amable |
+
+> El widget de **Frases para practicar** incluye grupos de **videollamadas** y **salario y ofertas**.
 
 ## Errores comunes de los hispanohablantes
 

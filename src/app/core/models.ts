@@ -33,7 +33,7 @@ export interface Catalog {
 
 /* ---------- Guide segments and widgets ---------- */
 
-export type WidgetType = 'flow' | 'flashcards' | 'phrases' | 'uml' | 'http';
+export type WidgetType = 'flow' | 'flashcards' | 'phrases' | 'uml' | 'http' | 'interview';
 
 export type GuideSegment =
   | { kind: 'html'; html: string }

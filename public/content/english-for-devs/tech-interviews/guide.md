@@ -4,6 +4,8 @@
 
 Interviewers don't expect perfect English. They want to know if you can **communicate with the team**: explain your ideas, ask when something is unclear and talk about trade-offs. Preparing a few answers in advance makes a big difference.
 
+> 🎬 **This guide has three animated interview simulations.** Use **👀 Watch** to listen to a model interview, then **🎯 Your turn** to choose the best answers, get feedback and **say them out loud** with the microphone.
+
 ## The stages of a technical interview
 
 ![The five stages of a technical interview: introduction, experience, technical questions, live coding and your questions](interview-stages.svg)
@@ -15,6 +17,14 @@ Interviewers don't expect perfect English. They want to know if you can **commun
 | **3. Technical questions** | *What's the difference between…?* | Knowledge, reasoning |
 | **4. Live coding** | *Solve this problem while you explain.* | Problem solving, communication |
 | **5. Your questions** | *Do you have any questions for us?* | Interest, curiosity |
+
+### 🎬 Simulation 1: the recruiter call
+
+The first filter: who you are, why you're moving, salary and start date.
+
+```widget
+{ "type": "interview", "src": "interview-screening.json" }
+```
 
 ## "Tell me about yourself": present → past → future
 
@@ -35,6 +45,14 @@ For questions like *"Tell me about a time when…"*, answer in four short parts:
 ![The STAR method: situation, task, action and result, with an example](star.svg)
 
 > Use **"I"**, not only "we": the interviewer wants to know **your** contribution. And always finish with a **result**, ideally with a number.
+
+### 🎬 Simulation 2: the behavioral interview
+
+Conflicts, mistakes, deadlines and weaknesses: every answer is a STAR story.
+
+```widget
+{ "type": "interview", "src": "interview-behavioral.json" }
+```
 
 ## Grammar in 2 minutes
 
@@ -60,18 +78,26 @@ For questions like *"Tell me about a time when…"*, answer in four short parts:
 - *RabbitMQ is **simpler than** Kafka for task queues, but Kafka is **better for** replaying events.*
 - ***The trade-off is** more memory in exchange for faster lookups.*
 
+### 🎬 Simulation 3: the technical round
+
+Your architecture, REST and transactions, a problem solved out loud, and an honest "I haven't used it".
+
+```widget
+{ "type": "interview", "src": "interview-technical.json" }
+```
+
 ## Phrases to practice
 
 ```widget
 { "type": "phrases", "src": "phrases.json" }
 ```
 
-## A mock interview
+## The 12 questions you will almost always hear
 
-Follow a complete interview step by step, from the introduction to your questions:
+Flip each card: what the interviewer **really** evaluates, and a strong first sentence to start your answer.
 
 ```widget
-{ "type": "flow", "src": "dialogue.json" }
+{ "type": "flashcards", "src": "questions.json" }
 ```
 
 ## When you don't know (or don't understand)
@@ -97,6 +123,17 @@ Always prepare **two or three**. They show interest and help you decide:
 - *What do you enjoy most about working here?*
 
 > Avoid starting with salary or vacations in a technical round; there is usually a separate conversation for that.
+
+## Remote interviews: checklist
+
+| Before | During |
+| --- | --- |
+| Test camera, microphone and the meeting link 10 minutes early | Look at the camera when you speak, not at your own face |
+| Quiet room, neutral background, laptop charged | Short pauses are fine: *"Let me think for a moment."* |
+| Close notifications and other apps; share only one window | If something fails, say it: *"Sorry, you froze for a second."* |
+| Have your CV, the job description and your questions on paper | Take short notes, and smile: your voice sounds friendlier |
+
+> The **Phrases to practice** widget includes groups for **video calls** and **salary and offers**.
 
 ## Common mistakes of Spanish speakers
 

@@ -1,0 +1,294 @@
+{
+  "title": "The recruiter call (screening)",
+  "titleEs": "La llamada con la reclutadora (screening)",
+  "intro": "Your first contact with the company: a 20-minute call with a recruiter. She wants to know who you are, why you are moving and whether the basics (salary, start date) fit.",
+  "introEs": "Tu primer contacto con la empresa: una llamada de 20 minutos con una reclutadora. Quiere saber quién eres, por qué buscas cambio y si lo básico (salario, fecha de inicio) encaja.",
+  "interviewer": {
+    "name": "Sarah",
+    "role": "Recruiter",
+    "roleEs": "Reclutadora",
+    "look": "a"
+  },
+  "candidate": {
+    "name": "Alex",
+    "role": "Backend developer",
+    "roleEs": "Desarrollador backend"
+  },
+  "stages": [
+    {
+      "en": "Welcome",
+      "es": "Saludo"
+    },
+    {
+      "en": "About you",
+      "es": "Sobre ti"
+    },
+    {
+      "en": "Motivation",
+      "es": "Motivación"
+    },
+    {
+      "en": "Practical details",
+      "es": "Detalles prácticos"
+    },
+    {
+      "en": "Your questions",
+      "es": "Tus preguntas"
+    }
+  ],
+  "steps": [
+    {
+      "who": "interviewer",
+      "stage": 0,
+      "en": "Hi Alex, thanks for joining the call. Can you hear me well?",
+      "es": "Hola Alex, gracias por unirte a la llamada. ¿Me escuchas bien?",
+      "audio": "audio/hi-alex-thanks-for-joining-the-call-can-you-hear-m-73104f.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 0,
+      "en": "Hi Sarah! Yes, I can hear you perfectly. Thanks for having me.",
+      "es": "¡Hola Sarah! Sí, te escucho perfectamente. Gracias por la invitación.",
+      "tip": "Start warm and simple: answer the question and thank them. 'Thanks for having me' is a natural, polite opener.",
+      "tipEs": "Empieza cálido y simple: responde la pregunta y da las gracias. 'Thanks for having me' es una apertura natural y educada.",
+      "audio": "audio/hi-sarah-yes-i-can-hear-you-perfectly-thanks-for-h-528fd9.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 0,
+      "en": "Great. This is a short call, about twenty minutes, to get to know you and tell you more about the role. Sounds good?",
+      "es": "Genial. Es una llamada corta, de unos veinte minutos, para conocerte y contarte más sobre el puesto. ¿Te parece bien?",
+      "audio": "audio/great-this-is-a-short-call-about-twenty-minutes-to-c01ba7.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 0,
+      "en": "Sounds great.",
+      "es": "Me parece genial.",
+      "audio": "audio/sounds-great-9ddf2c.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 1,
+      "en": "Perfect. To start, could you tell me a little about yourself?",
+      "es": "Perfecto. Para empezar, ¿podrías contarme un poco sobre ti?",
+      "tip": "The most common first question. Prepare it before the interview: about 60 seconds, present → past → future.",
+      "tipEs": "La primera pregunta más común. Prepárala antes de la entrevista: unos 60 segundos, presente → pasado → futuro.",
+      "audio": "audio/perfect-to-start-could-you-tell-me-a-little-about-2c2d46.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 1,
+      "en": "Sure. I'm a backend developer with six years of experience, mainly with Java and Spring Boot. Currently, I work at a fintech company, where I build payment microservices. Before that, I led the migration of a large monolith to a cleaner architecture. Now I'm looking for a role with more ownership, and that's why this position caught my attention.",
+      "es": "Claro. Soy desarrollador backend con seis años de experiencia, principalmente con Java y Spring Boot. Actualmente trabajo en una fintech, donde construyo microservicios de pagos. Antes de eso, lideré la migración de un monolito grande a una arquitectura más limpia. Ahora busco un puesto con más responsabilidad, y por eso me llamó la atención esta posición.",
+      "tip": "Present (who you are now) → past (one achievement) → future (why this job). Notice 'Currently', not 'Actually'.",
+      "tipEs": "Presente (quién eres hoy) → pasado (un logro) → futuro (por qué este trabajo). Fíjate: 'Currently', no 'Actually'.",
+      "options": [
+        {
+          "en": "I have six years working with Java. Actually I work in a fintech doing microservices for payments, and before I was in a monolith.",
+          "es": "Tengo seis años trabajando con Java. Actualmente trabajo en una fintech haciendo microservicios de pagos, y antes estaba en un monolito.",
+          "rating": "ok",
+          "why": "The content is fine, but 'I have six years working' and 'Actually' (= 'en realidad') are typical Spanish calques, and it has no clear ending.",
+          "whyEs": "El contenido está bien, pero 'I have six years working' y 'Actually' (= 'en realidad') son calcos típicos del español, y no tiene un cierre claro."
+        },
+        {
+          "en": "Sure. I'm a backend developer with six years of experience, mainly with Java and Spring Boot. Currently, I work at a fintech company, where I build payment microservices. Before that, I led the migration of a large monolith to a cleaner architecture. Now I'm looking for a role with more ownership, and that's why this position caught my attention.",
+          "es": "Claro. Soy desarrollador backend con seis años de experiencia, principalmente con Java y Spring Boot. Actualmente trabajo en una fintech, donde construyo microservicios de pagos. Antes de eso, lideré la migración de un monolito grande a una arquitectura más limpia. Ahora busco un puesto con más responsabilidad, y por eso me llamó la atención esta posición.",
+          "rating": "best",
+          "why": "Clear structure, real numbers, one achievement and a link to this role. About 45–60 seconds.",
+          "whyEs": "Estructura clara, datos concretos, un logro y una conexión con este puesto. Unos 45–60 segundos."
+        },
+        {
+          "en": "Well, I was born in Bogotá, I studied systems engineering, and I like football and video games. What do you want to know?",
+          "es": "Bueno, nací en Bogotá, estudié ingeniería de sistemas, y me gusta el fútbol y los videojuegos. ¿Qué quieres saber?",
+          "rating": "bad",
+          "why": "Too personal and unfocused: they want your professional story. And don't give the question back to the interviewer.",
+          "whyEs": "Demasiado personal y sin foco: quieren tu historia profesional. Y no le devuelvas la pregunta a la entrevistadora."
+        }
+      ],
+      "audio": "audio/sure-i-m-a-backend-developer-with-six-years-of-exp-923437.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 2,
+      "en": "That sounds interesting. And why are you looking for a new opportunity right now?",
+      "es": "Suena interesante. ¿Y por qué estás buscando una nueva oportunidad ahora?",
+      "audio": "audio/that-sounds-interesting-and-why-are-you-looking-fo-add5f3.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 2,
+      "en": "I've learned a lot at my current company, and I'm grateful for that. But I'm ready for a bigger challenge: I'd like to work on a product with more users, in a team that invests in good engineering practices.",
+      "es": "He aprendido mucho en mi empresa actual, y lo agradezco. Pero estoy listo para un reto mayor: me gustaría trabajar en un producto con más usuarios, en un equipo que invierta en buenas prácticas de ingeniería.",
+      "options": [
+        {
+          "en": "I've learned a lot at my current company, and I'm grateful for that. But I'm ready for a bigger challenge: I'd like to work on a product with more users, in a team that invests in good engineering practices.",
+          "es": "He aprendido mucho en mi empresa actual, y lo agradezco. Pero estoy listo para un reto mayor: me gustaría trabajar en un producto con más usuarios, en un equipo que invierta en buenas prácticas de ingeniería.",
+          "rating": "best",
+          "why": "Positive about the past, focused on what you want next. 'I'd like to…' sounds motivated, not desperate.",
+          "whyEs": "Positivo sobre el pasado, enfocado en lo que quieres. 'I'd like to…' suena motivado, no desesperado."
+        },
+        {
+          "en": "Honestly, my manager is terrible and the team is a mess. I just want to leave as soon as possible.",
+          "es": "Sinceramente, mi jefe es terrible y el equipo es un desastre. Solo quiero irme lo antes posible.",
+          "rating": "bad",
+          "why": "Never speak badly about your current company or manager: the interviewer imagines you saying the same about them.",
+          "whyEs": "Nunca hables mal de tu empresa o jefe actual: la entrevistadora se imagina que dirás lo mismo de ellos."
+        },
+        {
+          "en": "Because in my company the salary is low and there is no possibilities to grow.",
+          "es": "Porque en mi empresa el salario es bajo y no hay posibilidades de crecer.",
+          "rating": "ok",
+          "why": "Growth is a valid reason, but start with what you want, not with money. Grammar: 'there are no possibilities' (plural).",
+          "whyEs": "Crecer es una razón válida, pero empieza por lo que quieres, no por el dinero. Gramática: 'there are no possibilities' (plural)."
+        }
+      ],
+      "audio": "audio/i-ve-learned-a-lot-at-my-current-company-and-i-m-g-d0bb03.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 2,
+      "en": "What do you know about our company?",
+      "es": "¿Qué sabes de nuestra empresa?",
+      "audio": "audio/what-do-you-know-about-our-company-be58e4.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 2,
+      "en": "I know you build a logistics platform used by more than two thousand stores, and that you recently moved to an event-driven architecture. I read your engineering blog post about Kafka, and I really liked how you handle retries.",
+      "es": "Sé que construyen una plataforma de logística que usan más de dos mil tiendas, y que hace poco pasaron a una arquitectura orientada a eventos. Leí el post de su blog de ingeniería sobre Kafka, y me gustó mucho cómo manejan los reintentos.",
+      "tip": "Research the company for 15 minutes: product, customers, tech blog. Mentioning one specific detail impresses a lot.",
+      "tipEs": "Investiga la empresa 15 minutos: producto, clientes, blog técnico. Mencionar un detalle concreto impresiona mucho.",
+      "options": [
+        {
+          "en": "To be honest, I didn't have time to look. Could you tell me?",
+          "es": "Para ser honesto, no tuve tiempo de mirar. ¿Me podrías contar?",
+          "rating": "bad",
+          "why": "It shows little interest. Always research the company before any call.",
+          "whyEs": "Muestra poco interés. Investiga siempre la empresa antes de cualquier llamada."
+        },
+        {
+          "en": "I know you are a big company of logistics and you have many clients.",
+          "es": "Sé que son una gran empresa de logística y tienen muchos clientes.",
+          "rating": "ok",
+          "why": "True but vague. Also, word order: 'a big logistics company', not 'a big company of logistics'.",
+          "whyEs": "Cierto pero vago. Además, el orden: 'a big logistics company', no 'a big company of logistics'."
+        },
+        {
+          "en": "I know you build a logistics platform used by more than two thousand stores, and that you recently moved to an event-driven architecture. I read your engineering blog post about Kafka, and I really liked how you handle retries.",
+          "es": "Sé que construyen una plataforma de logística que usan más de dos mil tiendas, y que hace poco pasaron a una arquitectura orientada a eventos. Leí el post de su blog de ingeniería sobre Kafka, y me gustó mucho cómo manejan los reintentos.",
+          "rating": "best",
+          "why": "Specific facts plus a personal connection (the blog post) show real interest.",
+          "whyEs": "Datos concretos más una conexión personal (el post del blog) muestran interés real."
+        }
+      ],
+      "audio": "audio/i-know-you-build-a-logistics-platform-used-by-more-845f87.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 3,
+      "en": "Thank you. A few practical questions. What are your salary expectations?",
+      "es": "Gracias. Unas preguntas prácticas. ¿Cuáles son tus expectativas salariales?",
+      "audio": "audio/thank-you-a-few-practical-questions-what-are-your-b6c7f4.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 3,
+      "en": "Based on my experience and the market for this role, I'm looking for something in the range of sixty to seventy thousand dollars a year. But I'm open to discussing it, and I'd like to understand the full package, too.",
+      "es": "Según mi experiencia y el mercado para este puesto, busco algo en el rango de sesenta a setenta mil dólares al año. Pero estoy abierto a conversarlo, y también me gustaría conocer el paquete completo.",
+      "tip": "Give a researched range, not a single number, and show you are open. 'The full package' = salary + benefits.",
+      "tipEs": "Da un rango investigado, no un número único, y muestra apertura. 'The full package' = salario + beneficios.",
+      "options": [
+        {
+          "en": "I don't know. What do you offer?",
+          "es": "No sé. ¿Qué ofrecen ustedes?",
+          "rating": "ok",
+          "why": "Asking is not wrong, but it looks unprepared. Research the market and give a range.",
+          "whyEs": "Preguntar no está mal, pero parece que no te preparaste. Investiga el mercado y da un rango."
+        },
+        {
+          "en": "Based on my experience and the market for this role, I'm looking for something in the range of sixty to seventy thousand dollars a year. But I'm open to discussing it, and I'd like to understand the full package, too.",
+          "es": "Según mi experiencia y el mercado para este puesto, busco algo en el rango de sesenta a setenta mil dólares al año. Pero estoy abierto a conversarlo, y también me gustaría conocer el paquete completo.",
+          "rating": "best",
+          "why": "A range based on research, said calmly, keeps the door open for negotiation.",
+          "whyEs": "Un rango basado en investigación, dicho con calma, deja la puerta abierta para negociar."
+        },
+        {
+          "en": "I want the maximum possible, at least one hundred thousand, or I'm not interested.",
+          "es": "Quiero lo máximo posible, al menos cien mil, o no me interesa.",
+          "rating": "bad",
+          "why": "Too aggressive for a first call. Negotiation comes later, with an offer on the table.",
+          "whyEs": "Demasiado agresivo para una primera llamada. La negociación llega después, con una oferta sobre la mesa."
+        }
+      ],
+      "audio": "audio/based-on-my-experience-and-the-market-for-this-rol-903e5c.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 3,
+      "en": "That's within our range. And when could you start?",
+      "es": "Eso está dentro de nuestro rango. ¿Y cuándo podrías empezar?",
+      "audio": "audio/that-s-within-our-range-and-when-could-you-start-78607e.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 3,
+      "en": "I have a one-month notice period, so I could start at the beginning of next month.",
+      "es": "Tengo un preaviso de un mes, así que podría empezar a principios del próximo mes.",
+      "tip": "'Notice period' = the time you must keep working after you resign. Useful phrase!",
+      "tipEs": "'Notice period' = el tiempo que debes seguir trabajando después de renunciar (preaviso). ¡Frase útil!",
+      "audio": "audio/i-have-a-one-month-notice-period-so-i-could-start-4ef58e.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 4,
+      "en": "Great. Do you have any questions for me?",
+      "es": "Genial. ¿Tienes alguna pregunta para mí?",
+      "audio": "audio/great-do-you-have-any-questions-for-me-8c31c9.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 4,
+      "en": "Yes, two quick ones. What does the interview process look like from here? And how is the backend team organized?",
+      "es": "Sí, dos rápidas. ¿Cómo sigue el proceso de entrevistas a partir de aquí? ¿Y cómo está organizado el equipo de backend?",
+      "options": [
+        {
+          "en": "No, I think everything is clear.",
+          "es": "No, creo que todo está claro.",
+          "rating": "bad",
+          "why": "No questions = little interest. Always prepare two or three.",
+          "whyEs": "Sin preguntas = poco interés. Prepara siempre dos o tres."
+        },
+        {
+          "en": "How many vacation days do you give?",
+          "es": "¿Cuántos días de vacaciones dan?",
+          "rating": "ok",
+          "why": "A fair question, but not the best first one: start with the process or the team, and leave benefits for later.",
+          "whyEs": "Una pregunta válida, pero no la mejor para empezar: empieza por el proceso o el equipo, y deja los beneficios para después."
+        },
+        {
+          "en": "Yes, two quick ones. What does the interview process look like from here? And how is the backend team organized?",
+          "es": "Sí, dos rápidas. ¿Cómo sigue el proceso de entrevistas a partir de aquí? ¿Y cómo está organizado el equipo de backend?",
+          "rating": "best",
+          "why": "Short, useful questions about the next steps and the team show interest and planning.",
+          "whyEs": "Preguntas cortas y útiles sobre los próximos pasos y el equipo muestran interés y organización."
+        }
+      ],
+      "audio": "audio/yes-two-quick-ones-what-does-the-interview-process-9b8b65.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 4,
+      "en": "The next step is a technical interview with our tech lead. I'll send you an email with some options this week. It was really nice talking to you, Alex!",
+      "es": "El siguiente paso es una entrevista técnica con nuestra líder técnica. Te enviaré un correo con algunas opciones esta semana. ¡Fue un gusto hablar contigo, Alex!",
+      "audio": "audio/the-next-step-is-a-technical-interview-with-our-te-0b5522.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 4,
+      "en": "Thank you, Sarah. It was a pleasure. Have a great day!",
+      "es": "Gracias, Sarah. Fue un placer. ¡Que tengas un gran día!",
+      "audio": "audio/thank-you-sarah-it-was-a-pleasure-have-a-great-day-b594a3.mp3"
+    }
+  ]
+}

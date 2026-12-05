@@ -3,8 +3,10 @@
 Generate natural-sounding MP3 files for every phrase of the "phrases" widget.
 
 For each topic folder that contains a phrases.json, this script:
-  1. Collects the English text of every phrase (phrases.json, phrases.es.json) and of every
-     speaking practice text (speaking.json: medium and hard levels).
+  1. Collects the English text of every phrase (phrases.json, phrases.es.json), of every
+     speaking practice text (speaking.json: medium and hard levels) and of every line of the
+     interview simulations (interview-*.json). Interview lines said by the candidate use a
+     second, deeper voice (the same model with its pitch lowered by GStreamer).
   2. Synthesizes it with Piper (neural TTS, runs locally) into a WAV file.
   3. Encodes the WAV as a small MP3 with GStreamer (lamemp3enc).
   4. Saves it in <topic>/audio/<slug>-<hash>.mp3 and writes the "audio" field
@@ -35,25 +37,36 @@ from pathlib import Path
 CONTENT_DIR = Path(__file__).resolve().parent.parent / "public" / "content"
 
 
-def file_name(text: str) -> str:
+# Voices: "default" is the model as is; "deep" lowers the pitch (candidate in the interviews).
+VOICES = {
+    "default": {"length_scale": "1.0", "pitch": None},
+    "deep": {"length_scale": "1.03", "pitch": "0.8"},
+}
+
+
+def file_name(text: str, voice: str = "default") -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50].rstrip("-")
-    digest = hashlib.sha1(text.encode("utf-8")).hexdigest()[:6]
+    key = text if voice == "default" else f"{voice}:{text}"
+    digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:6]
     return f"{slug}-{digest}.mp3"
 
 
-def synthesize(text: str, target: Path, piper: str, model: str, bitrate: int) -> None:
+def synthesize(text: str, target: Path, piper: str, model: str, bitrate: int, voice: str = "default") -> None:
+    settings = VOICES[voice]
     with tempfile.TemporaryDirectory() as tmp:
         wav = Path(tmp) / "phrase.wav"
         subprocess.run(
-            [piper, "--model", model, "--output_file", str(wav), "--sentence_silence", "0.15"],
+            [piper, "--model", model, "--output_file", str(wav), "--sentence_silence", "0.15",
+             "--length_scale", settings["length_scale"]],
             input=text.encode("utf-8"),
             check=True,
             capture_output=True,
         )
+        pitch = ["!", "pitch", f"pitch={settings['pitch']}", "!", "audioconvert"] if settings["pitch"] else []
         subprocess.run(
             [
                 "gst-launch-1.0", "-q",
-                "filesrc", f"location={wav}", "!", "wavparse", "!", "audioconvert", "!", "audioresample",
+                "filesrc", f"location={wav}", "!", "wavparse", "!", "audioconvert", *pitch, "!", "audioresample",
                 "!", "lamemp3enc", "target=bitrate", f"bitrate={bitrate}", "cbr=true",
                 "!", "id3v2mux", "!", "filesink", f"location={target}",
             ],
@@ -63,15 +76,21 @@ def synthesize(text: str, target: Path, piper: str, model: str, bitrate: int) ->
 
 
 def items(book: dict) -> list[dict]:
-    """Every entry with an "en" text: phrases (phrases.json) or speaking texts (speaking.json)."""
+    """Every entry with an "en" text: phrases, speaking texts or interview lines."""
     if "groups" in book:
         return [p for g in book["groups"] for p in g["phrases"]]
+    if "steps" in book:
+        return [s for s in book["steps"] if s.get("en")]
     return [*book.get("medium", []), *book.get("hard", [])]
+
+
+def voice_of(entry: dict) -> str:
+    return "deep" if entry.get("who") == "candidate" else "default"
 
 
 def process_topic(topic: Path, args: argparse.Namespace) -> tuple[int, int]:
     names = ("phrases.json", "phrases.es.json", "speaking.json")
-    files = [f for f in (topic / n for n in names) if f.exists()]
+    files = [f for f in (topic / n for n in names) if f.exists()] + sorted(topic.glob("interview-*.json"))
     books = {f: json.loads(f.read_text(encoding="utf-8")) for f in files}
     audio_dir = topic / "audio"
     audio_dir.mkdir(exist_ok=True)
@@ -79,13 +98,14 @@ def process_topic(topic: Path, args: argparse.Namespace) -> tuple[int, int]:
     created, reused, used = 0, 0, set()
     for book in books.values():
         for phrase in items(book):
-            name = file_name(phrase["en"])
+            voice = voice_of(phrase)
+            name = file_name(phrase["en"], voice)
             target = audio_dir / name
             if target.exists() and not args.force:
                 reused += 1 if name not in used else 0
             else:
-                print(f"  🔊 {phrase['en'][:80]}")
-                synthesize(phrase["en"], target, args.piper, args.model, args.bitrate)
+                print(f"  🔊 {'🧔 ' if voice == 'deep' else ''}{phrase['en'][:80]}")
+                synthesize(phrase["en"], target, args.piper, args.model, args.bitrate, voice)
                 created += 1
             used.add(name)
             phrase["audio"] = f"audio/{name}"

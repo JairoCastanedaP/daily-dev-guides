@@ -1,0 +1,329 @@
+{
+  "title": "The technical round with the tech lead",
+  "titleEs": "La ronda técnica con la líder técnica",
+  "intro": "Now the real technical interview: your project, Java and REST questions, a small problem to solve out loud, and an honest answer when you don't know something.",
+  "introEs": "Ahora la entrevista técnica de verdad: tu proyecto, preguntas de Java y REST, un pequeño problema para resolver en voz alta, y una respuesta honesta cuando no sabes algo.",
+  "interviewer": {
+    "name": "Emma",
+    "role": "Tech lead",
+    "roleEs": "Líder técnica",
+    "look": "b"
+  },
+  "candidate": {
+    "name": "Alex",
+    "role": "Backend developer",
+    "roleEs": "Desarrollador backend"
+  },
+  "stages": [
+    {
+      "en": "Warm-up",
+      "es": "Calentamiento"
+    },
+    {
+      "en": "Your project",
+      "es": "Tu proyecto"
+    },
+    {
+      "en": "Technical questions",
+      "es": "Preguntas técnicas"
+    },
+    {
+      "en": "Problem solving",
+      "es": "Resolver un problema"
+    },
+    {
+      "en": "Wrap-up",
+      "es": "Cierre"
+    }
+  ],
+  "steps": [
+    {
+      "who": "interviewer",
+      "stage": 0,
+      "en": "Hi Alex, I'm Emma, the tech lead of the payments team. Ready to talk about some technical stuff?",
+      "es": "Hola Alex, soy Emma, la líder técnica del equipo de pagos. ¿Listo para hablar de temas técnicos?",
+      "audio": "audio/hi-alex-i-m-emma-the-tech-lead-of-the-payments-tea-92b3dc.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 0,
+      "en": "Hi Emma, nice to meet you. Yes, I'm ready!",
+      "es": "Hola Emma, encantado. ¡Sí, estoy listo!",
+      "audio": "audio/hi-emma-nice-to-meet-you-yes-i-m-ready-e288cf.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 1,
+      "en": "Let's start with your current project. Can you walk me through its architecture?",
+      "es": "Empecemos con tu proyecto actual. ¿Me puedes explicar su arquitectura paso a paso?",
+      "tip": "'Walk me through…' = explain it step by step. Go from the big picture to the details.",
+      "tipEs": "'Walk me through…' = explícamelo paso a paso. Ve de la visión general a los detalles.",
+      "audio": "audio/let-s-start-with-your-current-project-can-you-walk-8b10fe.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 1,
+      "en": "Sure. It's a set of Spring Boot microservices running on Kubernetes. The payment service exposes a REST API, stores its data in PostgreSQL, and publishes events to Kafka. Other services, like notifications and reporting, consume those events asynchronously.",
+      "es": "Claro. Es un conjunto de microservicios Spring Boot que corren en Kubernetes. El servicio de pagos expone una API REST, guarda sus datos en PostgreSQL y publica eventos en Kafka. Otros servicios, como notificaciones y reportes, consumen esos eventos de forma asíncrona.",
+      "options": [
+        {
+          "en": "Sure. It's a set of Spring Boot microservices running on Kubernetes. The payment service exposes a REST API, stores its data in PostgreSQL, and publishes events to Kafka. Other services, like notifications and reporting, consume those events asynchronously.",
+          "es": "Claro. Es un conjunto de microservicios Spring Boot que corren en Kubernetes. El servicio de pagos expone una API REST, guarda sus datos en PostgreSQL y publica eventos en Kafka. Otros servicios, como notificaciones y reportes, consumen esos eventos de forma asíncrona.",
+          "rating": "best",
+          "why": "Big picture first (microservices on Kubernetes), then the flow of data. Clear and in order.",
+          "whyEs": "Primero la visión general (microservicios en Kubernetes), luego el flujo de datos. Claro y en orden."
+        },
+        {
+          "en": "We have microservices with Spring, Kafka, Postgres, Kubernetes, Redis, Docker, Jenkins and more things.",
+          "es": "Tenemos microservicios con Spring, Kafka, Postgres, Kubernetes, Redis, Docker, Jenkins y más cosas.",
+          "rating": "ok",
+          "why": "Just a list of tools. Explain how the pieces connect: who calls whom, and why.",
+          "whyEs": "Solo una lista de herramientas. Explica cómo se conectan las piezas: quién llama a quién, y por qué."
+        },
+        {
+          "en": "It's very complicated. It's difficult to explain without the code.",
+          "es": "Es muy complicado. Es difícil de explicar sin el código.",
+          "rating": "bad",
+          "why": "Explaining architecture without code is exactly the skill they are testing.",
+          "whyEs": "Explicar la arquitectura sin código es justamente la habilidad que están evaluando."
+        }
+      ],
+      "audio": "audio/sure-it-s-a-set-of-spring-boot-microservices-runni-b7f585.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 1,
+      "en": "Nice. What was your specific contribution?",
+      "es": "Bien. ¿Cuál fue tu contribución específica?",
+      "audio": "audio/nice-what-was-your-specific-contribution-d8747a.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 1,
+      "en": "I designed the idempotency mechanism for payments. Each request has a unique key, so if a client retries, we never charge twice. After we released it, duplicate charges went down to zero.",
+      "es": "Diseñé el mecanismo de idempotencia de los pagos. Cada petición tiene una clave única, así que si un cliente reintenta, nunca cobramos dos veces. Después de lanzarlo, los cobros duplicados bajaron a cero.",
+      "tip": "Use 'I' for your part, and finish with a result, ideally a number.",
+      "tipEs": "Usa 'I' para tu parte, y termina con un resultado, idealmente un número.",
+      "options": [
+        {
+          "en": "We did many things in the team, we worked very hard together.",
+          "es": "Hicimos muchas cosas en el equipo, trabajamos muy duro juntos.",
+          "rating": "ok",
+          "why": "Teamwork is good, but they asked about YOU. Say 'I designed…', 'I implemented…'.",
+          "whyEs": "El trabajo en equipo es bueno, pero preguntaron por TI. Di 'I designed…', 'I implemented…'."
+        },
+        {
+          "en": "I did basically everything; the others were junior and didn't know much.",
+          "es": "Hice básicamente todo; los demás eran junior y no sabían mucho.",
+          "rating": "bad",
+          "why": "Sounds arrogant and bad for teamwork. Highlight your part without putting others down.",
+          "whyEs": "Suena arrogante y malo para el trabajo en equipo. Destaca tu parte sin menospreciar a los demás."
+        },
+        {
+          "en": "I designed the idempotency mechanism for payments. Each request has a unique key, so if a client retries, we never charge twice. After we released it, duplicate charges went down to zero.",
+          "es": "Diseñé el mecanismo de idempotencia de los pagos. Cada petición tiene una clave única, así que si un cliente reintenta, nunca cobramos dos veces. Después de lanzarlo, los cobros duplicados bajaron a cero.",
+          "rating": "best",
+          "why": "A specific technical contribution, the reason behind it and a measurable result.",
+          "whyEs": "Una contribución técnica concreta, la razón detrás y un resultado medible."
+        }
+      ],
+      "audio": "audio/i-designed-the-idempotency-mechanism-for-payments-333944.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 2,
+      "en": "Let's go deeper. What's the difference between PUT and PATCH?",
+      "es": "Profundicemos. ¿Cuál es la diferencia entre PUT y PATCH?",
+      "audio": "audio/let-s-go-deeper-what-s-the-difference-between-put-eef2f1.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 2,
+      "en": "PUT replaces the whole resource, so you send the complete object, and it's idempotent. PATCH applies a partial update, so you only send the fields that change.",
+      "es": "PUT reemplaza el recurso completo, así que envías el objeto entero, y es idempotente. PATCH aplica una actualización parcial, así que solo envías los campos que cambian.",
+      "options": [
+        {
+          "en": "PUT is for update and PATCH is also for update, but different.",
+          "es": "PUT es para actualizar y PATCH también es para actualizar, pero diferente.",
+          "rating": "ok",
+          "why": "Correct but empty: say HOW they are different (whole resource vs. some fields).",
+          "whyEs": "Correcto pero vacío: di EN QUÉ se diferencian (recurso completo vs. algunos campos)."
+        },
+        {
+          "en": "PUT replaces the whole resource, so you send the complete object, and it's idempotent. PATCH applies a partial update, so you only send the fields that change.",
+          "es": "PUT reemplaza el recurso completo, así que envías el objeto entero, y es idempotente. PATCH aplica una actualización parcial, así que solo envías los campos que cambian.",
+          "rating": "best",
+          "why": "A precise contrast with the key concept (idempotency) in two sentences.",
+          "whyEs": "Un contraste preciso con el concepto clave (idempotencia) en dos frases."
+        },
+        {
+          "en": "They are the same; it's just a convention.",
+          "es": "Son lo mismo; es solo una convención.",
+          "rating": "bad",
+          "why": "Technically wrong. If you're not sure, reason out loud instead of guessing.",
+          "whyEs": "Técnicamente incorrecto. Si no estás seguro, razona en voz alta en lugar de adivinar."
+        }
+      ],
+      "audio": "audio/put-replaces-the-whole-resource-so-you-send-the-co-f3ac63.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 2,
+      "en": "Good. And how would you handle a transaction that calls an external payment provider?",
+      "es": "Bien. ¿Y cómo manejarías una transacción que llama a un proveedor de pagos externo?",
+      "audio": "audio/good-and-how-would-you-handle-a-transaction-that-c-07789d.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 2,
+      "en": "That's a good question. Let me think for a moment. I wouldn't keep a database transaction open during the external call. First, I'd save the payment as pending, then call the provider, and finally update the status. If the call fails, a retry with the same idempotency key keeps it safe.",
+      "es": "Buena pregunta. Déjame pensarlo un momento. No mantendría abierta una transacción de base de datos durante la llamada externa. Primero guardaría el pago como pendiente, luego llamaría al proveedor y finalmente actualizaría el estado. Si la llamada falla, un reintento con la misma clave de idempotencia lo mantiene seguro.",
+      "tip": "'Let me think for a moment' buys you time politely. Then use 'I'd…' (I would) to describe your plan step by step.",
+      "tipEs": "'Let me think for a moment' te da tiempo con educación. Luego usa 'I'd…' (I would) para describir tu plan paso a paso.",
+      "options": [
+        {
+          "en": "That's a good question. Let me think for a moment. I wouldn't keep a database transaction open during the external call. First, I'd save the payment as pending, then call the provider, and finally update the status. If the call fails, a retry with the same idempotency key keeps it safe.",
+          "es": "Buena pregunta. Déjame pensarlo un momento. No mantendría abierta una transacción de base de datos durante la llamada externa. Primero guardaría el pago como pendiente, luego llamaría al proveedor y finalmente actualizaría el estado. Si la llamada falla, un reintento con la misma clave de idempotencia lo mantiene seguro.",
+          "rating": "best",
+          "why": "Takes a moment, then gives an ordered plan (first, then, finally) and covers failures.",
+          "whyEs": "Se toma un momento, luego da un plan ordenado (first, then, finally) y cubre los fallos."
+        },
+        {
+          "en": "I don't know.",
+          "es": "No sé.",
+          "rating": "bad",
+          "why": "Never stop at 'I don't know'. Think out loud: what would you try first, and why?",
+          "whyEs": "Nunca te quedes en 'I don't know'. Piensa en voz alta: ¿qué intentarías primero y por qué?"
+        },
+        {
+          "en": "I would put @Transactional in the method and that's it.",
+          "es": "Pondría @Transactional en el método y listo.",
+          "rating": "ok",
+          "why": "A start, but it keeps a DB transaction open during a slow external call. Explain the steps and the failure case.",
+          "whyEs": "Es un comienzo, pero deja una transacción abierta durante una llamada externa lenta. Explica los pasos y el caso de fallo."
+        }
+      ],
+      "audio": "audio/that-s-a-good-question-let-me-think-for-a-moment-i-f15bb4.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 3,
+      "en": "Let's try a small problem. Given a list of transactions, find the first duplicated ID. How would you approach it?",
+      "es": "Probemos un problema pequeño. Dada una lista de transacciones, encuentra el primer ID duplicado. ¿Cómo lo abordarías?",
+      "audio": "audio/let-s-try-a-small-problem-given-a-list-of-transact-899c6b.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 3,
+      "en": "Just to make sure I understand: the IDs are strings, and the list can be large, right? Okay. I'd go through the list once and keep the IDs I've already seen in a HashSet. The first ID that's already in the set is the answer. That's linear time, with extra memory for the set.",
+      "es": "Solo para asegurarme de que entiendo: los IDs son strings, y la lista puede ser grande, ¿cierto? Vale. Recorrería la lista una vez y guardaría los IDs que ya he visto en un HashSet. El primer ID que ya esté en el conjunto es la respuesta. Eso es tiempo lineal, con memoria extra para el conjunto.",
+      "tip": "Clarify first, then explain the idea before coding, and mention the complexity.",
+      "tipEs": "Primero aclara, luego explica la idea antes de programar, y menciona la complejidad.",
+      "options": [
+        {
+          "en": "Okay, I start to code now.",
+          "es": "Vale, empiezo a programar ahora.",
+          "rating": "ok",
+          "why": "Don't code in silence: clarify the input and explain your idea first. Also: 'I'll start coding now'.",
+          "whyEs": "No programes en silencio: aclara la entrada y explica tu idea primero. Además: 'I'll start coding now'."
+        },
+        {
+          "en": "I would use two nested loops, it's simpler. Performance doesn't matter.",
+          "es": "Usaría dos bucles anidados, es más simple. El rendimiento no importa.",
+          "rating": "bad",
+          "why": "A simple first version is fine, but saying 'performance doesn't matter' is a red flag. Mention the cost and how to improve it.",
+          "whyEs": "Una primera versión simple está bien, pero decir 'el rendimiento no importa' es una alerta. Menciona el coste y cómo mejorarlo."
+        },
+        {
+          "en": "Just to make sure I understand: the IDs are strings, and the list can be large, right? Okay. I'd go through the list once and keep the IDs I've already seen in a HashSet. The first ID that's already in the set is the answer. That's linear time, with extra memory for the set.",
+          "es": "Solo para asegurarme de que entiendo: los IDs son strings, y la lista puede ser grande, ¿cierto? Vale. Recorrería la lista una vez y guardaría los IDs que ya he visto en un HashSet. El primer ID que ya esté en el conjunto es la respuesta. Eso es tiempo lineal, con memoria extra para el conjunto.",
+          "rating": "best",
+          "why": "Clarifies assumptions, explains the approach and its trade-off before writing code.",
+          "whyEs": "Aclara supuestos, explica el enfoque y su compromiso antes de escribir código."
+        }
+      ],
+      "audio": "audio/just-to-make-sure-i-understand-the-ids-are-strings-431a83.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 3,
+      "en": "Nice. What if memory were very limited?",
+      "es": "Bien. ¿Y si la memoria fuera muy limitada?",
+      "audio": "audio/nice-what-if-memory-were-very-limited-d81157.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 3,
+      "en": "If memory were limited, I'd sort a copy of the list first and then compare neighbors. It would be slower, n log n, but it would use almost no extra memory. So the trade-off is speed versus memory.",
+      "es": "Si la memoria fuera limitada, ordenaría primero una copia de la lista y luego compararía los vecinos. Sería más lento, n log n, pero casi no usaría memoria extra. Así que el compromiso es velocidad contra memoria.",
+      "tip": "Second conditional for hypothetical situations: 'If memory were…, I'd…'. And name the trade-off.",
+      "tipEs": "Segundo condicional para situaciones hipotéticas: 'If memory were…, I'd…'. Y nombra el compromiso (trade-off).",
+      "audio": "audio/if-memory-were-limited-i-d-sort-a-copy-of-the-list-147161.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 4,
+      "en": "Great. Last one: have you used GraphQL?",
+      "es": "Genial. Última: ¿has usado GraphQL?",
+      "audio": "audio/great-last-one-have-you-used-graphql-4ee696.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 4,
+      "en": "I haven't used GraphQL in production, but I built a small demo with it. I know it lets the client ask for exactly the fields it needs. I'd be happy to learn more if the team uses it.",
+      "es": "No he usado GraphQL en producción, pero construí una pequeña demo con él. Sé que permite al cliente pedir exactamente los campos que necesita. Con gusto aprendería más si el equipo lo usa.",
+      "options": [
+        {
+          "en": "Yes, a lot.",
+          "es": "Sí, mucho.",
+          "rating": "bad",
+          "why": "If it's not true, the next questions will show it. Honesty is always better.",
+          "whyEs": "Si no es cierto, las siguientes preguntas lo mostrarán. La honestidad siempre es mejor."
+        },
+        {
+          "en": "I haven't used GraphQL in production, but I built a small demo with it. I know it lets the client ask for exactly the fields it needs. I'd be happy to learn more if the team uses it.",
+          "es": "No he usado GraphQL en producción, pero construí una pequeña demo con él. Sé que permite al cliente pedir exactamente los campos que necesita. Con gusto aprendería más si el equipo lo usa.",
+          "rating": "best",
+          "why": "Honest about the limit, shows related knowledge and a positive attitude.",
+          "whyEs": "Honesto con el límite, muestra conocimiento relacionado y una actitud positiva."
+        },
+        {
+          "en": "No.",
+          "es": "No.",
+          "rating": "ok",
+          "why": "Honest, but you can add what you DO know and show that you are willing to learn.",
+          "whyEs": "Honesto, pero puedes añadir lo que SÍ sabes y mostrar que quieres aprender."
+        }
+      ],
+      "audio": "audio/i-haven-t-used-graphql-in-production-but-i-built-a-44787d.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 4,
+      "en": "That's an honest answer, I appreciate it. Do you have any questions for me?",
+      "es": "Es una respuesta honesta, lo aprecio. ¿Tienes alguna pregunta para mí?",
+      "audio": "audio/that-s-an-honest-answer-i-appreciate-it-do-you-hav-d7fbc5.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 4,
+      "en": "Yes. How do you do code reviews in the team, and how often do you deploy to production?",
+      "es": "Sí. ¿Cómo hacen las revisiones de código en el equipo, y con qué frecuencia despliegan a producción?",
+      "audio": "audio/yes-how-do-you-do-code-reviews-in-the-team-and-how-a9bf14.mp3"
+    },
+    {
+      "who": "interviewer",
+      "stage": 4,
+      "en": "We review every pull request, and we deploy several times a day. Thanks, Alex, this was a great conversation!",
+      "es": "Revisamos cada pull request, y desplegamos varias veces al día. ¡Gracias, Alex, fue una gran conversación!",
+      "audio": "audio/we-review-every-pull-request-and-we-deploy-several-01aa9a.mp3"
+    },
+    {
+      "who": "candidate",
+      "stage": 4,
+      "en": "Thank you, Emma. I really enjoyed it.",
+      "es": "Gracias, Emma. Lo disfruté mucho.",
+      "audio": "audio/thank-you-emma-i-really-enjoyed-it-777974.mp3"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Preguntas frecuentes de entrevista",
+  "cards": [
+    {
+      "front": "Tell me about yourself.",
+      "back": "Tu historia profesional en 60 s: presente → pasado → futuro. Evalúan claridad y seguridad.",
+      "example": "I'm a backend developer with six years of experience…"
+    },
+    {
+      "front": "Why are you leaving your current job?",
+      "back": "Tu motivación. Sé positivo: habla de lo que buscas, nunca critiques a tu empresa.",
+      "example": "I've learned a lot there, but I'm ready for a bigger challenge."
+    },
+    {
+      "front": "Why do you want to work here?",
+      "back": "Tu investigación y encaje. Menciona algo concreto de la empresa.",
+      "example": "I read your engineering blog, and I liked how you…"
+    },
+    {
+      "front": "Tell me about a challenging project.",
+      "back": "Responsabilidad e impacto. Responde con STAR y termina con una cifra.",
+      "example": "In my last project, our checkout was too slow, so I…"
+    },
+    {
+      "front": "Tell me about a time you disagreed with someone.",
+      "back": "Colaboración. Muestra respeto, datos y un buen resultado.",
+      "example": "I disagreed, so I prepared a short comparison and we reviewed it together."
+    },
+    {
+      "front": "Tell me about a mistake you made.",
+      "back": "Honestidad y aprendizaje. Asúmelo, arréglalo, prevénlo.",
+      "example": "I deployed without checking a migration. I rolled it back and…"
+    },
+    {
+      "front": "What's your biggest weakness?",
+      "back": "Autoconocimiento. Una debilidad real + lo que haces para mejorarla.",
+      "example": "Sometimes I polish code too much, so now I set time limits."
+    },
+    {
+      "front": "How do you handle tight deadlines?",
+      "back": "Priorización y comunicación. Habla de alcance, no solo de horas extra.",
+      "example": "First, I agree with the product owner on what's essential."
+    },
+    {
+      "front": "Where do you see yourself in five years?",
+      "back": "Ambición que encaje con la empresa. Crecimiento, no 'en tu silla'.",
+      "example": "I'd like to grow into a senior role and mentor other developers."
+    },
+    {
+      "front": "What are your salary expectations?",
+      "back": "Preparación. Un rango investigado, dicho con calma, abierto a conversar.",
+      "example": "Based on the market, I'm looking for something in the range of…"
+    },
+    {
+      "front": "Why should we hire you?",
+      "back": "Tu valor para ELLOS. Conecta tus habilidades con sus problemas.",
+      "example": "Because I've already solved problems similar to yours, like…"
+    },
+    {
+      "front": "Do you have any questions for us?",
+      "back": "Interés y criterio. Haz siempre 2–3 preguntas sobre el equipo y el puesto.",
+      "example": "What would success look like in the first three months?"
+    }
+  ]
+}

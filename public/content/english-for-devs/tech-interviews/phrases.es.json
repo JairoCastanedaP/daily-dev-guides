@@ -135,6 +135,56 @@
           "audio": "audio/what-are-the-next-steps-in-the-process-596710.mp3"
         }
       ]
+    },
+    {
+      "title": "Videollamadas",
+      "phrases": [
+        {
+          "en": "Sorry, you froze for a second. Could you repeat the last part?",
+          "es": "Perdón, te congelaste un segundo. ¿Podrías repetir la última parte?",
+          "audio": "audio/sorry-you-froze-for-a-second-could-you-repeat-the-cd9dd6.mp3"
+        },
+        {
+          "en": "I think you're on mute.",
+          "es": "Creo que tienes el micrófono silenciado.",
+          "audio": "audio/i-think-you-re-on-mute-5e4c98.mp3"
+        },
+        {
+          "en": "Can you see my screen now?",
+          "es": "¿Puedes ver mi pantalla ahora?",
+          "audio": "audio/can-you-see-my-screen-now-284de3.mp3"
+        },
+        {
+          "en": "My connection is unstable. Can I turn off my camera for a minute?",
+          "es": "Mi conexión está inestable. ¿Puedo apagar la cámara un minuto?",
+          "audio": "audio/my-connection-is-unstable-can-i-turn-off-my-camera-534d2a.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Salario y ofertas",
+      "phrases": [
+        {
+          "en": "I'm looking for something in the range of sixty to seventy thousand.",
+          "es": "Busco algo en el rango de sesenta a setenta mil.",
+          "audio": "audio/i-m-looking-for-something-in-the-range-of-sixty-to-22a7cc.mp3"
+        },
+        {
+          "en": "Could you tell me more about the benefits?",
+          "es": "¿Podrías contarme más sobre los beneficios?",
+          "audio": "audio/could-you-tell-me-more-about-the-benefits-ecd8f0.mp3"
+        },
+        {
+          "en": "Thank you for the offer. Could I have a couple of days to think about it?",
+          "es": "Gracias por la oferta. ¿Podría tener un par de días para pensarlo?",
+          "audio": "audio/thank-you-for-the-offer-could-i-have-a-couple-of-d-944d91.mp3"
+        },
+        {
+          "en": "Is there any flexibility on the salary?",
+          "es": "¿Hay alguna flexibilidad en el salario?",
+          "audio": "audio/is-there-any-flexibility-on-the-salary-aecb38.mp3"
+        }
+      ]
     }
   ]
 }
