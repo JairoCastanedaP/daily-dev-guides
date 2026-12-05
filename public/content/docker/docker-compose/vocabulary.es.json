@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "service",
+      "back": "Una definición de contenedor en un archivo compose",
+      "example": "The db service uses Postgres 16."
+    },
+    {
+      "front": "stack",
+      "back": "Todas las piezas que una aplicación necesita juntas",
+      "example": "The whole stack starts with one command."
+    },
+    {
+      "front": "health check",
+      "back": "Una prueba que dice si un servicio está listo",
+      "example": "The health check runs pg_isready."
+    },
+    {
+      "front": "to depend on",
+      "back": "Necesitar antes otra cosa",
+      "example": "The API depends on the database."
+    },
+    {
+      "front": "to tear down",
+      "back": "Parar y eliminar un entorno",
+      "example": "Tear down the stack after the tests."
+    },
+    {
+      "front": "override",
+      "back": "Un archivo o valor que reemplaza uno por defecto",
+      "example": "The override file adds debug ports."
+    },
+    {
+      "front": "onboarding",
+      "back": "Ayudar a una persona nueva a empezar en un equipo",
+      "example": "Compose made onboarding much faster."
+    },
+    {
+      "front": "up and running",
+      "back": "Arrancado y funcionando",
+      "example": "The stack was up and running in two minutes."
+    }
+  ]
+}

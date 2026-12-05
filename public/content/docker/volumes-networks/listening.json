@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "dkr5-l1",
+      "textId": "dkr5-m1",
+      "questions": [
+        {
+          "q": "What did the speaker do to upgrade Postgres?",
+          "options": [
+            "Edited a file",
+            "Removed the container and ran a newer version",
+            "Restarted the laptop",
+            "Used a backup"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do all databases have now?",
+          "options": [
+            "A backup tape",
+            "A named volume",
+            "A bigger disk",
+            "A new password"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr5-l2",
+      "textId": "dkr5-m2",
+      "questions": [
+        {
+          "q": "Why couldn't the service connect to Redis?",
+          "options": [
+            "Redis was down",
+            "They were on the default bridge network",
+            "Wrong password",
+            "The port was closed"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they create?",
+          "options": [
+            "A new image",
+            "Their own network",
+            "A volume",
+            "A firewall rule"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr5-l3",
+      "textId": "dkr5-h1",
+      "questions": [
+        {
+          "q": "Why was the database port published?",
+          "options": [
+            "For the users",
+            "To debug with a SQL client",
+            "By default",
+            "For backups"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why didn't the firewall help?",
+          "options": [
+            "It was off",
+            "Docker's rules for published ports come first",
+            "It was too old",
+            "It blocked everything"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How do they connect for debugging now?",
+          "options": [
+            "Publishing the port",
+            "With an SSH tunnel",
+            "From the browser",
+            "They don't"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

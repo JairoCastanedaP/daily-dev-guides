@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "dkr8-f1",
+      "wrong": "The scanner founded a critical vulnerability.",
+      "correct": [
+        "The scanner found a critical vulnerability."
+      ],
+      "explanation": "'Find' → found (irregular). 'Founded' means created a company.",
+      "explanationEs": "'Find' → found (irregular). 'Founded' significa fundar.",
+      "sub": 0
+    },
+    {
+      "id": "dkr8-f2",
+      "wrong": "The pipeline fails if there is critical issues.",
+      "correct": [
+        "The pipeline fails if there are critical issues."
+      ],
+      "explanation": "Plural noun → 'there are'.",
+      "explanationEs": "Sustantivo plural → 'there are'.",
+      "sub": 0
+    },
+    {
+      "id": "dkr8-f3",
+      "wrong": "The container runs like root.",
+      "correct": [
+        "The container runs as root."
+      ],
+      "explanation": "'As' = in the role of; 'like' = similar to.",
+      "explanationEs": "'As' = en el papel de; 'like' = parecido a.",
+      "sub": 1
+    },
+    {
+      "id": "dkr8-f4",
+      "wrong": "Never put passwords on the Dockerfile.",
+      "correct": [
+        "Never put passwords in the Dockerfile."
+      ],
+      "explanation": "Content goes IN a file.",
+      "explanationEs": "El contenido va IN (dentro de) un archivo.",
+      "sub": 2
+    },
+    {
+      "id": "dkr8-f5",
+      "wrong": "The key was leaked, so we have to rotate it just now.",
+      "correct": [
+        "The key leaked, so we have to rotate it right now.",
+        "The key was leaked, so we have to rotate it right now."
+      ],
+      "explanation": "'Right now' = immediately; 'just now' = a moment ago.",
+      "explanationEs": "'Right now' = inmediatamente; 'just now' = hace un momento.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "dkr8-g1",
+      "title": "Report a security incident",
+      "titleEs": "Reporta un incidente de seguridad",
+      "sub": [
+        0,
+        2
+      ],
+      "situation": "You discovered that an image in your registry contains a database password in an ENV line. Write a short message to your team lead: what you found, what you already did, and what you propose to prevent it.",
+      "situationEs": "Descubriste que una imagen de tu registro contiene una contraseña de base de datos en una línea ENV. Escribe un mensaje corto a tu líder técnico: qué encontraste, qué hiciste ya y qué propones para evitarlo.",
+      "minWords": 55,
+      "checklist": [
+        {
+          "label": "Say what you found",
+          "labelEs": "Di qué encontraste",
+          "keywords": [
+            "found",
+            "discovered",
+            "password",
+            "env"
+          ]
+        },
+        {
+          "label": "Say what you did",
+          "labelEs": "Di qué hiciste",
+          "keywords": [
+            "rotated",
+            "changed",
+            "removed",
+            "already"
+          ]
+        },
+        {
+          "label": "Mention impact / checking",
+          "labelEs": "Menciona impacto / comprobación",
+          "keywords": [
+            "logs",
+            "checked",
+            "access",
+            "nobody",
+            "impact"
+          ]
+        },
+        {
+          "label": "Propose prevention",
+          "labelEs": "Propón prevención",
+          "keywords": [
+            "propose",
+            "suggest",
+            "scanner",
+            "secret",
+            "runtime",
+            "vault"
+          ]
+        }
+      ],
+      "model": "Hi Marta,\n\nI found that the image orders:2.3.0 has the production database password in an ENV line of the Dockerfile, so anyone with access to the registry could read it with docker history.\n\nI have already rotated the password with the DBA, and I checked the database logs: there are no unknown connections.\n\nTo prevent this, I propose to inject the password at runtime from the secret manager and to add a secret scanner to the pipeline before the push. I can prepare the pull request today."
+    }
+  ]
+}

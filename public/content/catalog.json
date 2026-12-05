@@ -1794,45 +1794,73 @@
           "id": "volumes-networks",
           "title": "Volumes & Networks",
           "summary": "Keep data and connect containers to each other.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Volúmenes y redes",
             "summary": "Conservar datos y conectar contenedores entre sí."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "docker-compose",
           "title": "Docker Compose",
           "summary": "Run your app with its database and broker locally.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Docker Compose",
             "summary": "Corre tu app con su base de datos y broker en local."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "optimizing-images",
           "title": "Optimizing Java Images",
           "summary": "Multi-stage builds, layered jars, jlink and Buildpacks.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "Optimizar imágenes Java",
             "summary": "Builds multi-stage, jars por capas, jlink y Buildpacks."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "registries-security",
           "title": "Registries & Security",
           "summary": "Docker Hub, ECR, image scanning and non-root containers.",
-          "status": "soon",
+          "status": "ready",
           "level": "advanced",
           "es": {
             "title": "Registros y seguridad",
             "summary": "Docker Hub, ECR, escaneo de imágenes y contenedores sin root."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         }
       ]
     },

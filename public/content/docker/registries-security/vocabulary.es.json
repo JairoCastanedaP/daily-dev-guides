@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "registry",
+      "back": "Un servidor que guarda y distribuye imágenes",
+      "example": "The pipeline pushes the image to the registry."
+    },
+    {
+      "front": "vulnerability",
+      "back": "Una debilidad que un atacante podría usar",
+      "example": "The scanner found a critical vulnerability."
+    },
+    {
+      "front": "CVE",
+      "back": "Un identificador público de una vulnerabilidad conocida",
+      "example": "Is there a fix for that CVE?"
+    },
+    {
+      "front": "attack surface",
+      "back": "Todas las partes que un atacante podría atacar",
+      "example": "A minimal image reduces the attack surface."
+    },
+    {
+      "front": "least privilege",
+      "back": "Dar solo los permisos necesarios",
+      "example": "Running as a normal user follows least privilege."
+    },
+    {
+      "front": "to harden",
+      "back": "Hacer un sistema más seguro",
+      "example": "We hardened the containers last sprint."
+    },
+    {
+      "front": "to leak",
+      "back": "Exponer información por accidente",
+      "example": "The image leaked a database password."
+    },
+    {
+      "front": "to rotate (a secret)",
+      "back": "Reemplazar una contraseña o clave por una nueva",
+      "example": "Rotate the key immediately."
+    }
+  ]
+}

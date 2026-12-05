@@ -1,0 +1,117 @@
+{
+  "fix": [
+    {
+      "id": "dkr6-f1",
+      "wrong": "Just run docker compose up and everything start.",
+      "correct": [
+        "Just run docker compose up and everything starts."
+      ],
+      "explanation": "'Everything' is singular: starts.",
+      "explanationEs": "'Everything' es singular: starts.",
+      "sub": 0
+    },
+    {
+      "id": "dkr6-f2",
+      "wrong": "The app waits that the database is healthy.",
+      "correct": [
+        "The app waits until the database is healthy.",
+        "The app waits for the database to be healthy."
+      ],
+      "explanation": "'Wait until…' or 'wait for X to…', never 'wait that'.",
+      "explanationEs": "'Wait until…' o 'wait for X to…', nunca 'wait that'.",
+      "sub": 0
+    },
+    {
+      "id": "dkr6-f3",
+      "wrong": "I rebuilded only the API service.",
+      "correct": [
+        "I rebuilt only the API service."
+      ],
+      "explanation": "'Build' is irregular: built / rebuilt.",
+      "explanationEs": "'Build' es irregular: built / rebuilt.",
+      "sub": 1
+    },
+    {
+      "id": "dkr6-f4",
+      "wrong": "Don't use down with -v except you want to lose the data.",
+      "correct": [
+        "Don't use down with -v unless you want to lose the data."
+      ],
+      "explanation": "'Unless' = 'if not'.",
+      "explanationEs": "'Unless' = 'a menos que'.",
+      "sub": 2
+    },
+    {
+      "id": "dkr6-f5",
+      "wrong": "Compose is great for development, but in production we use Kubernetes in production.",
+      "correct": [
+        "Compose is great for development, but we use Kubernetes in production."
+      ],
+      "explanation": "Don't repeat 'in production'.",
+      "explanationEs": "No repitas 'in production'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "dkr6-g1",
+      "title": "Write the \"Run locally\" section of the README",
+      "titleEs": "Escribe la sección \"Ejecutar en local\" del README",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Your project now has a compose.yaml with the app, Postgres and Kafka. Write the 'Run locally' section: requirements, how to start, where the app is, how to see logs, how to stop, and a warning about down -v.",
+      "situationEs": "Tu proyecto tiene ahora un compose.yaml con la app, Postgres y Kafka. Escribe la sección 'Ejecutar en local': requisitos, cómo arrancar, dónde está la app, cómo ver logs, cómo parar y una advertencia sobre down -v.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Requirements",
+          "labelEs": "Requisitos",
+          "keywords": [
+            "require",
+            "need",
+            "install",
+            "docker desktop"
+          ]
+        },
+        {
+          "label": "How to start",
+          "labelEs": "Cómo arrancar",
+          "keywords": [
+            "compose up"
+          ]
+        },
+        {
+          "label": "Where the app is",
+          "labelEs": "Dónde está la app",
+          "keywords": [
+            "localhost",
+            "8080",
+            "http"
+          ]
+        },
+        {
+          "label": "How to see logs / stop",
+          "labelEs": "Cómo ver logs / parar",
+          "keywords": [
+            "logs",
+            "down",
+            "stop"
+          ]
+        },
+        {
+          "label": "Warning about -v",
+          "labelEs": "Advertencia sobre -v",
+          "keywords": [
+            "-v",
+            "volume",
+            "data"
+          ]
+        }
+      ],
+      "model": "## Run locally\n\nYou only need Docker (Docker Desktop on Mac or Windows). Copy .env.example to .env first.\n\nStart everything:\n\n    docker compose up -d\n\nPostgres and Kafka start first; the app waits until they are healthy and is then available at http://localhost:8080.\n\nFollow the logs with docker compose logs -f app, and stop the stack with docker compose down.\n\n⚠️ docker compose down -v also deletes the volumes, so you will lose your local data."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Registros y seguridad",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué es un registro de contenedores?",
+      "options": [
+        "Un servidor que guarda y distribuye imágenes (Docker Hub, ECR, GHCR…)",
+        "Una lista de contenedores en ejecución",
+        "Una clave del registro de Windows",
+        "Un archivo de log"
+      ],
+      "answer": 0,
+      "explanation": "docker push le envía imágenes; los servidores hacen docker pull desde él."
+    },
+    {
+      "id": 2,
+      "question": "¿Por qué un contenedor no debería correr como root?",
+      "options": [
+        "Si un atacante escapa del contenedor, podría obtener root en el anfitrión",
+        "Java no corre como root",
+        "Es más lento",
+        "Docker lo prohíbe"
+      ],
+      "answer": 0,
+      "explanation": "Añade un usuario y USER 1001 en el Dockerfile."
+    },
+    {
+      "id": 3,
+      "question": "Pones ENV DB_PASSWORD=s3cret en un Dockerfile. ¿Quién puede leerla?",
+      "options": [
+        "Cualquiera que pueda descargar la imagen (docker inspect / history)",
+        "Nadie",
+        "Solo root en el servidor",
+        "Solo Docker Inc."
+      ],
+      "answer": 0,
+      "explanation": "Inyecta los secretos al ejecutar."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué hace un escáner de imágenes como Trivy?",
+      "options": [
+        "Lista vulnerabilidades conocidas (CVEs) en paquetes del SO y librerías",
+        "Hace la imagen más pequeña",
+        "Ejecuta los tests",
+        "Cifra la imagen"
+      ],
+      "answer": 0,
+      "explanation": "Úsalo como puerta en CI: fallar con CRITICAL/HIGH que tengan arreglo."
+    },
+    {
+      "id": 5,
+      "question": "Una imagen limpia en el escaneo del mes pasado ahora muestra un CVE CRITICAL. ¿Por qué?",
+      "options": [
+        "Se publicó una vulnerabilidad nueva de un paquete que ya tenía",
+        "Alguien cambió la imagen",
+        "Los escáneres son aleatorios",
+        "El tag caducó"
+      ],
+      "answer": 0,
+      "explanation": "Por eso también se escanean periódicamente las imágenes en producción."
+    },
+    {
+      "id": 6,
+      "question": "¿Cómo pasas un token necesario solo durante el build, sin dejarlo en la imagen?",
+      "options": [
+        "Secreto de BuildKit: RUN --mount=type=secret,id=token …",
+        "ARG TOKEN",
+        "ENV TOKEN",
+        "COPY token.txt y borrarlo después"
+      ],
+      "answer": 0,
+      "explanation": "docker build --secret id=token,src=./token.txt ."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué hace --read-only en docker run?",
+      "options": [
+        "Hace de solo lectura el sistema de archivos del contenedor (añade tmpfs/volúmenes donde hagan falta escrituras)",
+        "Hace pública la imagen",
+        "Bloquea la red",
+        "Desactiva los logs"
+      ],
+      "answer": 0,
+      "explanation": "Un atacante no puede dejar herramientas ni modificar la app en disco."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué elección de imagen base reduce más la superficie de ataque?",
+      "options": [
+        "Una imagen mínima o distroless con solo lo que la app necesita",
+        "Un Ubuntu completo con herramientas de desarrollo",
+        "El JDK con Maven",
+        "Cualquier imagen con tag latest"
+      ],
+      "answer": 0,
+      "explanation": "Menos paquetes = menos CVEs y menos herramientas para un atacante."
+    },
+    {
+      "id": 9,
+      "question": "¿Cómo se autentica un servidor en Amazon ECR?",
+      "options": [
+        "Con un rol IAM y un token temporal (aws ecr get-login-password)",
+        "Con tu contraseña personal en un archivo",
+        "Sin autenticación",
+        "Por correo"
+      ],
+      "answer": 0,
+      "explanation": "Prefiere credenciales de corta duración y roles a contraseñas permanentes."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué te da firmar imágenes (p. ej. con cosign)?",
+      "options": [
+        "Prueba de que la imagen la construyó tu pipeline y no fue modificada",
+        "Una imagen más pequeña",
+        "Arranque más rápido",
+        "Actualizaciones automáticas"
+      ],
+      "answer": 0,
+      "explanation": "El clúster puede negarse a ejecutar imágenes sin firma."
+    }
+  ]
+}

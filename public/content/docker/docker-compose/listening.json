@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "dkr6-l1",
+      "textId": "dkr6-m1",
+      "questions": [
+        {
+          "q": "How many steps did the old setup guide have?",
+          "options": [
+            "Two",
+            "Twelve",
+            "Twenty",
+            "One"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How long does the stack take to start now?",
+          "options": [
+            "Two hours",
+            "About two minutes",
+            "Ten seconds",
+            "One day"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr6-l2",
+      "textId": "dkr6-m2",
+      "questions": [
+        {
+          "q": "What did the colleague lose?",
+          "options": [
+            "His laptop",
+            "Two weeks of test data",
+            "The source code",
+            "The images"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they keep now?",
+          "options": [
+            "A backup server",
+            "A script that loads the test data again",
+            "A second laptop",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr6-l3",
+      "textId": "dkr6-h1",
+      "questions": [
+        {
+          "q": "What did developers do when the stack failed?",
+          "options": [
+            "Restarted the laptop",
+            "Ran the command a second time",
+            "Called support",
+            "Deleted the volumes"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the real problem?",
+          "options": [
+            "A bug in Spring",
+            "The app only waited for the container to start, not for Postgres to be ready",
+            "Wrong password",
+            "No network"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Who asked the key question?",
+          "options": [
+            "The manager",
+            "A new developer",
+            "The customer",
+            "The DBA"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

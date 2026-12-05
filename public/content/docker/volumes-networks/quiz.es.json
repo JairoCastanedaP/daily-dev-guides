@@ -1,0 +1,125 @@
+{
+  "title": "Volúmenes y redes",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Eliminas un contenedor de Postgres que no tenía volumen. ¿Qué pasa con los datos?",
+      "options": [
+        "Se pierde con la capa de escritura del contenedor",
+        "Se guarda en la imagen",
+        "Docker guarda una copia",
+        "Se mueve a /tmp"
+      ],
+      "answer": 0,
+      "explanation": "Monta un volumen en la carpeta de datos de la base de datos."
+    },
+    {
+      "id": 2,
+      "question": "¿Qué diferencia hay entre un volumen con nombre y un bind mount?",
+      "options": [
+        "Docker gestiona dónde vive un volumen; un bind mount usa una ruta del anfitrión que tú eliges",
+        "Los bind mounts siempre son más rápidos",
+        "Los volúmenes son de solo lectura",
+        "Ninguna"
+      ],
+      "answer": 0,
+      "explanation": "Volúmenes para datos; bind mounts para código y config en desarrollo."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué comando borra los datos de un volumen con nombre?",
+      "options": [
+        "docker volume rm pgdata",
+        "docker rm db",
+        "docker stop db",
+        "docker restart db"
+      ],
+      "answer": 0,
+      "explanation": "docker compose down -v también borra los volúmenes del proyecto. ¡Cuidado!"
+    },
+    {
+      "id": 4,
+      "question": "Dos contenedores están en la red 'bridge' por defecto. ¿Puede 'shop' llegar a 'db' por nombre?",
+      "options": [
+        "No: la resolución por nombre funciona en redes definidas por ti",
+        "Sí, siempre",
+        "Solo con -p",
+        "Solo en Windows"
+      ],
+      "answer": 0,
+      "explanation": "docker network create shop-net y ejecuta ambos con --network shop-net."
+    },
+    {
+      "id": 5,
+      "question": "Dentro de la red, shop conecta a db:5432. ¿Necesita db -p 5432:5432?",
+      "options": [
+        "No: -p solo es para tráfico desde fuera de Docker",
+        "Sí, siempre",
+        "Solo para Postgres",
+        "Sí, con otro puerto"
+      ],
+      "answer": 0,
+      "explanation": "No publicar la BD la mantiene privada. Publícala solo para usar un cliente SQL local."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué no deberías configurar tu app con la IP de un contenedor (172.18.0.3)?",
+      "options": [
+        "Las IPs cambian al recrear contenedores; los nombres son estables",
+        "Las IPs son secretas",
+        "Java no puede usar IPs",
+        "Es más lento"
+      ],
+      "answer": 0,
+      "explanation": "Usa el nombre del contenedor (o del servicio)."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué montaje guarda archivos solo en memoria?",
+      "options": [
+        "tmpfs",
+        "volumen con nombre",
+        "bind mount",
+        "overlay"
+      ],
+      "answer": 0,
+      "explanation": "Útil para datos temporales o sensibles que nunca deben tocar el disco."
+    },
+    {
+      "id": 8,
+      "question": "¿Cómo montas un archivo de config para que el contenedor no pueda cambiarlo?",
+      "options": [
+        "-v ./application.yml:/app/config/application.yml:ro",
+        "-v … :rw",
+        "--tmpfs",
+        "-p"
+      ],
+      "answer": 0,
+      "explanation": "':ro' = solo lectura."
+    },
+    {
+      "id": 9,
+      "question": "¿Dónde está el servidor DNS integrado de Docker dentro de un contenedor en una red de usuario?",
+      "options": [
+        "127.0.0.11",
+        "8.8.8.8",
+        "localhost:53 en el anfitrión",
+        "No hay"
+      ],
+      "answer": 0,
+      "explanation": "cat /etc/resolv.conf dentro del contenedor lo muestra."
+    },
+    {
+      "id": 10,
+      "question": "¿Cómo haces copia de un volumen con nombre?",
+      "options": [
+        "Ejecutar un contenedor temporal que lo monte y cree un tar (o pg_dump para bases de datos)",
+        "docker commit",
+        "docker push del volumen",
+        "Copiar la imagen"
+      ],
+      "answer": 0,
+      "explanation": "Para bases de datos, prefiere la herramienta de dump propia para una copia consistente."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Docker Compose",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Para qué se usa principalmente Docker Compose?",
+      "options": [
+        "Definir y ejecutar varios contenedores juntos desde un archivo YAML",
+        "Construir jars",
+        "Reemplazar Kubernetes en grandes clústeres de producción",
+        "Escribir Dockerfiles"
+      ],
+      "answer": 0,
+      "explanation": "Perfecto para desarrollo local y tests de integración; también servidores pequeños."
+    },
+    {
+      "id": 2,
+      "question": "En compose.yaml, ¿cómo llega 'shop' al servicio 'db'?",
+      "options": [
+        "Con el host db (el nombre del servicio)",
+        "Con localhost",
+        "Con la IP del anfitrión",
+        "No puede"
+      ],
+      "answer": 0,
+      "explanation": "Compose pone todos los servicios en una red del proyecto con DNS."
+    },
+    {
+      "id": 3,
+      "question": "depends_on: [db] sin condition garantiza…",
+      "options": [
+        "Solo que el contenedor de db arranca primero, no que Postgres esté listo",
+        "Que Postgres acepta conexiones",
+        "Que los datos están cargados",
+        "Nada en absoluto"
+      ],
+      "answer": 0,
+      "explanation": "Añade un healthcheck a db y condition: service_healthy."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué diferencia hay entre 'docker compose down' y 'down -v'?",
+      "options": [
+        "-v también borra los volúmenes con nombre (los datos)",
+        "-v es salida detallada",
+        "Ninguna",
+        "-v conserva los contenedores"
+      ],
+      "answer": 0,
+      "explanation": "Usa -v solo cuando de verdad quieras una base de datos limpia."
+    },
+    {
+      "id": 5,
+      "question": "Cambiaste código Java. ¿Cómo reconstruyes y reinicias solo ese servicio?",
+      "options": [
+        "docker compose up -d --build shop",
+        "docker compose down -v",
+        "docker compose restart db",
+        "docker compose pull"
+      ],
+      "answer": 0,
+      "explanation": "Sin --build, Compose reutilizaría la imagen anterior."
+    },
+    {
+      "id": 6,
+      "question": "¿De dónde puede leer Compose ${DB_PASSWORD}?",
+      "options": [
+        "Del entorno del shell o de un archivo .env junto a compose.yaml",
+        "Solo de Docker Hub",
+        "Del jar",
+        "De application.yml"
+      ],
+      "answer": 0,
+      "explanation": "No subas el .env real; sube un .env.example."
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo ves los logs solo del servicio shop?",
+      "options": [
+        "docker compose logs -f shop",
+        "docker logs compose",
+        "cat shop.log",
+        "docker compose ps shop"
+      ],
+      "answer": 0,
+      "explanation": "Sin nombre de servicio ves todos los servicios, intercalados y con colores."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué prefijo reciben los contenedores, redes y volúmenes de Compose?",
+      "options": [
+        "El nombre del proyecto (por defecto el nombre de la carpeta)",
+        "compose_",
+        "Tu nombre de usuario",
+        "Ninguno"
+      ],
+      "answer": 0,
+      "explanation": "Cámbialo con name: en el archivo o docker compose -p."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué archivo se aplica automáticamente encima de compose.yaml?",
+      "options": [
+        "compose.override.yaml",
+        "compose.prod.yaml",
+        "Dockerfile",
+        "pom.xml"
+      ],
+      "answer": 0,
+      "explanation": "Otros archivos necesitan -f: docker compose -f compose.yaml -f compose.prod.yaml up."
+    },
+    {
+      "id": 10,
+      "question": "¿Cómo se integra Spring Boot 3.1+ con un compose.yaml en desarrollo?",
+      "options": [
+        "spring-boot-docker-compose arranca los servicios y configura las conexiones automáticamente",
+        "No puede",
+        "Lo convierte en un Dockerfile",
+        "Lo despliega en AWS"
+      ],
+      "answer": 0,
+      "explanation": "Testcontainers es el equivalente para tests de integración."
+    }
+  ]
+}

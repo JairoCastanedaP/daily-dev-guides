@@ -1,0 +1,125 @@
+{
+  "title": "Optimizar imágenes Java",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál suele ser la mayor y más fácil reducción de tamaño en una imagen Java?",
+      "options": [
+        "Un build multi-stage con una imagen JRE de ejecución",
+        "Comprimir el jar",
+        "Quitar comentarios del código",
+        "Usar menos tests"
+      ],
+      "answer": 0,
+      "explanation": "Maven, el JDK y el repo .m2 se quedan en la etapa de build."
+    },
+    {
+      "id": 2,
+      "question": "¿Por qué usar el jar por capas de Spring Boot en una imagen?",
+      "options": [
+        "Dependencias y código van en capas separadas, así que cada versión solo entrega la capa pequeña de código",
+        "Hace Java más rápido",
+        "Elimina dependencias",
+        "Docker lo exige"
+      ],
+      "answer": 0,
+      "explanation": "Subidas, bajadas y despliegues más rápidos."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué hace jlink?",
+      "options": [
+        "Construye un runtime Java a medida solo con los módulos que necesitas",
+        "Conecta dos contenedores",
+        "Compila a código nativo",
+        "Firma la imagen"
+      ],
+      "answer": 0,
+      "explanation": "Usa jdeps --print-module-deps para encontrar los módulos."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué compromiso conocido tienen las imágenes basadas en Alpine?",
+      "options": [
+        "Usan musl en vez de glibc, lo que puede romper librerías nativas",
+        "No pueden ejecutar Java",
+        "Son más grandes",
+        "Necesitan root"
+      ],
+      "answer": 0,
+      "explanation": "Prueba bien si usas librerías nativas (p. ej. transportes nativos de Netty, algunos drivers)."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué comando construye una imagen de un proyecto Spring Boot SIN Dockerfile?",
+      "options": [
+        "./mvnw spring-boot:build-image",
+        "./mvnw package",
+        "docker compose up",
+        "java -jar app.jar"
+      ],
+      "answer": 0,
+      "explanation": "Usa Cloud Native Buildpacks."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué tiene de especial Jib?",
+      "options": [
+        "Construye y sube imágenes desde Maven/Gradle sin daemon Docker",
+        "Ejecuta contenedores",
+        "Reemplaza la JVM",
+        "Es un registro"
+      ],
+      "answer": 0,
+      "explanation": "Útil en runners de CI donde no hay Docker."
+    },
+    {
+      "id": 7,
+      "question": "Tu imagen pesa 300 MB pero los despliegues siguen lentos porque cada versión sube 45 MB. ¿Qué ayuda más?",
+      "options": [
+        "Jar por capas, para que solo cambie la capa de la aplicación",
+        "Un servidor más grande",
+        "Usar latest",
+        "Quitar el JRE"
+      ],
+      "answer": 0,
+      "explanation": "La caché de capas va de lo que CAMBIA, no del tamaño total."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué opción de la JVM hace que el heap siga el límite de memoria del contenedor?",
+      "options": [
+        "-XX:MaxRAMPercentage=75",
+        "-Xss512k",
+        "-XX:+UseSerialGC",
+        "-verbose"
+      ],
+      "answer": 0,
+      "explanation": "Optimizar una imagen también es dimensionar la JVM dentro de ella."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué mejora principalmente Class Data Sharing (CDS)?",
+      "options": [
+        "El tiempo de arranque",
+        "La seguridad de la imagen",
+        "La velocidad de red",
+        "El cifrado de disco"
+      ],
+      "answer": 0,
+      "explanation": "Las clases se cargan de un archivo pregenerado en vez de analizarse de nuevo."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué desventaja común tienen las imágenes nativas de GraalVM?",
+      "options": [
+        "Builds largos y configuración extra para reflexión",
+        "Arranque lento",
+        "Uso enorme de memoria al arrancar",
+        "No pueden correr en Docker"
+      ],
+      "answer": 0,
+      "explanation": "Arranque y memoria excelentes, pero no es gratis: mide si lo necesitas."
+    }
+  ]
+}

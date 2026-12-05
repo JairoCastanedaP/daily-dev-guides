@@ -1,0 +1,124 @@
+{
+  "fix": [
+    {
+      "id": "dkr7-f1",
+      "wrong": "The old image was bloated of build tools.",
+      "correct": [
+        "The old image was bloated with build tools."
+      ],
+      "explanation": "'Bloated with'.",
+      "explanationEs": "'Bloated with'.",
+      "sub": 0
+    },
+    {
+      "id": "dkr7-f2",
+      "wrong": "We reduced it of eight hundred to three hundred megabytes.",
+      "correct": [
+        "We reduced it from eight hundred to three hundred megabytes."
+      ],
+      "explanation": "'From… to…' for a change in quantity.",
+      "explanationEs": "'From… to…' para un cambio de cantidad.",
+      "sub": 0
+    },
+    {
+      "id": "dkr7-f3",
+      "wrong": "A smaller image doesn't worth it if it breaks.",
+      "correct": [
+        "A smaller image isn't worth it if it breaks."
+      ],
+      "explanation": "'Worth' goes with the verb 'be': isn't worth it.",
+      "explanationEs": "'Worth' va con el verbo 'be': isn't worth it.",
+      "sub": 1
+    },
+    {
+      "id": "dkr7-f4",
+      "wrong": "Deployments are two times more fast now.",
+      "correct": [
+        "Deployments are twice as fast now."
+      ],
+      "explanation": "'Twice as fast as' is the natural form.",
+      "explanationEs": "'Twice as fast' es la forma natural.",
+      "sub": 2
+    },
+    {
+      "id": "dkr7-f5",
+      "wrong": "The startup time dropped of twelve to five seconds.",
+      "correct": [
+        "The startup time dropped from twelve to five seconds."
+      ],
+      "explanation": "'Drop from… to…'.",
+      "explanationEs": "'Drop from… to…'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "dkr7-g1",
+      "title": "Propose an optimization to your team",
+      "titleEs": "Propón una optimización a tu equipo",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Your Java images are 800 MB and deployments are slow. Write a short proposal for the team: the current problem, two changes you suggest, the expected result, and one risk to test.",
+      "situationEs": "Tus imágenes Java pesan 800 MB y los despliegues son lentos. Escribe una propuesta corta al equipo: el problema actual, dos cambios que sugieres, el resultado esperado y un riesgo a probar.",
+      "minWords": 60,
+      "checklist": [
+        {
+          "label": "Describe the problem",
+          "labelEs": "Describe el problema",
+          "keywords": [
+            "slow",
+            "mb",
+            "size",
+            "problem",
+            "currently"
+          ]
+        },
+        {
+          "label": "Suggest multi-stage / JRE",
+          "labelEs": "Sugiere multi-stage / JRE",
+          "keywords": [
+            "multi-stage",
+            "jre",
+            "stage"
+          ]
+        },
+        {
+          "label": "Suggest layers / other change",
+          "labelEs": "Sugiere capas / otro cambio",
+          "keywords": [
+            "layer",
+            "jlink",
+            "buildpacks",
+            "jib"
+          ]
+        },
+        {
+          "label": "Expected result",
+          "labelEs": "Resultado esperado",
+          "keywords": [
+            "expect",
+            "should",
+            "faster",
+            "reduce",
+            "smaller"
+          ]
+        },
+        {
+          "label": "Mention a risk / test",
+          "labelEs": "Menciona un riesgo / prueba",
+          "keywords": [
+            "risk",
+            "test",
+            "trade-off",
+            "careful",
+            "check"
+          ]
+        }
+      ],
+      "model": "Proposal: smaller Java images\n\nCurrently our images are about 800 MB because they include Maven and the full JDK, and every release uploads the whole jar again. Deployments take around ten minutes.\n\nI suggest two changes: first, a multi-stage build so the final image only contains a JRE and the jar; second, extracting the Spring Boot layered jar so that dependencies stay cached and only our classes change.\n\nWe should get images of about 300 MB and much faster deployments. The risk is small, but we need to test the new image in staging, especially the startup and the health checks, before rolling it out."
+    }
+  ]
+}

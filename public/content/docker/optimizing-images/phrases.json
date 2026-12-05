@@ -1,0 +1,65 @@
+{
+  "title": "Talking about optimization",
+  "groups": [
+    {
+      "title": "Size",
+      "phrases": [
+        {
+          "en": "The old image was bloated with build tools.",
+          "es": "La imagen antigua estaba inflada con herramientas de build.",
+          "audio": "audio/the-old-image-was-bloated-with-build-tools-26a3eb.mp3"
+        },
+        {
+          "en": "We trimmed it from eight hundred to three hundred megabytes.",
+          "es": "La redujimos de ochocientos a trescientos megabytes.",
+          "audio": "audio/we-trimmed-it-from-eight-hundred-to-three-hundred-ab4837.mp3"
+        },
+        {
+          "en": "Only the application layer changes between releases.",
+          "es": "Solo la capa de la aplicación cambia entre versiones.",
+          "audio": "audio/only-the-application-layer-changes-between-release-fb5f77.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Trade-offs",
+      "phrases": [
+        {
+          "en": "Alpine is smaller, but there is a trade-off with native libraries.",
+          "es": "Alpine es más pequeña, pero hay un compromiso con las librerías nativas.",
+          "audio": "audio/alpine-is-smaller-but-there-is-a-trade-off-with-na-1ce73d.mp3"
+        },
+        {
+          "en": "A smaller image isn't worth it if it breaks in production.",
+          "es": "Una imagen más pequeña no vale la pena si se rompe en producción.",
+          "audio": "audio/a-smaller-image-isn-t-worth-it-if-it-breaks-in-pro-e0e1ae.mp3"
+        },
+        {
+          "en": "Let's benchmark both options before we decide.",
+          "es": "Midamos las dos opciones antes de decidir.",
+          "audio": "audio/let-s-benchmark-both-options-before-we-decide-d36128.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Results",
+      "phrases": [
+        {
+          "en": "Deployments are twice as fast now.",
+          "es": "Los despliegues son el doble de rápidos ahora.",
+          "audio": "audio/deployments-are-twice-as-fast-now-ece551.mp3"
+        },
+        {
+          "en": "The startup time dropped from twelve to five seconds.",
+          "es": "El tiempo de arranque bajó de doce a cinco segundos.",
+          "audio": "audio/the-startup-time-dropped-from-twelve-to-five-secon-305529.mp3"
+        },
+        {
+          "en": "We switched to Buildpacks, so there's no Dockerfile to maintain.",
+          "es": "Pasamos a Buildpacks, así que no hay Dockerfile que mantener.",
+          "audio": "audio/we-switched-to-buildpacks-so-there-s-no-dockerfile-9392de.mp3"
+        }
+      ]
+    }
+  ]
+}

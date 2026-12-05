@@ -1,0 +1,125 @@
+{
+  "title": "Registries & Security",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a container registry?",
+      "options": [
+        "A server that stores and distributes images (Docker Hub, ECR, GHCR…)",
+        "A list of running containers",
+        "A Windows registry key",
+        "A log file"
+      ],
+      "answer": 0,
+      "explanation": "docker push sends images to it; servers docker pull from it."
+    },
+    {
+      "id": 2,
+      "question": "Why shouldn't a container run as root?",
+      "options": [
+        "If an attacker escapes the container, they could get root on the host",
+        "Java doesn't run as root",
+        "It's slower",
+        "Docker forbids it"
+      ],
+      "answer": 0,
+      "explanation": "Add a user and USER 1001 in the Dockerfile."
+    },
+    {
+      "id": 3,
+      "question": "You put ENV DB_PASSWORD=s3cret in a Dockerfile. Who can read it?",
+      "options": [
+        "Anyone who can pull the image (docker inspect / history)",
+        "Nobody",
+        "Only root on the server",
+        "Only Docker Inc."
+      ],
+      "answer": 0,
+      "explanation": "Inject secrets at runtime instead."
+    },
+    {
+      "id": 4,
+      "question": "What does an image scanner like Trivy do?",
+      "options": [
+        "Lists known vulnerabilities (CVEs) in OS packages and libraries",
+        "Makes the image smaller",
+        "Runs the tests",
+        "Encrypts the image"
+      ],
+      "answer": 0,
+      "explanation": "Use it as a gate in CI: fail on CRITICAL/HIGH with a fix available."
+    },
+    {
+      "id": 5,
+      "question": "An image scanned clean last month now shows a CRITICAL CVE. Why?",
+      "options": [
+        "A new vulnerability was published for a package it already had",
+        "Someone changed the image",
+        "Scanners are random",
+        "The tag expired"
+      ],
+      "answer": 0,
+      "explanation": "That's why you also scan the images running in production regularly."
+    },
+    {
+      "id": 6,
+      "question": "How do you pass a token needed only during the build, without leaving it in the image?",
+      "options": [
+        "BuildKit secret: RUN --mount=type=secret,id=token …",
+        "ARG TOKEN",
+        "ENV TOKEN",
+        "COPY token.txt and rm it later"
+      ],
+      "answer": 0,
+      "explanation": "docker build --secret id=token,src=./token.txt ."
+    },
+    {
+      "id": 7,
+      "question": "What does --read-only do in docker run?",
+      "options": [
+        "Makes the container's filesystem read-only (add tmpfs/volumes where writes are needed)",
+        "Makes the image public",
+        "Blocks the network",
+        "Disables logs"
+      ],
+      "answer": 0,
+      "explanation": "An attacker can't drop tools or modify the app on disk."
+    },
+    {
+      "id": 8,
+      "question": "Which base image choice reduces the attack surface the most?",
+      "options": [
+        "A minimal or distroless image with only what the app needs",
+        "A full Ubuntu with dev tools",
+        "The JDK with Maven",
+        "Any image tagged latest"
+      ],
+      "answer": 0,
+      "explanation": "Fewer packages = fewer CVEs and fewer tools for an attacker."
+    },
+    {
+      "id": 9,
+      "question": "How does a server authenticate to Amazon ECR?",
+      "options": [
+        "With an IAM role and a temporary token (aws ecr get-login-password)",
+        "With your personal password in a file",
+        "No authentication needed",
+        "By email"
+      ],
+      "answer": 0,
+      "explanation": "Prefer short-lived credentials and roles over long-lived passwords."
+    },
+    {
+      "id": 10,
+      "question": "What does image signing (e.g. cosign) give you?",
+      "options": [
+        "Proof that the image was built by your pipeline and not modified",
+        "A smaller image",
+        "Faster startup",
+        "Automatic updates"
+      ],
+      "answer": 0,
+      "explanation": "The cluster can refuse to run unsigned images."
+    }
+  ]
+}

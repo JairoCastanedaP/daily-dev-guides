@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "dkr6-m1",
+      "sub": [
+        0
+      ],
+      "en": "Our application needs a database, a message broker and a cache. Before Compose, the setup guide had twelve steps, and something always failed. Now there is one file in the repository. You run one command, the services start in the right order, and the whole stack is up and running in about two minutes.",
+      "es": "Nuestra aplicación necesita una base de datos, un broker de mensajes y una caché. Antes de Compose, la guía de instalación tenía doce pasos, y siempre fallaba algo. Ahora hay un archivo en el repositorio. Ejecutas un comando, los servicios arrancan en el orden correcto y todo el stack está arriba y funcionando en unos dos minutos.",
+      "audio": "audio/our-application-needs-a-database-a-message-broker-e74682.mp3"
+    },
+    {
+      "id": "dkr6-m2",
+      "sub": [
+        2
+      ],
+      "en": "A colleague wanted to clean up his laptop and ran docker compose down with the dash v option. The containers disappeared, as expected, but so did the volumes, and with them two weeks of test data. Since then, our readme explains the difference in bold letters, and we keep a script that loads the test data again.",
+      "es": "Un compañero quiso limpiar su portátil y ejecutó docker compose down con la opción guion v. Los contenedores desaparecieron, como esperaba, pero también los volúmenes, y con ellos dos semanas de datos de prueba. Desde entonces, nuestro readme explica la diferencia en negrita, y tenemos un script que vuelve a cargar los datos de prueba.",
+      "audio": "audio/a-colleague-wanted-to-clean-up-his-laptop-and-ran-0b5661.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "dkr6-h1",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "title": "The flaky start",
+      "titleEs": "El arranque inestable",
+      "en": "For months, about one in three developers had the same problem on Monday mornings: they started the stack, and the application failed with a connection error. Running the same command a second time always worked, so everybody learned to just run it twice. Nobody thought it was worth investigating.\n\nWhen a new developer joined, she asked a simple question: why do we need to start it twice? I looked at the compose file and found the answer in two lines. The application depended on the database, but only on its container being started, not on Postgres being ready. On a slow laptop, or after the images were updated, Postgres needed a few extra seconds, and Spring Boot tried to connect too early.\n\nThe fix took ten minutes. We added a health check to the database service, using pg_isready, and changed the dependency to wait until the service was healthy. We did the same for the message broker. Since that day, the stack starts correctly the first time, and the onboarding guide is one line shorter. Sometimes the best questions come from the newest person on the team.",
+      "es": "Durante meses, más o menos uno de cada tres desarrolladores tenía el mismo problema los lunes por la mañana: arrancaban el stack y la aplicación fallaba con un error de conexión. Ejecutar el mismo comando una segunda vez siempre funcionaba, así que todos aprendieron a ejecutarlo dos veces. Nadie pensó que valiera la pena investigarlo.\n\nCuando llegó una desarrolladora nueva, hizo una pregunta sencilla: ¿por qué tenemos que arrancarlo dos veces? Miré el archivo compose y encontré la respuesta en dos líneas. La aplicación dependía de la base de datos, pero solo de que su contenedor hubiera arrancado, no de que Postgres estuviera listo. En un portátil lento, o tras actualizar las imágenes, Postgres necesitaba unos segundos más, y Spring Boot intentaba conectar demasiado pronto.\n\nEl arreglo llevó diez minutos. Añadimos un health check al servicio de base de datos, con pg_isready, y cambiamos la dependencia para esperar a que el servicio estuviera sano. Hicimos lo mismo con el broker de mensajes. Desde ese día, el stack arranca bien a la primera, y la guía de incorporación tiene una línea menos. A veces las mejores preguntas vienen de la persona más nueva del equipo.",
+      "audio": "audio/for-months-about-one-in-three-developers-had-the-s-3a8269.mp3"
+    }
+  ]
+}

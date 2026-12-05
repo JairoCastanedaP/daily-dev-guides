@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "dkr8-l1",
+      "textId": "dkr8-m1",
+      "questions": [
+        {
+          "q": "When does the pipeline stop?",
+          "options": [
+            "Always",
+            "If there's a critical vulnerability with a fix available",
+            "On Fridays",
+            "Never"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What's the usual fix?",
+          "options": [
+            "Rewriting the app",
+            "Rebuilding with the latest base image",
+            "Deleting the registry",
+            "Turning off the scanner"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr8-l2",
+      "textId": "dkr8-m2",
+      "questions": [
+        {
+          "q": "How do many images run by default?",
+          "options": [
+            "As a normal user",
+            "As root",
+            "Without a user",
+            "As admin on Windows"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does every Dockerfile in the team do?",
+          "options": [
+            "Uses latest",
+            "Creates a normal user and switches to it",
+            "Installs SSH",
+            "Runs as root"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr8-l3",
+      "textId": "dkr8-h1",
+      "questions": [
+        {
+          "q": "What was inside the public image?",
+          "options": [
+            "A virus",
+            "An access key for the cloud account",
+            "Customer data",
+            "Source code only"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they do first?",
+          "options": [
+            "Looked for the cause",
+            "Rotated the key",
+            "Deleted the registry",
+            "Called the police"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How is the private library downloaded now?",
+          "options": [
+            "With a build argument",
+            "With a BuildKit secret",
+            "Manually",
+            "From a USB"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

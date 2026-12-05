@@ -1,0 +1,46 @@
+{
+  "title": "How \"jdbc:postgresql://db:5432/shop\" reaches the database",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "shop container",
+      "sub": "HikariCP opens a connection"
+    },
+    {
+      "id": "dns",
+      "label": "Docker DNS",
+      "sub": "127.0.0.11"
+    },
+    {
+      "id": "ip",
+      "label": "Container IP",
+      "sub": "172.18.0.3"
+    },
+    {
+      "id": "db",
+      "label": "db container",
+      "sub": "Postgres listening on 5432"
+    }
+  ],
+  "steps": [
+    {
+      "from": "app",
+      "to": "dns",
+      "label": "who is \"db\"?",
+      "text": "Every container on a user-defined network uses Docker's embedded DNS server (see /etc/resolv.conf inside the container). The JDBC driver asks it to resolve the name 'db'."
+    },
+    {
+      "from": "dns",
+      "to": "ip",
+      "label": "db → 172.18.0.3",
+      "text": "The DNS answers with the current IP of the container named db (or with the network alias). IPs change when containers are recreated; names don't. Never hard-code container IPs."
+    },
+    {
+      "from": "ip",
+      "to": "db",
+      "label": "TCP 5432, inside the network",
+      "text": "The connection goes directly through the bridge network to port 5432 of the container. No -p is needed: publishing is only for traffic coming from OUTSIDE Docker."
+    }
+  ]
+}

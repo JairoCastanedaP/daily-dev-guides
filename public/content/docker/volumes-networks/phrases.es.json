@@ -1,0 +1,65 @@
+{
+  "title": "Hablar de datos y redes",
+  "groups": [
+    {
+      "title": "Datos",
+      "phrases": [
+        {
+          "en": "The data lives in a named volume, so it survives a restart.",
+          "es": "Los datos viven en un volumen con nombre, así que sobreviven a un reinicio.",
+          "audio": "audio/the-data-lives-in-a-named-volume-so-it-survives-a-609d31.mp3"
+        },
+        {
+          "en": "Containers are disposable, but the data isn't.",
+          "es": "Los contenedores son desechables, pero los datos no.",
+          "audio": "audio/containers-are-disposable-but-the-data-isn-t-89cc93.mp3"
+        },
+        {
+          "en": "Careful: that command also wipes the volumes.",
+          "es": "Cuidado: ese comando también borra los volúmenes.",
+          "audio": "audio/careful-that-command-also-wipes-the-volumes-5cc72d.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Redes",
+      "phrases": [
+        {
+          "en": "The app reaches the database by its name, not by IP.",
+          "es": "La app llega a la base de datos por su nombre, no por IP.",
+          "audio": "audio/the-app-reaches-the-database-by-its-name-not-by-ip-76f8b7.mp3"
+        },
+        {
+          "en": "They need to be on the same network.",
+          "es": "Tienen que estar en la misma red.",
+          "audio": "audio/they-need-to-be-on-the-same-network-691d8b.mp3"
+        },
+        {
+          "en": "We don't publish the database port, so it stays private.",
+          "es": "No publicamos el puerto de la base de datos, así que queda privada.",
+          "audio": "audio/we-don-t-publish-the-database-port-so-it-stays-pri-4fcc38.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Entorno de desarrollo",
+      "phrases": [
+        {
+          "en": "I mount the config folder as read-only.",
+          "es": "Monto la carpeta de config como solo lectura.",
+          "audio": "audio/i-mount-the-config-folder-as-read-only-a22e08.mp3"
+        },
+        {
+          "en": "If you want a clean database, just remove the volume.",
+          "es": "Si quieres una base de datos limpia, solo elimina el volumen.",
+          "audio": "audio/if-you-want-a-clean-database-just-remove-the-volum-50018b.mp3"
+        },
+        {
+          "en": "I published the port only to connect with my SQL client.",
+          "es": "Publiqué el puerto solo para conectarme con mi cliente SQL.",
+          "audio": "audio/i-published-the-port-only-to-connect-with-my-sql-c-865421.mp3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "dkr8-m1",
+      "sub": [
+        0
+      ],
+      "en": "Every image we build goes through a scanner before it reaches the registry. If it finds a critical vulnerability with a fix available, the pipeline stops. Most of the time, the fix is simply rebuilding with the latest version of the base image, which takes a few minutes.",
+      "es": "Cada imagen que construimos pasa por un escáner antes de llegar al registro. Si encuentra una vulnerabilidad crítica con arreglo disponible, el pipeline se detiene. La mayoría de las veces, el arreglo es simplemente reconstruir con la última versión de la imagen base, lo que lleva unos minutos.",
+      "audio": "audio/every-image-we-build-goes-through-a-scanner-before-2428c7.mp3"
+    },
+    {
+      "id": "dkr8-m2",
+      "sub": [
+        1
+      ],
+      "en": "By default, many images run as root, and most developers never notice. In our team, every Dockerfile creates a normal user and switches to it before the entrypoint. If someone ever breaks out of the container, they won't be root on the server.",
+      "es": "Por defecto, muchas imágenes corren como root, y la mayoría de desarrolladores nunca lo nota. En nuestro equipo, cada Dockerfile crea un usuario normal y cambia a él antes del entrypoint. Si alguien llega a escapar del contenedor, no será root en el servidor.",
+      "audio": "audio/by-default-many-images-run-as-root-and-most-develo-e91cbf.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "dkr8-h1",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "title": "The public image with a private key",
+      "titleEs": "La imagen pública con una clave privada",
+      "en": "One Friday afternoon, we received an email from a security researcher. They had found one of our images on a public registry, and inside it there was an access key for our cloud account. The image had been public for three months.\n\nWe acted fast. First, we rotated the key, so the old one stopped working within minutes. Then we checked the cloud logs to see if anybody had used it. Luckily, nobody had. Only after that did we look for the cause. A developer had needed the key to download a private library during the build, so he passed it as a build argument. It worked, but build arguments are saved in the image history, and the repository in the registry was public by mistake.\n\nWe changed three things. The library is now downloaded with a BuildKit secret, which is never stored in any layer. All repositories in the registry are private by default, and making one public needs a review. And the pipeline runs a secret scanner on every image before pushing it. We also thanked the researcher, who had done exactly the right thing.",
+      "es": "Un viernes por la tarde, recibimos un correo de un investigador de seguridad. Había encontrado una de nuestras imágenes en un registro público, y dentro había una clave de acceso a nuestra cuenta en la nube. La imagen llevaba tres meses siendo pública.\n\nActuamos rápido. Primero, rotamos la clave, así que la antigua dejó de funcionar en minutos. Luego revisamos los logs de la nube para ver si alguien la había usado. Por suerte, nadie lo había hecho. Solo después buscamos la causa. Un desarrollador necesitaba la clave para descargar una librería privada durante el build, así que la pasó como argumento de build. Funcionaba, pero los argumentos de build se guardan en el historial de la imagen, y el repositorio del registro era público por error.\n\nCambiamos tres cosas. La librería se descarga ahora con un secreto de BuildKit, que nunca se guarda en ninguna capa. Todos los repositorios del registro son privados por defecto, y hacer uno público necesita una revisión. Y el pipeline ejecuta un escáner de secretos en cada imagen antes de subirla. También le dimos las gracias al investigador, que había hecho exactamente lo correcto.",
+      "audio": "audio/one-friday-afternoon-we-received-an-email-from-a-s-e188a9.mp3"
+    }
+  ]
+}

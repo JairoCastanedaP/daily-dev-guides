@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "dkr5-f1",
+      "wrong": "The datas live in a named volume.",
+      "correct": [
+        "The data lives in a named volume.",
+        "The data live in a named volume."
+      ],
+      "explanation": "'Data' has no -s plural; it is usually treated as singular.",
+      "explanationEs": "'Data' no lleva -s; normalmente se trata como singular.",
+      "sub": 0
+    },
+    {
+      "id": "dkr5-f2",
+      "wrong": "Containers are disposables.",
+      "correct": [
+        "Containers are disposable."
+      ],
+      "explanation": "Adjectives never take plural -s in English.",
+      "explanationEs": "Los adjetivos nunca llevan -s de plural en inglés.",
+      "sub": 0
+    },
+    {
+      "id": "dkr5-f3",
+      "wrong": "The app reaches to the database by its name.",
+      "correct": [
+        "The app reaches the database by its name."
+      ],
+      "explanation": "'Reach' takes a direct object, no 'to'.",
+      "explanationEs": "'Reach' lleva objeto directo, sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "dkr5-f4",
+      "wrong": "They need to be in the same network.",
+      "correct": [
+        "They need to be on the same network."
+      ],
+      "explanation": "We say 'on a network'.",
+      "explanationEs": "Se dice 'on a network'.",
+      "sub": 1
+    },
+    {
+      "id": "dkr5-f5",
+      "wrong": "If you want a clean database, just remove the volume and the data will be clean.",
+      "correct": [
+        "If you want a clean database, just remove the volume."
+      ],
+      "explanation": "Keep it short; the second part repeats the first.",
+      "explanationEs": "Hazlo corto; la segunda parte repite la primera.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "dkr5-g1",
+      "title": "Write a setup note for new developers",
+      "titleEs": "Escribe una nota de configuración para nuevos desarrolladores",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "situation": "Write a short note for the team wiki: where the local database keeps its data, how to reset it, how the app connects to it, and a warning about deleting volumes.",
+      "situationEs": "Escribe una nota corta para la wiki del equipo: dónde guarda sus datos la base de datos local, cómo reiniciarla, cómo se conecta la app y una advertencia sobre borrar volúmenes.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Mention the volume",
+          "labelEs": "Menciona el volumen",
+          "keywords": [
+            "volume"
+          ]
+        },
+        {
+          "label": "Explain how to reset",
+          "labelEs": "Explica cómo reiniciar",
+          "keywords": [
+            "reset",
+            "clean",
+            "remove",
+            "volume rm",
+            "down -v"
+          ]
+        },
+        {
+          "label": "Explain the connection by name",
+          "labelEs": "Explica la conexión por nombre",
+          "keywords": [
+            "name",
+            "network",
+            "db:5432",
+            "hostname"
+          ]
+        },
+        {
+          "label": "Add a warning",
+          "labelEs": "Añade una advertencia",
+          "keywords": [
+            "careful",
+            "warning",
+            "note",
+            "be aware",
+            "lose",
+            "wipe"
+          ]
+        }
+      ],
+      "model": "Local database\n\nPostgres keeps its data in the named volume pgdata, so you can stop, remove or upgrade the container without losing anything.\n\nThe app and the database share the network shop-net, and the app connects to db:5432 using the container name. The database port is not published; if you need a SQL client, publish it temporarily.\n\nTo reset everything, run docker volume rm pgdata. Careful: this wipes all local data, and the same happens with docker compose down -v."
+    }
+  ]
+}

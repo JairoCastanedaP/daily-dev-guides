@@ -1,0 +1,46 @@
+{
+  "title": "Cómo \"jdbc:postgresql://db:5432/shop\" llega a la base de datos",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "contenedor shop",
+      "sub": "HikariCP abre una conexión"
+    },
+    {
+      "id": "dns",
+      "label": "DNS de Docker",
+      "sub": "127.0.0.11"
+    },
+    {
+      "id": "ip",
+      "label": "IP del contenedor",
+      "sub": "172.18.0.3"
+    },
+    {
+      "id": "db",
+      "label": "contenedor db",
+      "sub": "Postgres escuchando en 5432"
+    }
+  ],
+  "steps": [
+    {
+      "from": "app",
+      "to": "dns",
+      "label": "¿quién es \"db\"?",
+      "text": "Cada contenedor de una red definida por ti usa el servidor DNS integrado de Docker (mira /etc/resolv.conf dentro del contenedor). El driver JDBC le pide resolver el nombre 'db'."
+    },
+    {
+      "from": "dns",
+      "to": "ip",
+      "label": "db → 172.18.0.3",
+      "text": "El DNS responde con la IP actual del contenedor llamado db (o con el alias de red). Las IPs cambian al recrear contenedores; los nombres no. Nunca pongas IPs de contenedores fijas."
+    },
+    {
+      "from": "ip",
+      "to": "db",
+      "label": "TCP 5432, dentro de la red",
+      "text": "La conexión va directamente por la red bridge al puerto 5432 del contenedor. No hace falta -p: publicar solo sirve para el tráfico que viene de FUERA de Docker."
+    }
+  ]
+}

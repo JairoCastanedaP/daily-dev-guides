@@ -1,0 +1,37 @@
+{
+  "medium": [
+    {
+      "id": "dkr5-m1",
+      "sub": [
+        0
+      ],
+      "en": "On my first week, I upgraded the local Postgres container by removing it and running a newer version. When the application started, the database was completely empty. Nobody had told me that the data lived inside the container. Now every database we run has a named volume, and recreating the container is completely safe.",
+      "es": "En mi primera semana, actualicé el contenedor local de Postgres eliminándolo y ejecutando una versión más nueva. Cuando arrancó la aplicación, la base de datos estaba completamente vacía. Nadie me había dicho que los datos vivían dentro del contenedor. Ahora cada base de datos que ejecutamos tiene un volumen con nombre, y recrear el contenedor es totalmente seguro.",
+      "audio": "audio/on-my-first-week-i-upgraded-the-local-postgres-con-e03a7b.mp3"
+    },
+    {
+      "id": "dkr5-m2",
+      "sub": [
+        1
+      ],
+      "en": "Our service couldn't connect to Redis, even though both containers were running. The reason was simple: they were on the default bridge network, where names don't work. We created our own network, attached both containers, and used the name redis in the configuration. It worked immediately.",
+      "es": "Nuestro servicio no podía conectar con Redis, aunque los dos contenedores estaban en ejecución. La razón era sencilla: estaban en la red bridge por defecto, donde los nombres no funcionan. Creamos nuestra propia red, conectamos ambos contenedores y usamos el nombre redis en la configuración. Funcionó al instante.",
+      "audio": "audio/our-service-couldn-t-connect-to-redis-even-though-b5514c.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "dkr5-h1",
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "title": "The database that was open to the internet",
+      "titleEs": "La base de datos abierta a internet",
+      "en": "A small team ran their application on a single cloud server with Docker. To debug a problem, someone had published the database port, so they could connect with a SQL client from their laptop. The problem was fixed, but nobody removed the port mapping.\n\nA few weeks later, the database was full of strange tables, and some data had been deleted. The server's firewall rules didn't help, because Docker writes its own rules for published ports, and those rules come first. Anyone on the internet who found the port could try passwords, and the password was weak.\n\nThe fix had three parts. First, the database was moved to a private network shared only with the application, without any published port. Second, when someone needs to connect for debugging, they open an SSH tunnel instead of publishing the port. Third, the data was restored from a backup of the volume, which, luckily, was taken every night. Since then, the rule in the team is clear: only the services that users need are published, and everything else talks by name inside the network.",
+      "es": "Un equipo pequeño ejecutaba su aplicación en un único servidor en la nube con Docker. Para depurar un problema, alguien había publicado el puerto de la base de datos, para conectarse con un cliente SQL desde su portátil. El problema se arregló, pero nadie quitó el mapeo del puerto.\n\nUnas semanas después, la base de datos estaba llena de tablas extrañas, y se habían borrado algunos datos. Las reglas del firewall del servidor no sirvieron, porque Docker escribe sus propias reglas para los puertos publicados, y esas reglas van primero. Cualquiera en internet que encontrara el puerto podía probar contraseñas, y la contraseña era débil.\n\nEl arreglo tuvo tres partes. Primero, la base de datos pasó a una red privada compartida solo con la aplicación, sin ningún puerto publicado. Segundo, cuando alguien necesita conectarse para depurar, abre un túnel SSH en lugar de publicar el puerto. Tercero, los datos se restauraron desde una copia del volumen que, por suerte, se hacía cada noche. Desde entonces, la regla del equipo es clara: solo se publican los servicios que necesitan los usuarios, y todo lo demás se habla por nombre dentro de la red.",
+      "audio": "audio/a-small-team-ran-their-application-on-a-single-clo-ed4a41.mp3"
+    }
+  ]
+}

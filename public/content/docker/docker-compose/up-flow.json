@@ -1,0 +1,57 @@
+{
+  "title": "What \"docker compose up -d\" does, step by step",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "read",
+      "label": "Read compose.yaml",
+      "sub": "+ .env in the same folder"
+    },
+    {
+      "id": "infra",
+      "label": "Network + volumes",
+      "sub": "shop_default · shop_pgdata"
+    },
+    {
+      "id": "images",
+      "label": "Images",
+      "sub": "pull postgres:16 · build shop"
+    },
+    {
+      "id": "db",
+      "label": "Start db",
+      "sub": "healthcheck until healthy"
+    },
+    {
+      "id": "shop",
+      "label": "Start shop",
+      "sub": "localhost:8080 ✓"
+    }
+  ],
+  "steps": [
+    {
+      "from": "read",
+      "to": "infra",
+      "label": "project name = folder name",
+      "text": "Compose reads compose.yaml and replaces ${VARIABLES} with values from your shell or from a .env file next to it. The project name (the folder, or -p / name:) prefixes everything it creates."
+    },
+    {
+      "from": "infra",
+      "to": "images",
+      "label": "one network for all services",
+      "text": "It creates a network for the project, so every service can reach the others by service name, and the named volumes that don't exist yet. Existing volumes are reused: your data is still there."
+    },
+    {
+      "from": "images",
+      "to": "db",
+      "label": "depends_on decides the order",
+      "text": "Missing images are pulled; services with build: are built (only if needed, or always with --build). Then containers start in dependency order: db before shop."
+    },
+    {
+      "from": "db",
+      "to": "shop",
+      "label": "condition: service_healthy",
+      "text": "Compose runs the healthcheck (pg_isready) every few seconds. Only when db is healthy does it start shop, which connects to db:5432 on the first try. Running up again later only recreates what changed."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Poner a dieta una imagen Java",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Una sola etapa",
+      "sub": "≈ 820 MB"
+    },
+    {
+      "id": "multi",
+      "label": "Multi-stage + JRE",
+      "sub": "≈ 300 MB"
+    },
+    {
+      "id": "layers",
+      "label": "Jar por capas",
+      "sub": "≈ 0,4 MB por versión"
+    },
+    {
+      "id": "jlink",
+      "label": "Runtime jlink",
+      "sub": "≈ 150 MB"
+    },
+    {
+      "id": "start2",
+      "label": "Arranque más rápido",
+      "sub": "CDS · AOT"
+    }
+  ],
+  "steps": [
+    {
+      "from": "start",
+      "to": "multi",
+      "label": "COPY --from=build",
+      "text": "La mayor ganancia, gratis: construye con Maven + JDK en una etapa y copia solo el jar sobre una imagen JRE. Maven, la caché .m2 y el código fuente nunca llegan a la imagen final."
+    },
+    {
+      "from": "multi",
+      "to": "layers",
+      "label": "extract --layers",
+      "text": "El tamaño total casi no cambia, pero cada versión solo sube y baja la capa de la aplicación (tus clases). Los 44 MB de dependencias siguen en caché en cada servidor."
+    },
+    {
+      "from": "layers",
+      "to": "jlink",
+      "label": "jdeps + jlink",
+      "text": "jdeps lista los módulos Java que usa tu app (java.base, java.sql, java.naming…), y jlink construye un runtime solo con esos módulos. Más pequeño, pero debes probarlo: un módulo que falte falla en ejecución."
+    },
+    {
+      "from": "jlink",
+      "to": "start2",
+      "label": "-XX:SharedArchiveFile",
+      "text": "El tamaño no lo es todo. Class Data Sharing (CDS) y Spring AOT pueden reducir mucho el tiempo de arranque; las imágenes nativas de GraalVM van más allá, con sus propios compromisos."
+    }
+  ]
+}

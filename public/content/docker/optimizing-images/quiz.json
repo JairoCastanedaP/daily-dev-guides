@@ -1,0 +1,125 @@
+{
+  "title": "Optimizing Java Images",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What's usually the biggest, easiest size win for a Java image?",
+      "options": [
+        "A multi-stage build with a JRE runtime image",
+        "Compressing the jar",
+        "Removing comments from code",
+        "Using fewer tests"
+      ],
+      "answer": 0,
+      "explanation": "Maven, the JDK and the .m2 repo stay in the build stage."
+    },
+    {
+      "id": 2,
+      "question": "Why use Spring Boot's layered jar in an image?",
+      "options": [
+        "Dependencies and code go into separate layers, so releases only ship the small code layer",
+        "It makes Java faster",
+        "It removes dependencies",
+        "It's required by Docker"
+      ],
+      "answer": 0,
+      "explanation": "Faster pushes, pulls and deployments."
+    },
+    {
+      "id": 3,
+      "question": "What does jlink do?",
+      "options": [
+        "Builds a custom Java runtime with only the modules you need",
+        "Links two containers",
+        "Compiles to native code",
+        "Signs the image"
+      ],
+      "answer": 0,
+      "explanation": "Use jdeps --print-module-deps to find the modules."
+    },
+    {
+      "id": 4,
+      "question": "What's a known trade-off of Alpine-based images?",
+      "options": [
+        "They use musl instead of glibc, which can break native libraries",
+        "They can't run Java",
+        "They are bigger",
+        "They need root"
+      ],
+      "answer": 0,
+      "explanation": "Test carefully if you use native libs (e.g. Netty native transports, some drivers)."
+    },
+    {
+      "id": 5,
+      "question": "Which command builds an image from a Spring Boot project WITHOUT a Dockerfile?",
+      "options": [
+        "./mvnw spring-boot:build-image",
+        "./mvnw package",
+        "docker compose up",
+        "java -jar app.jar"
+      ],
+      "answer": 0,
+      "explanation": "It uses Cloud Native Buildpacks."
+    },
+    {
+      "id": 6,
+      "question": "What's special about Jib?",
+      "options": [
+        "It builds and pushes images from Maven/Gradle without a Docker daemon",
+        "It runs containers",
+        "It replaces the JVM",
+        "It's a registry"
+      ],
+      "answer": 0,
+      "explanation": "Handy in CI runners where Docker isn't available."
+    },
+    {
+      "id": 7,
+      "question": "Your image is 300 MB but deploys are still slow because every release uploads 45 MB. What helps most?",
+      "options": [
+        "Layered jar, so only the application layer changes",
+        "A bigger server",
+        "Using latest",
+        "Removing the JRE"
+      ],
+      "answer": 0,
+      "explanation": "Layer caching is about what CHANGES, not total size."
+    },
+    {
+      "id": 8,
+      "question": "Which JVM option makes the heap follow the container's memory limit?",
+      "options": [
+        "-XX:MaxRAMPercentage=75",
+        "-Xss512k",
+        "-XX:+UseSerialGC",
+        "-verbose"
+      ],
+      "answer": 0,
+      "explanation": "Optimizing an image also means sizing the JVM inside it."
+    },
+    {
+      "id": 9,
+      "question": "What does Class Data Sharing (CDS) mainly improve?",
+      "options": [
+        "Startup time",
+        "Image security",
+        "Network speed",
+        "Disk encryption"
+      ],
+      "answer": 0,
+      "explanation": "Classes are loaded from a pre-built archive instead of being parsed again."
+    },
+    {
+      "id": 10,
+      "question": "What's a common downside of GraalVM native images?",
+      "options": [
+        "Long build times and extra configuration for reflection",
+        "Slow startup",
+        "Huge memory use at startup",
+        "They can't run in Docker"
+      ],
+      "answer": 0,
+      "explanation": "Great startup and memory, but not free: measure if you need it."
+    }
+  ]
+}

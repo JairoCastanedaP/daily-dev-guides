@@ -1,0 +1,125 @@
+{
+  "title": "Docker Compose",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is Docker Compose mainly used for?",
+      "options": [
+        "Defining and running several containers together from one YAML file",
+        "Building jars",
+        "Replacing Kubernetes in big production clusters",
+        "Writing Dockerfiles"
+      ],
+      "answer": 0,
+      "explanation": "Perfect for local development and integration tests; small servers too."
+    },
+    {
+      "id": 2,
+      "question": "In compose.yaml, how does 'shop' reach the 'db' service?",
+      "options": [
+        "With the hostname db (the service name)",
+        "With localhost",
+        "With the host's IP",
+        "It can't"
+      ],
+      "answer": 0,
+      "explanation": "Compose puts all services on a project network with DNS."
+    },
+    {
+      "id": 3,
+      "question": "depends_on: [db] without a condition guarantees…",
+      "options": [
+        "Only that db's container is started first, not that Postgres is ready",
+        "That Postgres accepts connections",
+        "That the data is loaded",
+        "Nothing at all"
+      ],
+      "answer": 0,
+      "explanation": "Add a healthcheck to db and condition: service_healthy."
+    },
+    {
+      "id": 4,
+      "question": "What's the difference between 'docker compose down' and 'down -v'?",
+      "options": [
+        "-v also deletes the named volumes (the data)",
+        "-v is verbose output",
+        "No difference",
+        "-v keeps the containers"
+      ],
+      "answer": 0,
+      "explanation": "Use -v only when you really want a clean database."
+    },
+    {
+      "id": 5,
+      "question": "You changed Java code. How do you rebuild and restart only that service?",
+      "options": [
+        "docker compose up -d --build shop",
+        "docker compose down -v",
+        "docker compose restart db",
+        "docker compose pull"
+      ],
+      "answer": 0,
+      "explanation": "Without --build, Compose would reuse the old image."
+    },
+    {
+      "id": 6,
+      "question": "Where can Compose read ${DB_PASSWORD} from?",
+      "options": [
+        "From the shell environment or a .env file next to compose.yaml",
+        "Only from Docker Hub",
+        "From the jar",
+        "From application.yml"
+      ],
+      "answer": 0,
+      "explanation": "Don't commit the real .env; commit a .env.example."
+    },
+    {
+      "id": 7,
+      "question": "How do you see the logs of only the shop service?",
+      "options": [
+        "docker compose logs -f shop",
+        "docker logs compose",
+        "cat shop.log",
+        "docker compose ps shop"
+      ],
+      "answer": 0,
+      "explanation": "Without a service name you get all services, interleaved and colored."
+    },
+    {
+      "id": 8,
+      "question": "What prefix do Compose containers, networks and volumes get?",
+      "options": [
+        "The project name (by default the folder name)",
+        "compose_",
+        "Your username",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Change it with name: in the file or docker compose -p."
+    },
+    {
+      "id": 9,
+      "question": "Which file is applied automatically on top of compose.yaml?",
+      "options": [
+        "compose.override.yaml",
+        "compose.prod.yaml",
+        "Dockerfile",
+        "pom.xml"
+      ],
+      "answer": 0,
+      "explanation": "Other files need -f: docker compose -f compose.yaml -f compose.prod.yaml up."
+    },
+    {
+      "id": 10,
+      "question": "How does Spring Boot 3.1+ integrate with a compose.yaml during development?",
+      "options": [
+        "spring-boot-docker-compose starts the services and configures the connections automatically",
+        "It can't",
+        "It converts it to a Dockerfile",
+        "It deploys to AWS"
+      ],
+      "answer": 0,
+      "explanation": "Testcontainers is the equivalent for integration tests."
+    }
+  ]
+}

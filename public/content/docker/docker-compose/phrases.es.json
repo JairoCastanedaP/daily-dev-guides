@@ -1,0 +1,65 @@
+{
+  "title": "Trabajar con Compose",
+  "groups": [
+    {
+      "title": "Arrancar el stack",
+      "phrases": [
+        {
+          "en": "Just run docker compose up and everything starts.",
+          "es": "Solo ejecuta docker compose up y todo arranca.",
+          "audio": "audio/just-run-docker-compose-up-and-everything-starts-c34250.mp3"
+        },
+        {
+          "en": "The app waits until the database is healthy.",
+          "es": "La app espera hasta que la base de datos está sana.",
+          "audio": "audio/the-app-waits-until-the-database-is-healthy-e02f71.mp3"
+        },
+        {
+          "en": "The whole stack is up and running in two minutes.",
+          "es": "Todo el stack está arriba y funcionando en dos minutos.",
+          "audio": "audio/the-whole-stack-is-up-and-running-in-two-minutes-5492ae.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Trabajo diario",
+      "phrases": [
+        {
+          "en": "I rebuilt only the API service after my change.",
+          "es": "Reconstruí solo el servicio de la API después de mi cambio.",
+          "audio": "audio/i-rebuilt-only-the-api-service-after-my-change-841ab2.mp3"
+        },
+        {
+          "en": "Let me check the logs of the database service.",
+          "es": "Déjame revisar los logs del servicio de base de datos.",
+          "audio": "audio/let-me-check-the-logs-of-the-database-service-49f8b4.mp3"
+        },
+        {
+          "en": "Tear down the stack when you finish the tests.",
+          "es": "Desmonta el stack cuando termines los tests.",
+          "audio": "audio/tear-down-the-stack-when-you-finish-the-tests-70df4c.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Advertencias",
+      "phrases": [
+        {
+          "en": "Don't use down with -v unless you want to lose the data.",
+          "es": "No uses down con -v salvo que quieras perder los datos.",
+          "audio": "audio/don-t-use-down-with-v-unless-you-want-to-lose-the-c8bd3f.mp3"
+        },
+        {
+          "en": "Copy the example env file and fill in your own values.",
+          "es": "Copia el archivo env de ejemplo y rellena tus propios valores.",
+          "audio": "audio/copy-the-example-env-file-and-fill-in-your-own-val-745909.mp3"
+        },
+        {
+          "en": "Compose is great for development, but we use Kubernetes in production.",
+          "es": "Compose es genial para desarrollo, pero usamos Kubernetes en producción.",
+          "audio": "audio/compose-is-great-for-development-but-we-use-kubern-26fca0.mp3"
+        }
+      ]
+    }
+  ]
+}

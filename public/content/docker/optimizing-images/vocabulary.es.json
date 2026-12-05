@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "footprint",
+      "back": "La cantidad de espacio o memoria que usa algo",
+      "example": "The new image has a much smaller footprint."
+    },
+    {
+      "front": "runtime",
+      "back": "Lo necesario para ejecutar un programa, como un JRE",
+      "example": "jlink built a custom runtime."
+    },
+    {
+      "front": "fat jar",
+      "back": "Un jar que contiene la app y todas sus librerías",
+      "example": "Spring Boot creates a fat jar."
+    },
+    {
+      "front": "to trim",
+      "back": "Quitar partes innecesarias",
+      "example": "We trimmed the image to 150 MB."
+    },
+    {
+      "front": "trade-off",
+      "back": "Algo que pierdes para ganar otra cosa",
+      "example": "Alpine is smaller, but there is a trade-off."
+    },
+    {
+      "front": "startup time",
+      "back": "Cuánto tarda una app en estar lista",
+      "example": "CDS reduced the startup time."
+    },
+    {
+      "front": "to benchmark",
+      "back": "Medir el rendimiento para comparar opciones",
+      "example": "We benchmarked both images."
+    },
+    {
+      "front": "bloated",
+      "back": "Más grande de lo que debería",
+      "example": "The old image was bloated with build tools."
+    }
+  ]
+}

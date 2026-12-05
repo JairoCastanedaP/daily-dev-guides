@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "volume",
+      "back": "Almacenamiento gestionado por Docker que sobrevive a los contenedores",
+      "example": "The database data is in a volume."
+    },
+    {
+      "front": "bind mount",
+      "back": "Una carpeta del anfitrión montada en un contenedor",
+      "example": "We use a bind mount for the config in dev."
+    },
+    {
+      "front": "to persist",
+      "back": "Conservar datos después de que el programa se detiene",
+      "example": "The orders persist after a restart."
+    },
+    {
+      "front": "disposable",
+      "back": "Hecho para tirarse y reemplazarse",
+      "example": "Containers should be disposable."
+    },
+    {
+      "front": "network",
+      "back": "Un grupo de contenedores que pueden hablar entre sí",
+      "example": "All services share the same network."
+    },
+    {
+      "front": "to resolve (a name)",
+      "back": "Encontrar la dirección IP de un nombre",
+      "example": "Docker resolves \"db\" to the container IP."
+    },
+    {
+      "front": "read-only",
+      "back": "Se puede leer pero no cambiar",
+      "example": "Mount the config as read-only."
+    },
+    {
+      "front": "to wipe",
+      "back": "Borrar todo por completo",
+      "example": "down -v wiped my local database."
+    }
+  ]
+}

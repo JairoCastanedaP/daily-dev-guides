@@ -1,0 +1,36 @@
+{
+  "medium": [
+    {
+      "id": "dkr7-m1",
+      "sub": [
+        0
+      ],
+      "en": "Our first image was almost one gigabyte, because it contained Maven, the full JDK and the whole dependency cache. With a multi-stage build, the final image only has a JRE and the jar. It went down to three hundred megabytes, and we didn't change a single line of Java code.",
+      "es": "Nuestra primera imagen pesaba casi un gigabyte, porque contenía Maven, el JDK completo y toda la caché de dependencias. Con un build multi-stage, la imagen final solo tiene un JRE y el jar. Bajó a trescientos megabytes, y no cambiamos ni una línea de código Java.",
+      "audio": "audio/our-first-image-was-almost-one-gigabyte-because-it-a3ad2b.mp3"
+    },
+    {
+      "id": "dkr7-m2",
+      "sub": [
+        1
+      ],
+      "en": "We tried to make our image smaller by switching to Alpine. It worked on our laptops, but in production the service crashed when it opened its first connection. A native library expected a different C library. We went back to the normal JRE image, and we learned to test every optimization in a real environment first.",
+      "es": "Intentamos hacer nuestra imagen más pequeña cambiando a Alpine. Funcionaba en nuestros portátiles, pero en producción el servicio se caía al abrir su primera conexión. Una librería nativa esperaba otra librería de C. Volvimos a la imagen JRE normal, y aprendimos a probar cada optimización primero en un entorno real.",
+      "audio": "audio/we-tried-to-make-our-image-smaller-by-switching-to-cee80d.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "dkr7-h1",
+      "sub": [
+        0,
+        2
+      ],
+      "title": "Why deployments took ten minutes",
+      "titleEs": "Por qué los despliegues tardaban diez minutos",
+      "en": "Our platform had forty microservices, all in Java, and a full deployment took about ten minutes. Most of that time wasn't spent starting the applications. It was spent pushing images to the registry and pulling them on every node of the cluster.\n\nWhen we looked at the images, the problem was clear. Each one copied the fat jar into a single layer, so every release, even a one-line fix, uploaded and downloaded about fifty megabytes per service. Multiplied by forty services and twelve nodes, that was a lot of network traffic for very small changes.\n\nWe changed the Dockerfiles to extract the Spring Boot layered jar. Now the dependencies live in their own layer, which stays cached on the nodes for weeks, and a normal release only moves the application layer, usually less than one megabyte. We also enabled class data sharing, which reduced the startup time by about forty percent. Full deployments now take less than three minutes. The interesting part is that the total image size barely changed. What changed was how much of it had to move.",
+      "es": "Nuestra plataforma tenía cuarenta microservicios, todos en Java, y un despliegue completo tardaba unos diez minutos. La mayor parte de ese tiempo no se iba en arrancar las aplicaciones. Se iba en subir imágenes al registro y descargarlas en cada nodo del clúster.\n\nCuando miramos las imágenes, el problema estaba claro. Cada una copiaba el fat jar en una sola capa, así que cada versión, incluso un arreglo de una línea, subía y bajaba unos cincuenta megabytes por servicio. Multiplicado por cuarenta servicios y doce nodos, era mucho tráfico de red para cambios muy pequeños.\n\nCambiamos los Dockerfiles para extraer el jar por capas de Spring Boot. Ahora las dependencias viven en su propia capa, que se queda en caché en los nodos durante semanas, y una versión normal solo mueve la capa de la aplicación, normalmente menos de un megabyte. También activamos class data sharing, que redujo el tiempo de arranque en un cuarenta por ciento. Los despliegues completos tardan ahora menos de tres minutos. Lo interesante es que el tamaño total de la imagen casi no cambió. Lo que cambió fue cuánto tenía que moverse.",
+      "audio": "audio/our-platform-had-forty-microservices-all-in-java-a-88f974.mp3"
+    }
+  ]
+}

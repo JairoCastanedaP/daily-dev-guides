@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "dkr7-l1",
+      "textId": "dkr7-m1",
+      "questions": [
+        {
+          "q": "Why was the first image so big?",
+          "options": [
+            "Too many tests",
+            "It had Maven, the full JDK and the dependency cache",
+            "Big pictures",
+            "Logs"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How much Java code did they change?",
+          "options": [
+            "A lot",
+            "None",
+            "Half",
+            "One class"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr7-l2",
+      "textId": "dkr7-m2",
+      "questions": [
+        {
+          "q": "What went wrong with Alpine?",
+          "options": [
+            "It was bigger",
+            "A native library expected a different C library",
+            "No network",
+            "Wrong Java version"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they learn?",
+          "options": [
+            "Never use Docker",
+            "Test every optimization in a real environment first",
+            "Always use Alpine",
+            "Use more memory"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "dkr7-l3",
+      "textId": "dkr7-h1",
+      "questions": [
+        {
+          "q": "Where did most of the deployment time go?",
+          "options": [
+            "Starting the apps",
+            "Pushing and pulling images",
+            "Running tests",
+            "Database migrations"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does a normal release move now?",
+          "options": [
+            "The whole image",
+            "Only the application layer",
+            "The JRE",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happened to the total image size?",
+          "options": [
+            "It doubled",
+            "It barely changed",
+            "It disappeared",
+            "It went to zero"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

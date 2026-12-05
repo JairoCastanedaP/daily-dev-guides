@@ -1,0 +1,125 @@
+{
+  "title": "Volumes & Networks",
+  "questions": [
+    {
+      "id": 1,
+      "question": "You remove a Postgres container that had no volume. What happens to the data?",
+      "options": [
+        "It's lost with the container's writable layer",
+        "It's saved in the image",
+        "Docker keeps a backup",
+        "It moves to /tmp"
+      ],
+      "answer": 0,
+      "explanation": "Mount a volume on the database's data folder."
+    },
+    {
+      "id": 2,
+      "question": "What's the difference between a named volume and a bind mount?",
+      "options": [
+        "Docker manages where a volume lives; a bind mount uses a host path you choose",
+        "Bind mounts are faster always",
+        "Volumes are read-only",
+        "No difference"
+      ],
+      "answer": 0,
+      "explanation": "Volumes for data; bind mounts for code and config during development."
+    },
+    {
+      "id": 3,
+      "question": "Which command deletes the data in a named volume?",
+      "options": [
+        "docker volume rm pgdata",
+        "docker rm db",
+        "docker stop db",
+        "docker restart db"
+      ],
+      "answer": 0,
+      "explanation": "docker compose down -v also deletes the project's volumes. Careful!"
+    },
+    {
+      "id": 4,
+      "question": "Two containers are on the default 'bridge' network. Can 'shop' reach 'db' by name?",
+      "options": [
+        "No: name resolution works on user-defined networks",
+        "Yes, always",
+        "Only with -p",
+        "Only on Windows"
+      ],
+      "answer": 0,
+      "explanation": "docker network create shop-net and run both with --network shop-net."
+    },
+    {
+      "id": 5,
+      "question": "Inside the network, shop connects to db:5432. Does db need -p 5432:5432?",
+      "options": [
+        "No: -p is only for traffic from outside Docker",
+        "Yes, always",
+        "Only for Postgres",
+        "Yes, with a different port"
+      ],
+      "answer": 0,
+      "explanation": "Not publishing the DB keeps it private. Publish it only to use a local SQL client."
+    },
+    {
+      "id": 6,
+      "question": "Why shouldn't you configure your app with a container's IP (172.18.0.3)?",
+      "options": [
+        "IPs change when containers are recreated; names are stable",
+        "IPs are secret",
+        "Java can't use IPs",
+        "It's slower"
+      ],
+      "answer": 0,
+      "explanation": "Use the container (or service) name."
+    },
+    {
+      "id": 7,
+      "question": "Which mount keeps files only in memory?",
+      "options": [
+        "tmpfs",
+        "named volume",
+        "bind mount",
+        "overlay"
+      ],
+      "answer": 0,
+      "explanation": "Useful for temporary or sensitive data that should never touch the disk."
+    },
+    {
+      "id": 8,
+      "question": "How do you mount a config file so the container can't change it?",
+      "options": [
+        "-v ./application.yml:/app/config/application.yml:ro",
+        "-v … :rw",
+        "--tmpfs",
+        "-p"
+      ],
+      "answer": 0,
+      "explanation": "':ro' = read-only."
+    },
+    {
+      "id": 9,
+      "question": "Where is the embedded Docker DNS server inside a container on a user network?",
+      "options": [
+        "127.0.0.11",
+        "8.8.8.8",
+        "localhost:53 on the host",
+        "There isn't one"
+      ],
+      "answer": 0,
+      "explanation": "cat /etc/resolv.conf inside the container shows it."
+    },
+    {
+      "id": 10,
+      "question": "How do you back up a named volume?",
+      "options": [
+        "Run a temporary container that mounts it and creates a tar (or use pg_dump for databases)",
+        "docker commit",
+        "docker push the volume",
+        "Copy the image"
+      ],
+      "answer": 0,
+      "explanation": "For databases, prefer the database's own dump tool for a consistent copy."
+    }
+  ]
+}

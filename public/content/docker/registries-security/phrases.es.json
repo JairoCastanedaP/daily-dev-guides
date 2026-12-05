@@ -1,0 +1,65 @@
+{
+  "title": "Hablar de seguridad en contenedores",
+  "groups": [
+    {
+      "title": "Vulnerabilidades",
+      "phrases": [
+        {
+          "en": "The scanner found a critical vulnerability in the base image.",
+          "es": "El escáner encontró una vulnerabilidad crítica en la imagen base.",
+          "audio": "audio/the-scanner-found-a-critical-vulnerability-in-the-771b88.mp3"
+        },
+        {
+          "en": "There's already a fixed version, so we just need to rebuild.",
+          "es": "Ya hay una versión arreglada, así que solo hay que reconstruir.",
+          "audio": "audio/there-s-already-a-fixed-version-so-we-just-need-to-756626.mp3"
+        },
+        {
+          "en": "The pipeline fails if there are critical issues.",
+          "es": "El pipeline falla si hay problemas críticos.",
+          "audio": "audio/the-pipeline-fails-if-there-are-critical-issues-6ee442.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Endurecimiento",
+      "phrases": [
+        {
+          "en": "The container runs as a normal user, not as root.",
+          "es": "El contenedor corre con un usuario normal, no como root.",
+          "audio": "audio/the-container-runs-as-a-normal-user-not-as-root-d00efa.mp3"
+        },
+        {
+          "en": "We use a minimal image to reduce the attack surface.",
+          "es": "Usamos una imagen mínima para reducir la superficie de ataque.",
+          "audio": "audio/we-use-a-minimal-image-to-reduce-the-attack-surfac-e6a1a5.mp3"
+        },
+        {
+          "en": "The filesystem is read-only, except for the temp folder.",
+          "es": "El sistema de archivos es de solo lectura, salvo la carpeta temporal.",
+          "audio": "audio/the-filesystem-is-read-only-except-for-the-temp-fo-64315f.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Secretos",
+      "phrases": [
+        {
+          "en": "Never put passwords in the Dockerfile.",
+          "es": "Nunca pongas contraseñas en el Dockerfile.",
+          "audio": "audio/never-put-passwords-in-the-dockerfile-b404c3.mp3"
+        },
+        {
+          "en": "The secrets are injected at runtime from the vault.",
+          "es": "Los secretos se inyectan al ejecutar desde el vault.",
+          "audio": "audio/the-secrets-are-injected-at-runtime-from-the-vault-e855f0.mp3"
+        },
+        {
+          "en": "The key leaked, so we have to rotate it right now.",
+          "es": "La clave se filtró, así que tenemos que rotarla ahora mismo.",
+          "audio": "audio/the-key-leaked-so-we-have-to-rotate-it-right-now-1b2485.mp3"
+        }
+      ]
+    }
+  ]
+}

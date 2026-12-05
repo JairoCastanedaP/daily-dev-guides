@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "volume",
+      "back": "Storage managed by Docker that outlives containers",
+      "example": "The database data is in a volume."
+    },
+    {
+      "front": "bind mount",
+      "back": "A host folder mounted into a container",
+      "example": "We use a bind mount for the config in dev."
+    },
+    {
+      "front": "to persist",
+      "back": "To keep data after the program stops",
+      "example": "The orders persist after a restart."
+    },
+    {
+      "front": "disposable",
+      "back": "Made to be thrown away and replaced",
+      "example": "Containers should be disposable."
+    },
+    {
+      "front": "network",
+      "back": "A group of containers that can talk to each other",
+      "example": "All services share the same network."
+    },
+    {
+      "front": "to resolve (a name)",
+      "back": "To find the IP address for a name",
+      "example": "Docker resolves \"db\" to the container IP."
+    },
+    {
+      "front": "read-only",
+      "back": "Can be read but not changed",
+      "example": "Mount the config as read-only."
+    },
+    {
+      "front": "to wipe",
+      "back": "To delete everything completely",
+      "example": "down -v wiped my local database."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Qué hace \"docker compose up -d\", paso a paso",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "read",
+      "label": "Leer compose.yaml",
+      "sub": "+ .env en la misma carpeta"
+    },
+    {
+      "id": "infra",
+      "label": "Red + volúmenes",
+      "sub": "shop_default · shop_pgdata"
+    },
+    {
+      "id": "images",
+      "label": "Imágenes",
+      "sub": "pull postgres:16 · build shop"
+    },
+    {
+      "id": "db",
+      "label": "Arrancar db",
+      "sub": "healthcheck hasta healthy"
+    },
+    {
+      "id": "shop",
+      "label": "Arrancar shop",
+      "sub": "localhost:8080 ✓"
+    }
+  ],
+  "steps": [
+    {
+      "from": "read",
+      "to": "infra",
+      "label": "nombre del proyecto = carpeta",
+      "text": "Compose lee compose.yaml y reemplaza las ${VARIABLES} con valores de tu shell o de un archivo .env a su lado. El nombre del proyecto (la carpeta, o -p / name:) es el prefijo de todo lo que crea."
+    },
+    {
+      "from": "infra",
+      "to": "images",
+      "label": "una red para todos los servicios",
+      "text": "Crea una red para el proyecto, para que cada servicio llegue a los demás por nombre de servicio, y los volúmenes con nombre que aún no existen. Los volúmenes que ya existen se reutilizan: tus datos siguen ahí."
+    },
+    {
+      "from": "images",
+      "to": "db",
+      "label": "depends_on decide el orden",
+      "text": "Se descargan las imágenes que faltan; los servicios con build: se construyen (solo si hace falta, o siempre con --build). Luego los contenedores arrancan en orden de dependencias: db antes que shop."
+    },
+    {
+      "from": "db",
+      "to": "shop",
+      "label": "condition: service_healthy",
+      "text": "Compose ejecuta el healthcheck (pg_isready) cada pocos segundos. Solo cuando db está sana arranca shop, que conecta a db:5432 al primer intento. Volver a ejecutar up más tarde solo recrea lo que cambió."
+    }
+  ]
+}
