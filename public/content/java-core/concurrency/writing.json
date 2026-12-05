@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "conc-f1",
+      "wrong": "Each request are handled by a separate thread.",
+      "correct": [
+        "Each request is handled by a separate thread."
+      ],
+      "explanation": "'Each request' is singular: is.",
+      "explanationEs": "'Each request' es singular: is.",
+      "sub": 0
+    },
+    {
+      "id": "conc-f2",
+      "wrong": "These two calls can runs in parallel.",
+      "correct": [
+        "These two calls can run in parallel."
+      ],
+      "explanation": "After 'can', use the base form: run.",
+      "explanationEs": "Después de 'can' se usa la forma base: run.",
+      "sub": 0
+    },
+    {
+      "id": "conc-f3",
+      "wrong": "Two threads updates the same counter.",
+      "correct": [
+        "Two threads update the same counter."
+      ],
+      "explanation": "'Two threads' is plural: update.",
+      "explanationEs": "'Two threads' es plural: update.",
+      "sub": 1
+    },
+    {
+      "id": "conc-f4",
+      "wrong": "The application froze because a deadlock.",
+      "correct": [
+        "The application froze because of a deadlock."
+      ],
+      "explanation": "Before a noun, use 'because of'.",
+      "explanationEs": "Antes de un sustantivo se usa 'because of'.",
+      "sub": 1
+    },
+    {
+      "id": "conc-f5",
+      "wrong": "Don't forget shut down the executor.",
+      "correct": [
+        "Don't forget to shut down the executor."
+      ],
+      "explanation": "'Forget' + to + verb.",
+      "explanationEs": "'Forget' + to + verbo.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "conc-g1",
+      "title": "Explain a race condition",
+      "titleEs": "Explica una condición de carrera",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "Your team's daily report shows slightly wrong totals, but only on busy days. The code adds amounts to a shared `long total` from many threads. Write a short explanation of the cause and propose a fix.",
+      "situationEs": "El reporte diario de tu equipo muestra totales un poco equivocados, pero solo en días de mucho movimiento. El código suma montos a un `long total` compartido desde muchos hilos. Escribe una explicación corta de la causa y propón una solución.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Name the race condition",
+          "labelEs": "Nombra la condición de carrera",
+          "keywords": [
+            "race condition"
+          ]
+        },
+        {
+          "label": "Explain the three steps",
+          "labelEs": "Explica los tres pasos",
+          "keywords": [
+            "read",
+            "write",
+            "at the same time"
+          ]
+        },
+        {
+          "label": "Explain why only on busy days",
+          "labelEs": "Explica por qué solo con carga",
+          "keywords": [
+            "busy",
+            "load",
+            "many threads"
+          ]
+        },
+        {
+          "label": "Propose a fix",
+          "labelEs": "Propón una solución",
+          "keywords": [
+            "atomic",
+            "longadder",
+            "synchronized",
+            "lock"
+          ]
+        },
+        {
+          "label": "Mention a test",
+          "labelEs": "Menciona una prueba",
+          "keywords": [
+            "test"
+          ]
+        }
+      ],
+      "model": "I think this is a race condition. total += amount looks like one step, but it's really three: read the total, add the amount, and write it back. When two threads do it at the same time, both read the same old value and one of the updates is lost.\n\nThat's why it only happens on busy days: with more threads running, the chance of collision is higher.\n\nThe simplest fix is to use an AtomicLong (or a LongAdder for very high contention). I'll also add a test that runs many threads in parallel and checks the exact total."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Files.lines(path) dentro de try-with-resources",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "code",
+      "label": "Tu código",
+      "sub": "try (Stream<String> lines = Files.lines(p))"
+    },
+    {
+      "id": "files",
+      "label": "Files.lines",
+      "sub": "abre el archivo"
+    },
+    {
+      "id": "decode",
+      "label": "Decodificador",
+      "sub": "bytes → texto UTF-8"
+    },
+    {
+      "id": "disk",
+      "label": "Disco",
+      "sub": "orders.csv"
+    },
+    {
+      "id": "close",
+      "label": "close()",
+      "sub": "fin del try"
+    }
+  ],
+  "steps": [
+    {
+      "from": "code",
+      "to": "files",
+      "label": "Files.lines(p)",
+      "text": "Files.lines devuelve un Stream<String> PEREZOSO: no carga todo el archivo en memoria, solo una línea a la vez."
+    },
+    {
+      "from": "files",
+      "to": "disk",
+      "label": "lee un bloque de bytes",
+      "text": "Por dentro abre un canal y lee bytes en bloques con buffer. Si el archivo no existe: NoSuchFileException (una IOException)."
+    },
+    {
+      "from": "disk",
+      "to": "decode",
+      "label": "bytes",
+      "text": "Los bytes se decodifican en caracteres con UTF-8 (el valor por defecto de Files). Un archivo en otra codificación necesita Files.lines(p, charset)."
+    },
+    {
+      "from": "decode",
+      "to": "code",
+      "label": "una línea a la vez",
+      "text": "Cada línea llega a tu pipeline de stream: filter, map, count… Files.readAllLines en cambio cargaría TODO en una List (cuidado con archivos grandes)."
+    },
+    {
+      "from": "code",
+      "to": "close",
+      "label": "termina el try",
+      "text": "El stream mantiene un archivo abierto. try-with-resources lo cierra, incluso si ocurre una excepción. Sin él, dejas archivos abiertos."
+    }
+  ]
+}

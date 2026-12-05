@@ -1,0 +1,52 @@
+{
+  "title": "Plugging in an implementation with ServiceLoader",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "api",
+      "label": "shop.orders",
+      "sub": "defines TaxRule; uses TaxRule"
+    },
+    {
+      "id": "provider",
+      "label": "shop.tax.eu",
+      "sub": "provides TaxRule with VatRule"
+    },
+    {
+      "id": "loader",
+      "label": "ServiceLoader",
+      "sub": "scans the module path"
+    },
+    {
+      "id": "code",
+      "label": "Orders code",
+      "sub": "for (TaxRule r : loader)"
+    }
+  ],
+  "steps": [
+    {
+      "from": "api",
+      "to": "loader",
+      "label": "ServiceLoader.load(TaxRule.class)",
+      "text": "The consumer module declares `uses TaxRule` and asks the ServiceLoader for implementations. It doesn't know any class by name."
+    },
+    {
+      "from": "provider",
+      "to": "loader",
+      "label": "provides … with VatRule",
+      "text": "Any module on the module path can declare `provides TaxRule with VatRule`. The provider doesn't even need to export VatRule's package."
+    },
+    {
+      "from": "loader",
+      "to": "code",
+      "label": "instances found at runtime",
+      "text": "At runtime the loader finds every provider and creates instances (public no-arg constructor or a public static provider() method)."
+    },
+    {
+      "from": "code",
+      "to": "provider",
+      "label": "add a jar, no code change",
+      "text": "To support a new country, drop a new provider module on the module path. The orders module is never recompiled: loose coupling."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "thread",
+      "back": "An independent path of execution inside a program",
+      "example": "Each request runs in its own thread."
+    },
+    {
+      "front": "concurrency",
+      "back": "Several tasks making progress at the same time",
+      "example": "Concurrency makes the server handle many users."
+    },
+    {
+      "front": "race condition",
+      "back": "A bug that depends on the timing of threads",
+      "example": "The lost update was a race condition."
+    },
+    {
+      "front": "lock",
+      "back": "A tool that lets only one thread enter a section at a time",
+      "example": "We protect the counter with a lock."
+    },
+    {
+      "front": "thread pool",
+      "back": "A group of reusable threads that run tasks",
+      "example": "The thread pool has ten workers."
+    },
+    {
+      "front": "deadlock",
+      "back": "Threads waiting for each other forever",
+      "example": "Two locks in different order caused a deadlock."
+    },
+    {
+      "front": "thread-safe",
+      "back": "Correct even when used by many threads at once",
+      "example": "ConcurrentHashMap is thread-safe."
+    },
+    {
+      "front": "to block",
+      "back": "To stop and wait until something is ready",
+      "example": "get() blocks until the result is ready."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Módulos (JPMS)",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Dónde va module-info.java?",
+      "options": [
+        "En la raíz de la carpeta de código del módulo",
+        "En cada paquete",
+        "En META-INF",
+        "Junto al pom.xml"
+      ],
+      "answer": 0,
+      "explanation": "Se compila a module-info.class en la raíz del jar."
+    },
+    {
+      "id": 2,
+      "question": "El módulo A exporta com.a.api. El módulo B requiere A. ¿Puede B usar una clase public de com.a.internal?",
+      "options": [
+        "No: solo los paquetes exportados son accesibles",
+        "Sí, es public",
+        "Solo con reflexión",
+        "Solo en pruebas"
+      ],
+      "answer": 0,
+      "explanation": "Eso es encapsulamiento fuerte. Incluso la reflexión se niega salvo que el paquete esté abierto (opens)."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué hace requires transitive?",
+      "options": [
+        "Los módulos que me requieren también leen automáticamente ese módulo",
+        "Hace la dependencia opcional",
+        "La carga solo en ejecución",
+        "Exporta todos sus paquetes"
+      ],
+      "answer": 0,
+      "explanation": "Úsalo cuando tu API exportada expone tipos de ese módulo (por ejemplo, un método que devuelve un tipo común)."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál es la diferencia entre exports y opens?",
+      "options": [
+        "exports permite acceso normal y al compilar a los tipos public; opens permite reflexión profunda en ejecución",
+        "Son iguales",
+        "opens es solo para pruebas",
+        "exports permite reflexión"
+      ],
+      "answer": 0,
+      "explanation": "Frameworks como Jackson o Hibernate necesitan opens para leer campos privados. Un open module abre todos sus paquetes."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué módulo requiere implícitamente cada módulo?",
+      "options": [
+        "java.base",
+        "java.se",
+        "java.lang",
+        "java.sql"
+      ],
+      "answer": 0,
+      "explanation": "java.base contiene java.lang, java.util, java.io… Cualquier otro módulo del JDK debe requerirse explícitamente (java.sql, java.net.http…)."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué es un módulo automático?",
+      "options": [
+        "Un jar normal puesto en el module path: su nombre viene del manifest o del nombre del archivo, y exporta todo",
+        "Un módulo generado por Maven",
+        "Un módulo sin paquetes",
+        "El JDK mismo"
+      ],
+      "answer": 0,
+      "explanation": "Los módulos automáticos permiten migrar de forma gradual. Los jars en el CLASSPATH van al módulo sin nombre."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué puede hacer el módulo sin nombre (el classpath)?",
+      "options": [
+        "Leer todos los módulos, pero los módulos con nombre no pueden requerirlo",
+        "Nada",
+        "Solo leer java.base",
+        "Exportar paquetes a módulos con nombre"
+      ],
+      "answer": 0,
+      "explanation": "Un módulo con nombre no puede depender de código del classpath porque el módulo sin nombre no tiene un nombre para poner en requires."
+    },
+    {
+      "id": 8,
+      "question": "¿Cómo ejecutas la clase main de un módulo?",
+      "options": [
+        "java -p mods -m com.shop.app/com.shop.app.Main",
+        "java -cp mods com.shop.app.Main",
+        "java -m mods com.shop.app",
+        "java --module com.shop.app.Main"
+      ],
+      "answer": 0,
+      "explanation": "-p = --module-path, -m = --module nombreModulo/claseMain. Compila con javac -d out --module-source-path …"
+    },
+    {
+      "id": 9,
+      "question": "¿Qué herramienta lista las dependencias de módulos de un jar (y encuentra uso de APIs internas del JDK)?",
+      "options": [
+        "jdeps",
+        "jlink",
+        "jmod",
+        "javap"
+      ],
+      "answer": 0,
+      "explanation": "jdeps analiza dependencias; jlink construye una imagen de runtime con solo los módulos que necesitas; java --list-modules muestra los módulos disponibles; jar --describe-module (-d) muestra el descriptor de un módulo."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué directiva usa un módulo que ofrece una implementación de un servicio?",
+      "options": [
+        "provides TaxRule with VatRule;",
+        "uses TaxRule;",
+        "exports VatRule;",
+        "requires TaxRule;"
+      ],
+      "answer": 0,
+      "explanation": "El consumidor declara uses y llama ServiceLoader.load(TaxRule.class); el proveedor declara provides … with …."
+    }
+  ]
+}

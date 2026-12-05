@@ -1,0 +1,116 @@
+{
+  "fix": [
+    {
+      "id": "mod-f1",
+      "wrong": "Each module declare what it needs.",
+      "correct": [
+        "Each module declares what it needs."
+      ],
+      "explanation": "'Each module' is singular: declares.",
+      "explanationEs": "'Each module' es singular: declares.",
+      "sub": 0
+    },
+    {
+      "id": "mod-f2",
+      "wrong": "The internal package isn't export.",
+      "correct": [
+        "The internal package isn't exported."
+      ],
+      "explanation": "Passive voice: isn't + past participle (exported).",
+      "explanationEs": "Voz pasiva: isn't + participio (exported).",
+      "sub": 0
+    },
+    {
+      "id": "mod-f3",
+      "wrong": "We forgot require the SQL module.",
+      "correct": [
+        "We forgot to require the SQL module."
+      ],
+      "explanation": "'Forget' + to + verb.",
+      "explanationEs": "'Forget' + to + verbo.",
+      "sub": 1
+    },
+    {
+      "id": "mod-f4",
+      "wrong": "The Docker image is much more small now.",
+      "correct": [
+        "The Docker image is much smaller now."
+      ],
+      "explanation": "Short adjectives use -er: smaller.",
+      "explanationEs": "Los adjetivos cortos usan -er: smaller.",
+      "sub": 2
+    },
+    {
+      "id": "mod-f5",
+      "wrong": "Let's running jdeps.",
+      "correct": [
+        "Let's run jdeps."
+      ],
+      "explanation": "After 'let's', use the base form: run.",
+      "explanationEs": "Después de 'let's' se usa la forma base: run.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "mod-g1",
+      "title": "Propose modules for a library",
+      "titleEs": "Propón módulos para una librería",
+      "sub": [
+        0,
+        1
+      ],
+      "situation": "Other teams keep using classes from your library's `internal` package, and every refactor breaks them. Write a short proposal to turn the library into a Java module.",
+      "situationEs": "Otros equipos siguen usando clases del paquete `internal` de tu librería, y cada refactorización los rompe. Escribe una propuesta corta para convertir la librería en un módulo de Java.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Describe the problem",
+          "labelEs": "Describe el problema",
+          "keywords": [
+            "internal",
+            "break",
+            "depend"
+          ]
+        },
+        {
+          "label": "Mention module-info",
+          "labelEs": "Menciona module-info",
+          "keywords": [
+            "module-info",
+            "module info",
+            "module"
+          ]
+        },
+        {
+          "label": "Mention exports",
+          "labelEs": "Menciona exports",
+          "keywords": [
+            "export"
+          ]
+        },
+        {
+          "label": "Explain encapsulation",
+          "labelEs": "Explica el encapsulamiento",
+          "keywords": [
+            "hidden",
+            "encapsulation",
+            "can't use",
+            "invisible"
+          ]
+        },
+        {
+          "label": "Mention migration or opens",
+          "labelEs": "Menciona migración u opens",
+          "keywords": [
+            "opens",
+            "reflection",
+            "migrate",
+            "automatic"
+          ]
+        }
+      ],
+      "model": "Hi! Other teams keep using classes from our internal package, so every refactor we do breaks their code.\n\nI propose turning the library into a Java module. We would add a module-info.java that exports only the api package. The internal package would stay hidden: even though the classes are public, other modules couldn't use them, and the compiler would tell them right away.\n\nIf a framework needs reflection on our model classes, we can open just that package. Teams that aren't modular yet can keep using the jar from the classpath while they migrate."
+    }
+  ]
+}

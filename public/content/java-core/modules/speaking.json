@@ -1,0 +1,35 @@
+{
+  "medium": [
+    {
+      "id": "mod-m1",
+      "sub": 0,
+      "en": "Before modules, every public class was available to everyone, even classes that were meant to be internal. With modules, we export only the API package. The internal package stays hidden, so other teams can't depend on it by accident.",
+      "es": "Antes de los módulos, cada clase public estaba disponible para todos, incluso clases que debían ser internas. Con módulos, exportamos solo el paquete de la API. El paquete interno queda oculto, así otros equipos no pueden depender de él por accidente.",
+      "audio": "audio/before-modules-every-public-class-was-available-to-fe9fb0.mp3"
+    },
+    {
+      "id": "mod-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "The application failed to start because Jackson couldn't access the fields of our model classes. The package was exported, but not opened, so reflection wasn't allowed. We added an opens directive for the model package.",
+      "es": "La aplicación no arrancó porque Jackson no podía acceder a los campos de nuestras clases de modelo. El paquete estaba exportado, pero no abierto, así que la reflexión no estaba permitida. Agregamos una directiva opens para el paquete del modelo.",
+      "audio": "audio/the-application-failed-to-start-because-jackson-co-e522e4.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "mod-h1",
+      "sub": [
+        0,
+        2
+      ],
+      "title": "From two hundred megabytes to fifty",
+      "titleEs": "De doscientos megabytes a cincuenta",
+      "en": "Our command line tool was shipped with a full Java runtime, and the download was more than two hundred megabytes. For a tool that only reads a file and calls an API, that was a lot, and some customers complained about slow downloads.\n\nWe ran jdeps on our jar and discovered that we only needed four modules from the JDK: the base module, the HTTP client, logging and XML. Then we added a module info file to our project and used jlink to build a custom runtime with just those modules.\n\nThe result was a package of about fifty megabytes that starts faster and has a smaller attack surface, because unused parts of the JDK are simply not there. The only problem we found was an old library that used reflection on our classes, and we fixed it by opening one package to it.",
+      "es": "Nuestra herramienta de línea de comandos se distribuía con un runtime de Java completo, y la descarga pesaba más de doscientos megabytes. Para una herramienta que solo lee un archivo y llama a una API, era mucho, y algunos clientes se quejaban de descargas lentas.\n\nEjecutamos jdeps sobre nuestro jar y descubrimos que solo necesitábamos cuatro módulos del JDK: el módulo base, el cliente HTTP, logging y XML. Luego agregamos un archivo module info a nuestro proyecto y usamos jlink para construir un runtime a medida con solo esos módulos.\n\nEl resultado fue un paquete de unos cincuenta megabytes que arranca más rápido y tiene una superficie de ataque menor, porque las partes del JDK que no usamos simplemente no están. El único problema que encontramos fue una librería vieja que usaba reflexión sobre nuestras clases, y lo arreglamos abriéndole un paquete.",
+      "audio": "audio/our-command-line-tool-was-shipped-with-a-full-java-d1ed45.mp3"
+    }
+  ]
+}

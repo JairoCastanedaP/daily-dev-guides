@@ -1,0 +1,113 @@
+{
+  "fix": [
+    {
+      "id": "io-f1",
+      "wrong": "We read the file line for line.",
+      "correct": [
+        "We read the file line by line."
+      ],
+      "explanation": "The expression is 'line by line'.",
+      "explanationEs": "La expresión es 'line by line'.",
+      "sub": 0
+    },
+    {
+      "id": "io-f2",
+      "wrong": "Let's create the directory if it don't exist.",
+      "correct": [
+        "Let's create the directory if it doesn't exist."
+      ],
+      "explanation": "'It' is singular: doesn't.",
+      "explanationEs": "'It' es singular: doesn't.",
+      "sub": 0
+    },
+    {
+      "id": "io-f3",
+      "wrong": "Creating a path don't check if the file exists.",
+      "correct": [
+        "Creating a path doesn't check if the file exists."
+      ],
+      "explanation": "A gerund subject is singular: doesn't.",
+      "explanationEs": "Un sujeto en gerundio es singular: doesn't.",
+      "sub": 1
+    },
+    {
+      "id": "io-f4",
+      "wrong": "The copy failed because the target already exist.",
+      "correct": [
+        "The copy failed because the target already exists."
+      ],
+      "explanation": "'The target' is singular: exists.",
+      "explanationEs": "'The target' es singular: exists.",
+      "sub": 2
+    },
+    {
+      "id": "io-f5",
+      "wrong": "We forgot close the stream.",
+      "correct": [
+        "We forgot to close the stream."
+      ],
+      "explanation": "'Forget' + to + verb.",
+      "explanationEs": "'Forget' + to + verbo.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "io-g1",
+      "title": "Review file-handling code",
+      "titleEs": "Revisa código que maneja archivos",
+      "sub": 2,
+      "situation": "In a pull request, a method does `List<String> lines = Files.readAllLines(path);` on log files of several gigabytes, and opens a `BufferedWriter` without closing it. Write a friendly review comment with two suggestions.",
+      "situationEs": "En un pull request, un método hace `List<String> lines = Files.readAllLines(path);` sobre archivos de log de varios gigabytes, y abre un `BufferedWriter` sin cerrarlo. Escribe un comentario de revisión amable con dos sugerencias.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain the memory problem",
+          "labelEs": "Explica el problema de memoria",
+          "keywords": [
+            "memory",
+            "gigabytes",
+            "whole file"
+          ]
+        },
+        {
+          "label": "Suggest Files.lines or a reader",
+          "labelEs": "Sugiere Files.lines o un reader",
+          "keywords": [
+            "files.lines",
+            "line by line",
+            "stream",
+            "bufferedreader"
+          ]
+        },
+        {
+          "label": "Mention closing resources",
+          "labelEs": "Menciona cerrar los recursos",
+          "keywords": [
+            "close",
+            "closed"
+          ]
+        },
+        {
+          "label": "Suggest try-with-resources",
+          "labelEs": "Sugiere try-with-resources",
+          "keywords": [
+            "try-with-resources",
+            "try with resources"
+          ]
+        },
+        {
+          "label": "Be friendly",
+          "labelEs": "Sé amable",
+          "keywords": [
+            "thanks",
+            "nice",
+            "could",
+            "let's"
+          ]
+        }
+      ],
+      "model": "Thanks for this! Two suggestions:\n\n1. readAllLines loads the whole file into memory. With logs of several gigabytes, that can cause an OutOfMemoryError. Could we use Files.lines(path) instead? It reads the file line by line as a stream.\n\n2. The BufferedWriter is never closed, so the file can stay open and some data may not be flushed. Let's open both the stream and the writer in a try-with-resources block, so they're always closed, even if something fails."
+    }
+  ]
+}

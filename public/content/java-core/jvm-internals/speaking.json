@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "jvm-m1",
+      "sub": 0,
+      "en": "When you create an object with new, it goes to the heap. The variable that points to it lives in the stack of the current thread. When no variable points to the object anymore, the garbage collector can free that memory.",
+      "es": "Cuando creas un objeto con new, va al heap. La variable que lo apunta vive en la pila del hilo actual. Cuando ya ninguna variable apunta al objeto, el recolector de basura puede liberar esa memoria."
+    },
+    {
+      "id": "jvm-m2",
+      "sub": [
+        1,
+        2
+      ],
+      "en": "Our service crashed every few days with an out of memory error. The heap dump showed a static map that cached every request and never removed anything. We replaced it with a cache that has a maximum size and an expiration time.",
+      "es": "Nuestro servicio se caía cada pocos días con un error de memoria insuficiente. El heap dump mostró un mapa estático que guardaba cada petición en caché y nunca eliminaba nada. Lo reemplazamos con una caché que tiene un tamaño máximo y un tiempo de expiración."
+    }
+  ],
+  "hard": [
+    {
+      "id": "jvm-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The two-second freeze",
+      "titleEs": "El congelamiento de dos segundos",
+      "en": "Our trading dashboard had a strange problem. Most of the time, it responded in a few milliseconds, but every few minutes it froze for almost two seconds. Users noticed, because prices stopped updating.\n\nThe logs of the application showed nothing unusual, so we turned on garbage collection logging. The freezes matched full garbage collections of a very large heap. The service created lots of short-lived objects, but our configuration made them survive too long, so they were promoted to the old generation and filled it up.\n\nWe made two changes. First, we reduced the garbage we created by reusing buffers in the hottest code path. Second, we switched to a low-pause collector, which does most of its work while the application keeps running. The longest pause went from two seconds to a few milliseconds, and the dashboard became smooth again.",
+      "es": "Nuestro tablero de trading tenía un problema extraño. La mayor parte del tiempo respondía en pocos milisegundos, pero cada pocos minutos se congelaba casi dos segundos. Los usuarios lo notaban, porque los precios dejaban de actualizarse.\n\nLos logs de la aplicación no mostraban nada raro, así que activamos el log del recolector de basura. Los congelamientos coincidían con recolecciones completas de un heap muy grande. El servicio creaba muchos objetos de vida corta, pero nuestra configuración los hacía sobrevivir demasiado, así que se promovían a la generación vieja y la llenaban.\n\nHicimos dos cambios. Primero, redujimos la basura que creábamos reutilizando buffers en la parte más usada del código. Segundo, cambiamos a un recolector de pausas bajas, que hace la mayor parte de su trabajo mientras la aplicación sigue corriendo. La pausa más larga pasó de dos segundos a unos pocos milisegundos, y el tablero volvió a ser fluido."
+    }
+  ]
+}

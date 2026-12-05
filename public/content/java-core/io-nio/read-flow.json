@@ -1,0 +1,63 @@
+{
+  "title": "Files.lines(path) inside try-with-resources",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "code",
+      "label": "Your code",
+      "sub": "try (Stream<String> lines = Files.lines(p))"
+    },
+    {
+      "id": "files",
+      "label": "Files.lines",
+      "sub": "opens the file"
+    },
+    {
+      "id": "decode",
+      "label": "Decoder",
+      "sub": "bytes → UTF-8 text"
+    },
+    {
+      "id": "disk",
+      "label": "Disk",
+      "sub": "orders.csv"
+    },
+    {
+      "id": "close",
+      "label": "close()",
+      "sub": "end of the try"
+    }
+  ],
+  "steps": [
+    {
+      "from": "code",
+      "to": "files",
+      "label": "Files.lines(p)",
+      "text": "Files.lines returns a LAZY Stream<String>: it doesn't read the whole file into memory, just one line at a time."
+    },
+    {
+      "from": "files",
+      "to": "disk",
+      "label": "read a chunk of bytes",
+      "text": "Under the hood it opens a channel and reads bytes in buffered chunks. If the file doesn't exist: NoSuchFileException (an IOException)."
+    },
+    {
+      "from": "disk",
+      "to": "decode",
+      "label": "bytes",
+      "text": "The bytes are decoded into characters with UTF-8 (the default for Files). A file in another encoding needs Files.lines(p, charset)."
+    },
+    {
+      "from": "decode",
+      "to": "code",
+      "label": "one line at a time",
+      "text": "Each line reaches your stream pipeline: filter, map, count… Files.readAllLines would instead load EVERYTHING into a List (careful with big files)."
+    },
+    {
+      "from": "code",
+      "to": "close",
+      "label": "try ends",
+      "text": "The stream holds an open file. try-with-resources closes it, even if an exception happens. Without it, you leak file handles."
+    }
+  ]
+}

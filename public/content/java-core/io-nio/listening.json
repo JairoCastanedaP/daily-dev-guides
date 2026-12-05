@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "io-l1",
+      "textId": "io-m1",
+      "questions": [
+        {
+          "q": "Why did the import job run out of memory?",
+          "options": [
+            "Too many threads",
+            "It read the whole file into a list",
+            "A database error",
+            "A slow disk"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many lines are in memory now?",
+          "options": [
+            "All of them",
+            "One at a time",
+            "A thousand",
+            "None"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "io-l2",
+      "textId": "io-m2",
+      "questions": [
+        {
+          "q": "What was wrong in the export?",
+          "options": [
+            "Wrong prices",
+            "Strange characters instead of accents",
+            "Missing customers",
+            "Empty file"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they always specify now?",
+          "options": [
+            "The file size",
+            "UTF-8",
+            "The folder",
+            "The date"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "io-l3",
+      "textId": "io-h1",
+      "questions": [
+        {
+          "q": "Why did the server stop working?",
+          "options": [
+            "No memory",
+            "The disk was full",
+            "A network error",
+            "A bad deploy"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where was the delete call?",
+          "options": [
+            "In a finally block",
+            "At the end of the try block",
+            "In the constructor",
+            "Nowhere"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the lesson?",
+          "options": [
+            "Use bigger disks",
+            "Cleanup code must run on every path",
+            "Never use temp files",
+            "Restart every weekend"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

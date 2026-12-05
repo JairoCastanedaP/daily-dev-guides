@@ -1,0 +1,35 @@
+{
+  "medium": [
+    {
+      "id": "conc-m1",
+      "sub": [
+        0,
+        2
+      ],
+      "en": "The product page called three services one after another, so it took almost a second. Now we call them in parallel with completable futures and combine the results. The page takes about as long as the slowest call, around three hundred milliseconds.",
+      "es": "La página de producto llamaba a tres servicios uno tras otro, así que tardaba casi un segundo. Ahora los llamamos en paralelo con completable futures y combinamos los resultados. La página tarda más o menos lo que la llamada más lenta, unos trescientos milisegundos.",
+      "audio": "audio/the-product-page-called-three-services-one-after-a-fbc7d6.mp3"
+    },
+    {
+      "id": "conc-m2",
+      "sub": 1,
+      "en": "The visit counter was always a little lower than the real number. Two threads were updating the same integer without any protection, and some updates were lost. We replaced it with an atomic integer, and the numbers are correct now.",
+      "es": "El contador de visitas siempre era un poco menor que el número real. Dos hilos actualizaban el mismo entero sin ninguna protección, y algunas actualizaciones se perdían. Lo reemplazamos con un atomic integer, y ahora los números son correctos.",
+      "audio": "audio/the-visit-counter-was-always-a-little-lower-than-t-27c09d.mp3"
+    }
+  ],
+  "hard": [
+    {
+      "id": "conc-h1",
+      "sub": [
+        0,
+        2
+      ],
+      "title": "Ten thousand waiting threads",
+      "titleEs": "Diez mil hilos esperando",
+      "en": "Our notification service sends messages through a slow external provider. Each call takes about two seconds, and most of that time the thread is just waiting for the network. With a pool of two hundred threads, we could only send about a hundred messages per second, and during campaigns the queue grew for hours.\n\nWe tried increasing the pool to two thousand threads, but the server ran out of memory, because each platform thread reserves its own stack.\n\nAfter upgrading to Java 21, we switched to virtual threads, one per message. When a virtual thread waits for the network, it releases its carrier thread, so a few real threads can serve thousands of waiting tasks. We now send messages as fast as the provider allows, with the same memory as before. We didn't change the business code at all; we only changed how the executor is created.",
+      "es": "Nuestro servicio de notificaciones envía mensajes a través de un proveedor externo lento. Cada llamada tarda unos dos segundos, y la mayor parte de ese tiempo el hilo solo espera a la red. Con un pool de doscientos hilos, solo podíamos enviar unos cien mensajes por segundo, y durante las campañas la cola crecía durante horas.\n\nIntentamos aumentar el pool a dos mil hilos, pero el servidor se quedó sin memoria, porque cada hilo de plataforma reserva su propia pila.\n\nDespués de actualizar a Java 21, cambiamos a hilos virtuales, uno por mensaje. Cuando un hilo virtual espera a la red, libera su hilo portador, así que unos pocos hilos reales pueden atender miles de tareas en espera. Ahora enviamos mensajes tan rápido como lo permite el proveedor, con la misma memoria de antes. No cambiamos para nada el código de negocio; solo cambiamos cómo se crea el executor.",
+      "audio": "audio/our-notification-service-sends-messages-through-a-874b35.mp3"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Hablar de módulos",
+  "groups": [
+    {
+      "title": "Explicar módulos",
+      "phrases": [
+        {
+          "en": "Each module declares what it needs and what it exports.",
+          "es": "Cada módulo declara lo que necesita y lo que exporta.",
+          "audio": "audio/each-module-declares-what-it-needs-and-what-it-exp-99f13a.mp3"
+        },
+        {
+          "en": "The internal package isn't exported, so nobody else can use it.",
+          "es": "El paquete internal no se exporta, así que nadie más puede usarlo.",
+          "audio": "audio/the-internal-package-isn-t-exported-so-nobody-else-db5549.mp3"
+        },
+        {
+          "en": "Public classes are only visible if their package is exported.",
+          "es": "Las clases public solo son visibles si su paquete se exporta.",
+          "audio": "audio/public-classes-are-only-visible-if-their-package-i-dbc973.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Resolver errores de módulos",
+      "phrases": [
+        {
+          "en": "The compiler says the package is not visible.",
+          "es": "El compilador dice que el paquete no es visible.",
+          "audio": "audio/the-compiler-says-the-package-is-not-visible-5a30d5.mp3"
+        },
+        {
+          "en": "We forgot to require the SQL module.",
+          "es": "Olvidamos requerir el módulo SQL.",
+          "audio": "audio/we-forgot-to-require-the-sql-module-35e98f.mp3"
+        },
+        {
+          "en": "Jackson can't read the fields until we open the package.",
+          "es": "Jackson no puede leer los campos hasta que abramos el paquete.",
+          "audio": "audio/jackson-can-t-read-the-fields-until-we-open-the-pa-17e137.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Desplegar apps más pequeñas",
+      "phrases": [
+        {
+          "en": "jlink builds a runtime with only the modules we need.",
+          "es": "jlink construye un runtime con solo los módulos que necesitamos.",
+          "audio": "audio/jlink-builds-a-runtime-with-only-the-modules-we-ne-1c45ab.mp3"
+        },
+        {
+          "en": "The Docker image is much smaller now.",
+          "es": "La imagen de Docker es mucho más pequeña ahora.",
+          "audio": "audio/the-docker-image-is-much-smaller-now-105a48.mp3"
+        },
+        {
+          "en": "We can add a new tax rule by dropping a jar on the module path.",
+          "es": "Podemos agregar una nueva regla de impuestos poniendo un jar en el module path.",
+          "audio": "audio/we-can-add-a-new-tax-rule-by-dropping-a-jar-on-the-a03d14.mp3"
+        },
+        {
+          "en": "Let's run jdeps to see which modules we really use.",
+          "es": "Ejecutemos jdeps para ver qué módulos usamos realmente.",
+          "audio": "audio/let-s-run-jdeps-to-see-which-modules-we-really-use-2ed36a.mp3"
+        }
+      ]
+    }
+  ]
+}

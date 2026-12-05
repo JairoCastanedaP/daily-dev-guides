@@ -1,0 +1,60 @@
+{
+  "title": "Talking about files",
+  "groups": [
+    {
+      "title": "Working with files",
+      "phrases": [
+        {
+          "en": "We read the file line by line, so it doesn't use much memory.",
+          "es": "Leemos el archivo línea por línea, así no usa mucha memoria."
+        },
+        {
+          "en": "The report is written to the exports directory.",
+          "es": "El reporte se escribe en el directorio de exportaciones."
+        },
+        {
+          "en": "Let's create the directory if it doesn't exist.",
+          "es": "Creemos el directorio si no existe."
+        }
+      ]
+    },
+    {
+      "title": "Paths",
+      "phrases": [
+        {
+          "en": "This path is relative to the working directory.",
+          "es": "Esta ruta es relativa al directorio de trabajo."
+        },
+        {
+          "en": "normalize removes the dots from the path.",
+          "es": "normalize quita los puntos de la ruta."
+        },
+        {
+          "en": "Creating a path doesn't check if the file exists.",
+          "es": "Crear una ruta no verifica si el archivo existe."
+        }
+      ]
+    },
+    {
+      "title": "File errors",
+      "phrases": [
+        {
+          "en": "The copy failed because the target already exists.",
+          "es": "La copia falló porque el destino ya existe."
+        },
+        {
+          "en": "We forgot to close the stream, so the file stayed locked.",
+          "es": "Olvidamos cerrar el stream, así que el archivo quedó bloqueado."
+        },
+        {
+          "en": "The accents look wrong because of the encoding.",
+          "es": "Las tildes se ven mal por la codificación."
+        },
+        {
+          "en": "Let's use try with resources to close the file automatically.",
+          "es": "Usemos try with resources para cerrar el archivo automáticamente."
+        }
+      ]
+    }
+  ]
+}

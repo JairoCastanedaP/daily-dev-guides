@@ -1,0 +1,126 @@
+{
+  "title": "JVM Internals: Memory & GC",
+  "questions": [
+    {
+      "id": 1,
+      "question": "After line 3, how many Order objects are eligible for garbage collection?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "It depends on the GC"
+      ],
+      "answer": 0,
+      "explanation": "After a = b, nothing points to Order(1). Order(2) is reachable through both a and b.",
+      "code": "Order a = new Order(1);   // 1\nOrder b = new Order(2);   // 2\na = b;                    // 3"
+    },
+    {
+      "id": 2,
+      "question": "Where are objects created with new stored?",
+      "options": [
+        "In the heap",
+        "In the stack",
+        "In the metaspace",
+        "In the code cache"
+      ],
+      "answer": 0,
+      "explanation": "Objects live in the heap. The stack holds local variables: primitive values and REFERENCES to heap objects."
+    },
+    {
+      "id": 3,
+      "question": "What does System.gc() do?",
+      "options": [
+        "Suggests a garbage collection; the JVM may ignore it",
+        "Forces an immediate full GC",
+        "Deletes all objects",
+        "Frees the stack"
+      ],
+      "answer": 0,
+      "explanation": "You can never force or predict exactly when an object is collected."
+    },
+    {
+      "id": 4,
+      "question": "What causes StackOverflowError?",
+      "options": [
+        "Too many nested method calls, usually infinite recursion",
+        "Too many objects",
+        "Too many classes",
+        "A full disk"
+      ],
+      "answer": 0,
+      "explanation": "Each call adds a frame to the thread's stack. Too many objects in the heap cause OutOfMemoryError: Java heap space instead."
+    },
+    {
+      "id": 5,
+      "question": "Two objects reference each other, but nothing else references them. Can they be collected?",
+      "options": [
+        "Yes: they are unreachable from any GC root",
+        "No: they reference each other",
+        "Only one of them",
+        "Only with System.gc()"
+      ],
+      "answer": 0,
+      "explanation": "Java's GC uses reachability from roots, not reference counting, so cycles are collected too."
+    },
+    {
+      "id": 6,
+      "question": "Why does the heap have a young and an old generation?",
+      "options": [
+        "Most objects die young, so collecting the small young area often is cheap",
+        "To separate classes from objects",
+        "For each thread",
+        "For security"
+      ],
+      "answer": 0,
+      "explanation": "Survivors age through the survivor spaces and are promoted to the old generation, which is collected less often."
+    },
+    {
+      "id": 7,
+      "question": "Which JVM option sets the maximum heap size?",
+      "options": [
+        "-Xmx",
+        "-Xss",
+        "-Xms",
+        "-XX:MaxMetaspaceSize"
+      ],
+      "answer": 0,
+      "explanation": "-Xms = initial heap, -Xmx = maximum heap, -Xss = stack size per thread."
+    },
+    {
+      "id": 8,
+      "question": "What is the default garbage collector in modern JDKs (since Java 9) on server machines?",
+      "options": [
+        "G1",
+        "Serial",
+        "CMS",
+        "Epsilon"
+      ],
+      "answer": 0,
+      "explanation": "G1 balances throughput and pause times. ZGC and Shenandoah target very low pauses; CMS was removed in Java 14."
+    },
+    {
+      "id": 9,
+      "question": "In which order do class loaders search for a class?",
+      "options": [
+        "Delegation: bootstrap → platform → application",
+        "Application first, then bootstrap",
+        "Random",
+        "Alphabetical"
+      ],
+      "answer": 0,
+      "explanation": "Each loader asks its parent first, so core classes always come from the JDK."
+    },
+    {
+      "id": 10,
+      "question": "What does the JIT compiler do?",
+      "options": [
+        "Compiles frequently used (hot) bytecode into native machine code at runtime",
+        "Compiles .java into .class",
+        "Collects garbage",
+        "Loads classes"
+      ],
+      "answer": 0,
+      "explanation": "The JVM starts interpreting, then compiles hot methods (C1, then the optimized C2). That's why Java apps get faster after warming up."
+    }
+  ]
+}

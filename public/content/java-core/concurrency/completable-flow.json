@@ -1,0 +1,68 @@
+{
+  "title": "Price and stock in parallel with CompletableFuture",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "price",
+      "label": "supplyAsync(fetchPrice)",
+      "sub": "thread 1 · 300 ms"
+    },
+    {
+      "id": "stock",
+      "label": "supplyAsync(fetchStock)",
+      "sub": "thread 2 · 200 ms"
+    },
+    {
+      "id": "combine",
+      "label": "thenCombine",
+      "sub": "waits for both"
+    },
+    {
+      "id": "apply",
+      "label": "thenApply",
+      "sub": "build the offer"
+    },
+    {
+      "id": "error",
+      "label": "exceptionally",
+      "sub": "fallback"
+    },
+    {
+      "id": "join",
+      "label": "join()",
+      "sub": "the result"
+    }
+  ],
+  "steps": [
+    {
+      "from": "price",
+      "to": "combine",
+      "label": "starts now",
+      "text": "supplyAsync runs fetchPrice on another thread and returns IMMEDIATELY with a CompletableFuture: a promise of a future value."
+    },
+    {
+      "from": "stock",
+      "to": "combine",
+      "label": "starts in parallel",
+      "text": "fetchStock runs at the same time. Total wait ≈ the slowest call (300 ms), not the sum (500 ms)."
+    },
+    {
+      "from": "combine",
+      "to": "apply",
+      "label": "(price, stock) -> …",
+      "text": "thenCombine runs when BOTH are done, with both results. No thread is blocked while waiting."
+    },
+    {
+      "from": "apply",
+      "to": "error",
+      "label": "if something failed",
+      "text": "thenApply transforms the value (like map). If any step threw an exception, the chain skips to exceptionally, which returns a fallback offer."
+    },
+    {
+      "from": "error",
+      "to": "join",
+      "label": "final value",
+      "text": "join() (or get()) waits for the final value. Call it at the edge of your code, not in the middle of the chain."
+    }
+  ]
+}

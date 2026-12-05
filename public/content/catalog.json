@@ -344,45 +344,73 @@
           "id": "concurrency",
           "title": "Concurrency & Virtual Threads",
           "summary": "Threads, ExecutorService, CompletableFuture and virtual threads.",
-          "status": "soon",
+          "status": "ready",
           "level": "advanced",
           "es": {
             "title": "Concurrencia y virtual threads",
             "summary": "Threads, ExecutorService, CompletableFuture y virtual threads."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "io-nio",
           "title": "I/O & NIO.2",
           "summary": "Files, Paths, streams of bytes and characters.",
-          "status": "soon",
+          "status": "ready",
           "level": "intermediate",
           "es": {
             "title": "I/O y NIO.2",
             "summary": "Files, Paths, flujos de bytes y de caracteres."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "modules",
           "title": "Modules (JPMS)",
           "summary": "module-info.java, exports, requires and services.",
-          "status": "soon",
+          "status": "ready",
           "level": "advanced",
           "es": {
             "title": "Módulos (JPMS)",
             "summary": "module-info.java, exports, requires y services."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         },
         {
           "id": "jvm-internals",
           "title": "JVM Internals: Memory & GC",
           "summary": "Heap, stack, class loading and garbage collectors.",
-          "status": "soon",
+          "status": "ready",
           "level": "advanced",
           "es": {
             "title": "JVM por dentro: memoria y GC",
             "summary": "Heap, stack, class loading y garbage collectors."
-          }
+          },
+          "practice": [
+            "phrases",
+            "speaking",
+            "vocabulary",
+            "writing",
+            "listening"
+          ]
         }
       ]
     },

@@ -1,0 +1,32 @@
+{
+  "medium": [
+    {
+      "id": "io-m1",
+      "sub": [
+        0,
+        2
+      ],
+      "en": "Our import job used to read the whole file into a list before processing it. With a two gigabyte file, the job ran out of memory. Now we read it as a stream of lines inside try with resources, so only one line is in memory at a time.",
+      "es": "Nuestro job de importación antes leía todo el archivo en una lista antes de procesarlo. Con un archivo de dos gigabytes, el job se quedó sin memoria. Ahora lo leemos como un stream de líneas dentro de try with resources, así solo hay una línea en memoria a la vez."
+    },
+    {
+      "id": "io-m2",
+      "sub": 2,
+      "en": "The customer names in the export had strange characters instead of accents. The file was written with the system's default encoding, but the client opened it as UTF-8. We now always specify UTF-8 when we write files.",
+      "es": "Los nombres de los clientes en la exportación tenían caracteres extraños en lugar de tildes. El archivo se escribía con la codificación por defecto del sistema, pero el cliente lo abría como UTF-8. Ahora siempre especificamos UTF-8 al escribir archivos."
+    }
+  ],
+  "hard": [
+    {
+      "id": "io-h1",
+      "sub": [
+        1,
+        2
+      ],
+      "title": "The folder that filled the disk",
+      "titleEs": "La carpeta que llenó el disco",
+      "en": "One weekend, our server stopped working because the disk was full. The culprit was a temporary folder with more than a million small files.\n\nOur report generator created a temporary file for each report, and it was supposed to delete it at the end. But the delete call was at the end of the try block, not in a finally block. Whenever a report failed, the method exited with an exception, and the temporary file stayed on disk forever. Over a year, that added up to millions of files.\n\nWe fixed the code so the file is always deleted, using delete if exists in a finally block. We also added a scheduled task that walks the temporary folder and removes files older than one day, plus an alert when the disk is eighty percent full. The lesson: cleanup code must run on every path, not only the happy one.",
+      "es": "Un fin de semana, nuestro servidor dejó de funcionar porque el disco estaba lleno. El culpable era una carpeta temporal con más de un millón de archivos pequeños.\n\nNuestro generador de reportes creaba un archivo temporal para cada reporte, y se suponía que debía borrarlo al final. Pero la llamada para borrarlo estaba al final del bloque try, no en un bloque finally. Cada vez que un reporte fallaba, el método salía con una excepción, y el archivo temporal se quedaba en el disco para siempre. En un año, eso sumó millones de archivos.\n\nArreglamos el código para que el archivo siempre se borre, usando delete if exists en un bloque finally. También agregamos una tarea programada que recorre la carpeta temporal y elimina los archivos de más de un día, además de una alerta cuando el disco llega al ochenta por ciento. La lección: el código de limpieza debe correr en todos los caminos, no solo en el feliz."
+    }
+  ]
+}

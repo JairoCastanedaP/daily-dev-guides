@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "heap",
+      "back": "The memory area where objects live",
+      "example": "The heap is shared by all threads."
+    },
+    {
+      "front": "stack",
+      "back": "The memory of one thread: method calls and local variables",
+      "example": "Each thread has its own stack."
+    },
+    {
+      "front": "garbage collector",
+      "back": "The part of the JVM that frees unused objects",
+      "example": "The garbage collector runs automatically."
+    },
+    {
+      "front": "reachable",
+      "back": "Accessible through a chain of references from a root",
+      "example": "Reachable objects are never collected."
+    },
+    {
+      "front": "eligible",
+      "back": "Allowed or ready to be chosen",
+      "example": "The object is eligible for garbage collection."
+    },
+    {
+      "front": "memory leak",
+      "back": "Memory that is never freed because something still references it",
+      "example": "A static map caused a memory leak."
+    },
+    {
+      "front": "pause",
+      "back": "A moment when the application stops for the GC",
+      "example": "ZGC keeps the pauses very short."
+    },
+    {
+      "front": "to warm up",
+      "back": "To run for a while until the JIT optimizes the code",
+      "example": "The service is faster after it warms up."
+    }
+  ]
+}

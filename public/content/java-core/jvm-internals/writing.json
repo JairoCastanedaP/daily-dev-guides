@@ -1,0 +1,115 @@
+{
+  "fix": [
+    {
+      "id": "jvm-f1",
+      "wrong": "Objects lives in the heap.",
+      "correct": [
+        "Objects live in the heap."
+      ],
+      "explanation": "'Objects' is plural: live.",
+      "explanationEs": "'Objects' es plural: live.",
+      "sub": 0
+    },
+    {
+      "id": "jvm-f2",
+      "wrong": "Most objects dies young.",
+      "correct": [
+        "Most objects die young."
+      ],
+      "explanation": "'Most objects' is plural: die.",
+      "explanationEs": "'Most objects' es plural: die.",
+      "sub": 0
+    },
+    {
+      "id": "jvm-f3",
+      "wrong": "A static map keep growing.",
+      "correct": [
+        "A static map keeps growing."
+      ],
+      "explanation": "'A static map' is singular: keeps.",
+      "explanationEs": "'A static map' es singular: keeps.",
+      "sub": 1
+    },
+    {
+      "id": "jvm-f4",
+      "wrong": "Let's to take a heap dump.",
+      "correct": [
+        "Let's take a heap dump."
+      ],
+      "explanation": "After 'let's', use the verb without 'to'.",
+      "explanationEs": "Después de 'let's' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "jvm-f5",
+      "wrong": "The GC pauses were too much long.",
+      "correct": [
+        "The GC pauses were too long."
+      ],
+      "explanation": "Use 'too' + adjective, without 'much'.",
+      "explanationEs": "Se usa 'too' + adjetivo, sin 'much'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "jvm-g1",
+      "title": "Explain an OutOfMemoryError",
+      "titleEs": "Explica un OutOfMemoryError",
+      "sub": [
+        1,
+        2
+      ],
+      "situation": "Your service crashes with `OutOfMemoryError: Java heap space` once a week. A teammate wants to just double -Xmx. Write a short message explaining why that may not be enough and what you propose to investigate.",
+      "situationEs": "Tu servicio se cae con `OutOfMemoryError: Java heap space` una vez por semana. Un compañero quiere simplemente duplicar -Xmx. Escribe un mensaje corto explicando por qué eso puede no bastar y qué propones investigar.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Mention a possible memory leak",
+          "labelEs": "Menciona una posible fuga de memoria",
+          "keywords": [
+            "leak"
+          ]
+        },
+        {
+          "label": "Explain that more heap only delays it",
+          "labelEs": "Explica que más heap solo lo retrasa",
+          "keywords": [
+            "delay",
+            "later",
+            "only",
+            "postpone"
+          ]
+        },
+        {
+          "label": "Propose a heap dump",
+          "labelEs": "Propón un heap dump",
+          "keywords": [
+            "heap dump"
+          ]
+        },
+        {
+          "label": "Mention GC logs or monitoring",
+          "labelEs": "Menciona logs del GC o monitoreo",
+          "keywords": [
+            "gc log",
+            "metrics",
+            "monitor",
+            "graph"
+          ]
+        },
+        {
+          "label": "Suggest a concrete fix idea",
+          "labelEs": "Sugiere una idea concreta de solución",
+          "keywords": [
+            "cache",
+            "static",
+            "remove",
+            "limit"
+          ]
+        }
+      ],
+      "model": "Doubling -Xmx might help for a few days, but if the memory keeps growing until the crash, it's probably a memory leak, and more heap would only delay the problem.\n\nI propose we start the service with -XX:+HeapDumpOnOutOfMemoryError, so we get a heap dump next time, and we look at the heap usage graph and the GC logs. If the old generation never goes down after a full GC, something is keeping references alive, like a static map or a cache without a size limit. Once we find it, we can remove the reference or limit the cache."
+    }
+  ]
+}

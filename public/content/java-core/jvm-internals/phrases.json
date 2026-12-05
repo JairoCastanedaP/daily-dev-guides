@@ -1,0 +1,60 @@
+{
+  "title": "Talking about memory and performance",
+  "groups": [
+    {
+      "title": "Explaining memory",
+      "phrases": [
+        {
+          "en": "Objects live in the heap, and local variables live in the stack.",
+          "es": "Los objetos viven en el heap, y las variables locales en la pila."
+        },
+        {
+          "en": "The object can be collected because nothing references it anymore.",
+          "es": "El objeto se puede recolectar porque ya nada lo referencia."
+        },
+        {
+          "en": "Most objects die young, so the young generation is collected often.",
+          "es": "La mayoría de objetos muere joven, así que la generación joven se recolecta seguido."
+        }
+      ]
+    },
+    {
+      "title": "Diagnosing problems",
+      "phrases": [
+        {
+          "en": "The service crashed with an out of memory error.",
+          "es": "El servicio se cayó con un error de memoria insuficiente."
+        },
+        {
+          "en": "A static map keeps growing, so we have a memory leak.",
+          "es": "Un mapa estático no deja de crecer, así que tenemos una fuga de memoria."
+        },
+        {
+          "en": "Let's take a heap dump and analyze it.",
+          "es": "Tomemos un heap dump y analicémoslo."
+        }
+      ]
+    },
+    {
+      "title": "Tuning",
+      "phrases": [
+        {
+          "en": "We increased the maximum heap to two gigabytes.",
+          "es": "Aumentamos el heap máximo a dos gigabytes."
+        },
+        {
+          "en": "The GC pauses were too long, so we switched to ZGC.",
+          "es": "Las pausas del GC eran muy largas, así que cambiamos a ZGC."
+        },
+        {
+          "en": "The first requests are slower because the JIT is still warming up.",
+          "es": "Las primeras peticiones son más lentas porque el JIT aún se está calentando."
+        },
+        {
+          "en": "We shouldn't call System dot gc in production code.",
+          "es": "No deberíamos llamar a System punto gc en código de producción."
+        }
+      ]
+    }
+  ]
+}

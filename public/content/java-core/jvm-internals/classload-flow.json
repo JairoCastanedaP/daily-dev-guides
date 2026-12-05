@@ -1,0 +1,63 @@
+{
+  "title": "What happens the first time your code uses OrderService",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "Application class loader",
+      "sub": "your classpath / module path"
+    },
+    {
+      "id": "platform",
+      "label": "Platform class loader",
+      "sub": "some JDK modules"
+    },
+    {
+      "id": "boot",
+      "label": "Bootstrap class loader",
+      "sub": "java.base: String, List…"
+    },
+    {
+      "id": "link",
+      "label": "Linking",
+      "sub": "verify · prepare · resolve"
+    },
+    {
+      "id": "init",
+      "label": "Initialization",
+      "sub": "static fields + static { }"
+    }
+  ],
+  "steps": [
+    {
+      "from": "app",
+      "to": "platform",
+      "label": "\"do you have it?\"",
+      "text": "Classes are loaded LAZILY, the first time they're used. The application loader first DELEGATES to its parent…"
+    },
+    {
+      "from": "platform",
+      "to": "boot",
+      "label": "\"do you have it?\"",
+      "text": "…which delegates to the bootstrap loader. This protects core classes: nobody can replace java.lang.String with their own."
+    },
+    {
+      "from": "boot",
+      "to": "app",
+      "label": "\"no\" → load it yourself",
+      "text": "Neither parent has OrderService, so the application loader reads OrderService.class from your jar. Not found anywhere? ClassNotFoundException / NoClassDefFoundError."
+    },
+    {
+      "from": "app",
+      "to": "link",
+      "label": "bytecode loaded",
+      "text": "LINKING: the bytecode is VERIFIED (safe and valid), static fields get default values (PREPARE), and symbolic references are RESOLVED."
+    },
+    {
+      "from": "link",
+      "to": "init",
+      "label": "first active use",
+      "text": "INITIALIZATION: static initializers and static blocks run, in order, once. (That's step 1 of the initialization order in OOP.) Now OrderService is ready."
+    }
+  ]
+}

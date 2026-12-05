@@ -1,0 +1,125 @@
+{
+  "title": "Concurrency & Virtual Threads",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the difference between t.start() and t.run()?",
+      "options": [
+        "start() creates a new thread that calls run(); run() just executes the code in the current thread",
+        "They are the same",
+        "run() is faster",
+        "start() can be called many times"
+      ],
+      "answer": 0,
+      "explanation": "Calling start() twice on the same Thread throws IllegalThreadStateException."
+    },
+    {
+      "id": 2,
+      "question": "Two threads each call counter++ 1000 times on a shared int. What is the final value?",
+      "options": [
+        "Usually less than or equal to 2000: lost updates are possible",
+        "Always 2000",
+        "Always 1000",
+        "It doesn't compile"
+      ],
+      "answer": 0,
+      "explanation": "++ is read-modify-write. Use AtomicInteger, synchronized or a lock."
+    },
+    {
+      "id": 3,
+      "question": "Does volatile make count++ thread-safe?",
+      "options": [
+        "No: it guarantees visibility, not atomicity",
+        "Yes",
+        "Only on 64-bit JVMs",
+        "Only for long"
+      ],
+      "answer": 0,
+      "explanation": "volatile makes every thread see the latest value, but read-add-write can still interleave."
+    },
+    {
+      "id": 4,
+      "question": "What is the difference between Runnable and Callable?",
+      "options": [
+        "Callable returns a value and can throw checked exceptions; Runnable returns void",
+        "Runnable is newer",
+        "Callable can't be used with executors",
+        "There is none"
+      ],
+      "answer": 0,
+      "explanation": "Runnable.run() → void; Callable.call() → V throws Exception. submit() accepts both and returns a Future."
+    },
+    {
+      "id": 5,
+      "question": "What does executor.shutdown() do?",
+      "options": [
+        "Stops accepting new tasks; already submitted tasks still run",
+        "Kills all running tasks immediately",
+        "Waits for all tasks before returning",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "shutdown() doesn't wait: use awaitTermination(). shutdownNow() tries to interrupt running tasks. Submitting after shutdown → RejectedExecutionException."
+    },
+    {
+      "id": 6,
+      "question": "What does future.get() do if the task hasn't finished?",
+      "options": [
+        "Blocks until the result is ready (or the timeout expires)",
+        "Returns null",
+        "Throws immediately",
+        "Starts the task"
+      ],
+      "answer": 0,
+      "explanation": "If the task threw an exception, get() throws ExecutionException wrapping it."
+    },
+    {
+      "id": 7,
+      "question": "What is a deadlock?",
+      "options": [
+        "Two threads each hold a lock the other needs, and both wait forever",
+        "A thread that runs too fast",
+        "An exception in a thread",
+        "A full thread pool"
+      ],
+      "answer": 0,
+      "explanation": "Prevent it by always taking locks in the same order, or using tryLock with a timeout."
+    },
+    {
+      "id": 8,
+      "question": "How do you run each task in its own virtual thread?",
+      "options": [
+        "Executors.newVirtualThreadPerTaskExecutor()",
+        "new VirtualThread().start()",
+        "Executors.newFixedThreadPool(1_000_000)",
+        "Thread.virtual(true)"
+      ],
+      "answer": 0,
+      "explanation": "Or Thread.ofVirtual().start(task) / Thread.startVirtualThread(task). Don't pool virtual threads: create one per task."
+    },
+    {
+      "id": 9,
+      "question": "When do virtual threads help the most?",
+      "options": [
+        "Many tasks that spend most of their time waiting on I/O",
+        "Heavy math calculations",
+        "Single-threaded programs",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation": "A blocked virtual thread releases its carrier thread. CPU-bound work is still limited by the number of cores."
+    },
+    {
+      "id": 10,
+      "question": "Which map is safe to use from many threads without external locking?",
+      "options": [
+        "ConcurrentHashMap",
+        "HashMap",
+        "TreeMap",
+        "LinkedHashMap"
+      ],
+      "answer": 0,
+      "explanation": "ConcurrentHashMap allows concurrent reads and writes (and doesn't accept null keys or values). Also: CopyOnWriteArrayList, ConcurrentLinkedQueue, BlockingQueue."
+    }
+  ]
+}

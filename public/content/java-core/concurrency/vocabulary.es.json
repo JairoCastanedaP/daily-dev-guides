@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "thread",
+      "back": "Un camino de ejecución independiente dentro de un programa",
+      "example": "Each request runs in its own thread."
+    },
+    {
+      "front": "concurrency",
+      "back": "Varias tareas avanzando al mismo tiempo",
+      "example": "Concurrency makes the server handle many users."
+    },
+    {
+      "front": "race condition",
+      "back": "Un bug que depende del orden temporal de los hilos",
+      "example": "The lost update was a race condition."
+    },
+    {
+      "front": "lock",
+      "back": "Una herramienta que deja entrar a un solo hilo a la vez",
+      "example": "We protect the counter with a lock."
+    },
+    {
+      "front": "thread pool",
+      "back": "Un grupo de hilos reutilizables que ejecutan tareas",
+      "example": "The thread pool has ten workers."
+    },
+    {
+      "front": "deadlock",
+      "back": "Hilos que se esperan entre sí para siempre",
+      "example": "Two locks in different order caused a deadlock."
+    },
+    {
+      "front": "thread-safe",
+      "back": "Correcto incluso cuando lo usan muchos hilos a la vez",
+      "example": "ConcurrentHashMap is thread-safe."
+    },
+    {
+      "front": "to block",
+      "back": "Detenerse y esperar hasta que algo esté listo",
+      "example": "get() blocks until the result is ready."
+    }
+  ]
+}

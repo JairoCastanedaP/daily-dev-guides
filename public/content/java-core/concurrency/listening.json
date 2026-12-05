@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "conc-l1",
+      "textId": "conc-m1",
+      "questions": [
+        {
+          "q": "How did the page call the services before?",
+          "options": [
+            "In parallel",
+            "One after another",
+            "Never",
+            "With a cache"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How long does the page take now?",
+          "options": [
+            "A second",
+            "About as long as the slowest call",
+            "Ten seconds",
+            "No time"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "conc-l2",
+      "textId": "conc-m2",
+      "questions": [
+        {
+          "q": "What was wrong with the counter?",
+          "options": [
+            "It was too high",
+            "It was a little lower than the real number",
+            "It was negative",
+            "It was always zero"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they use to fix it?",
+          "options": [
+            "A database",
+            "An atomic integer",
+            "More threads",
+            "A cache"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "conc-l3",
+      "textId": "conc-h1",
+      "questions": [
+        {
+          "q": "How long does each provider call take?",
+          "options": [
+            "Two milliseconds",
+            "About two seconds",
+            "A minute",
+            "Ten seconds"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happened with two thousand platform threads?",
+          "options": [
+            "It worked perfectly",
+            "The server ran out of memory",
+            "Messages were duplicated",
+            "Nothing"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they change in the code?",
+          "options": [
+            "All the business code",
+            "Only how the executor is created",
+            "The provider",
+            "The database"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

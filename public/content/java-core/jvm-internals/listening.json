@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "jvm-l1",
+      "textId": "jvm-m1",
+      "questions": [
+        {
+          "q": "Where does an object created with new go?",
+          "options": [
+            "The stack",
+            "The heap",
+            "The disk",
+            "The metaspace"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When can the GC free the object?",
+          "options": [
+            "After one second",
+            "When no variable points to it",
+            "Never",
+            "When the method starts"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "jvm-l2",
+      "textId": "jvm-m2",
+      "questions": [
+        {
+          "q": "What did the heap dump show?",
+          "options": [
+            "A slow query",
+            "A static map that never removed anything",
+            "Too many threads",
+            "A big file"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they replace it with?",
+          "options": [
+            "A bigger heap",
+            "A cache with a maximum size and expiration",
+            "A database",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "jvm-l3",
+      "textId": "jvm-h1",
+      "questions": [
+        {
+          "q": "How long did the dashboard freeze?",
+          "options": [
+            "A few milliseconds",
+            "Almost two seconds",
+            "A minute",
+            "An hour"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did the freezes match?",
+          "options": [
+            "Network errors",
+            "Full garbage collections",
+            "Deployments",
+            "Database backups"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the longest pause after the changes?",
+          "options": [
+            "Two seconds",
+            "A few milliseconds",
+            "One second",
+            "Ten seconds"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

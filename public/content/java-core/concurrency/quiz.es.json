@@ -1,0 +1,125 @@
+{
+  "title": "Concurrencia e hilos virtuales",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Cuál es la diferencia entre t.start() y t.run()?",
+      "options": [
+        "start() crea un hilo nuevo que llama a run(); run() solo ejecuta el código en el hilo actual",
+        "Son iguales",
+        "run() es más rápido",
+        "start() se puede llamar muchas veces"
+      ],
+      "answer": 0,
+      "explanation": "Llamar a start() dos veces sobre el mismo Thread lanza IllegalThreadStateException."
+    },
+    {
+      "id": 2,
+      "question": "Dos hilos llaman cada uno counter++ 1000 veces sobre un int compartido. ¿Cuál es el valor final?",
+      "options": [
+        "Normalmente menor o igual a 2000: se pueden perder actualizaciones",
+        "Siempre 2000",
+        "Siempre 1000",
+        "No compila"
+      ],
+      "answer": 0,
+      "explanation": "++ es leer-modificar-escribir. Usa AtomicInteger, synchronized o un lock."
+    },
+    {
+      "id": 3,
+      "question": "¿volatile hace que count++ sea seguro entre hilos?",
+      "options": [
+        "No: garantiza visibilidad, no atomicidad",
+        "Sí",
+        "Solo en JVMs de 64 bits",
+        "Solo para long"
+      ],
+      "answer": 0,
+      "explanation": "volatile hace que cada hilo vea el último valor, pero leer-sumar-escribir aún puede entrelazarse."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál es la diferencia entre Runnable y Callable?",
+      "options": [
+        "Callable devuelve un valor y puede lanzar excepciones checked; Runnable devuelve void",
+        "Runnable es más nuevo",
+        "Callable no se puede usar con executors",
+        "No hay ninguna"
+      ],
+      "answer": 0,
+      "explanation": "Runnable.run() → void; Callable.call() → V throws Exception. submit() acepta ambos y devuelve un Future."
+    },
+    {
+      "id": 5,
+      "question": "¿Qué hace executor.shutdown()?",
+      "options": [
+        "Deja de aceptar tareas nuevas; las ya enviadas siguen corriendo",
+        "Mata todas las tareas en ejecución de inmediato",
+        "Espera a todas las tareas antes de volver",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "shutdown() no espera: usa awaitTermination(). shutdownNow() intenta interrumpir las tareas en curso. Enviar después de shutdown → RejectedExecutionException."
+    },
+    {
+      "id": 6,
+      "question": "¿Qué hace future.get() si la tarea no ha terminado?",
+      "options": [
+        "Bloquea hasta que el resultado esté listo (o expire el timeout)",
+        "Devuelve null",
+        "Lanza una excepción de inmediato",
+        "Inicia la tarea"
+      ],
+      "answer": 0,
+      "explanation": "Si la tarea lanzó una excepción, get() lanza ExecutionException envolviéndola."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué es un deadlock?",
+      "options": [
+        "Dos hilos tienen cada uno un lock que el otro necesita, y ambos esperan para siempre",
+        "Un hilo que corre demasiado rápido",
+        "Una excepción en un hilo",
+        "Un pool de hilos lleno"
+      ],
+      "answer": 0,
+      "explanation": "Evítalo tomando siempre los locks en el mismo orden, o usando tryLock con timeout."
+    },
+    {
+      "id": 8,
+      "question": "¿Cómo ejecutas cada tarea en su propio hilo virtual?",
+      "options": [
+        "Executors.newVirtualThreadPerTaskExecutor()",
+        "new VirtualThread().start()",
+        "Executors.newFixedThreadPool(1_000_000)",
+        "Thread.virtual(true)"
+      ],
+      "answer": 0,
+      "explanation": "O Thread.ofVirtual().start(task) / Thread.startVirtualThread(task). No hagas pool de hilos virtuales: crea uno por tarea."
+    },
+    {
+      "id": 9,
+      "question": "¿Cuándo ayudan más los hilos virtuales?",
+      "options": [
+        "Muchas tareas que pasan la mayor parte del tiempo esperando I/O",
+        "Cálculos matemáticos pesados",
+        "Programas de un solo hilo",
+        "Nunca"
+      ],
+      "answer": 0,
+      "explanation": "Un hilo virtual bloqueado libera su hilo portador. El trabajo de CPU sigue limitado por la cantidad de núcleos."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué mapa es seguro de usar desde muchos hilos sin bloqueo externo?",
+      "options": [
+        "ConcurrentHashMap",
+        "HashMap",
+        "TreeMap",
+        "LinkedHashMap"
+      ],
+      "answer": 0,
+      "explanation": "ConcurrentHashMap permite lecturas y escrituras concurrentes (y no acepta llaves ni valores null). También: CopyOnWriteArrayList, ConcurrentLinkedQueue, BlockingQueue."
+    }
+  ]
+}

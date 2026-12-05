@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulario del día",
+  "cards": [
+    {
+      "front": "module",
+      "back": "Un grupo con nombre de paquetes con dependencias y exportaciones declaradas",
+      "example": "shop.orders is a module."
+    },
+    {
+      "front": "to export",
+      "back": "Hacer que un paquete esté disponible para otros módulos",
+      "example": "We export only the api package."
+    },
+    {
+      "front": "to require",
+      "back": "Declarar que un módulo depende de otro",
+      "example": "The app requires the orders module."
+    },
+    {
+      "front": "encapsulation",
+      "back": "Ocultar los detalles internos al exterior",
+      "example": "Modules give us strong encapsulation."
+    },
+    {
+      "front": "module path",
+      "back": "La lista de lugares donde Java busca módulos",
+      "example": "Put the jar on the module path."
+    },
+    {
+      "front": "reflection",
+      "back": "Inspeccionar y usar clases en ejecución",
+      "example": "Jackson uses reflection to read fields."
+    },
+    {
+      "front": "service",
+      "back": "Una interfaz cuyas implementaciones se encuentran en ejecución",
+      "example": "TaxRule is a service."
+    },
+    {
+      "front": "runtime image",
+      "back": "Un runtime de Java a medida con solo los módulos necesarios",
+      "example": "jlink builds a small runtime image."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "module",
+      "back": "A named group of packages with declared dependencies and exports",
+      "example": "shop.orders is a module."
+    },
+    {
+      "front": "to export",
+      "back": "To make a package available to other modules",
+      "example": "We export only the api package."
+    },
+    {
+      "front": "to require",
+      "back": "To declare that a module depends on another",
+      "example": "The app requires the orders module."
+    },
+    {
+      "front": "encapsulation",
+      "back": "Hiding internal details from the outside",
+      "example": "Modules give us strong encapsulation."
+    },
+    {
+      "front": "module path",
+      "back": "The list of places where Java looks for modules",
+      "example": "Put the jar on the module path."
+    },
+    {
+      "front": "reflection",
+      "back": "Inspecting and using classes at runtime",
+      "example": "Jackson uses reflection to read fields."
+    },
+    {
+      "front": "service",
+      "back": "An interface whose implementations are found at runtime",
+      "example": "TaxRule is a service."
+    },
+    {
+      "front": "runtime image",
+      "back": "A custom Java runtime with only the needed modules",
+      "example": "jlink builds a small runtime image."
+    }
+  ]
+}

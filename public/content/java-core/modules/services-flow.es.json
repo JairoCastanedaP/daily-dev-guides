@@ -1,0 +1,52 @@
+{
+  "title": "Conectar una implementación con ServiceLoader",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "api",
+      "label": "shop.orders",
+      "sub": "define TaxRule; uses TaxRule"
+    },
+    {
+      "id": "provider",
+      "label": "shop.tax.eu",
+      "sub": "provides TaxRule with VatRule"
+    },
+    {
+      "id": "loader",
+      "label": "ServiceLoader",
+      "sub": "escanea el module path"
+    },
+    {
+      "id": "code",
+      "label": "Código de órdenes",
+      "sub": "for (TaxRule r : loader)"
+    }
+  ],
+  "steps": [
+    {
+      "from": "api",
+      "to": "loader",
+      "label": "ServiceLoader.load(TaxRule.class)",
+      "text": "El módulo consumidor declara `uses TaxRule` y le pide implementaciones al ServiceLoader. No conoce ninguna clase por su nombre."
+    },
+    {
+      "from": "provider",
+      "to": "loader",
+      "label": "provides … with VatRule",
+      "text": "Cualquier módulo en el module path puede declarar `provides TaxRule with VatRule`. El proveedor ni siquiera necesita exportar el paquete de VatRule."
+    },
+    {
+      "from": "loader",
+      "to": "code",
+      "label": "instancias encontradas en ejecución",
+      "text": "En ejecución el loader encuentra cada proveedor y crea instancias (constructor público sin argumentos o un método público estático provider())."
+    },
+    {
+      "from": "code",
+      "to": "provider",
+      "label": "agrega un jar, sin cambiar código",
+      "text": "Para soportar un país nuevo, pon un nuevo módulo proveedor en el module path. El módulo de órdenes nunca se recompila: bajo acoplamiento."
+    }
+  ]
+}

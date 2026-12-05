@@ -1,0 +1,130 @@
+{
+  "title": "I/O y NIO.2",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué pasa si /tmp/missing.txt no existe?",
+      "options": [
+        "Nada: un Path es solo una descripción, no se accede a ningún archivo",
+        "NoSuchFileException",
+        "FileNotFoundException",
+        "Crea el archivo"
+      ],
+      "answer": 0,
+      "explanation": "Crear un Path nunca toca el sistema de archivos. Los métodos Files.* sí.",
+      "code": "Path p = Path.of(\"/tmp/missing.txt\");"
+    },
+    {
+      "id": 2,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "/home/report.txt",
+        "/home/ana/../report.txt",
+        "/report.txt",
+        "report.txt"
+      ],
+      "answer": 0,
+      "explanation": "normalize() quita . y resuelve .. contra el nombre anterior: ana/.. desaparece.",
+      "code": "System.out.println(Path.of(\"/home/./ana/../report.txt\").normalize());"
+    },
+    {
+      "id": 3,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "/etc/hosts",
+        "/home/ana/etc/hosts",
+        "/home/ana/hosts",
+        "Lanza una excepción"
+      ],
+      "answer": 0,
+      "explanation": "Si el argumento de resolve() es ABSOLUTO, se devuelve tal cual.",
+      "code": "System.out.println(Path.of(\"/home/ana\").resolve(\"/etc/hosts\"));"
+    },
+    {
+      "id": 4,
+      "question": "¿Qué imprime esto?",
+      "options": [
+        "../bob/notes.txt",
+        "/home/bob/notes.txt",
+        "bob/notes.txt",
+        "IllegalArgumentException"
+      ],
+      "answer": 0,
+      "explanation": "relativize da la ruta para ir DESDE la primera HASTA la segunda. Mezclar una ruta absoluta y una relativa lanza IllegalArgumentException.",
+      "code": "Path a = Path.of(\"/home/ana\");\nPath b = Path.of(\"/home/bob/notes.txt\");\nSystem.out.println(a.relativize(b));"
+    },
+    {
+      "id": 5,
+      "question": "¿Qué pasa al copiar a un destino que ya existe?",
+      "options": [
+        "FileAlreadyExistsException, a menos que pases StandardCopyOption.REPLACE_EXISTING",
+        "Se sobrescribe en silencio",
+        "Agrega el contenido al final",
+        "No pasa nada"
+      ],
+      "answer": 0,
+      "explanation": "Lo mismo con Files.move. Otras opciones: COPY_ATTRIBUTES, ATOMIC_MOVE, NOFOLLOW_LINKS.",
+      "code": "Files.copy(source, target);"
+    },
+    {
+      "id": 6,
+      "question": "¿Qué pasa con Files.delete(dir) cuando dir contiene archivos?",
+      "options": [
+        "DirectoryNotEmptyException",
+        "Borra todo",
+        "Devuelve false",
+        "Nada"
+      ],
+      "answer": 0,
+      "explanation": "Los directorios deben estar vacíos para borrarse. Files.delete sobre un archivo inexistente → NoSuchFileException; deleteIfExists devuelve false en su lugar."
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál es la diferencia entre Files.readAllLines y Files.lines?",
+      "options": [
+        "readAllLines carga una List en memoria; lines devuelve un Stream perezoso que hay que cerrar",
+        "Son iguales",
+        "lines solo es más rápido con archivos pequeños",
+        "readAllLines devuelve un Stream"
+      ],
+      "answer": 0,
+      "explanation": "Para un log de 5 GB, readAllLines puede causar OutOfMemoryError; Files.lines lo procesa línea por línea."
+    },
+    {
+      "id": 8,
+      "question": "¿Qué clase convierte bytes en caracteres?",
+      "options": [
+        "InputStreamReader",
+        "BufferedInputStream",
+        "FileInputStream",
+        "ObjectInputStream"
+      ],
+      "answer": 0,
+      "explanation": "Las clases que terminan en Stream trabajan con bytes; Reader/Writer con caracteres. InputStreamReader y OutputStreamWriter son los puentes."
+    },
+    {
+      "id": 9,
+      "question": "¿Qué pasa con un campo transient cuando un objeto se serializa y se vuelve a leer?",
+      "options": [
+        "No se guarda: vuelve con su valor por defecto (0, false, null)",
+        "Se guarda cifrado",
+        "La serialización falla",
+        "Conserva su valor"
+      ],
+      "answer": 0,
+      "explanation": "Además: los campos static no se serializan, la clase debe implementar Serializable, y el constructor de una clase Serializable NO se llama al leer."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué método crea un directorio y todos los directorios padre que falten?",
+      "options": [
+        "Files.createDirectories(path)",
+        "Files.createDirectory(path)",
+        "Files.mkdir(path)",
+        "new File(path)"
+      ],
+      "answer": 0,
+      "explanation": "createDirectory falla si el padre no existe (NoSuchFileException) o si el directorio ya existe (FileAlreadyExistsException). createDirectories no falla en ninguno de esos casos."
+    }
+  ]
+}

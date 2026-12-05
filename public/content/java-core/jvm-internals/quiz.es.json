@@ -1,0 +1,126 @@
+{
+  "title": "JVM por dentro: memoria y GC",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Después de la línea 3, ¿cuántos objetos Order son elegibles para el GC?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "Depende del GC"
+      ],
+      "answer": 0,
+      "explanation": "Después de a = b, nada apunta a Order(1). Order(2) es alcanzable mediante a y b.",
+      "code": "Order a = new Order(1);   // 1\nOrder b = new Order(2);   // 2\na = b;                    // 3"
+    },
+    {
+      "id": 2,
+      "question": "¿Dónde se guardan los objetos creados con new?",
+      "options": [
+        "En el heap",
+        "En la pila",
+        "En el metaspace",
+        "En el code cache"
+      ],
+      "answer": 0,
+      "explanation": "Los objetos viven en el heap. La pila guarda las variables locales: valores primitivos y REFERENCIAS a objetos del heap."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué hace System.gc()?",
+      "options": [
+        "Sugiere una recolección; la JVM puede ignorarla",
+        "Fuerza un GC completo inmediato",
+        "Borra todos los objetos",
+        "Libera la pila"
+      ],
+      "answer": 0,
+      "explanation": "Nunca puedes forzar ni predecir exactamente cuándo se recolecta un objeto."
+    },
+    {
+      "id": 4,
+      "question": "¿Qué causa StackOverflowError?",
+      "options": [
+        "Demasiadas llamadas anidadas, normalmente recursión infinita",
+        "Demasiados objetos",
+        "Demasiadas clases",
+        "Un disco lleno"
+      ],
+      "answer": 0,
+      "explanation": "Cada llamada agrega un marco a la pila del hilo. Demasiados objetos en el heap causan, en cambio, OutOfMemoryError: Java heap space."
+    },
+    {
+      "id": 5,
+      "question": "Dos objetos se referencian entre sí, pero nada más los referencia. ¿Se pueden recolectar?",
+      "options": [
+        "Sí: son inalcanzables desde cualquier raíz del GC",
+        "No: se referencian entre sí",
+        "Solo uno de ellos",
+        "Solo con System.gc()"
+      ],
+      "answer": 0,
+      "explanation": "El GC de Java usa alcanzabilidad desde las raíces, no conteo de referencias, así que los ciclos también se recolectan."
+    },
+    {
+      "id": 6,
+      "question": "¿Por qué el heap tiene una generación joven y una vieja?",
+      "options": [
+        "La mayoría de objetos muere joven, así que recolectar seguido la pequeña área joven es barato",
+        "Para separar clases de objetos",
+        "Para cada hilo",
+        "Por seguridad"
+      ],
+      "answer": 0,
+      "explanation": "Los sobrevivientes envejecen en los espacios survivor y se promueven a la generación vieja, que se recolecta con menos frecuencia."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué opción de la JVM fija el tamaño máximo del heap?",
+      "options": [
+        "-Xmx",
+        "-Xss",
+        "-Xms",
+        "-XX:MaxMetaspaceSize"
+      ],
+      "answer": 0,
+      "explanation": "-Xms = heap inicial, -Xmx = heap máximo, -Xss = tamaño de la pila por hilo."
+    },
+    {
+      "id": 8,
+      "question": "¿Cuál es el recolector por defecto en los JDK modernos (desde Java 9) en servidores?",
+      "options": [
+        "G1",
+        "Serial",
+        "CMS",
+        "Epsilon"
+      ],
+      "answer": 0,
+      "explanation": "G1 equilibra rendimiento y tiempos de pausa. ZGC y Shenandoah buscan pausas muy bajas; CMS se eliminó en Java 14."
+    },
+    {
+      "id": 9,
+      "question": "¿En qué orden buscan una clase los class loaders?",
+      "options": [
+        "Delegación: bootstrap → plataforma → aplicación",
+        "Primero aplicación, luego bootstrap",
+        "Aleatorio",
+        "Alfabético"
+      ],
+      "answer": 0,
+      "explanation": "Cada loader le pregunta primero a su padre, así las clases centrales siempre vienen del JDK."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué hace el compilador JIT?",
+      "options": [
+        "Compila a código máquina nativo, en ejecución, el bytecode usado con frecuencia (caliente)",
+        "Compila .java a .class",
+        "Recolecta basura",
+        "Carga clases"
+      ],
+      "answer": 0,
+      "explanation": "La JVM empieza interpretando, luego compila los métodos calientes (C1, luego el C2 optimizado). Por eso las apps Java se vuelven más rápidas después de calentar."
+    }
+  ]
+}

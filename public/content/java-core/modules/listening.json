@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "mod-l1",
+      "textId": "mod-m1",
+      "questions": [
+        {
+          "q": "What was available to everyone before modules?",
+          "options": [
+            "Nothing",
+            "Every public class",
+            "Only interfaces",
+            "Only the API"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What do they export now?",
+          "options": [
+            "Everything",
+            "Only the API package",
+            "The internal package",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "mod-l2",
+      "textId": "mod-m2",
+      "questions": [
+        {
+          "q": "Why did the application fail to start?",
+          "options": [
+            "Missing database",
+            "Jackson couldn't access the fields",
+            "Out of memory",
+            "Wrong port"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they add?",
+          "options": [
+            "An exports directive",
+            "An opens directive",
+            "A new module",
+            "A requires directive"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "mod-l3",
+      "textId": "mod-h1",
+      "questions": [
+        {
+          "q": "How big was the download before?",
+          "options": [
+            "Fifty megabytes",
+            "More than two hundred megabytes",
+            "One gigabyte",
+            "Ten megabytes"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many JDK modules did they need?",
+          "options": [
+            "All of them",
+            "Four",
+            "Ten",
+            "One"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which tool built the custom runtime?",
+          "options": [
+            "jdeps",
+            "jlink",
+            "javac",
+            "jar"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

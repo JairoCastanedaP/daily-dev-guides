@@ -1,0 +1,70 @@
+{
+  "title": "Talking about concurrency",
+  "groups": [
+    {
+      "title": "Explaining threads",
+      "phrases": [
+        {
+          "en": "Each request is handled by a separate thread.",
+          "es": "Cada petición la maneja un hilo separado.",
+          "audio": "audio/each-request-is-handled-by-a-separate-thread-853e4c.mp3"
+        },
+        {
+          "en": "These two calls can run in parallel.",
+          "es": "Estas dos llamadas pueden correr en paralelo.",
+          "audio": "audio/these-two-calls-can-run-in-parallel-8902f6.mp3"
+        },
+        {
+          "en": "Virtual threads are cheap, so we can create one per task.",
+          "es": "Los hilos virtuales son baratos, así que podemos crear uno por tarea.",
+          "audio": "audio/virtual-threads-are-cheap-so-we-can-create-one-per-61ed10.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Finding concurrency bugs",
+      "phrases": [
+        {
+          "en": "It only fails under load, so it's probably a race condition.",
+          "es": "Solo falla con carga, así que probablemente es una condición de carrera.",
+          "audio": "audio/it-only-fails-under-load-so-it-s-probably-a-race-c-a0de59.mp3"
+        },
+        {
+          "en": "Two threads update the same counter without a lock.",
+          "es": "Dos hilos actualizan el mismo contador sin un lock.",
+          "audio": "audio/two-threads-update-the-same-counter-without-a-lock-8acda3.mp3"
+        },
+        {
+          "en": "The application froze because of a deadlock.",
+          "es": "La aplicación se congeló por un deadlock.",
+          "audio": "audio/the-application-froze-because-of-a-deadlock-a3a255.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Fixing them",
+      "phrases": [
+        {
+          "en": "Let's use an atomic integer for the counter.",
+          "es": "Usemos un atomic integer para el contador.",
+          "audio": "audio/let-s-use-an-atomic-integer-for-the-counter-345d4a.mp3"
+        },
+        {
+          "en": "We should always take the locks in the same order.",
+          "es": "Siempre deberíamos tomar los locks en el mismo orden.",
+          "audio": "audio/we-should-always-take-the-locks-in-the-same-order-ec97e4.mp3"
+        },
+        {
+          "en": "Let's make the object immutable, so it can be shared safely.",
+          "es": "Hagamos el objeto inmutable, para que se pueda compartir con seguridad.",
+          "audio": "audio/let-s-make-the-object-immutable-so-it-can-be-share-fb8859.mp3"
+        },
+        {
+          "en": "Don't forget to shut down the executor.",
+          "es": "No olvides apagar el executor.",
+          "audio": "audio/don-t-forget-to-shut-down-the-executor-c095bd.mp3"
+        }
+      ]
+    }
+  ]
+}

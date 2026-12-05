@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "path",
+      "back": "The location of a file or directory",
+      "example": "The path points to the report."
+    },
+    {
+      "front": "directory",
+      "back": "A folder that contains files",
+      "example": "Create the directory before writing the file."
+    },
+    {
+      "front": "absolute path",
+      "back": "A path that starts from the root",
+      "example": "/home/ana is an absolute path."
+    },
+    {
+      "front": "relative path",
+      "back": "A path that starts from the current location",
+      "example": "docs/report.txt is a relative path."
+    },
+    {
+      "front": "buffer",
+      "back": "Memory used to read or write data in bigger chunks",
+      "example": "A buffered reader reads in chunks."
+    },
+    {
+      "front": "encoding",
+      "back": "The rule that turns characters into bytes",
+      "example": "The file uses UTF-8 encoding."
+    },
+    {
+      "front": "to serialize",
+      "back": "To turn an object into bytes to save or send it",
+      "example": "We serialize the session to disk."
+    },
+    {
+      "front": "to overwrite",
+      "back": "To replace existing content",
+      "example": "Use REPLACE_EXISTING to overwrite the file."
+    }
+  ]
+}

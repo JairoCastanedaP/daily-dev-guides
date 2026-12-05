@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" font-family="Inter, system-ui, sans-serif">
+  <title>A race condition: two threads read count = 0 at the same time and both write 1, so one increment is lost</title>
+  <style>.a { opacity: 0; animation: in .4s ease-out forwards; }
+    .m { font-size: 11px; font-family: 'JetBrains Mono', monospace; white-space: pre; }
+    .n { font-size: 11.5px; font-weight: 800; text-anchor: middle; font-family: 'JetBrains Mono', monospace; }
+    @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; opacity: 1; } }</style>
+  <rect width="680" height="380" rx="16" fill="#151b27"/>
+  <text x="340" y="30" fill="#e4e7ee" font-size="16" font-weight="800" text-anchor="middle">Two threads, one count++: where did one go?</text>
+  <text x="140" y="88" fill="#5aa2ff" font-size="12" font-weight="800" text-anchor="middle">Thread A</text>
+  <text x="350" y="88" fill="#b48cff" font-size="12" font-weight="800" text-anchor="middle">Thread B</text>
+  <text x="520" y="88" fill="#ffd27a" font-size="12" font-weight="800" text-anchor="middle">count in memory</text>
+  <line x1="20" y1="96" x2="20" y2="266" stroke="#3a4560" stroke-width="2"/><text x="26" y="276" fill="#98a1b3" font-size="10">time ↓</text>
+  <g class="a" style="animation-delay:0.3s"><rect x="40" y="104" width="200" height="30" rx="6" fill="#2f7de1" fill-opacity=".22" stroke="#2f7de1"/><text x="50" y="124" class="m" fill="#fff">read count → 0</text></g><g class="a" style="animation-delay:0.9s"><rect x="250" y="144" width="200" height="30" rx="6" fill="#8957e5" fill-opacity=".22" stroke="#8957e5"/><text x="260" y="164" class="m" fill="#fff">read count → 0</text></g><g class="a" style="animation-delay:1.5s"><rect x="40" y="184" width="200" height="30" rx="6" fill="#2f7de1" fill-opacity=".22" stroke="#2f7de1"/><text x="50" y="204" class="m" fill="#fff">count = 0 + 1 → write 1</text></g><g class="a" style="animation-delay:2.1s"><rect x="250" y="224" width="200" height="30" rx="6" fill="#8957e5" fill-opacity=".22" stroke="#8957e5"/><text x="260" y="244" class="m" fill="#fff">count = 0 + 1 → write 1</text></g><g class="a" style="animation-delay:0.5s"><rect x="490" y="104" width="60" height="30" rx="6" fill="#1d2433" stroke="#d29922"/><text x="520" y="124" class="n" fill="#ffd27a">0</text></g><g class="a" style="animation-delay:1.7s"><rect x="490" y="184" width="60" height="30" rx="6" fill="#1d2433" stroke="#d29922"/><text x="520" y="204" class="n" fill="#ffd27a">1</text></g><g class="a" style="animation-delay:2.3s"><rect x="490" y="224" width="60" height="30" rx="6" fill="#1d2433" stroke="#d29922"/><text x="520" y="244" class="n" fill="#ffd27a">1</text></g>
+  <g class="a" style="animation-delay:2.8s"><rect x="580" y="214" width="84" height="30" rx="6" fill="#e5534b" fill-opacity=".2" stroke="#e5534b"/>
+  <text x="622" y="234" fill="#ff9b94" font-size="11" font-weight="800" text-anchor="middle">expected 2!</text></g>
+  <g class="a" style="animation-delay:3.3s"><rect x="40" y="292" width="600" height="66" rx="10" fill="#1d2433" stroke="#3fb950"/>
+  <text x="56" y="314" fill="#7ee2a8" font-size="11.5" font-weight="800">count++ is THREE steps (read, add, write), not one. Fixes:</text>
+  <text x="56" y="336" class="m" fill="#e4e7ee">AtomicInteger.incrementAndGet()   ·   synchronized   ·   ReentrantLock</text>
+  <text x="56" y="352" fill="#98a1b3" font-size="10.5">volatile only makes changes VISIBLE; it does not make ++ atomic</text></g>
+</svg>

@@ -1,0 +1,63 @@
+{
+  "title": "Qué pasa la primera vez que tu código usa OrderService",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "Class loader de aplicación",
+      "sub": "tu classpath / module path"
+    },
+    {
+      "id": "platform",
+      "label": "Class loader de plataforma",
+      "sub": "algunos módulos del JDK"
+    },
+    {
+      "id": "boot",
+      "label": "Class loader bootstrap",
+      "sub": "java.base: String, List…"
+    },
+    {
+      "id": "link",
+      "label": "Enlace",
+      "sub": "verificar · preparar · resolver"
+    },
+    {
+      "id": "init",
+      "label": "Inicialización",
+      "sub": "campos static + static { }"
+    }
+  ],
+  "steps": [
+    {
+      "from": "app",
+      "to": "platform",
+      "label": "\"¿la tienes?\"",
+      "text": "Las clases se cargan de forma PEREZOSA, la primera vez que se usan. El loader de aplicación primero DELEGA a su padre…"
+    },
+    {
+      "from": "platform",
+      "to": "boot",
+      "label": "\"¿la tienes?\"",
+      "text": "…que delega al loader bootstrap. Esto protege las clases centrales: nadie puede reemplazar java.lang.String con la suya."
+    },
+    {
+      "from": "boot",
+      "to": "app",
+      "label": "\"no\" → cárgala tú",
+      "text": "Ningún padre tiene OrderService, así que el loader de aplicación lee OrderService.class de tu jar. ¿No está en ningún lado? ClassNotFoundException / NoClassDefFoundError."
+    },
+    {
+      "from": "app",
+      "to": "link",
+      "label": "bytecode cargado",
+      "text": "ENLACE: el bytecode se VERIFICA (seguro y válido), los campos static reciben valores por defecto (PREPARAR) y las referencias simbólicas se RESUELVEN."
+    },
+    {
+      "from": "link",
+      "to": "init",
+      "label": "primer uso activo",
+      "text": "INICIALIZACIÓN: los inicializadores y bloques static corren, en orden, una vez. (Es el paso 1 del orden de inicialización de POO.) Ahora OrderService está lista."
+    }
+  ]
+}

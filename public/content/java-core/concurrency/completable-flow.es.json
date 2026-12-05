@@ -1,0 +1,68 @@
+{
+  "title": "Precio e inventario en paralelo con CompletableFuture",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "price",
+      "label": "supplyAsync(fetchPrice)",
+      "sub": "hilo 1 · 300 ms"
+    },
+    {
+      "id": "stock",
+      "label": "supplyAsync(fetchStock)",
+      "sub": "hilo 2 · 200 ms"
+    },
+    {
+      "id": "combine",
+      "label": "thenCombine",
+      "sub": "espera a ambos"
+    },
+    {
+      "id": "apply",
+      "label": "thenApply",
+      "sub": "arma la oferta"
+    },
+    {
+      "id": "error",
+      "label": "exceptionally",
+      "sub": "respaldo"
+    },
+    {
+      "id": "join",
+      "label": "join()",
+      "sub": "el resultado"
+    }
+  ],
+  "steps": [
+    {
+      "from": "price",
+      "to": "combine",
+      "label": "empieza ya",
+      "text": "supplyAsync ejecuta fetchPrice en otro hilo y devuelve DE INMEDIATO un CompletableFuture: la promesa de un valor futuro."
+    },
+    {
+      "from": "stock",
+      "to": "combine",
+      "label": "empieza en paralelo",
+      "text": "fetchStock corre al mismo tiempo. Espera total ≈ la llamada más lenta (300 ms), no la suma (500 ms)."
+    },
+    {
+      "from": "combine",
+      "to": "apply",
+      "label": "(price, stock) -> …",
+      "text": "thenCombine corre cuando AMBOS terminan, con los dos resultados. Ningún hilo queda bloqueado esperando."
+    },
+    {
+      "from": "apply",
+      "to": "error",
+      "label": "si algo falló",
+      "text": "thenApply transforma el valor (como map). Si algún paso lanzó una excepción, la cadena salta a exceptionally, que devuelve una oferta de respaldo."
+    },
+    {
+      "from": "error",
+      "to": "join",
+      "label": "valor final",
+      "text": "join() (o get()) espera el valor final. Llámalo en el borde de tu código, no en medio de la cadena."
+    }
+  ]
+}
