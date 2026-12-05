@@ -1,0 +1,798 @@
+{
+  "id": "aws",
+  "title": {
+    "en": "Moving to the Cloud",
+    "es": "Pasar a la nube"
+  },
+  "level": "B1",
+  "minutes": 35,
+  "slides": [
+    {
+      "type": "intro",
+      "kicker": {
+        "en": "Lesson",
+        "es": "Lección"
+      },
+      "title": {
+        "en": "Moving to the Cloud",
+        "es": "Pasar a la nube"
+      },
+      "art": "hero.svg",
+      "objectivesTitle": {
+        "en": "By the end of this lesson, you will be able to:",
+        "es": "Al final de esta lección podrás:"
+      },
+      "objectives": [
+        {
+          "en": "talk about cloud services and why companies use them.",
+          "say": true,
+          "es": "hablar de los servicios en la nube y por qué las empresas los usan.",
+          "audio": "lessons/aws/audio/talk-about-cloud-services-and-why-companies-use-th-1bc519.mp3"
+        },
+        {
+          "en": "describe a simple architecture on AWS.",
+          "say": true,
+          "es": "describir una arquitectura sencilla en AWS.",
+          "audio": "lessons/aws/audio/describe-a-simple-architecture-on-aws-248a99.mp3"
+        },
+        {
+          "en": "compare options and discuss costs and outages.",
+          "say": true,
+          "es": "comparar opciones y hablar de costes y caídas.",
+          "audio": "lessons/aws/audio/compare-options-and-discuss-costs-and-outages-aa2a3f.mp3"
+        }
+      ]
+    },
+    {
+      "type": "warmup",
+      "kicker": {
+        "en": "Warm Up",
+        "es": "Calentamiento"
+      },
+      "instruction": {
+        "en": "Compare the two pictures and answer the question.",
+        "es": "Compara las dos imágenes y responde la pregunta."
+      },
+      "question": {
+        "en": "Would you run your application on your own servers or in the cloud? Why?",
+        "say": true,
+        "es": "¿Ejecutarías tu aplicación en servidores propios o en la nube? ¿Por qué?",
+        "audio": "lessons/aws/audio/would-you-run-your-application-on-your-own-servers-5f0920.mp3"
+      },
+      "pictures": [
+        {
+          "art": "ownservers.svg",
+          "label": {
+            "en": "Our own servers",
+            "say": true,
+            "es": "Servidores propios",
+            "audio": "lessons/aws/audio/our-own-servers-efb01e.mp3"
+          }
+        },
+        {
+          "art": "cloud.svg",
+          "label": {
+            "en": "The cloud",
+            "say": true,
+            "es": "La nube",
+            "audio": "lessons/aws/audio/the-cloud-b7339a.mp3"
+          }
+        }
+      ],
+      "frames": [
+        {
+          "en": "I would use our own servers because …",
+          "say": true,
+          "es": "Usaría servidores propios porque …",
+          "audio": "lessons/aws/audio/i-would-use-our-own-servers-because-ad1fa9.mp3"
+        },
+        {
+          "en": "I would use the cloud because …",
+          "say": true,
+          "es": "Usaría la nube porque …",
+          "audio": "lessons/aws/audio/i-would-use-the-cloud-because-6c5fb4.mp3"
+        }
+      ],
+      "model": {
+        "title": {
+          "en": "Listen to a developer",
+          "es": "Escucha a una desarrolladora"
+        },
+        "en": "In my last company, we had our own servers in a small room. When a disk failed on a Sunday, someone had to drive to the office. Now we use AWS: we can create a new server in two minutes, and we only pay for what we use. The hard part is keeping the bill under control.",
+        "say": true,
+        "es": "En mi empresa anterior teníamos servidores propios en un cuarto pequeño. Cuando un disco fallaba un domingo, alguien tenía que ir a la oficina. Ahora usamos AWS: podemos crear un servidor nuevo en dos minutos, y solo pagamos lo que usamos. Lo difícil es mantener la factura bajo control.",
+        "audio": "lessons/aws/audio/in-my-last-company-we-had-our-own-servers-in-a-sma-b0a936.mp3"
+      }
+    },
+    {
+      "type": "match",
+      "kicker": {
+        "en": "Vocabulary Match",
+        "es": "Emparejar vocabulario"
+      },
+      "instruction": {
+        "en": "First, guess what each word means. Then, match the words to their definitions.",
+        "es": "Primero, adivina qué significa cada palabra. Luego, une cada palabra con su definición."
+      },
+      "pairs": [
+        {
+          "word": {
+            "en": "region",
+            "say": true,
+            "es": "región",
+            "audio": "lessons/aws/audio/region-a94a58.mp3"
+          },
+          "def": {
+            "en": "A geographic area where AWS has data centers",
+            "es": "Una zona geográfica donde AWS tiene centros de datos"
+          }
+        },
+        {
+          "word": {
+            "en": "instance",
+            "say": true,
+            "es": "instancia",
+            "audio": "lessons/aws/audio/instance-c3bec6.mp3"
+          },
+          "def": {
+            "en": "A virtual server in the cloud, like an EC2 machine",
+            "es": "Un servidor virtual en la nube, como una máquina EC2"
+          }
+        },
+        {
+          "word": {
+            "en": "bucket",
+            "say": true,
+            "es": "bucket",
+            "audio": "lessons/aws/audio/bucket-827b82.mp3"
+          },
+          "def": {
+            "en": "A container for files in Amazon S3",
+            "es": "Un contenedor de archivos en Amazon S3"
+          }
+        },
+        {
+          "word": {
+            "en": "load balancer",
+            "say": true,
+            "es": "balanceador de carga",
+            "audio": "lessons/aws/audio/load-balancer-a87e9c.mp3"
+          },
+          "def": {
+            "en": "A service that spreads traffic across several servers",
+            "es": "Un servicio que reparte el tráfico entre varios servidores"
+          }
+        },
+        {
+          "word": {
+            "en": "auto scaling",
+            "say": true,
+            "es": "escalado automático",
+            "audio": "lessons/aws/audio/auto-scaling-13ea01.mp3"
+          },
+          "def": {
+            "en": "Adding or removing servers automatically, based on the load",
+            "es": "Añadir o quitar servidores automáticamente según la carga"
+          }
+        },
+        {
+          "word": {
+            "en": "outage",
+            "say": true,
+            "es": "caída",
+            "audio": "lessons/aws/audio/outage-fa74c4.mp3"
+          },
+          "def": {
+            "en": "A period of time when a service is not available",
+            "es": "Un periodo en que un servicio no está disponible"
+          }
+        }
+      ],
+      "order": [
+        3,
+        0,
+        5,
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "type": "fill",
+      "kicker": {
+        "en": "Vocabulary Fill in the Blank",
+        "es": "Completa con el vocabulario"
+      },
+      "instruction": {
+        "en": "Complete the sentences with the vocabulary words and answer the question.",
+        "es": "Completa las oraciones con las palabras del vocabulario y responde la pregunta."
+      },
+      "bank": [
+        "region",
+        "instance",
+        "bucket",
+        "load balancer",
+        "auto scaling",
+        "outage"
+      ],
+      "items": [
+        {
+          "before": "Our main",
+          "answer": "region",
+          "after": "is in Virginia, and the backup is in Ireland.",
+          "line": {
+            "en": "Our main region is in Virginia, and the backup is in Ireland.",
+            "say": true,
+            "es": "Nuestra región principal está en Virginia, y la de respaldo en Irlanda.",
+            "audio": "lessons/aws/audio/our-main-region-is-in-virginia-and-the-backup-is-i-ffdcc3.mp3"
+          }
+        },
+        {
+          "before": "The",
+          "answer": "load balancer",
+          "after": "sends traffic only to healthy servers.",
+          "line": {
+            "en": "The load balancer sends traffic only to healthy servers.",
+            "say": true,
+            "es": "El balanceador de carga envía tráfico solo a los servidores sanos.",
+            "audio": "lessons/aws/audio/the-load-balancer-sends-traffic-only-to-healthy-se-6ed041.mp3"
+          }
+        },
+        {
+          "before": "We store the invoices as PDF files in an S3",
+          "answer": "bucket",
+          "after": ".",
+          "line": {
+            "en": "We store the invoices as PDF files in an S3 bucket.",
+            "say": true,
+            "es": "Guardamos las facturas como PDF en un bucket de S3.",
+            "audio": "lessons/aws/audio/we-store-the-invoices-as-pdf-files-in-an-s3-bucket-21225b.mp3"
+          }
+        },
+        {
+          "before": "Each EC2",
+          "answer": "instance",
+          "after": "runs two containers of the API.",
+          "line": {
+            "en": "Each EC2 instance runs two containers of the API.",
+            "say": true,
+            "es": "Cada instancia EC2 ejecuta dos contenedores de la API.",
+            "audio": "lessons/aws/audio/each-ec2-instance-runs-two-containers-of-the-api-97cd75.mp3"
+          }
+        },
+        {
+          "before": "Thanks to",
+          "answer": "auto scaling",
+          "after": ", new servers start automatically on Black Friday.",
+          "line": {
+            "en": "Thanks to auto scaling, new servers start automatically on Black Friday.",
+            "say": true,
+            "es": "Gracias al escalado automático, arrancan servidores nuevos solos en Black Friday.",
+            "audio": "lessons/aws/audio/thanks-to-auto-scaling-new-servers-start-automatic-d33d88.mp3"
+          }
+        },
+        {
+          "before": "The",
+          "answer": "outage",
+          "after": "lasted forty minutes and affected thousands of users.",
+          "line": {
+            "en": "The outage lasted forty minutes and affected thousands of users.",
+            "say": true,
+            "es": "La caída duró cuarenta minutos y afectó a miles de usuarios.",
+            "audio": "lessons/aws/audio/the-outage-lasted-forty-minutes-and-affected-thous-144c8c.mp3"
+          }
+        }
+      ],
+      "question": {
+        "en": "Which cloud services does your team use, and what for?",
+        "say": true,
+        "es": "¿Qué servicios en la nube usa tu equipo y para qué?",
+        "audio": "lessons/aws/audio/which-cloud-services-does-your-team-use-and-what-f-cc7b82.mp3"
+      }
+    },
+    {
+      "type": "grammar",
+      "kicker": {
+        "en": "Grammar Practice",
+        "es": "Práctica de gramática"
+      },
+      "instruction": {
+        "en": "Comparing options: comparatives. Join the two sentences into one comparison.",
+        "es": "Comparar opciones: comparativos. Une las dos oraciones en una comparación."
+      },
+      "explain": {
+        "en": "To compare options, use a short adjective + -er + than (cheaper than), more + a long adjective + than (more reliable than), and as + adjective + as when two things are equal.",
+        "es": "Para comparar opciones, usa adjetivo corto + -er + than (cheaper than), more + adjetivo largo + than (more reliable than), y as + adjetivo + as cuando dos cosas son iguales."
+      },
+      "examples": [
+        {
+          "en": "Serverless is cheaper than a server that runs all day.",
+          "say": true,
+          "es": "Serverless es más barato que un servidor que funciona todo el día.",
+          "audio": "lessons/aws/audio/serverless-is-cheaper-than-a-server-that-runs-all-a5c3a7.mp3"
+        },
+        {
+          "en": "A managed database is more reliable than one we install ourselves.",
+          "say": true,
+          "es": "Una base de datos gestionada es más fiable que una que instalamos nosotros.",
+          "audio": "lessons/aws/audio/a-managed-database-is-more-reliable-than-one-we-in-5cf34e.mp3"
+        },
+        {
+          "en": "The new region is almost as fast as the old one.",
+          "say": true,
+          "es": "La región nueva es casi tan rápida como la antigua.",
+          "audio": "lessons/aws/audio/the-new-region-is-almost-as-fast-as-the-old-one-b8d415.mp3"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": {
+            "en": "The cloud is flexible. Our own servers are less flexible. (more … than)",
+            "es": "La nube es flexible. Nuestros servidores son menos flexibles. (more … than)"
+          },
+          "answers": [
+            "The cloud is more flexible than our own servers."
+          ],
+          "hint": {
+            "en": "The cloud is more flexible than …",
+            "es": "The cloud is more flexible than …"
+          }
+        },
+        {
+          "prompt": {
+            "en": "Spot instances are cheap. On-demand instances are expensive. (-er than)",
+            "es": "Las instancias spot son baratas. Las on-demand son caras. (-er than)"
+          },
+          "answers": [
+            "Spot instances are cheaper than on-demand instances.",
+            "Spot instances are cheaper than on-demand ones."
+          ],
+          "hint": {
+            "en": "cheap → cheaper than",
+            "es": "cheap → cheaper than"
+          }
+        },
+        {
+          "prompt": {
+            "en": "The new region is fast. The old region is fast too. (as … as)",
+            "es": "La región nueva es rápida. La antigua también. (as … as)"
+          },
+          "answers": [
+            "The new region is as fast as the old region.",
+            "The new region is as fast as the old one."
+          ],
+          "hint": {
+            "en": "as fast as",
+            "es": "as fast as"
+          }
+        }
+      ],
+      "free": {
+        "en": "Now compare two cloud services, or two ways to deploy your application.",
+        "es": "Ahora compara dos servicios en la nube, o dos formas de desplegar tu aplicación."
+      }
+    },
+    {
+      "type": "idiom",
+      "kicker": {
+        "en": "Idiom",
+        "es": "Expresión idiomática"
+      },
+      "instruction": {
+        "en": "Learn this idiom and use it.",
+        "es": "Aprende esta expresión y úsala."
+      },
+      "idiom": {
+        "en": "to keep the lights on",
+        "say": true,
+        "audio": "lessons/aws/audio/to-keep-the-lights-on-5b6a79.mp3"
+      },
+      "art": "lights.svg",
+      "choices": [
+        {
+          "en": "To keep a business or a system running, with the basic work only",
+          "es": "Mantener un negocio o sistema funcionando, solo con el trabajo básico"
+        },
+        {
+          "en": "To pay the electricity bill of the office",
+          "es": "Pagar la factura de la luz de la oficina"
+        },
+        {
+          "en": "To work very late at night",
+          "es": "Trabajar hasta muy tarde por la noche"
+        }
+      ],
+      "answer": 0,
+      "example": {
+        "en": "Half of our cloud budget just keeps the lights on.",
+        "say": true,
+        "es": "La mitad de nuestro presupuesto en la nube solo sirve para mantener todo funcionando.",
+        "audio": "lessons/aws/audio/half-of-our-cloud-budget-just-keeps-the-lights-on-5e6948.mp3"
+      },
+      "question": {
+        "en": "How much of your time goes into keeping the lights on, and how much into new features?",
+        "say": true,
+        "es": "¿Cuánto de tu tiempo se va en mantener todo funcionando, y cuánto en funcionalidades nuevas?",
+        "audio": "lessons/aws/audio/how-much-of-your-time-goes-into-keeping-the-lights-70af1a.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Who's Who",
+        "es": "Quién es quién"
+      },
+      "instruction": {
+        "en": "Read and listen to the paragraph about Amazon Web Services. Then answer.",
+        "es": "Lee y escucha el párrafo sobre Amazon Web Services. Luego responde."
+      },
+      "art": "aws-timeline.svg",
+      "text": {
+        "en": "In the early two thousands, Amazon's engineers were tired of building the same infrastructure again and again for every new project. So the company built internal services for servers, storage and databases that any team could use. In 2006, Amazon opened two of them to the public: S3 for storage and EC2 for virtual servers. For the first time, a small startup could rent the same infrastructure as a big company, by the hour. Today, AWS is the largest cloud provider in the world.",
+        "say": true,
+        "es": "A principios de los dos mil, los ingenieros de Amazon estaban cansados de construir la misma infraestructura una y otra vez para cada proyecto nuevo. Así que la empresa construyó servicios internos de servidores, almacenamiento y bases de datos que cualquier equipo podía usar. En 2006, Amazon abrió dos de ellos al público: S3 para almacenamiento y EC2 para servidores virtuales. Por primera vez, una pequeña startup podía alquilar la misma infraestructura que una gran empresa, por horas. Hoy, AWS es el mayor proveedor de nube del mundo.",
+        "audio": "lessons/aws/audio/in-the-early-two-thousands-amazon-s-engineers-were-a2ad55.mp3"
+      },
+      "glossary": [
+        {
+          "w": "infrastructure",
+          "es": "infraestructura"
+        },
+        {
+          "w": "storage",
+          "es": "almacenamiento"
+        },
+        {
+          "w": "rent",
+          "es": "alquilar"
+        },
+        {
+          "w": "provider",
+          "es": "proveedor"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "AWS started with services that Amazon built for itself.",
+            "es": "AWS empezó con servicios que Amazon construyó para sí misma."
+          },
+          "answer": true
+        },
+        {
+          "q": {
+            "en": "S3 is a service for virtual servers.",
+            "es": "S3 es un servicio de servidores virtuales."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "In 2006, a startup could rent servers by the hour.",
+            "es": "En 2006, una startup podía alquilar servidores por horas."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Why do you think renting by the hour changed the software industry?",
+          "say": true,
+          "es": "¿Por qué crees que alquilar por horas cambió la industria del software?",
+          "audio": "lessons/aws/audio/why-do-you-think-renting-by-the-hour-changed-the-s-fc0d82.mp3"
+        },
+        {
+          "en": "Which cloud provider does your company use, and why?",
+          "say": true,
+          "es": "¿Qué proveedor de nube usa tu empresa y por qué?",
+          "audio": "lessons/aws/audio/which-cloud-provider-does-your-company-use-and-why-4bde11.mp3"
+        },
+        {
+          "en": "What internal tool from your team could be useful for other teams?",
+          "say": true,
+          "es": "¿Qué herramienta interna de tu equipo podría ser útil para otros equipos?",
+          "audio": "lessons/aws/audio/what-internal-tool-from-your-team-could-be-useful-9baf9c.mp3"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "kicker": {
+        "en": "Listening",
+        "es": "Comprensión auditiva"
+      },
+      "instruction": {
+        "en": "Listen to a developer talking about an outage. Then answer the questions.",
+        "es": "Escucha a un desarrollador hablando de una caída. Luego responde las preguntas."
+      },
+      "audio": {
+        "en": "Last month, our API went down for forty minutes. One availability zone had a power problem, and all our servers were in that zone, so the load balancer had nowhere to send the traffic. Now we always run at least two instances in two different zones, and we test a failover every three months.",
+        "say": true,
+        "es": "El mes pasado, nuestra API se cayó durante cuarenta minutos. Una zona de disponibilidad tuvo un problema eléctrico, y todos nuestros servidores estaban en esa zona, así que el balanceador no tenía adónde enviar el tráfico. Ahora siempre ejecutamos al menos dos instancias en dos zonas distintas, y probamos un failover cada tres meses.",
+        "audio": "lessons/aws/audio/last-month-our-api-went-down-for-forty-minutes-one-79431b.mp3"
+      },
+      "art": "zones.svg",
+      "questions": [
+        {
+          "q": {
+            "en": "How long was the API down?",
+            "es": "¿Cuánto tiempo estuvo caída la API?"
+          },
+          "options": [
+            {
+              "en": "Four minutes",
+              "es": "Cuatro minutos"
+            },
+            {
+              "en": "Forty minutes",
+              "es": "Cuarenta minutos"
+            },
+            {
+              "en": "Four hours",
+              "es": "Cuatro horas"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "What caused the outage?",
+            "es": "¿Qué causó la caída?"
+          },
+          "options": [
+            {
+              "en": "A power problem in one availability zone",
+              "es": "Un problema eléctrico en una zona de disponibilidad"
+            },
+            {
+              "en": "A bug in the code",
+              "es": "Un bug en el código"
+            },
+            {
+              "en": "A full disk",
+              "es": "Un disco lleno"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "en": "What do they do now?",
+            "es": "¿Qué hacen ahora?"
+          },
+          "options": [
+            {
+              "en": "They use only one big server",
+              "es": "Usan un solo servidor grande"
+            },
+            {
+              "en": "They moved back to their own servers",
+              "es": "Volvieron a sus propios servidores"
+            },
+            {
+              "en": "They run instances in two different zones",
+              "es": "Ejecutan instancias en dos zonas distintas"
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Career Corner",
+        "es": "Rincón profesional"
+      },
+      "instruction": {
+        "en": "Read about this career and answer the questions.",
+        "es": "Lee sobre esta profesión y responde las preguntas."
+      },
+      "art": "hero.svg",
+      "text": {
+        "en": "A cloud architect designs how an application runs in the cloud. They choose the services, plan how the system will grow, and think about what happens when something fails. They also watch the costs, because a small mistake, like a big server that nobody turned off, can be very expensive at the end of the month. Many cloud architects started as backend developers or system administrators, and certifications can help to get the job.",
+        "say": true,
+        "es": "Un arquitecto cloud diseña cómo funciona una aplicación en la nube. Elige los servicios, planifica cómo crecerá el sistema y piensa en qué pasa cuando algo falla. También vigila los costes, porque un pequeño error, como un servidor grande que nadie apagó, puede salir muy caro a final de mes. Muchos arquitectos cloud empezaron como desarrolladores backend o administradores de sistemas, y las certificaciones pueden ayudar a conseguir el puesto.",
+        "audio": "lessons/aws/audio/a-cloud-architect-designs-how-an-application-runs-f7aca5.mp3"
+      },
+      "glossary": [
+        {
+          "w": "designs",
+          "es": "diseña"
+        },
+        {
+          "w": "grow",
+          "es": "crecer"
+        },
+        {
+          "w": "expensive",
+          "es": "caro"
+        },
+        {
+          "w": "certifications",
+          "es": "certificaciones"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "Cloud architects don't care about costs.",
+            "es": "A los arquitectos cloud no les importan los costes."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "Many started as developers or system administrators.",
+            "es": "Muchos empezaron como desarrolladores o administradores de sistemas."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Would you like to get an AWS certification? Which one?",
+          "say": true,
+          "es": "¿Te gustaría obtener una certificación de AWS? ¿Cuál?",
+          "audio": "lessons/aws/audio/would-you-like-to-get-an-aws-certification-which-o-bfe9ae.mp3"
+        },
+        {
+          "en": "Have you ever seen a surprise in a cloud bill? What happened?",
+          "say": true,
+          "es": "¿Alguna vez viste una sorpresa en una factura de la nube? ¿Qué pasó?",
+          "audio": "lessons/aws/audio/have-you-ever-seen-a-surprise-in-a-cloud-bill-what-1db875.mp3"
+        },
+        {
+          "en": "What should a system do when one of its servers fails?",
+          "say": true,
+          "es": "¿Qué debería hacer un sistema cuando uno de sus servidores falla?",
+          "audio": "lessons/aws/audio/what-should-a-system-do-when-one-of-its-servers-fa-b942db.mp3"
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "kicker": {
+        "en": "Mini Project",
+        "es": "Mini proyecto"
+      },
+      "instruction": {
+        "en": "Write a message about an unexpected cloud bill.",
+        "es": "Escribe un mensaje sobre una factura inesperada de la nube."
+      },
+      "art": "bill.svg",
+      "situation": {
+        "en": "This month the AWS bill was forty percent higher than usual. You found three big test servers that nobody turned off. Write a message to your team.",
+        "es": "Este mes la factura de AWS fue un cuarenta por ciento más alta de lo normal. Encontraste tres servidores de prueba grandes que nadie apagó. Escribe un mensaje a tu equipo."
+      },
+      "guide": [
+        {
+          "en": "What happened?",
+          "es": "¿Qué pasó?"
+        },
+        {
+          "en": "What was the cause?",
+          "es": "¿Cuál fue la causa?"
+        },
+        {
+          "en": "What did you do?",
+          "es": "¿Qué hiciste?"
+        },
+        {
+          "en": "How will you prevent it?",
+          "es": "¿Cómo lo evitarás?"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "The bill is forty percent higher than last month.",
+          "say": true,
+          "es": "La factura es un cuarenta por ciento más alta que el mes pasado.",
+          "audio": "lessons/aws/audio/the-bill-is-forty-percent-higher-than-last-month-fdcc91.mp3"
+        },
+        {
+          "en": "Nobody turned off the test servers.",
+          "say": true,
+          "es": "Nadie apagó los servidores de prueba.",
+          "audio": "lessons/aws/audio/nobody-turned-off-the-test-servers-707f69.mp3"
+        },
+        {
+          "en": "Let's add a budget alert and tag every resource.",
+          "say": true,
+          "es": "Añadamos una alerta de presupuesto y etiquetemos cada recurso.",
+          "audio": "lessons/aws/audio/let-s-add-a-budget-alert-and-tag-every-resource-6343b9.mp3"
+        }
+      ],
+      "minWords": 40,
+      "checklist": [
+        {
+          "label": {
+            "en": "Say what happened",
+            "es": "Di qué pasó"
+          },
+          "keywords": [
+            "bill",
+            "cost",
+            "higher",
+            "percent"
+          ]
+        },
+        {
+          "label": {
+            "en": "Explain the cause",
+            "es": "Explica la causa"
+          },
+          "keywords": [
+            "test servers",
+            "turned off",
+            "nobody",
+            "forgot",
+            "running"
+          ]
+        },
+        {
+          "label": {
+            "en": "Say what you did",
+            "es": "Di qué hiciste"
+          },
+          "keywords": [
+            "stopped",
+            "terminated",
+            "deleted",
+            "turned them off",
+            "shut down"
+          ]
+        },
+        {
+          "label": {
+            "en": "Propose prevention",
+            "es": "Propón prevención"
+          },
+          "keywords": [
+            "alert",
+            "budget",
+            "tag",
+            "schedule",
+            "automatically"
+          ]
+        }
+      ],
+      "model": {
+        "en": "Hi team, this month our AWS bill is about forty percent higher than usual. I checked the cost explorer and found three big test servers that have been running since the load tests, because nobody turned them off. I have terminated them, so the cost should go back to normal next month. To prevent this, let's add a budget alert, tag every resource with its owner, and stop the test environment automatically at night.",
+        "say": true,
+        "audio": "lessons/aws/audio/hi-team-this-month-our-aws-bill-is-about-forty-per-825dcd.mp3"
+      }
+    },
+    {
+      "type": "wrapup",
+      "kicker": {
+        "en": "Wrap Up",
+        "es": "Cierre"
+      },
+      "instruction": {
+        "en": "Putting it all together. Answer out loud, then check what you can do.",
+        "es": "Todo junto. Responde en voz alta y marca lo que ya puedes hacer."
+      },
+      "prompts": [
+        {
+          "en": "Explain why a company would move to the cloud.",
+          "say": true,
+          "es": "Explica por qué una empresa se pasaría a la nube.",
+          "audio": "lessons/aws/audio/explain-why-a-company-would-move-to-the-cloud-f54ace.mp3"
+        },
+        {
+          "en": "Describe a simple architecture on AWS for an online store.",
+          "say": true,
+          "es": "Describe una arquitectura sencilla en AWS para una tienda en línea.",
+          "audio": "lessons/aws/audio/describe-a-simple-architecture-on-aws-for-an-onlin-8e0d0b.mp3"
+        },
+        {
+          "en": "Compare running your own servers with using the cloud.",
+          "say": true,
+          "es": "Compara tener servidores propios con usar la nube.",
+          "audio": "lessons/aws/audio/compare-running-your-own-servers-with-using-the-cl-9186d6.mp3"
+        }
+      ]
+    }
+  ]
+}

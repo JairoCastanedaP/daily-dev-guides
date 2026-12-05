@@ -73,11 +73,28 @@
         "es": "Docker"
       },
       "subtitle": {
-        "en": "Ship it in a box",
+        "en": "Ship It in a Box",
         "es": "Envíalo en una caja"
       },
       "level": "B1",
-      "status": "soon"
+      "status": "ready",
+      "slides": 11
+    },
+    {
+      "id": "aws",
+      "icon": "☁️",
+      "color": "#ff9900",
+      "title": {
+        "en": "AWS",
+        "es": "AWS"
+      },
+      "subtitle": {
+        "en": "Moving to the Cloud",
+        "es": "Pasar a la nube"
+      },
+      "level": "B1",
+      "status": "ready",
+      "slides": 11
     },
     {
       "id": "interviews",
@@ -88,11 +105,12 @@
         "es": "Entrevistas de trabajo"
       },
       "subtitle": {
-        "en": "Talking about yourself",
+        "en": "Talking About Yourself",
         "es": "Hablar de ti"
       },
       "level": "B2",
-      "status": "soon"
+      "status": "ready",
+      "slides": 11
     },
     {
       "id": "meetings",

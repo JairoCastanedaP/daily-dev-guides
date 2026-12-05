@@ -1,0 +1,791 @@
+{
+  "id": "interviews",
+  "title": {
+    "en": "Talking About Yourself",
+    "es": "Hablar de ti"
+  },
+  "level": "B2",
+  "minutes": 40,
+  "slides": [
+    {
+      "type": "intro",
+      "kicker": {
+        "en": "Lesson",
+        "es": "Lección"
+      },
+      "title": {
+        "en": "Talking About Yourself",
+        "es": "Hablar de ti"
+      },
+      "art": "hero.svg",
+      "objectivesTitle": {
+        "en": "By the end of this lesson, you will be able to:",
+        "es": "Al final de esta lección podrás:"
+      },
+      "objectives": [
+        {
+          "en": "introduce yourself and your experience.",
+          "say": true,
+          "es": "presentarte y hablar de tu experiencia.",
+          "audio": "lessons/interviews/audio/introduce-yourself-and-your-experience-c42b98.mp3"
+        },
+        {
+          "en": "answer questions about past projects with the STAR method.",
+          "say": true,
+          "es": "responder preguntas sobre proyectos pasados con el método STAR.",
+          "audio": "lessons/interviews/audio/answer-questions-about-past-projects-with-the-star-68783b.mp3"
+        },
+        {
+          "en": "ask good questions at the end of an interview.",
+          "say": true,
+          "es": "hacer buenas preguntas al final de una entrevista.",
+          "audio": "lessons/interviews/audio/ask-good-questions-at-the-end-of-an-interview-b37539.mp3"
+        }
+      ]
+    },
+    {
+      "type": "warmup",
+      "kicker": {
+        "en": "Warm Up",
+        "es": "Calentamiento"
+      },
+      "instruction": {
+        "en": "Compare the two pictures and answer the question.",
+        "es": "Compara las dos imágenes y responde la pregunta."
+      },
+      "question": {
+        "en": "Do you prefer online interviews or interviews in person? Why?",
+        "say": true,
+        "es": "¿Prefieres las entrevistas en línea o en persona? ¿Por qué?",
+        "audio": "lessons/interviews/audio/do-you-prefer-online-interviews-or-interviews-in-p-798b49.mp3"
+      },
+      "pictures": [
+        {
+          "art": "video.svg",
+          "label": {
+            "en": "Online interview",
+            "say": true,
+            "es": "Entrevista en línea",
+            "audio": "lessons/interviews/audio/online-interview-cd3d81.mp3"
+          }
+        },
+        {
+          "art": "inperson.svg",
+          "label": {
+            "en": "In-person interview",
+            "say": true,
+            "es": "Entrevista en persona",
+            "audio": "lessons/interviews/audio/in-person-interview-6e22e6.mp3"
+          }
+        }
+      ],
+      "frames": [
+        {
+          "en": "I prefer online interviews because …",
+          "say": true,
+          "es": "Prefiero las entrevistas en línea porque …",
+          "audio": "lessons/interviews/audio/i-prefer-online-interviews-because-22dd1f.mp3"
+        },
+        {
+          "en": "I prefer interviews in person because …",
+          "say": true,
+          "es": "Prefiero las entrevistas en persona porque …",
+          "audio": "lessons/interviews/audio/i-prefer-interviews-in-person-because-ef0ddf.mp3"
+        }
+      ],
+      "model": {
+        "title": {
+          "en": "Listen to a developer",
+          "es": "Escucha a una desarrolladora"
+        },
+        "en": "I prefer online interviews, because I feel more relaxed at home and I don't lose time traveling. The only problem is the connection. Once my internet froze in the middle of a coding exercise, so now I always keep my phone ready as a backup.",
+        "say": true,
+        "es": "Prefiero las entrevistas en línea, porque me siento más tranquila en casa y no pierdo tiempo viajando. El único problema es la conexión. Una vez mi internet se congeló en medio de un ejercicio de programación, así que ahora siempre tengo el teléfono listo como respaldo.",
+        "audio": "lessons/interviews/audio/i-prefer-online-interviews-because-i-feel-more-rel-82d067.mp3"
+      }
+    },
+    {
+      "type": "match",
+      "kicker": {
+        "en": "Vocabulary Match",
+        "es": "Emparejar vocabulario"
+      },
+      "instruction": {
+        "en": "First, guess what each word means. Then, match the words to their definitions.",
+        "es": "Primero, adivina qué significa cada palabra. Luego, une cada palabra con su definición."
+      },
+      "pairs": [
+        {
+          "word": {
+            "en": "experience",
+            "say": true,
+            "es": "experiencia",
+            "audio": "lessons/interviews/audio/experience-f96da0.mp3"
+          },
+          "def": {
+            "en": "The knowledge you get from doing a job",
+            "es": "El conocimiento que obtienes al hacer un trabajo"
+          }
+        },
+        {
+          "word": {
+            "en": "strength",
+            "say": true,
+            "es": "fortaleza",
+            "audio": "lessons/interviews/audio/strength-57a4e7.mp3"
+          },
+          "def": {
+            "en": "Something you are very good at",
+            "es": "Algo en lo que eres muy bueno"
+          }
+        },
+        {
+          "word": {
+            "en": "weakness",
+            "say": true,
+            "es": "debilidad",
+            "audio": "lessons/interviews/audio/weakness-301ce3.mp3"
+          },
+          "def": {
+            "en": "Something you need to improve",
+            "es": "Algo que necesitas mejorar"
+          }
+        },
+        {
+          "word": {
+            "en": "challenge",
+            "say": true,
+            "es": "reto",
+            "audio": "lessons/interviews/audio/challenge-bb064b.mp3"
+          },
+          "def": {
+            "en": "A difficult problem or task",
+            "es": "Un problema o tarea difícil"
+          }
+        },
+        {
+          "word": {
+            "en": "achievement",
+            "say": true,
+            "es": "logro",
+            "audio": "lessons/interviews/audio/achievement-c979f9.mp3"
+          },
+          "def": {
+            "en": "Something good that you did with effort",
+            "es": "Algo bueno que hiciste con esfuerzo"
+          }
+        },
+        {
+          "word": {
+            "en": "ownership",
+            "say": true,
+            "es": "responsabilidad / ownership",
+            "audio": "lessons/interviews/audio/ownership-9fea79.mp3"
+          },
+          "def": {
+            "en": "Being responsible for something from start to end",
+            "es": "Ser responsable de algo de principio a fin"
+          }
+        }
+      ],
+      "order": [
+        2,
+        5,
+        0,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "type": "fill",
+      "kicker": {
+        "en": "Vocabulary Fill in the Blank",
+        "es": "Completa con el vocabulario"
+      },
+      "instruction": {
+        "en": "Complete the sentences with the vocabulary words and answer the question.",
+        "es": "Completa las oraciones con las palabras del vocabulario y responde la pregunta."
+      },
+      "bank": [
+        "experience",
+        "strength",
+        "weakness",
+        "challenge",
+        "achievement",
+        "ownership"
+      ],
+      "items": [
+        {
+          "before": "I'm a backend developer with six years of",
+          "answer": "experience",
+          "after": ".",
+          "line": {
+            "en": "I'm a backend developer with six years of experience.",
+            "say": true,
+            "es": "Soy desarrollador backend con seis años de experiencia.",
+            "audio": "english-for-devs/tech-interviews/audio/i-m-a-backend-developer-with-six-years-of-experien-d33d37.mp3"
+          }
+        },
+        {
+          "before": "I'm looking for a role with more",
+          "answer": "ownership",
+          "after": "of the architecture.",
+          "line": {
+            "en": "I'm looking for a role with more ownership of the architecture.",
+            "say": true,
+            "es": "Busco un puesto con más responsabilidad sobre la arquitectura.",
+            "audio": "english-for-devs/tech-interviews/audio/i-m-looking-for-a-role-with-more-ownership-of-the-cbddba.mp3"
+          }
+        },
+        {
+          "before": "My biggest",
+          "answer": "strength",
+          "after": "is explaining complex ideas clearly.",
+          "line": {
+            "en": "My biggest strength is explaining complex ideas clearly.",
+            "say": true,
+            "es": "Mi mayor fortaleza es explicar ideas complejas con claridad.",
+            "audio": "lessons/interviews/audio/my-biggest-strength-is-explaining-complex-ideas-cl-32c1f6.mp3"
+          }
+        },
+        {
+          "before": "One",
+          "answer": "weakness",
+          "after": "is public speaking, so I'm taking a course.",
+          "line": {
+            "en": "One weakness is public speaking, so I'm taking a course.",
+            "say": true,
+            "es": "Una debilidad es hablar en público, así que estoy haciendo un curso.",
+            "audio": "lessons/interviews/audio/one-weakness-is-public-speaking-so-i-m-taking-a-co-69392c.mp3"
+          }
+        },
+        {
+          "before": "What is the biggest technical",
+          "answer": "challenge",
+          "after": "for the team right now?",
+          "line": {
+            "en": "What is the biggest technical challenge for the team right now?",
+            "say": true,
+            "es": "¿Cuál es el mayor reto técnico del equipo ahora mismo?",
+            "audio": "lessons/interviews/audio/what-is-the-biggest-technical-challenge-for-the-te-2836aa.mp3"
+          }
+        },
+        {
+          "before": "My proudest",
+          "answer": "achievement",
+          "after": "was migrating the monolith with no downtime.",
+          "line": {
+            "en": "My proudest achievement was migrating the monolith with no downtime.",
+            "say": true,
+            "es": "Mi logro del que estoy más orgulloso fue migrar el monolito sin caídas.",
+            "audio": "lessons/interviews/audio/my-proudest-achievement-was-migrating-the-monolith-bc983c.mp3"
+          }
+        }
+      ],
+      "question": {
+        "en": "What is your biggest strength? Give an example from your work.",
+        "say": true,
+        "es": "¿Cuál es tu mayor fortaleza? Da un ejemplo de tu trabajo.",
+        "audio": "lessons/interviews/audio/what-is-your-biggest-strength-give-an-example-from-49fc89.mp3"
+      }
+    },
+    {
+      "type": "grammar",
+      "kicker": {
+        "en": "Grammar Practice",
+        "es": "Práctica de gramática"
+      },
+      "instruction": {
+        "en": "How long? The present perfect continuous with \"since\" and \"for\". Rewrite the sentences.",
+        "es": "¿Cuánto tiempo? El present perfect continuo con \"since\" y \"for\". Reescribe las oraciones."
+      },
+      "explain": {
+        "en": "For something that started in the past and continues now, use have been + verb-ing. Use \"since\" with a starting point (2019, March) and \"for\" with a period of time (three years). For finished projects, use the past simple.",
+        "es": "Para algo que empezó en el pasado y sigue ahora, usa have been + verbo-ing. Usa \"since\" con un punto de inicio (2019, marzo) y \"for\" con un periodo de tiempo (tres años). Para proyectos terminados, usa el pasado simple."
+      },
+      "examples": [
+        {
+          "en": "I've been working with Spring Boot since 2019.",
+          "say": true,
+          "es": "Trabajo con Spring Boot desde 2019.",
+          "audio": "english-for-devs/tech-interviews/audio/i-ve-been-working-with-spring-boot-since-2019-6d2e16.mp3"
+        },
+        {
+          "en": "I've used Kafka in two production projects.",
+          "say": true,
+          "es": "He usado Kafka en dos proyectos en producción.",
+          "audio": "english-for-devs/tech-interviews/audio/i-ve-used-kafka-in-two-production-projects-867a2c.mp3"
+        },
+        {
+          "en": "I was in charge of migrating the monolith.",
+          "say": true,
+          "es": "Estuve a cargo de migrar el monolito.",
+          "audio": "english-for-devs/tech-interviews/audio/i-was-in-charge-of-migrating-the-monolith-161e88.mp3"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": {
+            "en": "I started working with Java in 2018. (since)",
+            "es": "Empecé a trabajar con Java en 2018. (since)"
+          },
+          "answers": [
+            "I've been working with Java since 2018.",
+            "I have been working with Java since 2018."
+          ],
+          "hint": {
+            "en": "I've been working … since …",
+            "es": "I've been working … since …"
+          }
+        },
+        {
+          "prompt": {
+            "en": "I started working at this company three years ago. (for)",
+            "es": "Empecé a trabajar en esta empresa hace tres años. (for)"
+          },
+          "answers": [
+            "I've been working at this company for three years.",
+            "I have been working at this company for three years."
+          ],
+          "hint": {
+            "en": "I've been working … for …",
+            "es": "I've been working … for …"
+          }
+        },
+        {
+          "prompt": {
+            "en": "I started learning English two years ago. (for)",
+            "es": "Empecé a aprender inglés hace dos años. (for)"
+          },
+          "answers": [
+            "I've been learning English for two years.",
+            "I have been learning English for two years."
+          ],
+          "hint": {
+            "en": "I've been learning … for …",
+            "es": "I've been learning … for …"
+          }
+        }
+      ],
+      "free": {
+        "en": "Now write how long you have been working as a developer, and with which technology.",
+        "es": "Ahora escribe cuánto tiempo llevas trabajando como desarrollador y con qué tecnología."
+      }
+    },
+    {
+      "type": "idiom",
+      "kicker": {
+        "en": "Idiom",
+        "es": "Expresión idiomática"
+      },
+      "instruction": {
+        "en": "Learn this idiom and use it.",
+        "es": "Aprende esta expresión y úsala."
+      },
+      "idiom": {
+        "en": "to think on your feet",
+        "say": true,
+        "audio": "lessons/interviews/audio/to-think-on-your-feet-e61b3a.mp3"
+      },
+      "art": "feet.svg",
+      "choices": [
+        {
+          "en": "To think and react quickly, without preparation",
+          "es": "Pensar y reaccionar rápido, sin preparación"
+        },
+        {
+          "en": "To think while you are walking",
+          "es": "Pensar mientras caminas"
+        },
+        {
+          "en": "To be very tired after a long day",
+          "es": "Estar muy cansado tras un día largo"
+        }
+      ],
+      "answer": 0,
+      "example": {
+        "en": "Live coding interviews test how well you think on your feet.",
+        "say": true,
+        "es": "Las entrevistas de programación en vivo ponen a prueba lo rápido que reaccionas.",
+        "audio": "lessons/interviews/audio/live-coding-interviews-test-how-well-you-think-on-ab704f.mp3"
+      },
+      "question": {
+        "en": "Tell me about a time you had to think on your feet at work.",
+        "say": true,
+        "es": "Cuéntame de una vez en que tuviste que reaccionar rápido en el trabajo.",
+        "audio": "lessons/interviews/audio/tell-me-about-a-time-you-had-to-think-on-your-feet-589c15.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Tips & Tricks",
+        "es": "Trucos y consejos"
+      },
+      "instruction": {
+        "en": "Read and listen to the advice about the STAR method. Then answer.",
+        "es": "Lee y escucha el consejo sobre el método STAR. Luego responde."
+      },
+      "art": "star.svg",
+      "text": {
+        "en": "When an interviewer says, tell me about a time when, they want a story, not a theory. The STAR method helps you organize it: the Situation, which is the context; the Task, what you had to do; the Action, what you did; and the Result, what happened in the end, with numbers if possible. Spend most of your time on the action, and say I, not we, so the interviewer knows exactly what you did.",
+        "say": true,
+        "es": "Cuando un entrevistador dice cuéntame de una vez en que, quiere una historia, no una teoría. El método STAR te ayuda a organizarla: la Situación, que es el contexto; la Tarea, lo que tenías que hacer; la Acción, lo que hiciste; y el Resultado, qué pasó al final, con números si es posible. Dedica la mayor parte del tiempo a la acción, y di yo, no nosotros, para que el entrevistador sepa exactamente qué hiciste tú.",
+        "audio": "lessons/interviews/audio/when-an-interviewer-says-tell-me-about-a-time-when-982cb9.mp3"
+      },
+      "glossary": [
+        {
+          "w": "theory",
+          "es": "teoría"
+        },
+        {
+          "w": "organize",
+          "es": "organizar"
+        },
+        {
+          "w": "context",
+          "es": "contexto"
+        },
+        {
+          "w": "exactly",
+          "es": "exactamente"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "In the STAR method, the A means Answer.",
+            "es": "En el método STAR, la A significa Answer."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "You should spend most of your time on the action.",
+            "es": "Debes dedicar la mayor parte del tiempo a la acción."
+          },
+          "answer": true
+        },
+        {
+          "q": {
+            "en": "It is better to say \"we\" than \"I\".",
+            "es": "Es mejor decir \"nosotros\" que \"yo\"."
+          },
+          "answer": false
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Tell a STAR story about a difficult bug you fixed.",
+          "say": true,
+          "es": "Cuenta una historia STAR sobre un bug difícil que arreglaste.",
+          "audio": "lessons/interviews/audio/tell-a-star-story-about-a-difficult-bug-you-fixed-916bdf.mp3"
+        },
+        {
+          "en": "Which part of the STAR method is hardest for you?",
+          "say": true,
+          "es": "¿Qué parte del método STAR te cuesta más?",
+          "audio": "lessons/interviews/audio/which-part-of-the-star-method-is-hardest-for-you-df3ef3.mp3"
+        },
+        {
+          "en": "Do you prepare your stories before an interview? How?",
+          "say": true,
+          "es": "¿Preparas tus historias antes de una entrevista? ¿Cómo?",
+          "audio": "lessons/interviews/audio/do-you-prepare-your-stories-before-an-interview-ho-77f231.mp3"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "kicker": {
+        "en": "Listening",
+        "es": "Comprensión auditiva"
+      },
+      "instruction": {
+        "en": "Listen to a candidate answering a technical question. Then answer the questions.",
+        "es": "Escucha a un candidato respondiendo una pregunta técnica. Luego responde las preguntas."
+      },
+      "art": "feet.svg",
+      "questions": [
+        {
+          "q": {
+            "en": "What is RabbitMQ simpler for, according to the candidate?",
+            "es": "Según el candidato, ¿para qué es más simple RabbitMQ?"
+          },
+          "options": [
+            {
+              "en": "Task queues",
+              "es": "Colas de tareas"
+            },
+            {
+              "en": "Databases",
+              "es": "Bases de datos"
+            },
+            {
+              "en": "Front end apps",
+              "es": "Apps de front end"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "en": "Why did they need Kafka?",
+            "es": "¿Por qué necesitaban Kafka?"
+          },
+          "options": [
+            {
+              "en": "It was cheaper",
+              "es": "Era más barato"
+            },
+            {
+              "en": "They needed to replay events, and Kafka keeps the history",
+              "es": "Necesitaban reprocesar eventos, y Kafka guarda el historial"
+            },
+            {
+              "en": "Their manager wanted it",
+              "es": "Su jefe lo quería"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "What was the other reason?",
+            "es": "¿Cuál era la otra razón?"
+          },
+          "options": [
+            {
+              "en": "It was faster to learn",
+              "es": "Era más rápido de aprender"
+            },
+            {
+              "en": "It had a nicer website",
+              "es": "Tenía una web más bonita"
+            },
+            {
+              "en": "Kafka was already in the platform",
+              "es": "Kafka ya estaba en la plataforma"
+            }
+          ],
+          "answer": 2
+        }
+      ],
+      "audio": {
+        "en": "That's a good question. RabbitMQ is simpler for task queues, but in our case we needed to replay events, and Kafka keeps the history. We also had Kafka in the platform already, so it was a better fit for us.",
+        "es": "Buena pregunta. RabbitMQ es más simple para colas de tareas, pero en nuestro caso necesitábamos volver a procesar eventos, y Kafka guarda el historial. Además ya teníamos Kafka en la plataforma, así que encajaba mejor.",
+        "audio": "english-for-devs/tech-interviews/audio/that-s-a-good-question-rabbitmq-is-simpler-for-tas-d656ba.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Career Corner",
+        "es": "Rincón profesional"
+      },
+      "instruction": {
+        "en": "Read about this career and answer the questions.",
+        "es": "Lee sobre esta profesión y responde las preguntas."
+      },
+      "art": "recruiter.svg",
+      "text": {
+        "en": "A technical recruiter finds developers for companies. Recruiters read hundreds of profiles every week, so a clear CV and an updated profile make a big difference. In the first call, they usually ask about your experience, your English level, your salary expectations and when you can start. A good recruiter is your ally: they want you to get the job, so be honest with them and ask how to prepare for the next steps.",
+        "say": true,
+        "es": "Un reclutador técnico encuentra desarrolladores para empresas. Los reclutadores leen cientos de perfiles cada semana, así que un CV claro y un perfil actualizado marcan una gran diferencia. En la primera llamada suelen preguntar por tu experiencia, tu nivel de inglés, tus expectativas salariales y cuándo puedes empezar. Un buen reclutador es tu aliado: quiere que consigas el puesto, así que sé honesto y pregúntale cómo prepararte para los siguientes pasos.",
+        "audio": "lessons/interviews/audio/a-technical-recruiter-finds-developers-for-compani-68ecfa.mp3"
+      },
+      "glossary": [
+        {
+          "w": "profiles",
+          "es": "perfiles"
+        },
+        {
+          "w": "updated",
+          "es": "actualizado"
+        },
+        {
+          "w": "expectations",
+          "es": "expectativas"
+        },
+        {
+          "w": "ally",
+          "es": "aliado"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "Recruiters only talk about salary.",
+            "es": "Los reclutadores solo hablan de salario."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "A good recruiter wants you to get the job.",
+            "es": "Un buen reclutador quiere que consigas el puesto."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "How do you answer a question about your salary expectations?",
+          "say": true,
+          "es": "¿Cómo respondes una pregunta sobre tus expectativas salariales?",
+          "audio": "lessons/interviews/audio/how-do-you-answer-a-question-about-your-salary-exp-c92fcf.mp3"
+        },
+        {
+          "en": "What would you ask a recruiter in the first call?",
+          "say": true,
+          "es": "¿Qué le preguntarías a un reclutador en la primera llamada?",
+          "audio": "lessons/interviews/audio/what-would-you-ask-a-recruiter-in-the-first-call-fba88f.mp3"
+        },
+        {
+          "en": "When did you last update your CV?",
+          "say": true,
+          "es": "¿Cuándo actualizaste tu CV por última vez?",
+          "audio": "lessons/interviews/audio/when-did-you-last-update-your-cv-510f6a.mp3"
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "kicker": {
+        "en": "Mini Project",
+        "es": "Mini proyecto"
+      },
+      "instruction": {
+        "en": "Write your elevator pitch.",
+        "es": "Escribe tu presentación breve (elevator pitch)."
+      },
+      "art": "hero.svg",
+      "situation": {
+        "en": "An interview always starts with \"Tell me about yourself.\" Write your answer: about sixty seconds when you say it out loud.",
+        "es": "Una entrevista siempre empieza con \"Tell me about yourself.\" Escribe tu respuesta: unos sesenta segundos cuando la digas en voz alta."
+      },
+      "guide": [
+        {
+          "en": "Who are you?",
+          "es": "¿Quién eres?"
+        },
+        {
+          "en": "Your experience",
+          "es": "Tu experiencia"
+        },
+        {
+          "en": "What you do now",
+          "es": "Qué haces ahora"
+        },
+        {
+          "en": "What you are looking for",
+          "es": "Qué buscas"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "I'm a backend developer with six years of experience.",
+          "es": "Soy desarrollador backend con seis años de experiencia.",
+          "audio": "english-for-devs/tech-interviews/audio/i-m-a-backend-developer-with-six-years-of-experien-d33d37.mp3"
+        },
+        {
+          "en": "I mainly work with Java, Spring Boot and Kafka.",
+          "es": "Trabajo principalmente con Java, Spring Boot y Kafka.",
+          "audio": "english-for-devs/tech-interviews/audio/i-mainly-work-with-java-spring-boot-and-kafka-d35fe1.mp3"
+        },
+        {
+          "en": "I'm looking for a role with more ownership of the architecture.",
+          "es": "Busco un rol con más responsabilidad sobre la arquitectura.",
+          "audio": "english-for-devs/tech-interviews/audio/i-m-looking-for-a-role-with-more-ownership-of-the-cbddba.mp3"
+        }
+      ],
+      "minWords": 45,
+      "checklist": [
+        {
+          "label": {
+            "en": "Say who you are",
+            "es": "Di quién eres"
+          },
+          "keywords": [
+            "developer",
+            "engineer",
+            "i'm a",
+            "i am a"
+          ]
+        },
+        {
+          "label": {
+            "en": "Mention your experience",
+            "es": "Menciona tu experiencia"
+          },
+          "keywords": [
+            "years",
+            "experience",
+            "since"
+          ]
+        },
+        {
+          "label": {
+            "en": "Say what you do now",
+            "es": "Di qué haces ahora"
+          },
+          "keywords": [
+            "currently",
+            "now",
+            "at the moment",
+            "right now"
+          ]
+        },
+        {
+          "label": {
+            "en": "Say what you are looking for",
+            "es": "Di qué buscas"
+          },
+          "keywords": [
+            "looking for",
+            "want",
+            "interested",
+            "would like"
+          ]
+        }
+      ],
+      "model": {
+        "en": "I'm a backend developer with six years of experience, mainly with Java, Spring Boot and Kafka. Currently, I build payment microservices for a fintech company, and I've been leading the migration of our old monolith. I enjoy solving performance problems and helping junior developers. Now I'm looking for a role with more ownership of the architecture, and that's why this position caught my attention.",
+        "say": true,
+        "audio": "lessons/interviews/audio/i-m-a-backend-developer-with-six-years-of-experien-265854.mp3"
+      }
+    },
+    {
+      "type": "wrapup",
+      "kicker": {
+        "en": "Wrap Up",
+        "es": "Cierre"
+      },
+      "instruction": {
+        "en": "Putting it all together. Answer out loud, then check what you can do.",
+        "es": "Todo junto. Responde en voz alta y marca lo que ya puedes hacer."
+      },
+      "prompts": [
+        {
+          "en": "Tell me about yourself in sixty seconds.",
+          "say": true,
+          "es": "Háblame de ti en sesenta segundos.",
+          "audio": "lessons/interviews/audio/tell-me-about-yourself-in-sixty-seconds-bf3ccc.mp3"
+        },
+        {
+          "en": "Tell me about a time you solved a difficult problem.",
+          "say": true,
+          "es": "Cuéntame de una vez en que resolviste un problema difícil.",
+          "audio": "lessons/interviews/audio/tell-me-about-a-time-you-solved-a-difficult-proble-ef7bb1.mp3"
+        },
+        {
+          "en": "Do you have any questions for us?",
+          "say": true,
+          "es": "¿Tienes alguna pregunta para nosotros?",
+          "audio": "lessons/interviews/audio/do-you-have-any-questions-for-us-13fb39.mp3"
+        }
+      ]
+    }
+  ]
+}

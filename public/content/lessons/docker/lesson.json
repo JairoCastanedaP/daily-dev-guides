@@ -1,0 +1,788 @@
+{
+  "id": "docker",
+  "title": {
+    "en": "Ship It in a Box",
+    "es": "Envíalo en una caja"
+  },
+  "level": "B1",
+  "minutes": 35,
+  "slides": [
+    {
+      "type": "intro",
+      "kicker": {
+        "en": "Lesson",
+        "es": "Lección"
+      },
+      "title": {
+        "en": "Ship It in a Box",
+        "es": "Envíalo en una caja"
+      },
+      "art": "hero.svg",
+      "objectivesTitle": {
+        "en": "By the end of this lesson, you will be able to:",
+        "es": "Al final de esta lección podrás:"
+      },
+      "objectives": [
+        {
+          "en": "explain what containers are and why we use them.",
+          "say": true,
+          "es": "explicar qué son los contenedores y por qué los usamos.",
+          "audio": "lessons/docker/audio/explain-what-containers-are-and-why-we-use-them-d8b3ff.mp3"
+        },
+        {
+          "en": "describe how you run and debug a container.",
+          "say": true,
+          "es": "describir cómo ejecutas y depuras un contenedor.",
+          "audio": "lessons/docker/audio/describe-how-you-run-and-debug-a-container-1d75b6.mp3"
+        },
+        {
+          "en": "explain cause and effect in a system.",
+          "say": true,
+          "es": "explicar causa y efecto en un sistema.",
+          "audio": "lessons/docker/audio/explain-cause-and-effect-in-a-system-e0320c.mp3"
+        }
+      ]
+    },
+    {
+      "type": "warmup",
+      "kicker": {
+        "en": "Warm Up",
+        "es": "Calentamiento"
+      },
+      "instruction": {
+        "en": "Compare the two pictures and answer the question.",
+        "es": "Compara las dos imágenes y responde la pregunta."
+      },
+      "question": {
+        "en": "How long does it take a new developer to set up your project? Could it be faster?",
+        "say": true,
+        "es": "¿Cuánto tarda un desarrollador nuevo en preparar tu proyecto? ¿Podría ser más rápido?",
+        "audio": "lessons/docker/audio/how-long-does-it-take-a-new-developer-to-set-up-yo-5f3022.mp3"
+      },
+      "pictures": [
+        {
+          "art": "manual.svg",
+          "label": {
+            "en": "Setting up by hand",
+            "say": true,
+            "es": "Instalar todo a mano",
+            "audio": "lessons/docker/audio/setting-up-by-hand-8e5788.mp3"
+          }
+        },
+        {
+          "art": "onecommand.svg",
+          "label": {
+            "en": "One command",
+            "say": true,
+            "es": "Un solo comando",
+            "audio": "lessons/docker/audio/one-command-7f31ff.mp3"
+          }
+        }
+      ],
+      "frames": [
+        {
+          "en": "In my team, setting up the project takes …",
+          "say": true,
+          "es": "En mi equipo, preparar el proyecto tarda …",
+          "audio": "lessons/docker/audio/in-my-team-setting-up-the-project-takes-04a040.mp3"
+        },
+        {
+          "en": "We could make it faster by …",
+          "say": true,
+          "es": "Podríamos hacerlo más rápido si …",
+          "audio": "lessons/docker/audio/we-could-make-it-faster-by-09a07a.mp3"
+        }
+      ],
+      "model": {
+        "title": {
+          "en": "Listen to a developer",
+          "es": "Escucha a una desarrolladora"
+        },
+        "en": "Before we used Docker, a new developer needed two days to install Java, the database and the message broker. Now they clone the repository, run one command, and the whole stack is ready in ten minutes. And it is exactly the same image that we deploy to production.",
+        "es": "Antes de usar Docker, un desarrollador nuevo necesitaba dos días para instalar Java, la base de datos y el broker de mensajes. Ahora clona el repositorio, ejecuta un comando y todo está listo en diez minutos. Y es exactamente la misma imagen que desplegamos en producción.",
+        "audio": "docker/containers-vs-vms/audio/before-we-used-docker-a-new-developer-needed-two-d-d66fd2.mp3"
+      }
+    },
+    {
+      "type": "match",
+      "kicker": {
+        "en": "Vocabulary Match",
+        "es": "Emparejar vocabulario"
+      },
+      "instruction": {
+        "en": "First, guess what each word means. Then, match the words to their definitions.",
+        "es": "Primero, adivina qué significa cada palabra. Luego, une cada palabra con su definición."
+      },
+      "pairs": [
+        {
+          "word": {
+            "en": "image",
+            "say": true,
+            "es": "imagen",
+            "audio": "lessons/docker/audio/image-0e7629.mp3"
+          },
+          "def": {
+            "en": "A read-only template used to create containers",
+            "es": "Una plantilla de solo lectura para crear contenedores"
+          }
+        },
+        {
+          "word": {
+            "en": "container",
+            "say": true,
+            "es": "contenedor",
+            "audio": "lessons/docker/audio/container-255a76.mp3"
+          },
+          "def": {
+            "en": "A running instance of an image",
+            "es": "Una instancia en ejecución de una imagen"
+          }
+        },
+        {
+          "word": {
+            "en": "volume",
+            "say": true,
+            "es": "volumen",
+            "audio": "lessons/docker/audio/volume-d387fc.mp3"
+          },
+          "def": {
+            "en": "Storage that keeps data after a container is removed",
+            "es": "Almacenamiento que conserva los datos al eliminar un contenedor"
+          }
+        },
+        {
+          "word": {
+            "en": "port",
+            "say": true,
+            "es": "puerto",
+            "audio": "lessons/docker/audio/port-062d8a.mp3"
+          },
+          "def": {
+            "en": "A number that identifies a service on a machine, like 8080",
+            "es": "Un número que identifica un servicio en una máquina, como 8080"
+          }
+        },
+        {
+          "word": {
+            "en": "registry",
+            "say": true,
+            "es": "registro",
+            "audio": "lessons/docker/audio/registry-f68760.mp3"
+          },
+          "def": {
+            "en": "A server that stores and shares images",
+            "es": "Un servidor que guarda y comparte imágenes"
+          }
+        },
+        {
+          "word": {
+            "en": "layer",
+            "say": true,
+            "es": "capa",
+            "audio": "lessons/docker/audio/layer-d54c2a.mp3"
+          },
+          "def": {
+            "en": "One read-only part of an image, created by a build step",
+            "es": "Una parte de solo lectura de una imagen, creada por un paso del build"
+          }
+        }
+      ],
+      "order": [
+        1,
+        4,
+        0,
+        5,
+        3,
+        2
+      ]
+    },
+    {
+      "type": "fill",
+      "kicker": {
+        "en": "Vocabulary Fill in the Blank",
+        "es": "Completa con el vocabulario"
+      },
+      "instruction": {
+        "en": "Complete the sentences with the vocabulary words and answer the question.",
+        "es": "Completa las oraciones con las palabras del vocabulario y responde la pregunta."
+      },
+      "bank": [
+        "image",
+        "container",
+        "volume",
+        "port",
+        "registry",
+        "layer"
+      ],
+      "items": [
+        {
+          "before": "Run it in the background and publish",
+          "answer": "port",
+          "after": "8080.",
+          "line": {
+            "en": "Run it in the background and publish port 8080.",
+            "say": true,
+            "es": "Ejecútalo en segundo plano y publica el puerto 8080.",
+            "audio": "docker/running-containers/audio/run-it-in-the-background-and-publish-port-8080-c545c6.mp3"
+          }
+        },
+        {
+          "before": "The",
+          "answer": "container",
+          "after": "keeps exiting right after it starts.",
+          "line": {
+            "en": "The container keeps exiting right after it starts.",
+            "say": true,
+            "es": "El contenedor se sigue parando justo después de arrancar.",
+            "audio": "docker/running-containers/audio/the-container-keeps-exiting-right-after-it-starts-9a9012.mp3"
+          }
+        },
+        {
+          "before": "We build the",
+          "answer": "image",
+          "after": "once and run it everywhere.",
+          "line": {
+            "en": "We build the image once and run it everywhere.",
+            "say": true,
+            "es": "Construimos la imagen una vez y la ejecutamos en todas partes.",
+            "audio": "docker/containers-vs-vms/audio/we-build-the-image-once-and-run-it-everywhere-8d9c29.mp3"
+          }
+        },
+        {
+          "before": "The database keeps its data in a",
+          "answer": "volume",
+          "after": ".",
+          "line": {
+            "en": "The database keeps its data in a volume.",
+            "say": true,
+            "es": "La base de datos guarda sus datos en un volumen.",
+            "audio": "lessons/docker/audio/the-database-keeps-its-data-in-a-volume-c19693.mp3"
+          }
+        },
+        {
+          "before": "The pipeline pushes the image to the",
+          "answer": "registry",
+          "after": ".",
+          "line": {
+            "en": "The pipeline pushes the image to the registry.",
+            "say": true,
+            "es": "El pipeline sube la imagen al registro.",
+            "audio": "lessons/docker/audio/the-pipeline-pushes-the-image-to-the-registry-02b768.mp3"
+          }
+        },
+        {
+          "before": "Each RUN instruction creates a new",
+          "answer": "layer",
+          "after": ".",
+          "line": {
+            "en": "Each RUN instruction creates a new layer.",
+            "say": true,
+            "es": "Cada instrucción RUN crea una capa nueva.",
+            "audio": "lessons/docker/audio/each-run-instruction-creates-a-new-layer-edc6d4.mp3"
+          }
+        }
+      ],
+      "question": {
+        "en": "Which services do you run in containers on your laptop?",
+        "say": true,
+        "es": "¿Qué servicios ejecutas en contenedores en tu portátil?",
+        "audio": "lessons/docker/audio/which-services-do-you-run-in-containers-on-your-la-3cb277.mp3"
+      }
+    },
+    {
+      "type": "grammar",
+      "kicker": {
+        "en": "Grammar Practice",
+        "es": "Práctica de gramática"
+      },
+      "instruction": {
+        "en": "Cause and effect: conditionals. Join the two sentences with \"If\".",
+        "es": "Causa y efecto: condicionales. Une las dos oraciones con \"If\"."
+      },
+      "explain": {
+        "en": "To explain how a system behaves, use the zero conditional (If + present, present) for things that always happen, and the first conditional (If + present, will + verb) for a possible result in the future.",
+        "es": "Para explicar cómo se comporta un sistema, usa el condicional cero (If + presente, presente) para cosas que siempre pasan, y el primer condicional (If + presente, will + verbo) para un resultado posible en el futuro."
+      },
+      "examples": [
+        {
+          "en": "If the health check fails, the script rolls back.",
+          "say": true,
+          "es": "Si el health check falla, el script revierte el cambio.",
+          "audio": "linux/bash-scripting/audio/if-the-health-check-fails-the-script-rolls-back-366938.mp3"
+        },
+        {
+          "en": "If the provider keeps failing, the circuit breaker opens.",
+          "say": true,
+          "es": "Si el proveedor sigue fallando, el circuit breaker se abre.",
+          "audio": "rest-apis/consuming-apis/audio/if-the-provider-keeps-failing-the-circuit-breaker-552297.mp3"
+        },
+        {
+          "en": "If the payment fails, the whole transaction is rolled back.",
+          "say": true,
+          "es": "Si el pago falla, toda la transacción se revierte.",
+          "audio": "spring-boot/transactions/audio/if-the-payment-fails-the-whole-transaction-is-roll-f6de23.mp3"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": {
+            "en": "The container uses too much memory. Docker kills it.",
+            "es": "El contenedor usa demasiada memoria. Docker lo mata."
+          },
+          "answers": [
+            "If the container uses too much memory, Docker kills it."
+          ],
+          "hint": {
+            "en": "If + present, present",
+            "es": "If + presente, presente"
+          }
+        },
+        {
+          "prompt": {
+            "en": "You remove the volume. You lose the data. (will)",
+            "es": "Eliminas el volumen. Pierdes los datos. (will)"
+          },
+          "answers": [
+            "If you remove the volume, you will lose the data.",
+            "If you remove the volume, you'll lose the data."
+          ],
+          "hint": {
+            "en": "If + present, will + verb",
+            "es": "If + presente, will + verbo"
+          }
+        },
+        {
+          "prompt": {
+            "en": "The database isn't healthy. The app waits.",
+            "es": "La base de datos no está sana. La app espera."
+          },
+          "answers": [
+            "If the database isn't healthy, the app waits.",
+            "If the database is not healthy, the app waits."
+          ],
+          "hint": {
+            "en": "If + present, present",
+            "es": "If + presente, presente"
+          }
+        }
+      ],
+      "free": {
+        "en": "Now write what happens in your system if a container crashes.",
+        "es": "Ahora escribe qué pasa en tu sistema si un contenedor se cae."
+      }
+    },
+    {
+      "type": "idiom",
+      "kicker": {
+        "en": "Idiom",
+        "es": "Expresión idiomática"
+      },
+      "instruction": {
+        "en": "Learn this expression and use it.",
+        "es": "Aprende esta expresión y úsala."
+      },
+      "idiom": {
+        "en": "It works on my machine",
+        "say": true,
+        "audio": "lessons/docker/audio/it-works-on-my-machine-c8a5e0.mp3"
+      },
+      "art": "mymachine.svg",
+      "choices": [
+        {
+          "en": "A classic excuse when code works locally but fails somewhere else",
+          "es": "Una excusa clásica cuando el código funciona en local pero falla en otro sitio"
+        },
+        {
+          "en": "A way to say that your laptop is very fast",
+          "es": "Una forma de decir que tu portátil es muy rápido"
+        },
+        {
+          "en": "A request to use your computer",
+          "es": "Una petición para usar tu ordenador"
+        }
+      ],
+      "answer": 0,
+      "example": {
+        "en": "It works on my machine, but it fails in the pipeline.",
+        "say": true,
+        "es": "En mi máquina funciona, pero falla en el pipeline.",
+        "audio": "lessons/docker/audio/it-works-on-my-machine-but-it-fails-in-the-pipelin-2482e5.mp3"
+      },
+      "question": {
+        "en": "When did something last work on your machine but not on the server? Why?",
+        "say": true,
+        "es": "¿Cuándo fue la última vez que algo funcionó en tu máquina pero no en el servidor? ¿Por qué?",
+        "audio": "lessons/docker/audio/when-did-something-last-work-on-your-machine-but-n-8d2d75.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Who's Who",
+        "es": "Quién es quién"
+      },
+      "instruction": {
+        "en": "Read and listen to the paragraph about Solomon Hykes. Then answer.",
+        "es": "Lee y escucha el párrafo sobre Solomon Hykes. Luego responde."
+      },
+      "art": "docker-timeline.svg",
+      "text": {
+        "en": "In 2013, Solomon Hykes showed a new tool in a five-minute talk at a Python conference in California. The tool was called Docker. His company, dotCloud, had used containers for its own platform, and Docker made them easy for everyone: one command to build an image and one command to run it. The demo was so popular that the company changed its name to Docker that same year. Today, containers are the standard way to ship software to the cloud.",
+        "say": true,
+        "es": "En 2013, Solomon Hykes mostró una herramienta nueva en una charla de cinco minutos en una conferencia de Python en California. La herramienta se llamaba Docker. Su empresa, dotCloud, había usado contenedores para su propia plataforma, y Docker los hizo fáciles para todos: un comando para construir una imagen y otro para ejecutarla. La demo fue tan popular que la empresa cambió su nombre a Docker ese mismo año. Hoy, los contenedores son la forma estándar de entregar software a la nube.",
+        "audio": "lessons/docker/audio/in-2013-solomon-hykes-showed-a-new-tool-in-a-five-b4460b.mp3"
+      },
+      "glossary": [
+        {
+          "w": "talk",
+          "es": "charla"
+        },
+        {
+          "w": "platform",
+          "es": "plataforma"
+        },
+        {
+          "w": "popular",
+          "es": "popular"
+        },
+        {
+          "w": "ship",
+          "es": "entregar / enviar"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "Docker was first shown in a long two-day workshop.",
+            "es": "Docker se mostró por primera vez en un taller largo de dos días."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "Docker made containers easier to use.",
+            "es": "Docker hizo los contenedores más fáciles de usar."
+          },
+          "answer": true
+        },
+        {
+          "q": {
+            "en": "The company changed its name to Docker.",
+            "es": "La empresa cambió su nombre a Docker."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Why do you think a five-minute demo was so successful?",
+          "say": true,
+          "es": "¿Por qué crees que una demo de cinco minutos tuvo tanto éxito?",
+          "audio": "lessons/docker/audio/why-do-you-think-a-five-minute-demo-was-so-success-939aba.mp3"
+        },
+        {
+          "en": "How did your team deploy software before containers?",
+          "say": true,
+          "es": "¿Cómo desplegaba software tu equipo antes de los contenedores?",
+          "audio": "lessons/docker/audio/how-did-your-team-deploy-software-before-container-6ce4b0.mp3"
+        },
+        {
+          "en": "What would you show in a five-minute demo of your project?",
+          "say": true,
+          "es": "¿Qué mostrarías en una demo de cinco minutos de tu proyecto?",
+          "audio": "lessons/docker/audio/what-would-you-show-in-a-five-minute-demo-of-your-ccd567.mp3"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "kicker": {
+        "en": "Listening",
+        "es": "Comprensión auditiva"
+      },
+      "instruction": {
+        "en": "Listen to a developer talking about a container problem. Then answer the questions.",
+        "es": "Escucha a un desarrollador hablando de un problema con un contenedor. Luego responde las preguntas."
+      },
+      "art": "localhost.svg",
+      "questions": [
+        {
+          "q": {
+            "en": "What did the new colleague say?",
+            "es": "¿Qué dijo el compañero nuevo?"
+          },
+          "options": [
+            {
+              "en": "The container didn't start at all",
+              "es": "El contenedor no arrancaba en absoluto"
+            },
+            {
+              "en": "The image was too big",
+              "es": "La imagen era demasiado grande"
+            },
+            {
+              "en": "Docker was not installed",
+              "es": "Docker no estaba instalado"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "en": "What really happened?",
+            "es": "¿Qué pasó en realidad?"
+          },
+          "options": [
+            {
+              "en": "It never started",
+              "es": "Nunca arrancó"
+            },
+            {
+              "en": "It started and stopped after three seconds",
+              "es": "Arrancó y se paró a los tres segundos"
+            },
+            {
+              "en": "It ran for a day",
+              "es": "Funcionó un día"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "Why couldn't the app connect to the database?",
+            "es": "¿Por qué la app no podía conectar con la base de datos?"
+          },
+          "options": [
+            {
+              "en": "Wrong password",
+              "es": "Contraseña incorrecta"
+            },
+            {
+              "en": "The database was full",
+              "es": "La base de datos estaba llena"
+            },
+            {
+              "en": "The URL used localhost",
+              "es": "La URL usaba localhost"
+            }
+          ],
+          "answer": 2
+        }
+      ],
+      "audio": {
+        "en": "My new colleague said that the container didn't start at all. In fact, it started and stopped after three seconds. The logs showed that the application couldn't connect to the database, because the URL used localhost. Inside the container, localhost is the container itself, not the laptop.",
+        "es": "Mi nuevo compañero dijo que el contenedor no arrancaba en absoluto. En realidad, arrancaba y se paraba a los tres segundos. Los logs mostraban que la aplicación no podía conectar con la base de datos, porque la URL usaba localhost. Dentro del contenedor, localhost es el propio contenedor, no el portátil.",
+        "audio": "docker/running-containers/audio/my-new-colleague-said-that-the-container-didn-t-st-1468d8.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Career Corner",
+        "es": "Rincón profesional"
+      },
+      "instruction": {
+        "en": "Read about this career and answer the questions.",
+        "es": "Lee sobre esta profesión y responde las preguntas."
+      },
+      "art": "pipeline.svg",
+      "text": {
+        "en": "A DevOps engineer builds the road from a developer's laptop to production. They create pipelines that test the code, build Docker images and deploy them automatically. They also take care of monitoring, so the team knows quickly when something goes wrong. The best DevOps engineers make developers faster and more independent, instead of becoming a bottleneck that everybody has to wait for.",
+        "say": true,
+        "es": "Un ingeniero DevOps construye el camino desde el portátil de un desarrollador hasta producción. Crea pipelines que prueban el código, construyen imágenes Docker y las despliegan automáticamente. También se encarga del monitoreo, para que el equipo sepa rápido cuando algo falla. Los mejores ingenieros DevOps hacen a los desarrolladores más rápidos e independientes, en lugar de convertirse en un cuello de botella al que todos tienen que esperar.",
+        "audio": "lessons/docker/audio/a-devops-engineer-builds-the-road-from-a-developer-7b11e4.mp3"
+      },
+      "glossary": [
+        {
+          "w": "road",
+          "es": "camino"
+        },
+        {
+          "w": "automatically",
+          "es": "automáticamente"
+        },
+        {
+          "w": "monitoring",
+          "es": "monitoreo"
+        },
+        {
+          "w": "bottleneck",
+          "es": "cuello de botella"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "DevOps engineers deploy everything by hand.",
+            "es": "Los ingenieros DevOps despliegan todo a mano."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "Monitoring is part of the job.",
+            "es": "El monitoreo es parte del trabajo."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "What does your team automate today, and what is still manual?",
+          "say": true,
+          "es": "¿Qué automatiza hoy tu equipo y qué sigue siendo manual?",
+          "audio": "lessons/docker/audio/what-does-your-team-automate-today-and-what-is-sti-59c87d.mp3"
+        },
+        {
+          "en": "How quickly do you know when something breaks in production?",
+          "say": true,
+          "es": "¿Qué tan rápido sabes cuándo algo se rompe en producción?",
+          "audio": "lessons/docker/audio/how-quickly-do-you-know-when-something-breaks-in-p-347188.mp3"
+        },
+        {
+          "en": "Would you like to work in DevOps? Why or why not?",
+          "say": true,
+          "es": "¿Te gustaría trabajar en DevOps? ¿Por qué sí o por qué no?",
+          "audio": "lessons/docker/audio/would-you-like-to-work-in-devops-why-or-why-not-bb11fb.mp3"
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "kicker": {
+        "en": "Mini Project",
+        "es": "Mini proyecto"
+      },
+      "instruction": {
+        "en": "Write the \"Run locally\" instructions for a new developer.",
+        "es": "Escribe las instrucciones \"Ejecutar en local\" para un desarrollador nuevo."
+      },
+      "art": "onecommand.svg",
+      "situation": {
+        "en": "A new developer joins your team on Monday. Write a short message that explains how to run the project locally with Docker Compose.",
+        "es": "Un desarrollador nuevo entra a tu equipo el lunes. Escribe un mensaje corto que explique cómo ejecutar el proyecto en local con Docker Compose."
+      },
+      "guide": [
+        {
+          "en": "What do they need?",
+          "es": "¿Qué necesita?"
+        },
+        {
+          "en": "How do they start it?",
+          "es": "¿Cómo lo arranca?"
+        },
+        {
+          "en": "Where is the app?",
+          "es": "¿Dónde está la app?"
+        },
+        {
+          "en": "Any warning?",
+          "es": "¿Alguna advertencia?"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "Just run docker compose up and everything starts.",
+          "es": "Solo ejecuta docker compose up y todo arranca.",
+          "audio": "docker/docker-compose/audio/just-run-docker-compose-up-and-everything-starts-c34250.mp3"
+        },
+        {
+          "en": "Copy the example env file and fill in your own values.",
+          "es": "Copia el archivo env de ejemplo y rellena tus propios valores.",
+          "audio": "docker/docker-compose/audio/copy-the-example-env-file-and-fill-in-your-own-val-745909.mp3"
+        },
+        {
+          "en": "Don't use down with -v unless you want to lose the data.",
+          "es": "No uses down con -v salvo que quieras perder los datos.",
+          "audio": "docker/docker-compose/audio/don-t-use-down-with-v-unless-you-want-to-lose-the-c8bd3f.mp3"
+        }
+      ],
+      "minWords": 40,
+      "checklist": [
+        {
+          "label": {
+            "en": "Say what they need",
+            "es": "Di qué necesita"
+          },
+          "keywords": [
+            "docker",
+            "install",
+            "need"
+          ]
+        },
+        {
+          "label": {
+            "en": "Explain how to start",
+            "es": "Explica cómo arrancar"
+          },
+          "keywords": [
+            "compose up",
+            "run",
+            "start"
+          ]
+        },
+        {
+          "label": {
+            "en": "Say where the app is",
+            "es": "Di dónde está la app"
+          },
+          "keywords": [
+            "localhost",
+            "8080",
+            "http"
+          ]
+        },
+        {
+          "label": {
+            "en": "Add a warning",
+            "es": "Añade una advertencia"
+          },
+          "keywords": [
+            "-v",
+            "careful",
+            "volume",
+            "data",
+            "don't"
+          ]
+        }
+      ],
+      "model": {
+        "en": "Welcome to the team! You only need Docker on your laptop. First, copy the example env file and fill in your own values. Then just run docker compose up, and the database, Kafka and the API start in the right order. The app is available on localhost, port 8080. One warning: don't use down with the dash v option, unless you want to lose your local data.",
+        "say": true,
+        "audio": "lessons/docker/audio/welcome-to-the-team-you-only-need-docker-on-your-l-cf6783.mp3"
+      }
+    },
+    {
+      "type": "wrapup",
+      "kicker": {
+        "en": "Wrap Up",
+        "es": "Cierre"
+      },
+      "instruction": {
+        "en": "Putting it all together. Answer out loud, then check what you can do.",
+        "es": "Todo junto. Responde en voz alta y marca lo que ya puedes hacer."
+      },
+      "prompts": [
+        {
+          "en": "Explain the difference between an image and a container.",
+          "say": true,
+          "es": "Explica la diferencia entre una imagen y un contenedor.",
+          "audio": "lessons/docker/audio/explain-the-difference-between-an-image-and-a-cont-dea051.mp3"
+        },
+        {
+          "en": "Describe what you do when a container keeps exiting.",
+          "say": true,
+          "es": "Describe qué haces cuando un contenedor se sigue parando.",
+          "audio": "lessons/docker/audio/describe-what-you-do-when-a-container-keeps-exitin-34baa7.mp3"
+        },
+        {
+          "en": "Explain what happens in your system if the database goes down.",
+          "say": true,
+          "es": "Explica qué pasa en tu sistema si la base de datos se cae.",
+          "audio": "lessons/docker/audio/explain-what-happens-in-your-system-if-the-databas-966463.mp3"
+        }
+      ]
+    }
+  ]
+}
