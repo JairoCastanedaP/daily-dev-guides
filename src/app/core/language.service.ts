@@ -98,6 +98,7 @@ const TEXTS = {
       'This browser has no English voice installed, so the audio cannot play. Try Chrome, Edge, Firefox or your phone.',
     // English Practice
     practice: 'English Practice',
+    lessonsNav: 'English Lessons',
     practiceIntro: 'Practice what you studied: repeat the phrases out loud and get a score.',
     practiceSpeaking: 'Speaking',
     practiceGames: 'Games',
@@ -347,6 +348,7 @@ const TEXTS = {
     audioFailed:
       'Este navegador no tiene una voz en inglés instalada, así que el audio no puede sonar. Prueba con Chrome, Edge, Firefox o tu celular.',
     practice: 'English Practice',
+    lessonsNav: 'Clases de inglés',
     practiceIntro: 'Practica lo que estudiaste: repite las frases en voz alta y obtén un puntaje.',
     practiceSpeaking: 'Speaking',
     practiceGames: 'Juegos',

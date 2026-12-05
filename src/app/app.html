@@ -82,6 +82,12 @@
                   {{ i18n.t().practice }} <small>🎤</small>
                 </a>
               </li>
+              <li class="is-practice">
+                <span class="nav-node" aria-hidden="true">🎓</span>
+                <a class="practice-item" routerLink="/lessons" routerLinkActive="active">
+                  {{ i18n.t().lessonsNav }} <small>▶</small>
+                </a>
+              </li>
             }
             @for (topic of section.topics; track topic.id) {
               @let isDoneTopic = isDone(section, topic);

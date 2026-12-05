@@ -1,0 +1,95 @@
+{
+  "lessons": [
+    {
+      "id": "linux",
+      "icon": "🐧",
+      "color": "#c9d1d9",
+      "title": {
+        "en": "Linux",
+        "es": "Linux"
+      },
+      "subtitle": {
+        "en": "Life in the Terminal",
+        "es": "La vida en la terminal"
+      },
+      "level": "B1",
+      "status": "ready",
+      "slides": 11
+    },
+    {
+      "id": "git",
+      "icon": "🌿",
+      "color": "#f05133",
+      "title": {
+        "en": "Git",
+        "es": "Git"
+      },
+      "subtitle": {
+        "en": "Working with branches",
+        "es": "Trabajar con ramas"
+      },
+      "level": "B1",
+      "status": "soon"
+    },
+    {
+      "id": "docker",
+      "icon": "🐳",
+      "color": "#2496ed",
+      "title": {
+        "en": "Docker",
+        "es": "Docker"
+      },
+      "subtitle": {
+        "en": "Ship it in a box",
+        "es": "Envíalo en una caja"
+      },
+      "level": "B1",
+      "status": "soon"
+    },
+    {
+      "id": "spring-boot",
+      "icon": "🌱",
+      "color": "#3fb950",
+      "title": {
+        "en": "Spring Boot",
+        "es": "Spring Boot"
+      },
+      "subtitle": {
+        "en": "Building an API",
+        "es": "Construir una API"
+      },
+      "level": "B1",
+      "status": "soon"
+    },
+    {
+      "id": "interviews",
+      "icon": "🤝",
+      "color": "#79c0ff",
+      "title": {
+        "en": "Job Interviews",
+        "es": "Entrevistas de trabajo"
+      },
+      "subtitle": {
+        "en": "Talking about yourself",
+        "es": "Hablar de ti"
+      },
+      "level": "B2",
+      "status": "soon"
+    },
+    {
+      "id": "meetings",
+      "icon": "🗓️",
+      "color": "#d2a8ff",
+      "title": {
+        "en": "Meetings",
+        "es": "Reuniones"
+      },
+      "subtitle": {
+        "en": "Daily stand-up and demos",
+        "es": "Daily stand-up y demos"
+      },
+      "level": "B1",
+      "status": "soon"
+    }
+  ]
+}

@@ -1,0 +1,795 @@
+{
+  "id": "linux",
+  "title": {
+    "en": "Life in the Terminal",
+    "es": "La vida en la terminal"
+  },
+  "level": "B1",
+  "minutes": 35,
+  "slides": [
+    {
+      "type": "intro",
+      "kicker": {
+        "en": "Lesson",
+        "es": "Lección"
+      },
+      "title": {
+        "en": "Life in the Terminal",
+        "es": "La vida en la terminal"
+      },
+      "art": "hero.svg",
+      "objectivesTitle": {
+        "en": "By the end of this lesson, you will be able to:",
+        "es": "Al final de esta lección podrás:"
+      },
+      "objectives": [
+        {
+          "en": "talk about working in the terminal.",
+          "say": true,
+          "es": "hablar de trabajar en la terminal.",
+          "audio": "lessons/linux/audio/talk-about-working-in-the-terminal-9f1f09.mp3"
+        },
+        {
+          "en": "describe files, permissions and processes.",
+          "say": true,
+          "es": "describir archivos, permisos y procesos.",
+          "audio": "lessons/linux/audio/describe-files-permissions-and-processes-1f34ce.mp3"
+        },
+        {
+          "en": "explain a problem on a server to your team.",
+          "say": true,
+          "es": "explicar un problema en un servidor a tu equipo.",
+          "audio": "lessons/linux/audio/explain-a-problem-on-a-server-to-your-team-ebc67e.mp3"
+        }
+      ]
+    },
+    {
+      "type": "warmup",
+      "kicker": {
+        "en": "Warm Up",
+        "es": "Calentamiento"
+      },
+      "instruction": {
+        "en": "Compare the two pictures and answer the question.",
+        "es": "Compara las dos imágenes y responde la pregunta."
+      },
+      "question": {
+        "en": "Which do you prefer for everyday work: a graphical interface or the command line? Why?",
+        "say": true,
+        "es": "¿Qué prefieres para el trabajo diario: una interfaz gráfica o la línea de comandos? ¿Por qué?",
+        "audio": "lessons/linux/audio/which-do-you-prefer-for-everyday-work-a-graphical-d3fa14.mp3"
+      },
+      "pictures": [
+        {
+          "art": "gui.svg",
+          "label": {
+            "en": "Graphical interface",
+            "say": true,
+            "es": "Interfaz gráfica",
+            "audio": "lessons/linux/audio/graphical-interface-2d8c6b.mp3"
+          }
+        },
+        {
+          "art": "terminal.svg",
+          "label": {
+            "en": "Command line",
+            "say": true,
+            "es": "Línea de comandos",
+            "audio": "lessons/linux/audio/command-line-f6fe35.mp3"
+          }
+        }
+      ],
+      "frames": [
+        {
+          "en": "I prefer the command line to a graphical interface because …",
+          "say": true,
+          "es": "Prefiero la línea de comandos a una interfaz gráfica porque …",
+          "audio": "lessons/linux/audio/i-prefer-the-command-line-to-a-graphical-interface-da85b2.mp3"
+        },
+        {
+          "en": "I prefer a graphical interface to the command line because …",
+          "say": true,
+          "es": "Prefiero una interfaz gráfica a la línea de comandos porque …",
+          "audio": "lessons/linux/audio/i-prefer-a-graphical-interface-to-the-command-line-a8858b.mp3"
+        }
+      ],
+      "model": {
+        "title": {
+          "en": "Listen to a developer",
+          "es": "Escucha a un desarrollador"
+        },
+        "en": "Most of the servers I work with run Linux, usually Ubuntu or Amazon Linux. They don't have a graphical desktop, so everything is done in the terminal. At first it felt slow, but now I'm faster with the shell than with the mouse.",
+        "es": "La mayoría de los servidores con los que trabajo usan Linux, normalmente Ubuntu o Amazon Linux. No tienen escritorio gráfico, así que todo se hace en la terminal. Al principio se sentía lento, pero ahora soy más rápido con la shell que con el ratón.",
+        "audio": "linux/linux-basics/audio/most-of-the-servers-i-work-with-run-linux-usually-2bae8a.mp3"
+      }
+    },
+    {
+      "type": "match",
+      "kicker": {
+        "en": "Vocabulary Match",
+        "es": "Emparejar vocabulario"
+      },
+      "instruction": {
+        "en": "First, guess what each word means. Then, match the words to their definitions.",
+        "es": "Primero, adivina qué significa cada palabra. Luego, une cada palabra con su definición."
+      },
+      "pairs": [
+        {
+          "word": {
+            "en": "directory",
+            "say": true,
+            "es": "directorio",
+            "audio": "lessons/linux/audio/directory-8d392f.mp3"
+          },
+          "def": {
+            "en": "A folder that contains files and other folders",
+            "es": "Una carpeta que contiene archivos y otras carpetas"
+          }
+        },
+        {
+          "word": {
+            "en": "permission",
+            "say": true,
+            "es": "permiso",
+            "audio": "lessons/linux/audio/permission-6d244f.mp3"
+          },
+          "def": {
+            "en": "The right to read, write or execute a file",
+            "es": "El derecho a leer, escribir o ejecutar un archivo"
+          }
+        },
+        {
+          "word": {
+            "en": "process",
+            "say": true,
+            "es": "proceso",
+            "audio": "lessons/linux/audio/process-c2e2d6.mp3"
+          },
+          "def": {
+            "en": "A program that is running right now",
+            "es": "Un programa que se está ejecutando ahora mismo"
+          }
+        },
+        {
+          "word": {
+            "en": "prompt",
+            "say": true,
+            "es": "prompt",
+            "audio": "lessons/linux/audio/prompt-9c7e05.mp3"
+          },
+          "def": {
+            "en": "The text that shows the terminal is waiting for a command",
+            "es": "El texto que indica que la terminal espera un comando"
+          }
+        },
+        {
+          "word": {
+            "en": "flag",
+            "say": true,
+            "es": "opción (flag)",
+            "audio": "lessons/linux/audio/flag-112f3a.mp3"
+          },
+          "def": {
+            "en": "An option that changes how a command works, like -h",
+            "es": "Una opción que cambia cómo funciona un comando, como -h"
+          }
+        },
+        {
+          "word": {
+            "en": "root",
+            "say": true,
+            "es": "root",
+            "audio": "lessons/linux/audio/root-dc76e9.mp3"
+          },
+          "def": {
+            "en": "The administrator user, with every privilege",
+            "es": "El usuario administrador, con todos los privilegios"
+          }
+        }
+      ],
+      "order": [
+        3,
+        0,
+        5,
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "type": "fill",
+      "kicker": {
+        "en": "Vocabulary Fill in the Blank",
+        "es": "Completa con el vocabulario"
+      },
+      "instruction": {
+        "en": "Complete the sentences with the vocabulary words and answer the question.",
+        "es": "Completa las oraciones con las palabras del vocabulario y responde la pregunta."
+      },
+      "bank": [
+        "directory",
+        "permission",
+        "process",
+        "prompt",
+        "flag",
+        "root"
+      ],
+      "items": [
+        {
+          "before": "Add the -h",
+          "answer": "flag",
+          "after": "to make the sizes readable.",
+          "line": {
+            "en": "Add the -h flag to make the sizes readable.",
+            "say": true,
+            "es": "Añade la opción -h para que los tamaños sean legibles.",
+            "audio": "linux/linux-basics/audio/add-the-h-flag-to-make-the-sizes-readable-70931e.mp3"
+          }
+        },
+        {
+          "before": "The Java",
+          "answer": "process",
+          "after": "is using almost all the CPU.",
+          "line": {
+            "en": "The Java process is using almost all the CPU.",
+            "say": true,
+            "es": "El proceso de Java está usando casi toda la CPU.",
+            "audio": "linux/processes/audio/the-java-process-is-using-almost-all-the-cpu-d2368b.mp3"
+          }
+        },
+        {
+          "before": "Never run the service as",
+          "answer": "root",
+          "after": ".",
+          "line": {
+            "en": "Never run the service as root.",
+            "say": true,
+            "es": "Nunca ejecutes el servicio como root.",
+            "audio": "linux/permissions/audio/never-run-the-service-as-root-b76e22.mp3"
+          }
+        },
+        {
+          "before": "The app has no",
+          "answer": "permission",
+          "after": "to write to the log folder.",
+          "line": {
+            "en": "The app has no permission to write to the log folder.",
+            "say": true,
+            "es": "La app no tiene permiso para escribir en la carpeta de logs.",
+            "audio": "lessons/linux/audio/the-app-has-no-permission-to-write-to-the-log-fold-f5ec9e.mp3"
+          }
+        },
+        {
+          "before": "The config files are in the /etc",
+          "answer": "directory",
+          "after": ".",
+          "line": {
+            "en": "The config files are in the /etc directory.",
+            "say": true,
+            "es": "Los archivos de configuración están en el directorio /etc.",
+            "audio": "lessons/linux/audio/the-config-files-are-in-the-etc-directory-e43584.mp3"
+          }
+        },
+        {
+          "before": "When you see the",
+          "answer": "prompt",
+          "after": ", you can type the next command.",
+          "line": {
+            "en": "When you see the prompt, you can type the next command.",
+            "say": true,
+            "es": "Cuando ves el prompt, puedes escribir el siguiente comando.",
+            "audio": "lessons/linux/audio/when-you-see-the-prompt-you-can-type-the-next-comm-a064ce.mp3"
+          }
+        }
+      ],
+      "question": {
+        "en": "Which commands do you use every day? What do they do?",
+        "say": true,
+        "es": "¿Qué comandos usas cada día? ¿Qué hacen?",
+        "audio": "lessons/linux/audio/which-commands-do-you-use-every-day-what-do-they-d-3c328f.mp3"
+      }
+    },
+    {
+      "type": "grammar",
+      "kicker": {
+        "en": "Grammar Practice",
+        "es": "Práctica de gramática"
+      },
+      "instruction": {
+        "en": "Giving instructions: the imperative. Change the sentences into direct instructions.",
+        "es": "Dar instrucciones: el imperativo. Convierte las oraciones en instrucciones directas."
+      },
+      "explain": {
+        "en": "In technical English we give instructions with the imperative: the base verb, without a subject. For a negative instruction, use \"Don't\" or \"Never\".",
+        "es": "En inglés técnico damos instrucciones con el imperativo: el verbo base, sin sujeto. Para una instrucción negativa, usa \"Don't\" o \"Never\"."
+      },
+      "examples": [
+        {
+          "en": "Open a terminal and run this command.",
+          "say": true,
+          "es": "Abre una terminal y ejecuta este comando.",
+          "audio": "linux/linux-basics/audio/open-a-terminal-and-run-this-command-d2f50a.mp3"
+        },
+        {
+          "en": "Double-check the path before you run rm.",
+          "say": true,
+          "es": "Revisa dos veces la ruta antes de ejecutar rm.",
+          "audio": "linux/filesystem/audio/double-check-the-path-before-you-run-rm-602728.mp3"
+        },
+        {
+          "en": "Never run the service as root.",
+          "say": true,
+          "es": "Nunca ejecutes el servicio como root.",
+          "audio": "linux/permissions/audio/never-run-the-service-as-root-b76e22.mp3"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": {
+            "en": "You should check the logs first.",
+            "es": "Deberías revisar los logs primero."
+          },
+          "answers": [
+            "Check the logs first."
+          ],
+          "hint": {
+            "en": "Start with the verb: Check…",
+            "es": "Empieza con el verbo: Check…"
+          }
+        },
+        {
+          "prompt": {
+            "en": "You need to restart the service after the deploy.",
+            "es": "Necesitas reiniciar el servicio después del despliegue."
+          },
+          "answers": [
+            "Restart the service after the deploy."
+          ],
+          "hint": {
+            "en": "Start with the verb: Restart…",
+            "es": "Empieza con el verbo: Restart…"
+          }
+        },
+        {
+          "prompt": {
+            "en": "You shouldn't use chmod 777.",
+            "es": "No deberías usar chmod 777."
+          },
+          "answers": [
+            "Don't use chmod 777.",
+            "Do not use chmod 777.",
+            "Never use chmod 777."
+          ],
+          "hint": {
+            "en": "Negative: Don't… or Never…",
+            "es": "Negativo: Don't… o Never…"
+          }
+        }
+      ],
+      "free": {
+        "en": "Now write an instruction of your own for a new developer on the team.",
+        "es": "Ahora escribe una instrucción propia para un desarrollador nuevo del equipo."
+      }
+    },
+    {
+      "type": "idiom",
+      "kicker": {
+        "en": "Idiom",
+        "es": "Expresión idiomática"
+      },
+      "instruction": {
+        "en": "Learn this idiom and use it.",
+        "es": "Aprende esta expresión y úsala."
+      },
+      "idiom": {
+        "en": "under the hood",
+        "say": true,
+        "audio": "lessons/linux/audio/under-the-hood-0aacec.mp3"
+      },
+      "art": "idiom.svg",
+      "choices": [
+        {
+          "en": "In the internal parts of a system; how it really works",
+          "es": "En las partes internas de un sistema; cómo funciona de verdad"
+        },
+        {
+          "en": "In a dangerous situation",
+          "es": "En una situación peligrosa"
+        },
+        {
+          "en": "Very fast, without stopping",
+          "es": "Muy rápido, sin parar"
+        }
+      ],
+      "answer": 0,
+      "example": {
+        "en": "Under the hood, a container is just a Linux process.",
+        "say": true,
+        "es": "Por dentro, un contenedor es solo un proceso de Linux.",
+        "audio": "docker/containers-vs-vms/audio/under-the-hood-a-container-is-just-a-linux-process-9c2577.mp3"
+      },
+      "question": {
+        "en": "What happens under the hood when you type a command and press Enter?",
+        "say": true,
+        "es": "¿Qué pasa por dentro cuando escribes un comando y pulsas Enter?",
+        "audio": "lessons/linux/audio/what-happens-under-the-hood-when-you-type-a-comman-2e9638.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Who's Who",
+        "es": "Quién es quién"
+      },
+      "instruction": {
+        "en": "Read and listen to the paragraph about Linus Torvalds. Then answer.",
+        "es": "Lee y escucha el párrafo sobre Linus Torvalds. Luego responde."
+      },
+      "art": "pioneer.svg",
+      "text": {
+        "en": "In 1991, a twenty-one-year-old student in Finland called Linus Torvalds started a small project: a free operating system kernel. He said it was just a hobby. He shared the code on the internet, and programmers from all over the world started to improve it. Today, Linux runs most web servers, every Android phone and all of the fastest supercomputers. In 2005, Torvalds also created Git, to manage the Linux source code.",
+        "say": true,
+        "es": "En 1991, un estudiante de veintiún años en Finlandia llamado Linus Torvalds empezó un pequeño proyecto: un kernel de sistema operativo libre. Dijo que era solo un pasatiempo. Compartió el código en internet, y programadores de todo el mundo empezaron a mejorarlo. Hoy, Linux hace funcionar la mayoría de servidores web, todos los teléfonos Android y todas las supercomputadoras más rápidas. En 2005, Torvalds también creó Git, para gestionar el código fuente de Linux.",
+        "audio": "lessons/linux/audio/in-1991-a-twenty-one-year-old-student-in-finland-c-e356f0.mp3"
+      },
+      "glossary": [
+        {
+          "w": "kernel",
+          "es": "núcleo del sistema operativo"
+        },
+        {
+          "w": "hobby",
+          "es": "pasatiempo"
+        },
+        {
+          "w": "improve",
+          "es": "mejorar"
+        },
+        {
+          "w": "source code",
+          "es": "código fuente"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "Linux started as a big company project.",
+            "es": "Linux empezó como un gran proyecto de empresa."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "Programmers from many countries helped to improve it.",
+            "es": "Programadores de muchos países ayudaron a mejorarlo."
+          },
+          "answer": true
+        },
+        {
+          "q": {
+            "en": "Torvalds created Git before Linux.",
+            "es": "Torvalds creó Git antes que Linux."
+          },
+          "answer": false
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Why do you think so many people helped with a free project?",
+          "say": true,
+          "es": "¿Por qué crees que tanta gente ayudó en un proyecto libre?",
+          "audio": "lessons/linux/audio/why-do-you-think-so-many-people-helped-with-a-free-c2df08.mp3"
+        },
+        {
+          "en": "Which open source tools do you use at work?",
+          "say": true,
+          "es": "¿Qué herramientas de código abierto usas en el trabajo?",
+          "audio": "lessons/linux/audio/which-open-source-tools-do-you-use-at-work-52ede5.mp3"
+        },
+        {
+          "en": "Would you share your own code for free? Why or why not?",
+          "say": true,
+          "es": "¿Compartirías tu propio código gratis? ¿Por qué sí o por qué no?",
+          "audio": "lessons/linux/audio/would-you-share-your-own-code-for-free-why-or-why-17855d.mp3"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "kicker": {
+        "en": "Listening",
+        "es": "Comprensión auditiva"
+      },
+      "instruction": {
+        "en": "Listen to a developer talking about a problem. Then answer the questions.",
+        "es": "Escucha a un desarrollador hablando de un problema. Luego responde las preguntas."
+      },
+      "art": "diskfull.svg",
+      "questions": [
+        {
+          "q": {
+            "en": "What stopped working?",
+            "es": "¿Qué dejó de funcionar?"
+          },
+          "options": [
+            {
+              "en": "The API stopped writing data",
+              "es": "La API dejó de escribir datos"
+            },
+            {
+              "en": "The network",
+              "es": "La red"
+            },
+            {
+              "en": "The database password",
+              "es": "La contraseña de la base de datos"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "en": "What was taking all the space?",
+            "es": "¿Qué ocupaba todo el espacio?"
+          },
+          "options": [
+            {
+              "en": "Old Docker images",
+              "es": "Imágenes viejas de Docker"
+            },
+            {
+              "en": "A single log file of almost forty gigabytes",
+              "es": "Un solo archivo de log de casi cuarenta gigabytes"
+            },
+            {
+              "en": "Backups",
+              "es": "Copias de seguridad"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "What did the team configure the next day?",
+            "es": "¿Qué configuró el equipo al día siguiente?"
+          },
+          "options": [
+            {
+              "en": "A bigger disk",
+              "es": "Un disco más grande"
+            },
+            {
+              "en": "A new server",
+              "es": "Un servidor nuevo"
+            },
+            {
+              "en": "Log rotation",
+              "es": "Rotación de logs"
+            }
+          ],
+          "answer": 2
+        }
+      ],
+      "audio": {
+        "en": "Last night the API stopped writing data because the disk was full. I checked the disks, then the size of each folder, and found a single log file of almost forty gigabytes. I emptied it, and the next day we configured log rotation so it can't happen again.",
+        "es": "Anoche la API dejó de escribir datos porque el disco estaba lleno. Revisé los discos, luego el tamaño de cada carpeta, y encontré un solo archivo de log de casi cuarenta gigabytes. Lo vacié, y al día siguiente configuramos la rotación de logs para que no vuelva a pasar.",
+        "audio": "linux/filesystem/audio/last-night-the-api-stopped-writing-data-because-th-9f6de6.mp3"
+      }
+    },
+    {
+      "type": "reading",
+      "kicker": {
+        "en": "Career Corner",
+        "es": "Rincón profesional"
+      },
+      "instruction": {
+        "en": "Read about this career and answer the questions.",
+        "es": "Lee sobre esta profesión y responde las preguntas."
+      },
+      "art": "oncall.svg",
+      "text": {
+        "en": "A site reliability engineer, or SRE, keeps production systems fast and available. SREs spend a lot of time in the terminal: they read logs, watch processes and automate repetitive tasks with scripts. When something breaks at night, the SRE on call is the first to respond. The job can be stressful, but it is well paid, and every incident teaches you something new.",
+        "say": true,
+        "es": "Un ingeniero de confiabilidad de sitios, o SRE, mantiene los sistemas de producción rápidos y disponibles. Los SRE pasan mucho tiempo en la terminal: leen logs, vigilan procesos y automatizan tareas repetitivas con scripts. Cuando algo se rompe de noche, el SRE de guardia es el primero en responder. El trabajo puede ser estresante, pero está bien pagado, y cada incidente te enseña algo nuevo.",
+        "audio": "lessons/linux/audio/a-site-reliability-engineer-or-sre-keeps-productio-7eb9f3.mp3"
+      },
+      "glossary": [
+        {
+          "w": "available",
+          "es": "disponible"
+        },
+        {
+          "w": "repetitive",
+          "es": "repetitivo"
+        },
+        {
+          "w": "on call",
+          "es": "de guardia"
+        },
+        {
+          "w": "well paid",
+          "es": "bien pagado"
+        }
+      ],
+      "checks": [
+        {
+          "q": {
+            "en": "SREs never use the terminal.",
+            "es": "Los SRE nunca usan la terminal."
+          },
+          "answer": false
+        },
+        {
+          "q": {
+            "en": "The SRE on call responds first when something breaks.",
+            "es": "El SRE de guardia responde primero cuando algo se rompe."
+          },
+          "answer": true
+        }
+      ],
+      "discuss": [
+        {
+          "en": "Why do you think SREs automate so many tasks?",
+          "say": true,
+          "es": "¿Por qué crees que los SRE automatizan tantas tareas?",
+          "audio": "lessons/linux/audio/why-do-you-think-sres-automate-so-many-tasks-d47ea7.mp3"
+        },
+        {
+          "en": "Would you like to be on call? Why or why not?",
+          "say": true,
+          "es": "¿Te gustaría estar de guardia? ¿Por qué sí o por qué no?",
+          "audio": "lessons/linux/audio/would-you-like-to-be-on-call-why-or-why-not-7f0f0c.mp3"
+        },
+        {
+          "en": "Which Linux skills does an SRE need the most?",
+          "say": true,
+          "es": "¿Qué habilidades de Linux necesita más un SRE?",
+          "audio": "lessons/linux/audio/which-linux-skills-does-an-sre-need-the-most-3f6272.mp3"
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "kicker": {
+        "en": "Mini Project",
+        "es": "Mini proyecto"
+      },
+      "instruction": {
+        "en": "Write a short message to your team.",
+        "es": "Escribe un mensaje corto a tu equipo."
+      },
+      "art": "diskfull.svg",
+      "situation": {
+        "en": "The production server ran out of disk space this morning. You found the problem and fixed it. Write a message to your team in the chat.",
+        "es": "El servidor de producción se quedó sin espacio en disco esta mañana. Encontraste el problema y lo arreglaste. Escribe un mensaje a tu equipo en el chat."
+      },
+      "guide": [
+        {
+          "en": "What happened?",
+          "es": "¿Qué pasó?"
+        },
+        {
+          "en": "What did you check?",
+          "es": "¿Qué revisaste?"
+        },
+        {
+          "en": "How did you fix it?",
+          "es": "¿Cómo lo arreglaste?"
+        },
+        {
+          "en": "How will you prevent it?",
+          "es": "¿Cómo lo evitarás?"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "The server ran out of disk space.",
+          "es": "El servidor se quedó sin espacio en disco.",
+          "audio": "linux/filesystem/audio/the-server-ran-out-of-disk-space-7aa70f.mp3"
+        },
+        {
+          "en": "The logs folder takes up forty gigabytes.",
+          "es": "La carpeta de logs ocupa cuarenta gigabytes.",
+          "audio": "linux/filesystem/audio/the-logs-folder-takes-up-forty-gigabytes-a3e968.mp3"
+        },
+        {
+          "en": "We should set up log rotation.",
+          "es": "Deberíamos configurar la rotación de logs.",
+          "audio": "linux/filesystem/audio/we-should-set-up-log-rotation-cd0ab0.mp3"
+        }
+      ],
+      "minWords": 40,
+      "checklist": [
+        {
+          "label": {
+            "en": "Say what happened",
+            "es": "Di qué pasó"
+          },
+          "keywords": [
+            "disk",
+            "space",
+            "full",
+            "ran out"
+          ]
+        },
+        {
+          "label": {
+            "en": "Say what you checked",
+            "es": "Di qué revisaste"
+          },
+          "keywords": [
+            "checked",
+            "found",
+            "df",
+            "du",
+            "logs"
+          ]
+        },
+        {
+          "label": {
+            "en": "Explain the fix",
+            "es": "Explica el arreglo"
+          },
+          "keywords": [
+            "deleted",
+            "removed",
+            "emptied",
+            "cleaned",
+            "compressed",
+            "fixed"
+          ]
+        },
+        {
+          "label": {
+            "en": "Propose prevention",
+            "es": "Propón prevención"
+          },
+          "keywords": [
+            "rotation",
+            "alert",
+            "monitor",
+            "prevent",
+            "should",
+            "won't happen"
+          ]
+        }
+      ],
+      "model": {
+        "en": "Hi team, this morning the production server ran out of disk space, and the API stopped writing data. I checked the disk with df and found that the logs folder took up forty gigabytes. I compressed the old logs and deleted the oldest ones, so the API is working again. We should set up log rotation and an alert at eighty percent, so it doesn't happen again.",
+        "say": true,
+        "audio": "lessons/linux/audio/hi-team-this-morning-the-production-server-ran-out-a3f9fd.mp3"
+      }
+    },
+    {
+      "type": "wrapup",
+      "kicker": {
+        "en": "Wrap Up",
+        "es": "Cierre"
+      },
+      "instruction": {
+        "en": "Putting it all together. Answer out loud, then check what you can do.",
+        "es": "Todo junto. Responde en voz alta y marca lo que ya puedes hacer."
+      },
+      "prompts": [
+        {
+          "en": "Describe what you do every day in the terminal.",
+          "say": true,
+          "es": "Describe lo que haces cada día en la terminal.",
+          "audio": "lessons/linux/audio/describe-what-you-do-every-day-in-the-terminal-d5e314.mp3"
+        },
+        {
+          "en": "Explain what root is, and why we avoid it.",
+          "say": true,
+          "es": "Explica qué es root y por qué lo evitamos.",
+          "audio": "lessons/linux/audio/explain-what-root-is-and-why-we-avoid-it-2a06e9.mp3"
+        },
+        {
+          "en": "Tell the story of a problem on a server, and how you fixed it.",
+          "say": true,
+          "es": "Cuenta la historia de un problema en un servidor y cómo lo arreglaste.",
+          "audio": "lessons/linux/audio/tell-the-story-of-a-problem-on-a-server-and-how-yo-127fa9.mp3"
+        }
+      ]
+    }
+  ]
+}

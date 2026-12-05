@@ -36,7 +36,7 @@ export class App {
         this.menuOpen.set(false);
         const first = e.urlAfterRedirects.split(/[/?#]/)[1];
         // English Practice lives inside the English module
-        const section = first === 'practice' ? 'english-for-devs' : first;
+        const section = first === 'practice' || first === 'lessons' ? 'english-for-devs' : first;
         if (section) this.expanded.update((s) => new Set(s).add(section));
       });
   }

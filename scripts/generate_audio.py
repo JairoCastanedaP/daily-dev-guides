@@ -12,6 +12,11 @@ For each topic folder that contains a phrases.json, this script:
   4. Saves it in <topic>/audio/<slug>-<hash>.mp3 and writes the "audio" field
      into both phrases.json and phrases.es.json.
 
+It also voices the English lessons (lessons/<id>/lesson.json): every object marked with
+"say": true gets an "audio" path relative to the content folder. If the same text already
+has an MP3 anywhere in the content (for example a phrase of a Linux topic), that file is
+reused; otherwise a new one is created in lessons/<id>/audio/.
+
 Existing MP3 files are reused (the file name depends on the text), so you can
 run it again after adding phrases and only the new ones are generated.
 
@@ -122,6 +127,53 @@ def process_topic(topic: Path, args: argparse.Namespace) -> tuple[int, int]:
     return created, reused
 
 
+def speakable(node) -> list[dict]:
+    """Every dict marked with "say": true inside a lesson, at any depth."""
+    found = []
+    if isinstance(node, dict):
+        if node.get("say") and node.get("en"):
+            found.append(node)
+        for value in node.values():
+            found += speakable(value)
+    elif isinstance(node, list):
+        for value in node:
+            found += speakable(value)
+    return found
+
+
+def process_lessons(args: argparse.Namespace) -> tuple[int, int]:
+    existing = {mp3.name: mp3.relative_to(CONTENT_DIR).as_posix() for mp3 in CONTENT_DIR.glob("**/audio/*.mp3")}
+    created = reused = 0
+    for lesson_file in sorted(CONTENT_DIR.glob("lessons/*/lesson.json")):
+        lesson_dir = lesson_file.parent
+        print(f"📚 {lesson_dir.relative_to(CONTENT_DIR)}")
+        lesson = json.loads(lesson_file.read_text(encoding="utf-8"))
+        audio_dir = lesson_dir / "audio"
+        audio_dir.mkdir(exist_ok=True)
+        own = set()
+        for item in speakable(lesson):
+            name = file_name(item["en"])
+            local = audio_dir / name
+            if name in existing and not existing[name].startswith(f"lessons/{lesson_dir.name}/"):
+                item["audio"] = existing[name]
+                reused += 1
+                continue
+            if not local.exists() or args.force:
+                print(f"  🔊 {item['en'][:80]}")
+                synthesize(item["en"], local, args.piper, args.model, args.bitrate)
+                created += 1
+            else:
+                reused += 1
+            own.add(name)
+            item["audio"] = local.relative_to(CONTENT_DIR).as_posix()
+        lesson_file.write_text(json.dumps(lesson, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        for mp3 in audio_dir.glob("*.mp3"):
+            if mp3.name not in own:
+                mp3.unlink()
+                print(f"  🗑  removed unused {mp3.name}")
+    return created, reused
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--piper", required=True, help="Path to the piper executable")
@@ -141,6 +193,9 @@ def main() -> int:
         created, reused = process_topic(topic, args)
         total_created += created
         total_reused += reused
+    created, reused = process_lessons(args)
+    total_created += created
+    total_reused += reused
     print(f"\n✅ Done: {total_created} generated, {total_reused} reused.")
     return 0
 
