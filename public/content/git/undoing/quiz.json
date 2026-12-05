@@ -1,0 +1,125 @@
+{
+  "title": "Undoing Things",
+  "questions": [
+    {
+      "id": 1,
+      "question": "You edited a file and want to throw the edit away (not staged). Which command?",
+      "options": [
+        "git restore file",
+        "git revert file",
+        "git reset --soft",
+        "git reflog"
+      ],
+      "answer": 0,
+      "explanation": "It replaces the file with the last committed (or staged) version. ⚠ The edit is lost."
+    },
+    {
+      "id": 2,
+      "question": "You staged a file by mistake. How do you unstage it but keep your changes?",
+      "options": [
+        "git restore --staged file",
+        "git restore file",
+        "git rm file",
+        "git reset --hard"
+      ],
+      "answer": 0,
+      "explanation": "The old form was git reset HEAD file. git status even tells you this command."
+    },
+    {
+      "id": 3,
+      "question": "What does git reset --soft HEAD~1 do?",
+      "options": [
+        "Undoes the last commit and keeps its changes staged",
+        "Deletes the last commit and its changes",
+        "Creates a revert commit",
+        "Unstages everything"
+      ],
+      "answer": 0,
+      "explanation": "Handy to redo a commit: the changes are ready to commit again."
+    },
+    {
+      "id": 4,
+      "question": "What is the default mode of git reset?",
+      "options": [
+        "--mixed: undo commit, clear staging, keep files",
+        "--hard",
+        "--soft",
+        "--keep"
+      ],
+      "answer": 0,
+      "explanation": "Your changes are still in the working directory, just unstaged."
+    },
+    {
+      "id": 5,
+      "question": "Why is git reset --hard dangerous?",
+      "options": [
+        "It erases uncommitted changes in the working directory, with no undo",
+        "It deletes the remote",
+        "It always loses commits forever",
+        "It's not dangerous"
+      ],
+      "answer": 0,
+      "explanation": "Committed work can be recovered with reflog; uncommitted edits cannot."
+    },
+    {
+      "id": 6,
+      "question": "A bad commit is already on main and everybody has pulled it. What do you do?",
+      "options": [
+        "git revert <id>, then push",
+        "git reset --hard, then force push",
+        "git commit --amend",
+        "Delete the repository"
+      ],
+      "answer": 0,
+      "explanation": "revert adds a new commit with the opposite changes: no history is rewritten, so it's safe for everyone."
+    },
+    {
+      "id": 7,
+      "question": "What does git reflog show?",
+      "options": [
+        "Every place HEAD has pointed to in your local repo",
+        "The remote's log",
+        "Only merge commits",
+        "Deleted files"
+      ],
+      "answer": 0,
+      "explanation": "It's local only (not pushed) and keeps entries about 90 days by default."
+    },
+    {
+      "id": 8,
+      "question": "You deleted an unmerged branch with git branch -D. Can you get it back?",
+      "options": [
+        "Yes: find its last commit in git reflog and git branch name <id>",
+        "No, never",
+        "Only from GitHub",
+        "Only with git revert"
+      ],
+      "answer": 0,
+      "explanation": "A branch is just a label; the commits are still in the repository for a while."
+    },
+    {
+      "id": 9,
+      "question": "You forgot a file in the last commit (not pushed). The cleanest fix?",
+      "options": [
+        "git add file && git commit --amend --no-edit",
+        "A new commit 'forgot file'",
+        "git revert HEAD",
+        "git reset --hard"
+      ],
+      "answer": 0,
+      "explanation": "--amend replaces the last commit; --no-edit keeps the message."
+    },
+    {
+      "id": 10,
+      "question": "How do you undo a merge commit M that is already pushed?",
+      "options": [
+        "git revert -m 1 M",
+        "git revert M",
+        "git reset M",
+        "git merge --abort"
+      ],
+      "answer": 0,
+      "explanation": "A merge has two parents; -m 1 says 'keep the first parent's side (main)'."
+    }
+  ]
+}

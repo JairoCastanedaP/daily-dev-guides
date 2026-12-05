@@ -1,0 +1,125 @@
+{
+  "title": "Deshacer cambios",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Editaste un archivo y quieres descartar el cambio (sin preparar). ¿Qué comando?",
+      "options": [
+        "git restore file",
+        "git revert file",
+        "git reset --soft",
+        "git reflog"
+      ],
+      "answer": 0,
+      "explanation": "Reemplaza el archivo con la última versión del commit (o del stage). ⚠ El cambio se pierde."
+    },
+    {
+      "id": 2,
+      "question": "Preparaste un archivo por error. ¿Cómo lo sacas del stage pero conservas tus cambios?",
+      "options": [
+        "git restore --staged file",
+        "git restore file",
+        "git rm file",
+        "git reset --hard"
+      ],
+      "answer": 0,
+      "explanation": "La forma antigua era git reset HEAD file. git status incluso te dice este comando."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué hace git reset --soft HEAD~1?",
+      "options": [
+        "Deshace el último commit y conserva sus cambios en staging",
+        "Borra el último commit y sus cambios",
+        "Crea un commit de revert",
+        "Saca todo del stage"
+      ],
+      "answer": 0,
+      "explanation": "Útil para rehacer un commit: los cambios quedan listos para volver a hacer commit."
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál es el modo por defecto de git reset?",
+      "options": [
+        "--mixed: deshace el commit, vacía staging, conserva los archivos",
+        "--hard",
+        "--soft",
+        "--keep"
+      ],
+      "answer": 0,
+      "explanation": "Tus cambios siguen en el directorio de trabajo, solo sin preparar."
+    },
+    {
+      "id": 5,
+      "question": "¿Por qué es peligroso git reset --hard?",
+      "options": [
+        "Borra los cambios sin commit del directorio de trabajo, sin deshacer",
+        "Borra el remoto",
+        "Siempre pierde commits para siempre",
+        "No es peligroso"
+      ],
+      "answer": 0,
+      "explanation": "El trabajo con commit se puede recuperar con reflog; los cambios sin commit no."
+    },
+    {
+      "id": 6,
+      "question": "Un commit malo ya está en main y todos lo descargaron. ¿Qué haces?",
+      "options": [
+        "git revert <id>, luego push",
+        "git reset --hard, luego force push",
+        "git commit --amend",
+        "Borrar el repositorio"
+      ],
+      "answer": 0,
+      "explanation": "revert añade un commit nuevo con los cambios contrarios: no se reescribe historial, así que es seguro para todos."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué muestra git reflog?",
+      "options": [
+        "Cada lugar al que apuntó HEAD en tu repositorio local",
+        "El log del remoto",
+        "Solo commits de merge",
+        "Archivos borrados"
+      ],
+      "answer": 0,
+      "explanation": "Es solo local (no se sube) y guarda las entradas unos 90 días por defecto."
+    },
+    {
+      "id": 8,
+      "question": "Borraste una rama no unida con git branch -D. ¿Puedes recuperarla?",
+      "options": [
+        "Sí: busca su último commit en git reflog y git branch nombre <id>",
+        "No, nunca",
+        "Solo desde GitHub",
+        "Solo con git revert"
+      ],
+      "answer": 0,
+      "explanation": "Una rama es solo una etiqueta; los commits siguen en el repositorio por un tiempo."
+    },
+    {
+      "id": 9,
+      "question": "Olvidaste un archivo en el último commit (sin push). ¿El arreglo más limpio?",
+      "options": [
+        "git add file && git commit --amend --no-edit",
+        "Un commit nuevo 'forgot file'",
+        "git revert HEAD",
+        "git reset --hard"
+      ],
+      "answer": 0,
+      "explanation": "--amend reemplaza el último commit; --no-edit conserva el mensaje."
+    },
+    {
+      "id": 10,
+      "question": "¿Cómo deshaces un commit de merge M que ya está subido?",
+      "options": [
+        "git revert -m 1 M",
+        "git revert M",
+        "git reset M",
+        "git merge --abort"
+      ],
+      "answer": 0,
+      "explanation": "Un merge tiene dos padres; -m 1 dice 'conserva el lado del primer padre (main)'."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Rebase e historial limpio",
+  "questions": [
+    {
+      "id": 1,
+      "question": "¿Qué hace git rebase main cuando estás en feature?",
+      "options": [
+        "Repite tus commits de feature encima del último main",
+        "Une feature en main",
+        "Borra main",
+        "Sube feature"
+      ],
+      "answer": 0,
+      "explanation": "El resultado es un historial lineal, como si hubieras empezado tu rama desde el main de hoy."
+    },
+    {
+      "id": 2,
+      "question": "Después de un rebase, ¿por qué tus commits tienen ids distintos?",
+      "options": [
+        "Son commits nuevos con un padre nuevo, y el id depende del padre",
+        "Git los renombra al azar",
+        "Por un bug",
+        "No cambian"
+      ],
+      "answer": 0,
+      "explanation": "Por eso se dice que rebase 'reescribe el historial'."
+    },
+    {
+      "id": 3,
+      "question": "¿Cuál es la regla de oro del rebase?",
+      "options": [
+        "Nunca hagas rebase de commits que otros ya tienen (ramas compartidas)",
+        "Haz siempre rebase de main",
+        "Haz rebase solo los viernes",
+        "Nunca uses rebase"
+      ],
+      "answer": 0,
+      "explanation": "Hacer rebase de tu rama privada está bien; reescribir historial compartido crea duplicados para todos."
+    },
+    {
+      "id": 4,
+      "question": "Durante un rebase, un conflicto detiene a Git. Después de arreglar los archivos, ¿qué ejecutas?",
+      "options": [
+        "git add <archivos> y luego git rebase --continue",
+        "git commit -m \"fix\"",
+        "git merge --continue",
+        "git push"
+      ],
+      "answer": 0,
+      "explanation": "--abort deja todo como estaba antes del rebase; --skip descarta el commit actual."
+    },
+    {
+      "id": 5,
+      "question": "En git rebase -i, ¿qué hace fixup?",
+      "options": [
+        "Funde el commit con el anterior y descarta su mensaje",
+        "Borra el commit",
+        "Edita solo el mensaje",
+        "Lo mueve a main"
+      ],
+      "answer": 0,
+      "explanation": "squash hace lo mismo pero te deja editar el mensaje combinado; reword conserva el commit y edita su mensaje; drop lo borra."
+    },
+    {
+      "id": 6,
+      "question": "Hiciste rebase de tu propia rama feature que ya estaba subida. ¿Cómo actualizas el remoto?",
+      "options": [
+        "git push --force-with-lease",
+        "git push",
+        "git pull y luego push",
+        "Borrar el remoto"
+      ],
+      "answer": 0,
+      "explanation": "Un push normal se rechaza porque el historial cambió. --force-with-lease se niega si alguien más hizo push mientras tanto; --force simple no verifica."
+    },
+    {
+      "id": 7,
+      "question": "¿Qué hace git pull --rebase?",
+      "options": [
+        "Descarga y repite tus commits locales encima de los remotos",
+        "Une con un commit de merge",
+        "Hace rebase del remoto",
+        "Borra los commits locales"
+      ],
+      "answer": 0,
+      "explanation": "Evita los commits 'Merge branch main of github.com…'. Puedes hacerlo el comportamiento por defecto con git config --global pull.rebase true."
+    },
+    {
+      "id": 8,
+      "question": "¿Cuándo es mejor merge que rebase?",
+      "options": [
+        "Cuando la rama es compartida, o quieres conservar el historial exacto",
+        "Nunca",
+        "Cuando tienes un commit",
+        "Cuando estás sin conexión"
+      ],
+      "answer": 0,
+      "explanation": "Merge nunca reescribe nada; rebase da una línea más limpia. Muchos equipos hacen rebase de las ramas privadas y merge (o squash) de los PRs."
+    },
+    {
+      "id": 9,
+      "question": "¿Cómo editas el mensaje del último commit (aún sin push)?",
+      "options": [
+        "git commit --amend",
+        "git rebase -i HEAD~10",
+        "git revert HEAD",
+        "git message --edit"
+      ],
+      "answer": 0,
+      "explanation": "--amend reemplaza el último commit (mensaje y/o cambios preparados) con uno nuevo. Es un mini-rebase: no hagas amend de commits compartidos ya subidos."
+    },
+    {
+      "id": 10,
+      "question": "¿Qué abre git rebase -i HEAD~3?",
+      "options": [
+        "Una lista de tareas con tus últimos 3 commits, el más viejo primero",
+        "Los últimos 3 archivos",
+        "3 ramas",
+        "Los 3 commits más nuevos de main en GitHub"
+      ],
+      "answer": 0,
+      "explanation": "El orden es el contrario a git log: la línea de arriba se aplica primero."
+    }
+  ]
+}

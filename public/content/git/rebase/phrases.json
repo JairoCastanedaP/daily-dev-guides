@@ -1,0 +1,60 @@
+{
+  "title": "Talking about rebase",
+  "groups": [
+    {
+      "title": "Explaining rebase",
+      "phrases": [
+        {
+          "en": "I rebased my branch on the latest main.",
+          "es": "Hice rebase de mi rama sobre el último main."
+        },
+        {
+          "en": "Rebase replays my commits on top of main.",
+          "es": "Rebase repite mis commits encima de main."
+        },
+        {
+          "en": "The history is a straight line now.",
+          "es": "El historial ahora es una línea recta."
+        }
+      ]
+    },
+    {
+      "title": "Cleaning up before a PR",
+      "phrases": [
+        {
+          "en": "Let me squash these fix commits before you review.",
+          "es": "Déjame unir estos commits de arreglos antes de que revises."
+        },
+        {
+          "en": "I'll reword the commit with the typo.",
+          "es": "Voy a cambiar el mensaje del commit con el error de tipeo."
+        },
+        {
+          "en": "I dropped the commit with the debug logs.",
+          "es": "Eliminé el commit con los logs de depuración."
+        }
+      ]
+    },
+    {
+      "title": "Staying safe",
+      "phrases": [
+        {
+          "en": "Never rebase a shared branch.",
+          "es": "Nunca hagas rebase de una rama compartida."
+        },
+        {
+          "en": "I'll use force with lease, because the branch is only mine.",
+          "es": "Voy a usar force with lease, porque la rama es solo mía."
+        },
+        {
+          "en": "If it goes wrong, I can abort the rebase.",
+          "es": "Si sale mal, puedo abortar el rebase."
+        },
+        {
+          "en": "Let's merge this one, because three people work on that branch.",
+          "es": "Hagamos merge de esta, porque tres personas trabajan en esa rama."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "title": "Talking about undoing things",
+  "groups": [
+    {
+      "title": "Small undos",
+      "phrases": [
+        {
+          "en": "I'll discard my changes in this file.",
+          "es": "Voy a descartar mis cambios en este archivo."
+        },
+        {
+          "en": "I staged it by mistake, so I'll unstage it.",
+          "es": "Lo preparé por error, así que lo voy a sacar del stage."
+        },
+        {
+          "en": "I forgot a file, so I amended the last commit.",
+          "es": "Olvidé un archivo, así que hice amend del último commit."
+        }
+      ]
+    },
+    {
+      "title": "Undoing commits",
+      "phrases": [
+        {
+          "en": "The commit is only local, so I can reset it.",
+          "es": "El commit es solo local, así que puedo hacer reset."
+        },
+        {
+          "en": "It's already on main, so let's revert it.",
+          "es": "Ya está en main, así que hagamos revert."
+        },
+        {
+          "en": "Reverting doesn't rewrite history.",
+          "es": "Revertir no reescribe el historial."
+        }
+      ]
+    },
+    {
+      "title": "Recovering work",
+      "phrases": [
+        {
+          "en": "Don't panic: the commits are still in the reflog.",
+          "es": "No entres en pánico: los commits siguen en el reflog."
+        },
+        {
+          "en": "I found the lost commit and created a branch from it.",
+          "es": "Encontré el commit perdido y creé una rama desde él."
+        },
+        {
+          "en": "I should have committed before running reset hard.",
+          "es": "Debí hacer commit antes de ejecutar reset hard."
+        }
+      ]
+    }
+  ]
+}

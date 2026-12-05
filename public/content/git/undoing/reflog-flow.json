@@ -1,0 +1,57 @@
+{
+  "title": "Rescue: \"I ran git reset --hard and lost my commits\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "oops",
+      "label": "The accident",
+      "sub": "git reset --hard HEAD~3"
+    },
+    {
+      "id": "calm",
+      "label": "Don't panic",
+      "sub": "commits still exist"
+    },
+    {
+      "id": "reflog",
+      "label": "git reflog",
+      "sub": "where HEAD has been"
+    },
+    {
+      "id": "find",
+      "label": "Find the line",
+      "sub": "e4f5a6b HEAD@{1}"
+    },
+    {
+      "id": "back",
+      "label": "Go back",
+      "sub": "git reset --hard e4f5a6b"
+    }
+  ],
+  "steps": [
+    {
+      "from": "oops",
+      "to": "calm",
+      "label": "3 commits \"gone\"",
+      "text": "Your branch now points 3 commits back. git log doesn't show them anymore, but Git doesn't delete commits right away: they are only unreachable."
+    },
+    {
+      "from": "calm",
+      "to": "reflog",
+      "label": "local diary",
+      "text": "The reflog is a local diary of every place HEAD pointed to: commits, checkouts, resets, rebases, amends. Entries are kept about 90 days."
+    },
+    {
+      "from": "reflog",
+      "to": "find",
+      "label": "read it",
+      "text": "Look for the line just before the accident, e.g. 'e4f5a6b HEAD@{1}: commit: Add email notification'."
+    },
+    {
+      "from": "find",
+      "to": "back",
+      "label": "restore",
+      "text": "Move the branch back there with git reset --hard e4f5a6b (or save it in a new branch: git branch rescue e4f5a6b). Your 3 commits are back."
+    }
+  ]
+}

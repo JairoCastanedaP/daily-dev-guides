@@ -1,0 +1,57 @@
+{
+  "title": "git rebase main, step by step (you are on feature)",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "base",
+      "label": "Find the common ancestor",
+      "sub": "B"
+    },
+    {
+      "id": "save",
+      "label": "Set your commits aside",
+      "sub": "D and E as patches"
+    },
+    {
+      "id": "move",
+      "label": "Jump to main",
+      "sub": "start from C"
+    },
+    {
+      "id": "replay",
+      "label": "Replay one by one",
+      "sub": "D → D', E → E'"
+    },
+    {
+      "id": "done",
+      "label": "Move the label",
+      "sub": "feature → E'"
+    }
+  ],
+  "steps": [
+    {
+      "from": "base",
+      "to": "save",
+      "label": "what is only mine?",
+      "text": "Git finds where feature and main split (B). Everything after B on feature (D, E) is your work."
+    },
+    {
+      "from": "save",
+      "to": "move",
+      "label": "temporarily",
+      "text": "It saves D and E as patches (the changes they introduce) and moves your branch to the tip of main (C)."
+    },
+    {
+      "from": "move",
+      "to": "replay",
+      "label": "apply D, then E",
+      "text": "It re-applies each patch on top of C, creating NEW commits D' and E': same changes, new parent, new ids. If a patch conflicts, Git stops: fix, git add, git rebase --continue (or --abort to go back to the start)."
+    },
+    {
+      "from": "replay",
+      "to": "done",
+      "label": "finished",
+      "text": "feature now points to E', on top of main. If the branch was already pushed, update it with git push --force-with-lease (your branch only!)."
+    }
+  ]
+}

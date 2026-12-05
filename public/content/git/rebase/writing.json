@@ -1,0 +1,118 @@
+{
+  "fix": [
+    {
+      "id": "git5-f1",
+      "wrong": "I rebase my branch on the latest main yesterday.",
+      "correct": [
+        "I rebased my branch on the latest main yesterday."
+      ],
+      "explanation": "'Yesterday' needs the past: rebased.",
+      "explanationEs": "'Yesterday' necesita el pasado: rebased.",
+      "sub": 0
+    },
+    {
+      "id": "git5-f2",
+      "wrong": "Rebase replay my commits on top of main.",
+      "correct": [
+        "Rebase replays my commits on top of main."
+      ],
+      "explanation": "'Rebase' is singular here: replays.",
+      "explanationEs": "'Rebase' es singular aquí: replays.",
+      "sub": 0
+    },
+    {
+      "id": "git5-f3",
+      "wrong": "Let me squashing these commits.",
+      "correct": [
+        "Let me squash these commits."
+      ],
+      "explanation": "After 'let me', use the base form: squash.",
+      "explanationEs": "Después de 'let me' se usa la forma base: squash.",
+      "sub": 1
+    },
+    {
+      "id": "git5-f4",
+      "wrong": "Never rebase a branch that others already has.",
+      "correct": [
+        "Never rebase a branch that others already have."
+      ],
+      "explanation": "'Others' is plural: have.",
+      "explanationEs": "'Others' es plural: have.",
+      "sub": 2
+    },
+    {
+      "id": "git5-f5",
+      "wrong": "If it goes wrong, I can to abort the rebase.",
+      "correct": [
+        "If it goes wrong, I can abort the rebase."
+      ],
+      "explanation": "After 'can', use the verb without 'to'.",
+      "explanationEs": "Después de 'can' el verbo va sin 'to'.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "git5-g1",
+      "title": "Merge or rebase? Explain your choice",
+      "titleEs": "¿Merge o rebase? Explica tu decisión",
+      "sub": [
+        0,
+        2
+      ],
+      "situation": "A new teammate asks when the team uses rebase and when it uses merge. Write a short, clear answer with the golden rule and an example.",
+      "situationEs": "Un compañero nuevo pregunta cuándo usa el equipo rebase y cuándo merge. Escribe una respuesta corta y clara con la regla de oro y un ejemplo.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Explain what rebase does",
+          "labelEs": "Explica qué hace rebase",
+          "keywords": [
+            "replay",
+            "on top",
+            "linear",
+            "straight"
+          ]
+        },
+        {
+          "label": "Explain what merge does",
+          "labelEs": "Explica qué hace merge",
+          "keywords": [
+            "merge commit",
+            "join",
+            "keeps the history"
+          ]
+        },
+        {
+          "label": "State the golden rule",
+          "labelEs": "Enuncia la regla de oro",
+          "keywords": [
+            "never rebase",
+            "shared",
+            "others"
+          ]
+        },
+        {
+          "label": "Give an example",
+          "labelEs": "Da un ejemplo",
+          "keywords": [
+            "for example",
+            "my branch",
+            "feature",
+            "before a pull request"
+          ]
+        },
+        {
+          "label": "Mention force-with-lease or abort",
+          "labelEs": "Menciona force-with-lease o abort",
+          "keywords": [
+            "force-with-lease",
+            "force with lease",
+            "abort"
+          ]
+        }
+      ],
+      "model": "Good question! Rebase replays your commits on top of the latest main, so the history becomes a straight line. Merge joins the two branches with a merge commit and keeps the history exactly as it happened.\n\nOur rule: rebase only your own branches, never main or a branch that others are using, because rebase rewrites commits. For example, before opening a pull request, I rebase my feature branch on main and squash my small fix commits. If the branch was already pushed, I use git push --force-with-lease. And if anything goes wrong, git rebase --abort takes me back."
+    }
+  ]
+}

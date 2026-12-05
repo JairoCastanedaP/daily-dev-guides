@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "to rebase",
+      "back": "To move your commits so they start from another commit",
+      "example": "Rebase your branch on the latest main."
+    },
+    {
+      "front": "to rewrite history",
+      "back": "To replace existing commits with new ones",
+      "example": "Rebase rewrites history."
+    },
+    {
+      "front": "linear history",
+      "back": "A history that is a straight line, without merge commits",
+      "example": "Rebase keeps a linear history."
+    },
+    {
+      "front": "to squash",
+      "back": "To combine several commits into one",
+      "example": "Squash the typo fixes into the main commit."
+    },
+    {
+      "front": "to amend",
+      "back": "To change the last commit",
+      "example": "Amend the commit to fix the message."
+    },
+    {
+      "front": "to replay",
+      "back": "To apply the same changes again on a new base",
+      "example": "Git replays your commits on top of main."
+    },
+    {
+      "front": "shared branch",
+      "back": "A branch other people also use",
+      "example": "Never rebase a shared branch."
+    },
+    {
+      "front": "to force push",
+      "back": "To overwrite the remote history with yours",
+      "example": "Use force with lease when you must force push."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "git rebase main, paso a paso (estás en feature)",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "base",
+      "label": "Encontrar el ancestro común",
+      "sub": "B"
+    },
+    {
+      "id": "save",
+      "label": "Apartar tus commits",
+      "sub": "D y E como parches"
+    },
+    {
+      "id": "move",
+      "label": "Saltar a main",
+      "sub": "empezar desde C"
+    },
+    {
+      "id": "replay",
+      "label": "Repetir uno por uno",
+      "sub": "D → D', E → E'"
+    },
+    {
+      "id": "done",
+      "label": "Mover la etiqueta",
+      "sub": "feature → E'"
+    }
+  ],
+  "steps": [
+    {
+      "from": "base",
+      "to": "save",
+      "label": "¿qué es solo mío?",
+      "text": "Git encuentra dónde se separaron feature y main (B). Todo lo que hay después de B en feature (D, E) es tu trabajo."
+    },
+    {
+      "from": "save",
+      "to": "move",
+      "label": "temporalmente",
+      "text": "Guarda D y E como parches (los cambios que introducen) y mueve tu rama a la punta de main (C)."
+    },
+    {
+      "from": "move",
+      "to": "replay",
+      "label": "aplica D, luego E",
+      "text": "Vuelve a aplicar cada parche encima de C, creando commits NUEVOS D' y E': mismos cambios, padre nuevo, ids nuevos. Si un parche tiene conflicto, Git se detiene: arregla, git add, git rebase --continue (o --abort para volver al inicio)."
+    },
+    {
+      "from": "replay",
+      "to": "done",
+      "label": "terminado",
+      "text": "feature ahora apunta a E', encima de main. Si la rama ya estaba en el remoto, actualízala con git push --force-with-lease (¡solo tu rama!)."
+    }
+  ]
+}

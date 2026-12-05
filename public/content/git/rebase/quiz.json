@@ -1,0 +1,125 @@
+{
+  "title": "Rebase & Clean History",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does git rebase main do when you're on feature?",
+      "options": [
+        "Replays your feature commits on top of the latest main",
+        "Merges feature into main",
+        "Deletes main",
+        "Pushes feature"
+      ],
+      "answer": 0,
+      "explanation": "The result is a linear history, as if you had started your branch from today's main."
+    },
+    {
+      "id": 2,
+      "question": "After a rebase, why do your commits have different ids?",
+      "options": [
+        "They are new commits with a new parent, and the id depends on the parent",
+        "Git renames them randomly",
+        "Because of a bug",
+        "They don't change"
+      ],
+      "answer": 0,
+      "explanation": "That's why rebase 'rewrites history'."
+    },
+    {
+      "id": 3,
+      "question": "What is the golden rule of rebase?",
+      "options": [
+        "Never rebase commits that others already have (shared branches)",
+        "Always rebase main",
+        "Rebase only on Fridays",
+        "Never use rebase"
+      ],
+      "answer": 0,
+      "explanation": "Rebasing your private branch is fine; rewriting shared history creates duplicates for everyone."
+    },
+    {
+      "id": 4,
+      "question": "During a rebase, a conflict stops Git. After fixing the files, what do you run?",
+      "options": [
+        "git add <files> then git rebase --continue",
+        "git commit -m \"fix\"",
+        "git merge --continue",
+        "git push"
+      ],
+      "answer": 0,
+      "explanation": "--abort returns everything to how it was before the rebase; --skip drops the current commit."
+    },
+    {
+      "id": 5,
+      "question": "In git rebase -i, what does fixup do?",
+      "options": [
+        "Melts the commit into the previous one and discards its message",
+        "Deletes the commit",
+        "Edits the message only",
+        "Moves it to main"
+      ],
+      "answer": 0,
+      "explanation": "squash does the same but lets you edit the combined message; reword keeps the commit and edits its message; drop deletes it."
+    },
+    {
+      "id": 6,
+      "question": "You rebased your own feature branch that was already pushed. How do you update the remote?",
+      "options": [
+        "git push --force-with-lease",
+        "git push",
+        "git pull then push",
+        "Delete the remote"
+      ],
+      "answer": 0,
+      "explanation": "A normal push is rejected because the history changed. --force-with-lease refuses if someone else pushed in the meantime; plain --force doesn't check."
+    },
+    {
+      "id": 7,
+      "question": "What does git pull --rebase do?",
+      "options": [
+        "Fetches and replays your local commits on top of the remote ones",
+        "Merges with a merge commit",
+        "Rebases the remote",
+        "Deletes local commits"
+      ],
+      "answer": 0,
+      "explanation": "It avoids 'Merge branch main of github.com…' commits. You can make it the default with git config --global pull.rebase true."
+    },
+    {
+      "id": 8,
+      "question": "When is merge a better choice than rebase?",
+      "options": [
+        "When the branch is shared, or you want to keep the exact history",
+        "Never",
+        "When you have one commit",
+        "When you're offline"
+      ],
+      "answer": 0,
+      "explanation": "Merge never rewrites anything; rebase gives a cleaner line. Many teams rebase private branches and merge (or squash) PRs."
+    },
+    {
+      "id": 9,
+      "question": "How do you edit the message of the last commit (not pushed yet)?",
+      "options": [
+        "git commit --amend",
+        "git rebase -i HEAD~10",
+        "git revert HEAD",
+        "git message --edit"
+      ],
+      "answer": 0,
+      "explanation": "--amend replaces the last commit (message and/or staged changes) with a new one. It's a mini-rebase: don't amend pushed shared commits."
+    },
+    {
+      "id": 10,
+      "question": "What does git rebase -i HEAD~3 open?",
+      "options": [
+        "A todo list with your last 3 commits, oldest first",
+        "The last 3 files",
+        "3 branches",
+        "The 3 newest commits of main on GitHub"
+      ],
+      "answer": 0,
+      "explanation": "The order is the opposite of git log: the top line is applied first."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "git5-l1",
+      "textId": "git5-m1",
+      "questions": [
+        {
+          "q": "When does the speaker rebase?",
+          "options": [
+            "After merging",
+            "Before opening a pull request",
+            "Never",
+            "Every hour"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the reviewer see?",
+          "options": [
+            "Ten messy commits",
+            "Two clear commits",
+            "No commits",
+            "One file"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git5-l2",
+      "textId": "git5-m2",
+      "questions": [
+        {
+          "q": "Where do they always merge?",
+          "options": [
+            "On their own branches",
+            "On main and shared branches",
+            "Nowhere",
+            "Only on Fridays"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which push do they use after rebasing a pushed branch?",
+          "options": [
+            "A plain force",
+            "Force with lease",
+            "A normal push",
+            "No push"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git5-l3",
+      "textId": "git5-h1",
+      "questions": [
+        {
+          "q": "What couldn't half of the team do?",
+          "options": [
+            "Log in",
+            "Pull",
+            "Compile",
+            "Open GitHub"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What had the teammate done?",
+          "options": [
+            "Deleted the repo",
+            "Rebased a shared branch and force pushed",
+            "Merged main",
+            "Added a tag"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they configure on GitHub afterwards?",
+          "options": [
+            "New users",
+            "Protected branches without force push",
+            "A new repository",
+            "Webhooks"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

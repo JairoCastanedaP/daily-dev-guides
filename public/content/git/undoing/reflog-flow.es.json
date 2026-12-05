@@ -1,0 +1,57 @@
+{
+  "title": "Rescate: \"Ejecuté git reset --hard y perdí mis commits\"",
+  "layout": "vertical",
+  "nodes": [
+    {
+      "id": "oops",
+      "label": "El accidente",
+      "sub": "git reset --hard HEAD~3"
+    },
+    {
+      "id": "calm",
+      "label": "Sin pánico",
+      "sub": "los commits siguen existiendo"
+    },
+    {
+      "id": "reflog",
+      "label": "git reflog",
+      "sub": "dónde ha estado HEAD"
+    },
+    {
+      "id": "find",
+      "label": "Encontrar la línea",
+      "sub": "e4f5a6b HEAD@{1}"
+    },
+    {
+      "id": "back",
+      "label": "Volver",
+      "sub": "git reset --hard e4f5a6b"
+    }
+  ],
+  "steps": [
+    {
+      "from": "oops",
+      "to": "calm",
+      "label": "3 commits \"perdidos\"",
+      "text": "Tu rama ahora apunta 3 commits atrás. git log ya no los muestra, pero Git no borra commits enseguida: solo quedan inalcanzables."
+    },
+    {
+      "from": "calm",
+      "to": "reflog",
+      "label": "diario local",
+      "text": "El reflog es un diario local de cada lugar al que apuntó HEAD: commits, checkouts, resets, rebases, amends. Las entradas se guardan unos 90 días."
+    },
+    {
+      "from": "reflog",
+      "to": "find",
+      "label": "léelo",
+      "text": "Busca la línea justo antes del accidente, p. ej. 'e4f5a6b HEAD@{1}: commit: Add email notification'."
+    },
+    {
+      "from": "find",
+      "to": "back",
+      "label": "restaurar",
+      "text": "Mueve la rama de vuelta allí con git reset --hard e4f5a6b (o guárdalo en una rama nueva: git branch rescue e4f5a6b). Tus 3 commits han vuelto."
+    }
+  ]
+}

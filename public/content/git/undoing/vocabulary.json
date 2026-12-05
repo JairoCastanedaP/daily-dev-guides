@@ -1,0 +1,45 @@
+{
+  "title": "Vocabulary of the day",
+  "cards": [
+    {
+      "front": "to undo",
+      "back": "To cancel the effect of an action",
+      "example": "How do I undo the last commit?"
+    },
+    {
+      "front": "to discard",
+      "back": "To throw something away",
+      "example": "Discard the changes in this file."
+    },
+    {
+      "front": "to unstage",
+      "back": "To remove a file from the staging area",
+      "example": "Unstage the file but keep the edit."
+    },
+    {
+      "front": "to revert",
+      "back": "To add a new commit that undoes an earlier one",
+      "example": "We reverted the bad commit on main."
+    },
+    {
+      "front": "to reset",
+      "back": "To move a branch back to an earlier commit",
+      "example": "I reset my branch to the previous commit."
+    },
+    {
+      "front": "reflog",
+      "back": "Git's local diary of where HEAD has been",
+      "example": "The reflog saved my lost commits."
+    },
+    {
+      "front": "unreachable",
+      "back": "Not pointed to by any branch or tag",
+      "example": "Unreachable commits are deleted later."
+    },
+    {
+      "front": "to recover",
+      "back": "To get back something that was lost",
+      "example": "I recovered the deleted branch."
+    }
+  ]
+}

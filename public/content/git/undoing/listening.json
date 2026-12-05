@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "git6-l1",
+      "textId": "git6-m1",
+      "questions": [
+        {
+          "q": "What does the speaker do with a commit that is only local?",
+          "options": [
+            "Reverts it",
+            "Amends or resets it",
+            "Pushes it",
+            "Deletes the repo"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does revert add?",
+          "options": [
+            "A new branch",
+            "A new commit that undoes the changes",
+            "A tag",
+            "Nothing"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "git6-l2",
+      "textId": "git6-m2",
+      "questions": [
+        {
+          "q": "What did the speaker run by mistake?",
+          "options": [
+            "git push",
+            "reset hard",
+            "git revert",
+            "git stash"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How long did the rescue take?",
+          "options": [
+            "Five minutes",
+            "An hour",
+            "A day",
+            "A week"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "git6-l3",
+      "textId": "git6-h1",
+      "questions": [
+        {
+          "q": "What started failing after the release?",
+          "options": [
+            "The login",
+            "The checkout page",
+            "The search",
+            "The emails"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did the tech lead stop the reset and force push?",
+          "options": [
+            "It was too slow",
+            "People had already pulled main",
+            "GitHub was down",
+            "It was Friday"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did they use instead?",
+          "options": [
+            "git stash",
+            "git revert",
+            "git rebase",
+            "A new repository"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

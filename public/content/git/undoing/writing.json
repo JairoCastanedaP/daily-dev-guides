@@ -1,0 +1,117 @@
+{
+  "fix": [
+    {
+      "id": "git6-f1",
+      "wrong": "I discard my changes yesterday.",
+      "correct": [
+        "I discarded my changes yesterday."
+      ],
+      "explanation": "'Yesterday' needs the past: discarded.",
+      "explanationEs": "'Yesterday' necesita el pasado: discarded.",
+      "sub": 0
+    },
+    {
+      "id": "git6-f2",
+      "wrong": "Reverting don't rewrite history.",
+      "correct": [
+        "Reverting doesn't rewrite history."
+      ],
+      "explanation": "A gerund subject ('reverting') is singular: doesn't.",
+      "explanationEs": "Un sujeto en gerundio ('reverting') es singular: doesn't.",
+      "sub": 1
+    },
+    {
+      "id": "git6-f3",
+      "wrong": "The commit is already on main, so let's to revert it.",
+      "correct": [
+        "The commit is already on main, so let's revert it."
+      ],
+      "explanation": "After 'let's', use the verb without 'to'.",
+      "explanationEs": "Después de 'let's' el verbo va sin 'to'.",
+      "sub": 1
+    },
+    {
+      "id": "git6-f4",
+      "wrong": "I should have commit before running reset hard.",
+      "correct": [
+        "I should have committed before running reset hard."
+      ],
+      "explanation": "'Should have' + past participle: committed.",
+      "explanationEs": "'Should have' + participio: committed.",
+      "sub": 2
+    },
+    {
+      "id": "git6-f5",
+      "wrong": "I find the lost commit and created a branch from it.",
+      "correct": [
+        "I found the lost commit and created a branch from it."
+      ],
+      "explanation": "Keep both verbs in the past: found ... created.",
+      "explanationEs": "Mantén ambos verbos en pasado: found ... created.",
+      "sub": 2
+    }
+  ],
+  "guided": [
+    {
+      "id": "git6-g1",
+      "title": "Help a teammate who lost their commits",
+      "titleEs": "Ayuda a un compañero que perdió sus commits",
+      "sub": [
+        2
+      ],
+      "situation": "A teammate writes in the team chat: 'I ran git reset --hard and my last two commits are gone. Help!' Reply with calm, clear steps.",
+      "situationEs": "Un compañero escribe en el chat del equipo: 'Ejecuté git reset --hard y mis dos últimos commits desaparecieron. ¡Ayuda!' Responde con pasos claros y tranquilos.",
+      "minWords": 50,
+      "checklist": [
+        {
+          "label": "Calm them down",
+          "labelEs": "Tranquilízalo",
+          "keywords": [
+            "don't panic",
+            "don’t worry",
+            "don't worry",
+            "still there",
+            "not lost"
+          ]
+        },
+        {
+          "label": "Mention the reflog",
+          "labelEs": "Menciona el reflog",
+          "keywords": [
+            "reflog"
+          ]
+        },
+        {
+          "label": "Explain how to find the commit",
+          "labelEs": "Explica cómo encontrar el commit",
+          "keywords": [
+            "find",
+            "look for",
+            "line",
+            "before the reset"
+          ]
+        },
+        {
+          "label": "Give the command to go back",
+          "labelEs": "Da el comando para volver",
+          "keywords": [
+            "reset --hard",
+            "git branch",
+            "checkout"
+          ]
+        },
+        {
+          "label": "Give a tip for the future",
+          "labelEs": "Da un consejo para el futuro",
+          "keywords": [
+            "next time",
+            "in the future",
+            "commit before",
+            "stash"
+          ]
+        }
+      ],
+      "model": "Don't panic, your commits are not lost! Git keeps them for a while even after a reset.\n\n1. Run git reflog. It shows every place HEAD has been.\n2. Look for the line just before the reset, for example 'a1b2c3d HEAD@{1}: commit: Add email notification'.\n3. Run git reset --hard a1b2c3d, or git branch rescue a1b2c3d if you prefer to be careful.\n\nYour two commits will be back. Next time, check git status before a hard reset: uncommitted changes can't be recovered."
+    }
+  ]
+}
